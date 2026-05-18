@@ -1,223 +1,128 @@
-# Etuition - Tuition Matchmaking Platform
+# 🎓 Etuition - Real-Time Tuition Matchmaking Platform
 
-A production-ready Next.js 14 application for matching tutors with guardians seeking personalized tutoring services. Built with TypeScript, Supabase, Tailwind CSS, and Daily.co for video interviews.
+Etuition is a production-grade, highly responsive Next.js web application designed to connect tutors with guardians seeking personalized educational services. Built with a modern, dynamic, and polished Tailwind CSS interface, the platform features robust matchmaking, instant messaging, and a fully integrated video interview environment.
 
-## 📋 Quick Start
+---
 
-```bash
-# 1. Setup environment variables
-cp .env.local.example .env.local
-# Edit .env.local with your Supabase and Daily.co keys
+## 🚀 Key Features
 
-# 2. Run Supabase schema
-# Copy content from schema.sql and run in Supabase SQL Editor
+### 📬 Guardian Dashboard
+* **Create Tuition Ads:** Form to post new tutoring positions with custom requirements (subject, class, medium, salary).
+* **Manage Applicants:** Review active tutor profiles, accept profiles to chat, or schedule interviews.
+* **Confirm Hire:** Finalize contracts directly inside the video interview call page.
 
-# 3. Start development server
-npm run dev
-```
+### 🎓 Tutor Dashboard
+* **Dynamic Job Board:** Search, filter, and apply to tuition listings in real-time.
+* **Active Status Trackers:** Monitor accepted, pending, or scheduled application states with smart notifications.
+* **Unified Flow:** Agree on schedules via chat, join video calls, and sign final agreements.
 
-Visit `http://localhost:3000` to see the app.
+### 💬 Real-Time & Video Core
+* **Real-Time WebSocket Chat:** Responsive direct messaging driven by **Supabase WebSockets (Realtime Postgres channels)**.
+* **WebRTC Video Rooms:** One-click instant WebRTC room creation powered by the **Daily.co API**.
+* **Synchronized Action States:** Shared confirmations (hiring and calling status updates) propagate across panels instantly.
+
+---
+
+## 🛠 Tech Stack
+
+* **Frontend Framework:** Next.js 16.2.6 (Turbopack, App Router)
+* **Language:** TypeScript (Strictly typed, global single source of truth)
+* **Database & Realtime:** Supabase (PostgreSQL with Row Level Security)
+* **Video Communications:** Daily.co WebRTC Rooms
+* **Styling & Icons:** Tailwind CSS (curated high-contrast HSL scales) + Lucide Icons
+* **State Syncing:** Real-time write-ahead-log replication via WebSockets
+
+---
 
 ## 📁 Project Structure
 
 ```
 etuition/
 ├── app/
-│   ├── (auth)/              # Authentication (login, setup)
-│   ├── (dashboard)/         # Guardian dashboard
-│   ├── posters/             # Job feed for tutors
-│   ├── interview/           # Video interview rooms
-│   ├── actions/             # Server actions
-│   ├── components/          # Client components
-│   └── page.tsx             # Landing page
+│   ├── (auth)/              # Authentication pages (Login, Setup)
+│   ├── (dashboard)/         # Dashboard routes for guardians and tutors
+│   ├── actions/             # Standard server-side database mutations
+│   ├── api/                 # Endpoint handlers (Daily.co WebRTC generator)
+│   ├── chat/                # Real-time WebSocket chat room [applicationId]
+│   ├── interview/           # WebRTC video room & contract manager [applicationId]
+│   ├── posters/             # Job creation and tutor browse boards
+│   ├── tuitions/            # Job board search and listing filter feed
+│   └── layout.tsx           # Global CSS layout and providers
+│
+├── components/
+│   ├── features/            # Feature-focused stateful client interfaces
+│   └── ui/                  # Presentational UI components (Hero, Navbar, etc.)
 │
 ├── lib/
-│   ├── supabase.ts          # Supabase client
-│   ├── types.ts             # TypeScript types
-│   └── toast.ts             # Notifications
+│   ├── supabase.ts          # Singleton browser Supabase helper
+│   ├── supabase-server.ts   # Server-side Supabase and Auth client instances
+│   └── toast.ts             # High-contrast reactive notify alerts
 │
-└── schema.sql               # Database schema
+├── types/
+│   └── index.ts             # Global TS interfaces mirroring schema.sql
+│
+└── schema.sql               # Loop-free PostgreSQL tables, indexes & RLS policies
 ```
-
-## 🛠 Tech Stack
-
-- **Framework:** Next.js 14 with App Router
-- **Language:** TypeScript
-- **Database:** Supabase (PostgreSQL)
-- **Auth:** Supabase Auth (Email + Google OAuth)
-- **Video:** Daily.co
-- **Styling:** Tailwind CSS + shadcn/ui
-- **Icons:** Lucide React
-
-## ⚙️ Setup Instructions
-
-### 1. Create Supabase Project
-
-1. Go to [supabase.com](https://supabase.com)
-2. Create a new project
-3. Note your `Project URL` and `Anon Key` from Settings → API
-
-### 2. Configure Environment Variables
-
-Create `.env.local`:
-
-```
-NEXT_PUBLIC_SUPABASE_URL=your_url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
-SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
-NEXT_PUBLIC_DAILY_API_KEY=your_daily_key
-NEXT_PUBLIC_APP_URL=http://localhost:3000
-```
-
-### 3. Setup Database
-
-1. In Supabase, go to SQL Editor
-2. Create new query
-3. Copy all content from `schema.sql`
-4. Paste and run
-
-### 4. Enable Google OAuth (Optional)
-
-1. In Supabase: Authentication → Providers → Google
-2. Add OAuth credentials from [Google Cloud Console](https://console.cloud.google.com)
-
-### 5. Setup Daily.co
-
-1. Go to [daily.co](https://daily.co)
-2. Create account
-3. Get API key from Dashboard → Settings
-4. Add to `.env.local`
-
-### 6. Start Development
-
-```bash
-npm install
-npm run dev
-```
-
-## 🚀 Features
-
-### Guardian Features
-- ✅ Post tutoring positions
-- ✅ View applications
-- ✅ Video interviews
-- ✅ Hire tutors
-
-### Tutor Features
-- ✅ Browse positions by city
-- ✅ Apply to positions
-- ✅ Video interviews
-- ✅ Get hired
-
-### Core
-- ✅ Google OAuth
-- ✅ City-based matching
-- ✅ Real-time video calls
-- ✅ Secure RLS policies
-- ✅ TypeScript
-
-## 📚 Core Pages
-
-| Route | Component | Access |
-|-------|-----------|--------|
-| `/` | Landing page | Public |
-| `/auth/login` | Sign in | Public |
-| `/auth/setup` | Profile setup | Auth required |
-| `/posters` | Job feed | Tutors only |
-| `/dashboard/guardian` | Guardian dashboard | Guardians only |
-| `/interview/[id]` | Video room | Authenticated users |
-
-## 🔐 Security
-
-- **RLS (Row Level Security):** Data access controlled at database level
-- **Server Actions:** All mutations happen server-side
-- **Type Safety:** Full TypeScript coverage
-- **Environment Variables:** Secrets never exposed to client
-
-## 🆘 Troubleshooting
-
-**Missing Supabase credentials error**
-- Verify `.env.local` exists
-- Check keys are copied correctly (no extra spaces)
-- Restart dev server
-
-**User not found**
-- Complete profile setup after login
-- Check `/auth/setup` ran successfully
-
-**RLS policy error**
-- Verify you're logged in
-- Check user role matches page requirements
-
-**Daily.co room error**
-- Verify API key is correct
-- Check Daily.co account is active
-- App uses fallback URL if fails
-
-## 📡 API Reference
-
-### Server Actions
-
-**`applyToPoster(posterId, tutorId)`**
-- File: `app/actions/apply.ts`
-- Creates application
-
-**`acceptToChat(applicationId, posterId)`**
-- File: `app/actions/acceptToChat.ts`
-- Creates interview room, updates poster to "on-hold"
-
-**`confirmHire(interviewId, userRole)`**
-- File: `app/actions/hire.ts`
-- Confirms hire, marks poster as "filled" when both confirm
-
-## 🗄️ Database Schema
-
-### tables
-- `users` - User profiles (extends auth.users)
-- `posters` - Tutoring positions
-- `applications` - Tutor applications to posters
-- `interviews` - Video interview sessions
-
-[See schema.sql for full details]
-
-## 🚀 Deployment
-
-### Deploy to Vercel
-
-```bash
-# Push to GitHub
-git add .
-git commit -m "Initial commit"
-git push origin main
-
-# Then in Vercel:
-# 1. Import project from GitHub
-# 2. Add environment variables
-# 3. Deploy
-```
-
-## 📖 Learn More
-
-- [Next.js Docs](https://nextjs.org/docs)
-- [Supabase Docs](https://supabase.com/docs)
-- [Daily.co Docs](https://developers.daily.co)
-- [Tailwind CSS](https://tailwindcss.com)
-
-## 📝 Next Steps
-
-To extend this platform:
-
-1. **Add Guardian Post Creation** - Form to create tutoring positions
-2. **Add Messaging** - Chat between tutor and guardian
-3. **Add Reviews** - After hire completion
-4. **Add Payments** - Stripe integration
-5. **Add Analytics** - Track successful matches
-6. **Email Notifications** - Send alerts for new applications
-
-## 📄 License
-
-MIT
 
 ---
 
-**Built with ❤️ for education. Happy tutoring! 🎓**
+## ⚙️ Quick Start
+
+### 1. Configure Local Environment
+Create `.env.local` in the root directory:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://your-supabase-url.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-api-key
+NEXT_PUBLIC_DAILY_API_KEY=your-daily-co-private-key
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+```
+
+### 2. Prepare Database Schema
+1. Open your [Supabase SQL Editor](https://supabase.com/dashboard).
+2. Copy and paste the entire contents of [schema.sql](file:///Users/captrox/Study/Github/etuition/schema.sql).
+3. Execute the script to instantiate all tables, index registers, RLS policies, and recursion-proof functions.
+
+### 3. Launch Development Server
+```bash
+# Install dependencies
+npm install
+
+# Start Next.js development server (Turbopack)
+npm run dev
+```
+
+Go to `http://localhost:3000` to preview.
+
+---
+
+## 🔐 Security & Database Architecture
+
+Etuition prioritizes security and performance at the database tier using **PostgreSQL Row Level Security (RLS)**:
+
+* **Recursion-Proof Helpers:** Standard database relations often encounter circular dependencies. Etuition breaks this using `SECURITY DEFINER` helper functions (`tutor_has_applied` and `guardian_owns_poster`) that bypass RLS lookups internally to guarantee zero RLS crashes.
+* **WebSocket Decoupling:** Chat (`messages`) and video call (`interviews`) systems are independent of `posters` table queries, allowing instant data streaming even when listings transition to `'ON-HOLD'`.
+* **Page-Level Protection:** Pages check backend session roles strictly before rendering client scripts.
+
+---
+
+## 📡 Core API Reference (Server Actions)
+
+### Applications Management (`app/actions/applications.ts`)
+* **`applyToPoster(posterId)`**: Submits a tutor application for a specific listing.
+* **`acceptToChat(applicationId)`**: Transition application status to `'CHATTING'` and creates the initial chat room.
+
+### Real-Time Chat Engine (`app/actions/sendMessage.ts`)
+* **`sendMessage(applicationId, content)`**: Inserts a new secure text message into the messages table, immediately triggering the WebSocket broadcaster.
+
+### WebRTC Interview & Contract Sign-off (`app/actions/interview.ts`)
+* **`createInterview(applicationId)`**: Queries or instantiates a unique private WebRTC room via Daily.co.
+* **`confirmHire(interviewId)`**: Registers confirmation inputs. Once both the tutor and the guardian submit, the poster state automatically locks to `'FILLED'`.
+
+---
+
+## 📄 License
+
+Distributed under the MIT License. See `LICENSE` for more information.
+
+**Built with ❤️ for education. Happy matchmaking! 🎓**
