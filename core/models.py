@@ -1,5 +1,9 @@
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.contrib.auth.models import User
+from django.db.models.signals import post_save
+from django.dispatch import receiver
+
 
 class Profile(models.Model):
     ROLE_CHOICES = [
@@ -11,6 +15,20 @@ class Profile(models.Model):
 
     def __str__(self):
         return f"{self.user.username} ({self.get_role_display()})"
+
+
+class GuardianProfile(models.Model):
+    """Stores contact, location, and trust details for Guardian accounts."""
+
+    profile = models.OneToOneField(Profile, on_delete=models.CASCADE, related_name='guardian_profile')
+    phone_number = models.CharField(max_length=20, blank=True, default='')
+    city = models.CharField(max_length=100, blank=True, default='')
+    area = models.CharField(max_length=100, blank=True, default='')
+    bio = models.TextField(blank=True, default='')
+    is_verified = models.BooleanField(default=False)
+
+    def __str__(self):
+        return f"Guardian: {self.profile.user.username}"
 
 
 class TutorProfile(models.Model):
@@ -95,6 +113,13 @@ class TuitionJobPost(models.Model):
     joining_date = models.CharField(max_length=100, blank=True, default='', help_text="e.g. June")
     location_details = models.TextField(blank=True, default='', help_text="Specific details about the address")
 
+    class Meta:
+        indexes = [
+            models.Index(fields=['status', '-created_at'], name='job_status_created_idx'),
+            models.Index(fields=['guardian', '-created_at'], name='job_guardian_created_idx'),
+            models.Index(fields=['wanted_teacher_gender', 'status'], name='job_gender_status_idx'),
+        ]
+
     def __str__(self):
         return f"{self.subject} for class {self.student_class} by {self.guardian.user.username}"
 
@@ -108,7 +133,11 @@ class Application(models.Model):
         ('ACCEPTED', 'Accepted'),
         ('HIRED', 'Hired'),
         ('REJECTED', 'Rejected'),
+        ('WITHDRAWN', 'Withdrawn'),
     ]
+    TERMINAL_STATUSES = ('HIRED', 'REJECTED', 'WITHDRAWN')
+    ACTIVE_CONVERSATION_STATUSES = ('SCHEDULING', 'INTERVIEWING', 'WAITING_CONFIRMATION', 'ACCEPTED', 'HIRED')
+
     tutor = models.ForeignKey(TutorProfile, on_delete=models.CASCADE, related_name='applications')
     job_post = models.ForeignKey(TuitionJobPost, on_delete=models.CASCADE, related_name='applications')
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='PENDING')
@@ -130,15 +159,78 @@ class Application(models.Model):
 
     class Meta:
         unique_together = ('tutor', 'job_post')
+        indexes = [
+            models.Index(fields=['job_post', 'status'], name='app_job_status_idx'),
+            models.Index(fields=['tutor', 'status', '-created_at'], name='app_tutor_status_idx'),
+        ]
+
+    @property
+    def is_terminal(self):
+        return self.status in self.TERMINAL_STATUSES
 
     def __str__(self):
         return f"Application by {self.tutor.profile.user.username} to {self.job_post.subject} (Status: {self.status})"
 
 
-# Signals to automatically manage Profile and TutorProfile creation
-from django.db.models.signals import post_save
-from django.dispatch import receiver
+class Message(models.Model):
+    """1-on-1 chat and system timeline events inside a shortlisted Application."""
 
+    application = models.ForeignKey(Application, on_delete=models.CASCADE, related_name='messages')
+    sender = models.ForeignKey(User, on_delete=models.CASCADE, related_name='sent_messages', null=True, blank=True)
+    body = models.TextField(max_length=2000)
+    is_system = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['id']
+        indexes = [
+            models.Index(fields=['application', 'id'], name='msg_app_id_idx'),
+        ]
+
+    def __str__(self):
+        sender_name = self.sender.username if self.sender else 'System'
+        return f"Message #{self.id} by {sender_name} on App #{self.application_id}"
+
+
+class Notification(models.Model):
+    """In-app notifications displayed in the global topbar bell dropdown."""
+
+    recipient = models.ForeignKey(User, on_delete=models.CASCADE, related_name='notifications')
+    kind = models.CharField(max_length=32, default='INFO')
+    title = models.CharField(max_length=160)
+    body = models.CharField(max_length=255, blank=True, default='')
+    target_url = models.CharField(max_length=255, blank=True, default='')
+    is_read = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at', '-id']
+        indexes = [
+            models.Index(fields=['recipient', 'is_read', '-created_at'], name='notif_recip_read_idx'),
+        ]
+
+    def __str__(self):
+        return f"Notification({self.recipient.username}: {self.title})"
+
+
+class Review(models.Model):
+    """Post-hire rating and feedback submitted by a Guardian for a hired Tutor."""
+
+    application = models.OneToOneField(Application, on_delete=models.CASCADE, related_name='review')
+    reviewer = models.ForeignKey(User, on_delete=models.CASCADE, related_name='reviews_given')
+    tutor = models.ForeignKey(TutorProfile, on_delete=models.CASCADE, related_name='reviews')
+    rating = models.PositiveSmallIntegerField(validators=[MinValueValidator(1), MaxValueValidator(5)])
+    comment = models.TextField(max_length=1000, blank=True, default='')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f"Review {self.rating}/5 for {self.tutor.profile.user.username}"
+
+
+# Signals to automatically manage Profile, GuardianProfile, and TutorProfile creation
 @receiver(post_save, sender=User)
 def create_or_save_user_profile(sender, instance, created, **kwargs):
     if created:
@@ -152,8 +244,9 @@ def create_or_save_user_profile(sender, instance, created, **kwargs):
             role = 'GUARDIAN' if instance.is_superuser else ''
             Profile.objects.create(user=instance, role=role)
 
+
 @receiver(post_save, sender=Profile)
-def create_tutor_profile(sender, instance, created, **kwargs):
+def create_role_subprofiles(sender, instance, created, **kwargs):
     if instance.role == 'TUTOR':
         TutorProfile.objects.get_or_create(
             profile=instance,
@@ -161,6 +254,8 @@ def create_tutor_profile(sender, instance, created, **kwargs):
                 'education_background': 'Not specified yet',
                 'institution': 'Not specified yet',
                 'expertise': 'Not specified yet',
-                'expected_salary': 0.00
-            }
+                'expected_salary': 0.00,
+            },
         )
+    elif instance.role == 'GUARDIAN':
+        GuardianProfile.objects.get_or_create(profile=instance)

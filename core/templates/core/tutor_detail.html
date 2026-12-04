@@ -1,0 +1,102 @@
+{% extends base_template %}
+
+{% block title %}{{ tutor.profile.user.username }} - টিউটর প্রোফাইল - FindMyHomeTutor{% endblock %}
+{% block page_title %}Tutor Profile{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto space-y-6 animate-fade-up">
+    <div class="flex items-center justify-between">
+        <a href="{% if request.user.profile.role == 'GUARDIAN' %}{% url 'guardian_dashboard' %}{% else %}{% url 'dashboard_dispatch' %}{% endif %}"
+           onclick="if(window.history.length > 1){ history.back(); return false; }"
+           class="inline-flex items-center space-x-2 text-xs font-bold text-slate-600 hover:text-emerald-700 bg-white border border-slate-200 px-3.5 py-2 rounded-xl shadow-2xs">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>ফিরে যান (Back)</span>
+        </a>
+        {% if tutor.is_verified %}
+            <span class="inline-flex items-center space-x-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>যাচাইকৃত টিউটর (Verified)</span>
+            </span>
+        {% endif %}
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-6">
+            <div class="flex items-center space-x-4">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-600 flex items-center justify-center text-white text-xl font-extrabold shadow-sm">
+                    {{ tutor.profile.user.username|slice:":2"|upper }}
+                </div>
+                <div>
+                    <h2 class="text-2xl font-extrabold text-slate-900">{{ tutor.profile.user.username }}</h2>
+                    <p class="text-xs text-emerald-700 font-bold">{{ tutor.institution }} &bull; {{ tutor.academic_year }}</p>
+                    <p class="text-xs text-slate-500 mt-1">{{ tutor.current_area }}, {{ tutor.city }}</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl px-4 py-3 text-center">
+                    <p class="text-[10px] text-emerald-700 uppercase font-bold">প্রত্যাশিত বেতন</p>
+                    <p class="text-lg font-extrabold text-emerald-700">৳{{ tutor.expected_salary|floatformat:0 }}/মাস</p>
+                </div>
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3 text-center">
+                    <p class="text-[10px] text-amber-700 uppercase font-bold">রেটিং</p>
+                    <p class="text-lg font-extrabold text-amber-600">
+                        {% if avg_rating %}{{ avg_rating|floatformat:1 }} ★{% else %}New{% endif %}
+                    </p>
+                    <p class="text-[10px] text-slate-500">{{ review_count }} review{{ review_count|pluralize }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+            <div class="space-y-3 bg-slate-50 border border-slate-200/70 rounded-2xl p-5">
+                <h3 class="text-xs font-extrabold text-emerald-700 uppercase tracking-wider">একাডেমিক তথ্য</h3>
+                <p class="text-slate-800 font-medium leading-relaxed">{{ tutor.education_background }}</p>
+                <p class="text-slate-600"><strong class="text-slate-800">Expertise:</strong> {{ tutor.expertise }}</p>
+                <p class="text-slate-600"><strong class="text-slate-800">Medium:</strong> {{ tutor.medium }}</p>
+                {% if tutor.honours_univ %}
+                    <p class="text-slate-600"><strong class="text-slate-800">Honours:</strong> {{ tutor.honours_dept }} — {{ tutor.honours_univ }}</p>
+                {% endif %}
+                {% if tutor.masters_univ %}
+                    <p class="text-slate-600"><strong class="text-slate-800">Masters:</strong> {{ tutor.masters_dept }} — {{ tutor.masters_univ }}</p>
+                {% endif %}
+            </div>
+
+            <div class="space-y-3 bg-slate-50 border border-slate-200/70 rounded-2xl p-5">
+                <h3 class="text-xs font-extrabold text-emerald-700 uppercase tracking-wider">স্কুল ও কলেজ রেজাল্ট</h3>
+                <p class="text-slate-600"><strong class="text-slate-800">HSC:</strong> {{ tutor.hsc_group|default:"—" }} &bull; GPA {{ tutor.hsc_result|default:"—" }} ({{ tutor.hsc_college|default:"—" }})</p>
+                <p class="text-slate-600"><strong class="text-slate-800">SSC:</strong> {{ tutor.ssc_group|default:"—" }} &bull; GPA {{ tutor.ssc_result|default:"—" }} ({{ tutor.ssc_school|default:"—" }})</p>
+                {% if tutor.cv_url %}
+                    <a href="{{ tutor.cv_url }}" target="_blank" rel="noopener noreferrer"
+                       class="mt-3 inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 hover:bg-emerald-100 font-bold">
+                        <i class="fa-solid fa-file-pdf"></i>
+                        <span>View CV / Resume</span>
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Reviews -->
+        <div class="space-y-4 pt-2">
+            <h3 class="text-sm font-extrabold text-slate-900 flex items-center space-x-2">
+                <i class="fa-solid fa-star text-amber-500"></i>
+                <span>অভিভাবকদের রিভিউ ({{ review_count }})</span>
+            </h3>
+            {% if reviews %}
+                <div class="space-y-3">
+                    {% for rev in reviews %}
+                        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 space-y-1.5">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="font-bold text-slate-900">{{ rev.reviewer.username }}</span>
+                                <span class="text-amber-600 font-bold">{{ rev.rating }} / 5 ★</span>
+                            </div>
+                            <p class="text-xs text-slate-600">{{ rev.comment|default:"No written comment." }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-xs text-slate-500">এখনো কোনো রিভিউ দেওয়া হয়নি।</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

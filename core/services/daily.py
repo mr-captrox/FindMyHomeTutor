@@ -1,4 +1,4 @@
-"""Daily.co WebRTC room provisioning for scheduled interviews."""
+"""Daily.co WebRTC room and meeting token provisioning for scheduled interviews."""
 from __future__ import annotations
 
 import logging
@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 
 
 def create_or_get_daily_room(application) -> Optional[str]:
-    """Return an existing Daily.co room URL or provision a new one for the application.
+    """Return an existing Daily.co room URL or provision a private room for the application.
 
     Returns ``None`` when ``DAILY_API_KEY`` is not configured or the Daily.co API fails,
     allowing the interview view to gracefully fall back to local preview mode.
@@ -28,9 +28,10 @@ def create_or_get_daily_room(application) -> Optional[str]:
     room_name = application.interview_room_name or f"findmyhometutor-{application.id}-{uuid.uuid4().hex[:8]}"
     payload = {
         'name': room_name,
-        'privacy': 'public',
+        'privacy': 'private',
         'properties': {
             'max_participants': 2,
+            'enable_chat': False,
             'exp': int(time.time()) + 86400,
         },
     }
@@ -60,3 +61,55 @@ def create_or_get_daily_room(application) -> Optional[str]:
         logger.warning("Failed to provision Daily.co room: %s", exc)
 
     return None
+
+
+def create_daily_meeting_token(room_name: str, user_name: str, is_owner: bool = False) -> Optional[str]:
+    """Mint a short-lived Daily.co meeting token scoped to a single interview participant."""
+    daily_api_key = getattr(settings, 'DAILY_API_KEY', '') or ''
+    if not daily_api_key or not room_name:
+        return None
+
+    payload = {
+        'properties': {
+            'room_name': room_name,
+            'user_name': user_name,
+            'is_owner': is_owner,
+            'exp': int(time.time()) + 7200,
+        }
+    }
+    headers = {
+        'Content-Type': 'application/json',
+        'Authorization': f'Bearer {daily_api_key}',
+    }
+
+    try:
+        response = requests.post(
+            'https://api.daily.co/v1/meeting-tokens',
+            json=payload,
+            headers=headers,
+            timeout=8,
+        )
+        if response.ok:
+            return response.json().get('token') or None
+        logger.warning("Daily.co token API returned status %s: %s", response.status_code, response.text[:200])
+    except requests.RequestException as exc:
+        logger.warning("Failed to create Daily.co meeting token: %s", exc)
+
+    return None
+
+
+def get_interview_embed_url(application, user, is_owner: bool = False) -> Optional[str]:
+    """Return a participant-scoped Daily.co embed URL, or None in local preview mode."""
+    room_url = create_or_get_daily_room(application)
+    if not room_url:
+        return None
+
+    token = create_daily_meeting_token(
+        room_name=application.interview_room_name,
+        user_name=user.username,
+        is_owner=is_owner,
+    )
+    if token:
+        separator = '&' if '?' in room_url else '?'
+        return f"{room_url}{separator}t={token}"
+    return room_url

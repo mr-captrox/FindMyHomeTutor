@@ -1,0 +1,82 @@
+{% extends base_template %}
+
+{% block title %}কথোপকথন - FindMyHomeTutor{% endblock %}
+{% block page_title %}Conversations{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto space-y-6 animate-fade-up">
+    <div class="relative bg-white border border-emerald-100 rounded-2xl p-6 overflow-hidden shadow-xs">
+        <h2 class="text-2xl font-extrabold text-slate-900">সক্রিয় কথোপকথন (Active Conversations)</h2>
+        <p class="text-slate-600 text-sm mt-1">শর্টলিস্ট করা প্রার্থীদের সাথে মেসেজ করুন, বাসায় ভিজিটের তারিখ ঠিক করুন ও ভিডিও ইন্টারভিউতে যুক্ত হোন।</p>
+    </div>
+
+    {% if threads %}
+        <div class="space-y-3">
+            {% for app in threads %}
+                <div class="bg-white border border-slate-200 hover:border-emerald-300 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all shadow-2xs">
+                    <div class="space-y-1.5 min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-base font-extrabold text-slate-900">{{ app.job_post.subject }}</span>
+                            <span class="text-xs text-slate-500">&bull; Class {{ app.job_post.student_class }}</span>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase
+                                {% if app.status == 'HIRED' %}bg-emerald-50 text-emerald-700 border border-emerald-200
+                                {% elif app.status == 'INTERVIEWING' %}bg-rose-50 text-rose-700 border border-rose-200
+                                {% else %}bg-teal-50 text-teal-700 border border-teal-200{% endif %}">
+                                {{ app.get_status_display }}
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-600">
+                            {% if role == 'GUARDIAN' %}
+                                টিউটর: <strong class="text-slate-900">{{ app.tutor.profile.user.username }}</strong>
+                            {% else %}
+                                অভিভাবক: <strong class="text-slate-900">{{ app.job_post.guardian.user.username }}</strong>
+                            {% endif %}
+                        </p>
+                        {% if app.last_message %}
+                            <p class="text-xs text-slate-500 truncate max-w-xl">
+                                {% if not app.last_message.is_system and app.last_message.sender %}
+                                    <span class="text-slate-800 font-semibold">{{ app.last_message.sender.username }}:</span>
+                                {% endif %}
+                                {{ app.last_message.body }}
+                            </p>
+                        {% endif %}
+                    </div>
+
+                    <div class="flex items-center gap-2 shrink-0">
+                        <a href="{% url 'structured_chat' app.id %}"
+                           hx-get="{% url 'structured_chat' app.id %}"
+                           hx-target="#dashboard-content"
+                           hx-push-url="true"
+                           class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition-colors shadow-xs">
+                            চ্যাট খুলুন (Open Chat)
+                        </a>
+                        {% if app.status == 'INTERVIEWING' %}
+                            <a href="{% url 'interview_room' app.id %}"
+                               hx-get="{% url 'interview_room' app.id %}"
+                               hx-target="#dashboard-content"
+                               hx-push-url="true"
+                               class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl transition-colors">
+                                Interview Room
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="bg-white border border-slate-200 rounded-2xl p-14 text-center space-y-3 shadow-xs">
+            <div class="w-14 h-14 rounded-full bg-emerald-50 flex items-center justify-center mx-auto text-emerald-600">
+                <i class="fa-solid fa-comments text-xl"></i>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900">এখনো কোনো কথোপকথন শুরু হয়নি</h3>
+            <p class="text-xs text-slate-500 max-w-md mx-auto">
+                {% if role == 'GUARDIAN' %}
+                    টিউটর শর্টলিস্ট করলে এখানে চ্যাট ও ভিজিট শিডিউল থ্রেড তৈরি হবে।
+                {% else %}
+                    অভিভাবক আপনাকে শর্টলিস্ট করলে এখানে সরাসরি চ্যাট ও শিডিউল করতে পারবেন।
+                {% endif %}
+            </p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -20,8 +20,9 @@ FindMyHomeTutor is a production-grade, highly responsive web application built w
 FindMyHomeTutor/
 ├── core/                       # Django core application
 │   ├── migrations/             # Database migration files
-│   ├── services/               # External integrations (Daily.co video rooms)
-│   │   └── daily.py
+│   ├── services/               # External integrations & transactional matchmaking
+│   │   ├── daily.py            # Daily.co private room & meeting token service
+│   │   └── matchmaking.py      # Atomic state transitions, messaging & notifications
 │   ├── templates/              # HTML templates (HTMX + Tailwind)
 │   │   ├── account/            # Django Allauth login & signup templates
 │   │   ├── components/         # Sidebar & topbar partials
@@ -34,7 +35,7 @@ FindMyHomeTutor/
 │   ├── context_processors.py   # HTMX base template switcher
 │   ├── forms.py                # ModelForms for profiles, job posts, and scheduling
 │   ├── middleware.py           # Role onboarding enforcement
-│   ├── models.py               # Profile, TutorProfile, TuitionJobPost, and Application schemas
+│   ├── models.py               # Profile, Guardian/Tutor profiles, JobPost, Application, Message, Notification, Review schemas
 │   ├── tests.py                # State machine, form validation, filter, and Daily.co tests
 │   ├── urls.py                 # Core routing pathways
 │   └── views.py                # Matching views & HTMX handlers
@@ -88,7 +89,31 @@ python manage.py createsuperuser
 
 ### 4. Launch Local Development Server
 ```bash
-python manage.py runserver
+python manage.py runserver localhost:8000
 ```
 
-Open `http://127.0.0.1:8000/login/` to access the portal.
+Open `http://localhost:8000/` (or `http://localhost:8000/login/`) to access the portal.
+
+> For Google OAuth locally, ensure `http://localhost:8000/accounts/google/login/callback/` is listed in your Google Cloud Console **Authorized redirect URIs**.
+
+---
+
+## 🚀 Production Deployment (`findmyhometutor.com`)
+
+The repository includes production configuration for **Render** (`render.yaml`), **Railway / Fly.io** (`Procfile`), **Gunicorn**, and **WhiteNoise** static asset compression:
+
+1. **Build & Collect Static Assets:**
+   ```bash
+   pip install -r requirements.txt
+   python manage.py collectstatic --noinput
+   ```
+2. **Environment Variables (see `.env.example`):**
+   * `DJANGO_DEBUG=False`
+   * `DJANGO_SECRET_KEY=<strong-random-key>`
+   * `DJANGO_ALLOWED_HOSTS=findmyhometutor.com,www.findmyhometutor.com`
+   * `DJANGO_CSRF_TRUSTED_ORIGINS=https://findmyhometutor.com,https://www.findmyhometutor.com`
+   * `DATABASE_URL=<supabase-transaction-pooler-url>`
+   * `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `DAILY_API_KEY`
+3. **Google Cloud Console OAuth:**
+   Add `https://findmyhometutor.com/accounts/google/login/callback/` and `https://www.findmyhometutor.com/accounts/google/login/callback/` to **Authorized redirect URIs**.
+4. **Health Check:** Configure your platform health check path to `/healthz`.

@@ -1,22 +1,22 @@
 {% extends base_template %}
 
-{% block title %}Tutor Job Board - FindMyHomeTutor{% endblock %}
+{% block title %}টিউশন বোর্ড - FindMyHomeTutor{% endblock %}
 {% block page_title %}Open Tuition Jobs{% endblock %}
 
 {% block content %}
 <div class="max-w-6xl mx-auto space-y-6">
     <!-- Header Summary Card -->
-    <div class="relative bg-slate-900 border border-slate-800 rounded-2xl p-6 overflow-hidden">
-        <div class="absolute -right-10 -top-10 w-40 h-40 bg-indigo-500/10 rounded-full blur-3xl"></div>
+    <div class="relative bg-white border border-emerald-100 rounded-2xl p-6 overflow-hidden shadow-xs">
+        <div class="absolute -right-10 -top-10 w-40 h-40 bg-emerald-100/70 rounded-full blur-3xl pointer-events-none"></div>
         <div class="relative flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-                <h2 class="text-2xl font-bold text-slate-100">Find Your Perfect Tuition Job</h2>
-                <p class="text-slate-400 text-sm mt-1">Browse and apply to tuition job requests posted by Guardians.</p>
+                <h2 class="text-2xl font-extrabold text-slate-900">পছন্দের টিউশন খুঁজে নিন</h2>
+                <p class="text-slate-600 text-sm mt-1">অভিভাবকদের পোস্ট করা চলমান টিউশনগুলোতে সরাসরি আবেদন করুন।</p>
             </div>
-            <div class="bg-indigo-500/10 border border-indigo-500/20 px-4 py-2.5 rounded-xl flex items-center space-x-3 shrink-0">
-                <i class="fa-solid fa-circle-info text-indigo-400"></i>
-                <div class="text-xs text-indigo-300">
-                    <span class="font-bold">{{ jobs|length }}</span> jobs available matching your profile
+            <div class="bg-emerald-50 border border-emerald-200 px-4 py-2.5 rounded-xl flex items-center space-x-2.5 shrink-0">
+                <i class="fa-solid fa-circle-info text-emerald-600"></i>
+                <div class="text-xs text-emerald-800">
+                    <span class="font-extrabold">{{ total_jobs_count|default:jobs|length }}</span> টি টিউশন পাওয়া গেছে
                 </div>
             </div>
         </div>
@@ -28,30 +28,30 @@
           hx-get="{% url 'job_board' %}"
           hx-target="#dashboard-content"
           hx-push-url="true"
-          class="bg-slate-900 border border-slate-800 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+          class="bg-white border border-slate-200 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end shadow-2xs">
         <div class="sm:col-span-2">
-            <label for="filter-q" class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Search Subject, Class, or Location</label>
+            <label for="filter-q" class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">বিষয়, শ্রেণি বা এলাকা (Search)</label>
             <input id="filter-q" type="text" name="q" value="{{ search_query }}" placeholder="e.g. Math, Class 10, Gulshan"
-                   class="w-full bg-slate-950 border border-slate-800 rounded-xl py-2 px-3.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+                   class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2 px-3.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-emerald-500">
         </div>
         <div>
-            <label for="filter-medium" class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Medium</label>
+            <label for="filter-medium" class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">মাধ্যম (Medium)</label>
             <input id="filter-medium" type="text" name="medium" value="{{ medium_filter }}" placeholder="e.g. English Medium"
-                   class="w-full bg-slate-950 border border-slate-800 rounded-xl py-2 px-3.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+                   class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2 px-3.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-emerald-500">
         </div>
         <div class="flex items-center space-x-2">
             <div class="flex-1">
-                <label for="filter-gender" class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Tutor Gender</label>
+                <label for="filter-gender" class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">টিউটর (Gender)</label>
                 <select id="filter-gender" name="gender"
-                        class="w-full bg-slate-950 border border-slate-800 rounded-xl py-2 px-3 text-xs text-slate-100 focus:outline-none focus:border-indigo-500">
+                        class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2 px-3 text-xs text-slate-900 focus:outline-none focus:bg-white focus:border-emerald-500">
                     <option value="">All</option>
                     <option value="ANY" {% if gender_filter == 'ANY' %}selected{% endif %}>Any</option>
                     <option value="MALE" {% if gender_filter == 'MALE' %}selected{% endif %}>Male</option>
                     <option value="FEMALE" {% if gender_filter == 'FEMALE' %}selected{% endif %}>Female</option>
                 </select>
             </div>
-            <button type="submit" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-semibold transition-colors shrink-0">
-                Filter
+            <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-colors shrink-0 cursor-pointer">
+                খুঁজুন
             </button>
         </div>
     </form>
@@ -60,65 +60,56 @@
     {% if jobs %}
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {% for job in jobs %}
-                <div class="bg-slate-900 border border-slate-800/80 hover:border-slate-700/80 rounded-2xl flex flex-col transition-all duration-300 hover:shadow-xl hover:shadow-indigo-950/20 group">
-                    <!-- Top section with Subject & Class badges -->
-                    <div class="p-6 border-b border-slate-800/60 flex-1 space-y-4">
+                <div class="bg-white border border-slate-200 hover:border-emerald-300 rounded-2xl flex flex-col transition-all duration-300 hover:shadow-lg hover:shadow-emerald-900/5 group">
+                    <div class="p-6 border-b border-slate-100 flex-1 space-y-4">
                         <div class="flex items-start justify-between">
-                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-gradient-to-r from-indigo-500/10 to-purple-500/10 text-indigo-300 border border-indigo-500/20">
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                                 {{ job.subject }}
                             </span>
                             <span class="text-xs font-medium text-slate-400">
-                                <i class="fa-solid fa-clock mr-1 text-slate-500"></i>
+                                <i class="fa-solid fa-clock mr-1"></i>
                                 {{ job.created_at|timesince }} ago
                             </span>
                         </div>
 
                         <div>
-                            <h3 class="text-lg font-bold text-slate-100 group-hover:text-indigo-400 transition-colors duration-200">
+                            <h3 class="text-lg font-extrabold text-slate-900 group-hover:text-emerald-700 transition-colors">
                                 Class / Grade: {{ job.student_class }}
                             </h3>
-                            <div class="flex items-center space-x-2 text-xs text-slate-400 mt-1">
-                                <i class="fa-solid fa-user-tie text-slate-500"></i>
-                                <span>Guardian: <span class="text-slate-300 font-semibold">{{ job.guardian.user.username }}</span></span>
+                            <div class="flex items-center space-x-2 text-xs text-slate-500 mt-1">
+                                <i class="fa-solid fa-user-tie text-emerald-600"></i>
+                                <span>অভিভাবক: <span class="text-slate-800 font-semibold">{{ job.guardian.user.username }}</span></span>
                             </div>
                         </div>
 
-                        <!-- Job specs -->
-                        <div class="grid grid-cols-2 gap-3 text-xs bg-slate-950/40 p-3 rounded-xl border border-slate-800/40">
+                        <div class="grid grid-cols-2 gap-3 text-xs bg-slate-50 p-3 rounded-xl border border-slate-100">
                             <div class="flex items-center space-x-2">
-                                <i class="fa-solid fa-location-dot text-indigo-400"></i>
-                                <span class="truncate text-slate-300">{{ job.location }}</span>
+                                <i class="fa-solid fa-location-dot text-emerald-600"></i>
+                                <span class="truncate text-slate-700 font-medium">{{ job.location }}</span>
                             </div>
                             <div class="flex items-center space-x-2">
-                                <i class="fa-solid fa-calendar-days text-indigo-400"></i>
-                                <span class="text-slate-300">{{ job.days_per_week }} days/week</span>
+                                <i class="fa-solid fa-calendar-days text-emerald-600"></i>
+                                <span class="text-slate-700 font-medium">{{ job.days_per_week }} days/wk</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Salary offer and Apply action footer -->
-                    <div class="p-6 bg-slate-900/60 rounded-b-2xl border-t border-slate-800/40 space-y-4">
+                    <div class="p-6 bg-emerald-50/25 rounded-b-2xl space-y-4">
                         <div class="flex justify-between items-center">
-                            <span class="text-xs text-slate-400">Salary Offer</span>
-                            <span class="text-lg font-extrabold text-emerald-400">${{ job.salary_offer|floatformat:0 }}/mo</span>
+                            <span class="text-xs text-slate-500 font-semibold">মাসিক সম্মানী</span>
+                            <span class="text-lg font-extrabold text-emerald-700">৳{{ job.salary_offer|floatformat:0 }}/মাস</span>
                         </div>
 
-                        <!-- Apply Button logic with HTMX -->
                         <div>
                             {% if job.id in applied_job_ids %}
-                                <!-- Already applied badge -->
-                                <button disabled class="w-full flex items-center justify-center space-x-2 px-4 py-2.5 bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 rounded-xl font-semibold text-sm">
-                                    <i class="fa-solid fa-circle-check"></i>
-                                    <span>✓ Applied</span>
-                                </button>
+                                {% include "partials/applied_button.html" %}
                             {% else %}
-                                <!-- Application button that swaps with HTMX partial upon clicking -->
                                 <button hx-post="{% url 'apply_to_job' job.id %}"
                                         hx-target="this"
                                         hx-swap="outerHTML"
-                                        class="w-full flex items-center justify-center space-x-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-semibold text-sm transition-all duration-300 hover:shadow-lg hover:shadow-indigo-600/30">
-                                    <i class="fa-solid fa-paper-plane"></i>
-                                    <span>Apply Now</span>
+                                        class="w-full flex items-center justify-center space-x-2 px-4 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-xl font-bold text-sm transition-all shadow-sm cursor-pointer">
+                                    <i class="fa-solid fa-paper-plane text-xs"></i>
+                                    <span>আবেদন করুন (Apply Now)</span>
                                 </button>
                             {% endif %}
                         </div>
@@ -126,15 +117,36 @@
                 </div>
             {% endfor %}
         </div>
+
+        {% if page_obj.has_other_pages %}
+            <div class="flex items-center justify-between pt-4 text-xs text-slate-500">
+                <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+                <div class="flex items-center space-x-2">
+                    {% if page_obj.has_previous %}
+                        <a href="?page={{ page_obj.previous_page_number }}&q={{ search_query }}&medium={{ medium_filter }}&gender={{ gender_filter }}"
+                           hx-get="{% url 'job_board' %}?page={{ page_obj.previous_page_number }}&q={{ search_query }}&medium={{ medium_filter }}&gender={{ gender_filter }}"
+                           hx-target="#dashboard-content"
+                           hx-push-url="true"
+                           class="px-3.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-emerald-300 text-slate-700 font-semibold">Previous</a>
+                    {% endif %}
+                    {% if page_obj.has_next %}
+                        <a href="?page={{ page_obj.next_page_number }}&q={{ search_query }}&medium={{ medium_filter }}&gender={{ gender_filter }}"
+                           hx-get="{% url 'job_board' %}?page={{ page_obj.next_page_number }}&q={{ search_query }}&medium={{ medium_filter }}&gender={{ gender_filter }}"
+                           hx-target="#dashboard-content"
+                           hx-push-url="true"
+                           class="px-3.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-emerald-300 text-slate-700 font-semibold">Next</a>
+                    {% endif %}
+                </div>
+            </div>
+        {% endif %}
     {% else %}
-        <!-- Empty State -->
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-16 flex flex-col items-center justify-center text-center space-y-4 max-w-xl mx-auto">
-            <div class="w-16 h-16 rounded-full bg-slate-800 flex items-center justify-center border border-slate-700 text-slate-500">
+        <div class="bg-white border border-slate-200 rounded-2xl p-16 flex flex-col items-center justify-center text-center space-y-4 max-w-xl mx-auto shadow-xs">
+            <div class="w-16 h-16 rounded-full bg-emerald-50 flex items-center justify-center border border-emerald-100 text-emerald-600">
                 <i class="fa-solid fa-folder-open text-2xl"></i>
             </div>
             <div>
-                <h3 class="text-lg font-bold text-slate-200">No Open Jobs Available</h3>
-                <p class="text-slate-400 text-sm mt-1">There are no open tuition jobs matching your profile at the moment. Please check back later.</p>
+                <h3 class="text-lg font-extrabold text-slate-900">এই মুহূর্তে কোনো টিউশন পাওয়া যায়নি</h3>
+                <p class="text-slate-500 text-sm mt-1">ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন অথবা কিছুক্ষণ পর দেখুন।</p>
             </div>
         </div>
     {% endif %}

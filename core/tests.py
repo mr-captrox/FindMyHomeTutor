@@ -1,9 +1,9 @@
-from unittest.mock import patch, MagicMock
-from django.test import TestCase, Client, override_settings
+from unittest.mock import MagicMock, patch
 from django.contrib.auth.models import User
+from django.test import Client, TestCase, override_settings
 from django.urls import reverse
-from core.models import Profile, TutorProfile, TuitionJobPost, Application
-from core.services.daily import create_or_get_daily_room
+from core.models import Application, GuardianProfile, Message, Notification, Profile, Review, TuitionJobPost, TutorProfile
+from core.services.daily import create_or_get_daily_room, get_interview_embed_url
 
 class MatchmakingStateMachineTests(TestCase):
     def setUp(self):
@@ -308,3 +308,290 @@ class MatchmakingStateMachineTests(TestCase):
         app.refresh_from_db()
         self.assertEqual(app.interview_room_url, 'https://example.daily.co/findmyhometutor-room')
         mock_post.assert_called_once()
+        sent_payload = mock_post.call_args.kwargs['json']
+        self.assertEqual(sent_payload['privacy'], 'private')
+
+
+class ExtendedSystemAndAuthTests(TestCase):
+    """Covers auth UX fixes, authorization guards, job CRUD, chat, notifications, and reviews."""
+
+    def setUp(self):
+        self.client = Client()
+        self.guardian_user = User.objects.create_user(username='guardian1', password='password123', email='g1@etuition.com')
+        self.other_guardian_user = User.objects.create_user(username='guardian2', password='password123', email='g2@etuition.com')
+        self.tutor_user = User.objects.create_user(username='tutor1', password='password123', email='t1@etuition.com')
+
+        self.guardian_profile = self.guardian_user.profile
+        self.guardian_profile.role = 'GUARDIAN'
+        self.guardian_profile.save()
+
+        self.other_guardian_profile = self.other_guardian_user.profile
+        self.other_guardian_profile.role = 'GUARDIAN'
+        self.other_guardian_profile.save()
+
+        tutor_p = self.tutor_user.profile
+        tutor_p.role = 'TUTOR'
+        tutor_p.save()
+        self.tutor_profile = tutor_p.tutor_profile
+        self.tutor_profile.phone_number = '+8801700000001'
+        self.tutor_profile.city = 'Dhaka'
+        self.tutor_profile.current_area = 'Banani'
+        self.tutor_profile.institution = 'BUET'
+        self.tutor_profile.academic_year = '4th Year'
+        self.tutor_profile.medium = 'English Medium'
+        self.tutor_profile.expertise = 'Physics, Math'
+        self.tutor_profile.education_background = 'B.Sc. in EEE'
+        self.tutor_profile.expected_salary = 7000
+        self.tutor_profile.save()
+
+        self.job = TuitionJobPost.objects.create(
+            guardian=self.guardian_profile,
+            subject='Physics',
+            student_class='Class 11',
+            medium='English Medium',
+            salary_offer=7500,
+            days_per_week=3,
+            location='Banani, Dhaka',
+            status='OPEN',
+        )
+
+    def test_guardian_subprofile_auto_created(self):
+        self.assertTrue(GuardianProfile.objects.filter(profile=self.guardian_profile).exists())
+
+    def test_healthz_endpoint(self):
+        resp = self.client.get(reverse('healthz'))
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.json()['status'], 'ok')
+
+    def test_signup_template_uses_styled_light_emerald_inputs(self):
+        resp = self.client.get(reverse('account_signup'))
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, 'bg-white border border-slate-200')
+        self.assertNotContains(resp, '</n></style>')
+
+    def test_landing_page_has_bangla_copy_and_generated_images(self):
+        resp = self.client.get(reverse('home'))
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, 'কেন আমাদের ওয়েবসাইট ব্যবহার করবেন?')
+        self.assertContains(resp, 'tutor_lecture.jpg')
+        self.assertContains(resp, 'satisfied_guardian.jpg')
+
+    def test_google_login_get_redirects_without_intermediate_confirm(self):
+        resp = self.client.get('/accounts/google/login/?process=login')
+        self.assertEqual(resp.status_code, 302)
+        self.assertIn('accounts.google.com', resp['Location'])
+
+    def test_cross_guardian_authorization_and_job_lifecycle(self):
+        # Other guardian cannot edit or change status of guardian1's job
+        self.client.login(username='guardian2', password='password123')
+        resp_edit = self.client.get(reverse('edit_job', args=[self.job.id]))
+        self.assertEqual(resp_edit.status_code, 404)
+        resp_status = self.client.post(reverse('update_job_status', args=[self.job.id]), {'status': 'CLOSED'})
+        self.assertEqual(resp_status.status_code, 404)
+
+        # Owner guardian can edit and pause/close job
+        self.client.login(username='guardian1', password='password123')
+        ok_edit = self.client.post(reverse('edit_job', args=[self.job.id]), {
+            'subject': 'Physics & Mechanics',
+            'student_class': 'Class 12',
+            'medium': 'English Medium',
+            'wanted_teacher_gender': 'ANY',
+            'days_per_week': '4',
+            'salary_offer': '8500',
+            'location': 'Gulshan',
+        })
+        self.assertRedirects(ok_edit, reverse('guardian_dashboard'))
+        self.job.refresh_from_db()
+        self.assertEqual(self.job.subject, 'Physics & Mechanics')
+
+        app = Application.objects.create(tutor=self.tutor_profile, job_post=self.job, status='PENDING')
+        self.client.post(reverse('update_job_status', args=[self.job.id]), {'status': 'ON-HOLD'})
+        self.job.refresh_from_db()
+        self.assertEqual(self.job.status, 'ON-HOLD')
+
+        self.client.post(reverse('update_job_status', args=[self.job.id]), {'status': 'CLOSED'})
+        self.job.refresh_from_db()
+        app.refresh_from_db()
+        self.assertEqual(self.job.status, 'CLOSED')
+        self.assertEqual(app.status, 'REJECTED')
+
+    def test_banned_tutor_blocked_everywhere(self):
+        app = Application.objects.create(tutor=self.tutor_profile, job_post=self.job, status='SCHEDULING')
+        self.tutor_profile.is_banned = True
+        self.tutor_profile.save()
+
+        self.client.login(username='tutor1', password='password123')
+        self.assertEqual(self.client.get(reverse('job_board')).status_code, 403)
+        self.assertEqual(self.client.post(reverse('apply_to_job', args=[self.job.id])).status_code, 403)
+        self.assertEqual(self.client.get(reverse('structured_chat', args=[app.id])).status_code, 403)
+        self.assertEqual(
+            self.client.post(reverse('application_messages', args=[app.id]), {'body': 'hello'}).status_code,
+            403,
+        )
+
+    def test_slot_tampering_and_invalid_transitions_rejected(self):
+        app = Application.objects.create(
+            tutor=self.tutor_profile,
+            job_post=self.job,
+            status='SCHEDULING',
+            proposed_time_1='Mon 4PM',
+        )
+        # Cannot hire directly from SCHEDULING
+        self.client.login(username='guardian1', password='password123')
+        hire_early = self.client.post(reverse('finalize_hire', args=[app.id]))
+        self.assertEqual(hire_early.status_code, 409)
+        app.refresh_from_db()
+        self.assertEqual(app.status, 'SCHEDULING')
+
+        # Tutor cannot forge an unproposed slot
+        self.client.login(username='tutor1', password='password123')
+        forged = self.client.post(reverse('accept_scheduling', args=[app.id]), {'selected_slot': 'Arbitrary 3AM'})
+        self.assertEqual(forged.status_code, 400)
+        app.refresh_from_db()
+        self.assertEqual(app.status, 'SCHEDULING')
+
+    def test_withdraw_application_workflow(self):
+        app = Application.objects.create(tutor=self.tutor_profile, job_post=self.job, status='PENDING')
+        self.client.login(username='tutor1', password='password123')
+        resp = self.client.post(reverse('withdraw_application', args=[app.id]))
+        self.assertRedirects(resp, reverse('tutor_applications'))
+        app.refresh_from_db()
+        self.assertEqual(app.status, 'WITHDRAWN')
+        self.assertTrue(
+            Notification.objects.filter(recipient=self.guardian_user, kind='WITHDRAW').exists()
+        )
+
+    def test_chat_messages_conversations_notifications_and_reviews(self):
+        app = Application.objects.create(tutor=self.tutor_profile, job_post=self.job, status='SCHEDULING')
+
+        # Guardian sends message -> renders on right (justify-end) for Guardian
+        self.client.login(username='guardian1', password='password123')
+        post_msg = self.client.post(
+            reverse('application_messages', args=[app.id]),
+            {'body': 'Can you bring your ID card?'},
+            HTTP_HX_REQUEST='true',
+        )
+        self.assertEqual(post_msg.status_code, 200)
+        self.assertContains(post_msg, 'Can you bring your ID card?')
+        self.assertContains(post_msg, 'justify-end')
+
+        # Tutor views structured_chat -> Guardian message on left (justify-start), Tutor reply on right (justify-end)
+        self.client.login(username='tutor1', password='password123')
+        chat_resp = self.client.get(reverse('structured_chat', args=[app.id]))
+        self.assertContains(chat_resp, 'justify-start')
+        tutor_post = self.client.post(
+            reverse('application_messages', args=[app.id]),
+            {'body': 'Yes, I will bring it.'},
+            HTTP_HX_REQUEST='true',
+        )
+        self.assertContains(tutor_post, 'justify-end')
+
+        # Tutor sees thread in conversations & receives notification
+        conv_resp = self.client.get(reverse('conversations'))
+        self.assertEqual(conv_resp.status_code, 200)
+        self.assertContains(conv_resp, 'Yes, I will bring it.')
+
+        notif_resp = self.client.get(reverse('notifications_partial'))
+        self.assertContains(notif_resp, '1 New')
+        self.client.post(reverse('notifications_mark_read'))
+        self.assertEqual(Notification.objects.filter(recipient=self.tutor_user, is_read=False).count(), 0)
+
+        # Incremental polling with after cursor returns empty when caught up
+        latest_id = Message.objects.filter(application=app).latest('id').id
+        poll_resp = self.client.get(reverse('application_messages', args=[app.id]), {'after': latest_id})
+        self.assertEqual(poll_resp.status_code, 200)
+        self.assertNotContains(poll_resp, 'Can you bring your ID card?')
+
+        # Move to HIRED and submit Guardian Review
+        app.status = 'INTERVIEWING'
+        app.save()
+        self.client.login(username='guardian1', password='password123')
+        self.client.post(reverse('finalize_hire', args=[app.id]))
+        rev_resp = self.client.post(reverse('submit_review', args=[app.id]), {
+            'rating': '5',
+            'comment': 'Clear explanations and punctual.',
+        })
+        self.assertRedirects(rev_resp, reverse('interview_room', args=[app.id]))
+        self.assertEqual(Review.objects.filter(application=app, rating=5).count(), 1)
+
+        # Duplicate review blocked
+        dup_resp = self.client.post(reverse('submit_review', args=[app.id]), {'rating': '4'})
+        self.assertEqual(dup_resp.status_code, 409)
+
+        # Tutor detail page displays rating & review
+        detail_resp = self.client.get(reverse('tutor_detail', args=[self.tutor_profile.id]))
+        self.assertEqual(detail_resp.status_code, 200)
+        self.assertContains(detail_resp, 'Clear explanations and punctual.')
+
+    @override_settings(DAILY_API_KEY='test-daily-key')
+    @patch('core.services.daily.requests.post')
+    def test_daily_embed_url_appends_meeting_token(self, mock_post):
+        room_resp = MagicMock(ok=True)
+        room_resp.json.return_value = {'name': 'private-room-1', 'url': 'https://example.daily.co/private-room-1'}
+        token_resp = MagicMock(ok=True)
+        token_resp.json.return_value = {'token': 'signed-participant-jwt'}
+        mock_post.side_effect = [room_resp, token_resp]
+
+        app = Application.objects.create(tutor=self.tutor_profile, job_post=self.job, status='INTERVIEWING')
+        embed_url = get_interview_embed_url(app, self.guardian_user, is_owner=True)
+
+        self.assertEqual(embed_url, 'https://example.daily.co/private-room-1?t=signed-participant-jwt')
+        self.assertEqual(mock_post.call_count, 2)
+
+    def test_all_primary_pages_and_htmx_partials_render_cleanly(self):
+        """Smoke test every major Guardian, Tutor, onboarding, and HTMX route."""
+        # Unauthenticated landing & signup shortcuts
+        self.assertEqual(self.client.get(reverse('home')).status_code, 200)
+        self.assertEqual(self.client.get(reverse('account_login')).status_code, 200)
+        self.assertEqual(self.client.get(reverse('account_reset_password')).status_code, 200)
+        self.assertRedirects(self.client.get(reverse('signup_guardian')), reverse('account_signup'))
+
+        # User without role is redirected to select-role and can pick a role
+        new_user = User.objects.create_user(username='newbie', password='password123', email='new@etuition.com')
+        self.client.login(username='newbie', password='password123')
+        self.assertRedirects(self.client.get(reverse('dashboard_dispatch')), reverse('select_role'))
+        self.assertEqual(self.client.get(reverse('select_role')).status_code, 200)
+        self.assertRedirects(self.client.post(reverse('select_role'), {'role': 'GUARDIAN'}), reverse('dashboard_dispatch'))
+        self.assertTrue(GuardianProfile.objects.filter(profile=new_user.profile).exists())
+
+        # Guardian full & HTMX views + profile edit + pass from dashboard
+        app = Application.objects.create(tutor=self.tutor_profile, job_post=self.job, status='PENDING')
+        self.client.login(username='guardian1', password='password123')
+        for url in (
+            reverse('dashboard_dispatch'),
+            reverse('guardian_dashboard'),
+            reverse('create_job'),
+            reverse('profile_edit'),
+            reverse('conversations'),
+            reverse('tutor_detail', args=[self.tutor_profile.id]),
+        ):
+            self.assertEqual(self.client.get(url).status_code, 200)
+            self.assertEqual(self.client.get(url, HTTP_HX_REQUEST='true').status_code, 200)
+
+        self.assertRedirects(
+            self.client.post(reverse('profile_edit'), {'phone_number': '+8801911', 'city': 'Dhaka', 'area': 'Banani'}),
+            reverse('dashboard_dispatch'),
+        )
+        self.assertRedirects(
+            self.client.post(reverse('reject_tutor', args=[app.id]), {'next': 'guardian_dashboard'}),
+            reverse('guardian_dashboard'),
+        )
+
+        # Tutor full & HTMX views
+        app.status = 'INTERVIEWING'
+        app.selected_time = 'Mon 5PM'
+        app.save()
+        self.client.login(username='tutor1', password='password123')
+        for url in (
+            reverse('dashboard_dispatch'),
+            reverse('job_board'),
+            reverse('tutor_applications'),
+            reverse('profile_edit'),
+            reverse('conversations'),
+            reverse('structured_chat', args=[app.id]),
+            reverse('interview_room', args=[app.id]),
+        ):
+            self.assertEqual(self.client.get(url).status_code, 200)
+            self.assertEqual(self.client.get(url, HTTP_HX_REQUEST='true').status_code, 200)
+
+

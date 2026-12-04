@@ -1,91 +1,84 @@
 {% extends base_template %}
 
-{% block title %}Video Interview Room - FindMyHomeTutor{% endblock %}
+{% block title %}ভিডিও ইন্টারভিউ রুম - FindMyHomeTutor{% endblock %}
 
 {% block content %}
 <div class="max-w-6xl mx-auto space-y-6">
     <!-- Top back navigation -->
-    <div class="flex items-center justify-between">
+    <div class="flex items-center justify-between flex-wrap gap-3">
         <a href="{% url 'structured_chat' application.id %}"
            hx-get="{% url 'structured_chat' application.id %}"
            hx-target="#dashboard-content"
            hx-push-url="true"
-           class="flex items-center space-x-2 text-xs font-semibold text-slate-400 hover:text-white transition-colors cursor-pointer bg-slate-900 border border-slate-800 px-3.5 py-2 rounded-xl">
+           class="flex items-center space-x-2 text-xs font-bold text-slate-600 hover:text-emerald-700 transition-colors cursor-pointer bg-white border border-slate-200 px-3.5 py-2 rounded-xl shadow-2xs">
             <i class="fa-solid fa-arrow-left"></i>
-            <span>Back to Scheduling</span>
+            <span>চ্যাট ও শিডিউলে ফিরুন</span>
         </a>
-        <div class="flex items-center space-x-2 bg-rose-500/10 border border-rose-500/20 px-3.5 py-1.5 rounded-xl">
-            <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
-            <span class="text-xs font-bold text-rose-400 uppercase tracking-widest">Live Room</span>
+        <div class="flex items-center space-x-3">
+            <div hx-get="{% url 'application_status_panel' application.id %}?expected={{ application.status }}"
+                 hx-trigger="every 4s"
+                 hx-swap="innerHTML">
+                {% include "partials/application_status_pill.html" %}
+            </div>
+            <div class="flex items-center space-x-2 bg-rose-50 border border-rose-200 px-3.5 py-1.5 rounded-xl">
+                <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+                <span class="text-xs font-bold text-rose-700 uppercase tracking-widest">Live Room</span>
+            </div>
         </div>
     </div>
 
     <!-- Main Grid Layout -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        
-        <!-- ========================================== -->
-        <!-- LEFT COLUMN: LIVE VIDEO FEED (6 cols)     -->
-        <!-- ========================================== -->
-        <div class="lg:col-span-7 flex flex-col justify-between bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-xl p-5 min-h-[500px] relative animate-fade-up">
-            
-            <!-- Video Container -->
-            <div class="relative flex-1 bg-slate-950 rounded-2xl overflow-hidden border border-slate-800/80 flex items-center justify-center min-h-[420px]">
-                {% if application.interview_room_url %}
-                    <!-- Live Daily.co WebRTC Room -->
-                    <iframe src="{{ application.interview_room_url }}"
+
+        <!-- LEFT COLUMN: LIVE VIDEO FEED -->
+        <div class="lg:col-span-7 flex flex-col justify-between bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm p-5 min-h-[500px] relative animate-fade-up">
+
+            <div class="relative flex-1 bg-slate-900 rounded-2xl overflow-hidden border border-slate-200 flex items-center justify-center min-h-[420px]">
+                {% if embed_url or application.interview_room_url %}
+                    <iframe src="{{ embed_url|default:application.interview_room_url }}"
                             allow="camera; microphone; fullscreen; display-capture; autoplay"
                             class="w-full h-full min-h-[420px] border-0 rounded-2xl"></iframe>
-                    <a href="{{ application.interview_room_url }}" target="_blank" rel="noopener noreferrer"
-                       class="absolute top-3 right-3 bg-black/70 hover:bg-black/90 text-xs text-indigo-300 px-3 py-1.5 rounded-lg border border-white/10 flex items-center space-x-1.5">
+                    <a href="{{ embed_url|default:application.interview_room_url }}" target="_blank" rel="noopener noreferrer"
+                       class="absolute top-3 right-3 bg-white/90 hover:bg-white text-xs font-bold text-emerald-700 px-3 py-1.5 rounded-lg shadow flex items-center space-x-1.5">
                         <i class="fa-solid fa-arrow-up-right-from-square"></i>
                         <span>Open in Tab</span>
                     </a>
                 {% else %}
-                    <!-- Live WebRTC Video Element (Local Preview Fallback) -->
                     <video id="webcam-stream" autoplay playsinline class="hidden w-full h-full object-cover rounded-2xl"></video>
 
-                    <!-- Premium Radar Placeholder (shown by default, hidden when stream loads) -->
-                    <div id="webcam-placeholder" class="absolute inset-0 flex flex-col items-center justify-center text-center space-y-6 bg-slate-950">
-                        <div class="relative flex items-center justify-center">
-                            <!-- Pulsing concentric waves -->
-                            <div class="absolute w-36 h-36 bg-indigo-500/5 border border-indigo-500/10 rounded-full animate-ping" style="animation-duration: 3s;"></div>
-                            <div class="absolute w-24 h-24 bg-indigo-500/10 border border-indigo-500/20 rounded-full animate-ping" style="animation-duration: 2s;"></div>
-                            
-                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center border border-white/10 shadow-lg shadow-indigo-500/25 relative z-10">
-                                <i class="fa-solid fa-video text-white text-xl"></i>
-                            </div>
+                    <div id="webcam-placeholder" class="absolute inset-0 flex flex-col items-center justify-center text-center space-y-5 bg-gradient-to-br from-emerald-950 via-slate-900 to-teal-950 p-6">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center shadow-lg">
+                            <i class="fa-solid fa-video text-white text-xl"></i>
                         </div>
                         <div>
-                            <h4 class="text-sm font-bold text-slate-200">Local Camera Preview</h4>
-                            <p class="text-xs text-slate-500 mt-1 max-w-xs mx-auto">Allow camera permissions to preview video, or set <code class="text-indigo-400">DAILY_API_KEY</code> in <code class="text-indigo-400">.env</code> for live multi-party rooms.</p>
+                            <h4 class="text-sm font-bold text-white">Local Camera Preview</h4>
+                            <p class="text-xs text-slate-300 mt-1 max-w-xs mx-auto">ক্যামেরা অনুমতি দিন অথবা মাল্টি-পার্টি লাইভ ভিডিও কলের জন্য <code class="text-emerald-300">DAILY_API_KEY</code> সেট করুন।</p>
                         </div>
                     </div>
 
-                    <!-- Video Overlays -->
-                    <div class="absolute top-4 left-4 flex items-center space-x-2 bg-black/60 backdrop-blur-md p-1.5 px-3 rounded-lg border border-white/5 text-[10px] font-bold text-white tracking-widest uppercase">
+                    <div class="absolute top-4 left-4 flex items-center space-x-2 bg-black/60 backdrop-blur-md p-1.5 px-3 rounded-lg text-[10px] font-bold text-white tracking-widest uppercase">
                         <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse mr-1"></span>
                         <span>PREVIEW</span>
-                        <span class="text-slate-500 font-semibold px-1">|</span>
+                        <span class="text-slate-400 px-1">|</span>
                         <span id="call-timer">00:00</span>
                     </div>
 
-                    <div class="absolute top-4 right-4 flex items-center space-x-1 bg-black/60 backdrop-blur-md p-1.5 px-2.5 rounded-lg border border-white/5 text-[10px] font-bold text-emerald-400">
+                    <div class="absolute top-4 right-4 flex items-center space-x-1 bg-black/60 backdrop-blur-md p-1.5 px-2.5 rounded-lg text-[10px] font-bold text-emerald-400">
                         <i class="fa-solid fa-signal mr-1.5 text-xs"></i>
                         <span>READY</span>
                     </div>
                 {% endif %}
             </div>
 
-            <!-- Video Controls Bar -->
-            <div class="flex items-center justify-center space-x-3.5 pt-4 border-t border-slate-800/40 mt-3 relative z-10">
-                {% if not application.interview_room_url %}
-                    <button id="btn-mic" onclick="toggleControl('btn-mic')" class="w-11 h-11 rounded-xl bg-slate-800 hover:bg-slate-750 border border-slate-700/60 hover:border-slate-600 flex items-center justify-center text-slate-300 transition-all cursor-pointer">
+            <div class="flex items-center justify-center space-x-3.5 pt-4 border-t border-slate-100 mt-3">
+                {% if not embed_url and not application.interview_room_url %}
+                    <button id="btn-mic" onclick="toggleControl('btn-mic')" class="w-11 h-11 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 flex items-center justify-center text-slate-700 transition-all cursor-pointer">
                         <i class="fa-solid fa-microphone-slash"></i>
                     </button>
-                    <button id="btn-video" onclick="toggleControl('btn-video')" class="w-11 h-11 rounded-xl bg-slate-800 hover:bg-slate-750 border border-slate-700/60 hover:border-slate-600 flex items-center justify-center text-slate-300 transition-all cursor-pointer">
+                    <button id="btn-video" onclick="toggleControl('btn-video')" class="w-11 h-11 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 flex items-center justify-center text-slate-700 transition-all cursor-pointer">
                         <i class="fa-solid fa-video-slash"></i>
                     </button>
-                    <button id="btn-share" onclick="alert('Screen sharing is available inside live Daily.co rooms.')" class="w-11 h-11 rounded-xl bg-slate-800 hover:bg-slate-750 border border-slate-700/60 hover:border-slate-600 flex items-center justify-center text-slate-300 transition-all cursor-pointer" title="Share Screen">
+                    <button id="btn-share" onclick="alert('Screen sharing is available inside live Daily.co rooms.')" class="w-11 h-11 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 flex items-center justify-center text-slate-700 transition-all cursor-pointer" title="Share Screen">
                         <i class="fa-solid fa-desktop text-xs"></i>
                     </button>
                 {% endif %}
@@ -93,78 +86,70 @@
                    hx-get="{% url 'structured_chat' application.id %}"
                    hx-target="#dashboard-content"
                    hx-push-url="true"
-                   class="px-5 py-2.5 bg-rose-600/10 hover:bg-rose-600/20 border border-rose-500/20 text-rose-400 hover:text-rose-300 text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center space-x-2">
+                   class="px-5 py-2.5 bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center space-x-2">
                     <i class="fa-solid fa-arrow-right-from-bracket"></i>
                     <span>Leave Room</span>
                 </a>
             </div>
-
         </div>
 
-        <!-- ========================================== -->
-        <!-- RIGHT COLUMN: DETAILS SPECIFICATIONS (5 cols)-->
-        <!-- ========================================== -->
-        <div class="lg:col-span-5 flex flex-col justify-between bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl relative animate-fade-up" style="animation-delay: 100ms;">
-            
+        <!-- RIGHT COLUMN: DETAILS & HIRING CONSOLE -->
+        <div class="lg:col-span-5 flex flex-col justify-between bg-white border border-slate-200 rounded-3xl p-6 shadow-sm relative animate-fade-up" style="animation-delay: 100ms;">
             <div class="space-y-6 flex-1">
                 {% if role == 'GUARDIAN' %}
-                    <!-- GUARDIAN CONSOLE — REVIEWS TUTOR PROFILE -->
                     <div>
-                        <span class="text-[9px] font-bold text-indigo-400 uppercase tracking-widest bg-indigo-500/10 px-2 py-0.5 border border-indigo-500/20 rounded">Candidate Assessment</span>
-                        <h3 class="text-lg font-extrabold text-slate-100 mt-2">Tutor Profile Specifications</h3>
-                        <p class="text-xs text-slate-400 mt-1">Review the academic achievements and expectancies of the shortlisted applicant in real-time.</p>
+                        <span class="text-[10px] font-bold text-emerald-700 uppercase tracking-widest bg-emerald-50 px-2.5 py-1 border border-emerald-200 rounded-lg">প্রার্থী মূল্যায়ন</span>
+                        <h3 class="text-lg font-extrabold text-slate-900 mt-2">Tutor Profile Specifications</h3>
+                        <p class="text-xs text-slate-500 mt-1">ইন্টারভিউ চলাকালীন টিউটরের একাডেমিক যোগ্যতা ও বেতন দেখে সিদ্ধান্ত নিন।</p>
                     </div>
 
-                    <div class="bg-slate-950/40 border border-slate-800/80 rounded-2xl p-4.5 space-y-4">
-                        
-                        <!-- Expected budget summary -->
-                        <div class="flex items-center justify-between border-b border-slate-800/60 pb-3">
-                            <span class="text-xs text-slate-400">Expected compensation:</span>
-                            <span class="text-base font-extrabold text-emerald-400">${{ tutor.expected_salary|floatformat:0 }}/mo</span>
+                    <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                            <span class="text-xs text-slate-500 font-semibold">প্রত্যাশিত বেতন:</span>
+                            <span class="text-base font-extrabold text-emerald-700">৳{{ tutor.expected_salary|floatformat:0 }}/মাস</span>
                         </div>
 
-                        <!-- Credentials -->
-                        <div class="space-y-3.5 text-xs">
+                        <div class="space-y-3 text-xs">
                             <div class="space-y-1">
-                                <p class="text-[9px] uppercase font-bold tracking-widest text-slate-500">Degree Background</p>
-                                <p class="text-slate-200 font-semibold leading-snug">{{ tutor.education_background }}</p>
-                                <p class="text-slate-400 text-[11px]">{{ tutor.institution }} ({{ tutor.academic_year }})</p>
+                                <p class="text-[9px] uppercase font-bold tracking-widest text-slate-400">Degree Background</p>
+                                <p class="text-slate-900 font-bold leading-snug">{{ tutor.education_background }}</p>
+                                <p class="text-slate-600 text-[11px]">{{ tutor.institution }} ({{ tutor.academic_year }})</p>
                             </div>
-                            
+
                             {% if tutor.honours_univ %}
-                                <div class="grid grid-cols-2 gap-3.5 border-t border-slate-800/40 pt-3">
+                                <div class="grid grid-cols-2 gap-3.5 border-t border-slate-200 pt-3">
                                     <div>
-                                        <p class="text-[9px] uppercase font-bold tracking-widest text-slate-500">Honours Univ</p>
-                                        <p class="text-slate-300 font-medium leading-snug">{{ tutor.honours_univ }}</p>
+                                        <p class="text-[9px] uppercase font-bold tracking-widest text-slate-400">Honours Univ</p>
+                                        <p class="text-slate-800 font-semibold">{{ tutor.honours_univ }}</p>
                                     </div>
                                     <div>
-                                        <p class="text-[9px] uppercase font-bold tracking-widest text-slate-500">Honours Dept</p>
-                                        <p class="text-slate-300 font-medium leading-snug">{{ tutor.honours_dept }}</p>
+                                        <p class="text-[9px] uppercase font-bold tracking-widest text-slate-400">Honours Dept</p>
+                                        <p class="text-slate-800 font-semibold">{{ tutor.honours_dept }}</p>
                                     </div>
                                 </div>
                             {% endif %}
 
-                            <div class="grid grid-cols-2 gap-3.5 border-t border-slate-800/40 pt-3">
+                            <div class="grid grid-cols-2 gap-3.5 border-t border-slate-200 pt-3">
                                 <div>
-                                    <p class="text-[9px] uppercase font-bold tracking-widest text-slate-500">HSC Result</p>
-                                    <p class="text-slate-200 font-semibold">GPA {{ tutor.hsc_result }}</p>
-                                    <p class="text-slate-400 text-[10px] truncate">{{ tutor.hsc_college }}</p>
+                                    <p class="text-[9px] uppercase font-bold tracking-widest text-slate-400">HSC Result</p>
+                                    <p class="text-slate-900 font-bold">GPA {{ tutor.hsc_result }}</p>
+                                    <p class="text-slate-500 text-[10px] truncate">{{ tutor.hsc_college }}</p>
                                 </div>
                                 <div>
-                                    <p class="text-[9px] uppercase font-bold tracking-widest text-slate-500">SSC Result</p>
-                                    <p class="text-slate-200 font-semibold">GPA {{ tutor.ssc_result }}</p>
-                                    <p class="text-slate-400 text-[10px] truncate">{{ tutor.ssc_school }}</p>
+                                    <p class="text-[9px] uppercase font-bold tracking-widest text-slate-400">SSC Result</p>
+                                    <p class="text-slate-900 font-bold">GPA {{ tutor.ssc_result }}</p>
+                                    <p class="text-slate-500 text-[10px] truncate">{{ tutor.ssc_school }}</p>
                                 </div>
                             </div>
 
-                            <div class="border-t border-slate-800/40 pt-3 space-y-1">
-                                <p class="text-[9px] uppercase font-bold tracking-widest text-slate-500">Expertise Subjects</p>
-                                <p class="text-slate-200 font-semibold">{{ tutor.expertise }}</p>
+                            <div class="border-t border-slate-200 pt-3 space-y-1">
+                                <p class="text-[9px] uppercase font-bold tracking-widest text-slate-400">Expertise Subjects</p>
+                                <p class="text-slate-900 font-bold">{{ tutor.expertise }}</p>
                             </div>
                         </div>
 
                         {% if tutor.cv_url %}
-                            <a href="{{ tutor.cv_url }}" target="_blank" class="w-full flex items-center justify-between p-3 rounded-xl bg-indigo-500/[0.04] hover:bg-indigo-500/[0.08] border border-indigo-500/20 hover:border-indigo-500/30 transition-all text-xs font-semibold text-indigo-300 mt-2">
+                            <a href="{{ tutor.cv_url }}" target="_blank" class="w-full flex items-center justify-between p-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-xs font-bold text-emerald-700 mt-2">
                                 <span class="flex items-center space-x-2">
                                     <i class="fa-solid fa-file-pdf"></i>
                                     <span>Download CV Document</span>
@@ -172,135 +157,136 @@
                                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
                             </a>
                         {% endif %}
-
                     </div>
 
                 {% else %}
-                    <!-- TUTOR CONSOLE — REVIEWS GUARDIAN JOB DESCRIPTION -->
                     <div>
-                        <span class="text-[9px] font-bold text-amber-400 uppercase tracking-widest bg-amber-500/10 px-2 py-0.5 border border-amber-500/20 rounded">Tuition Specs</span>
-                        <h3 class="text-lg font-extrabold text-slate-100 mt-2">Tuition Request Details</h3>
-                        <p class="text-xs text-slate-400 mt-1">Review core specifications, location details, and student information provided by the Guardian.</p>
+                        <span class="text-[10px] font-bold text-amber-800 uppercase tracking-widest bg-amber-50 px-2.5 py-1 border border-amber-200 rounded-lg">টিউশন বিস্তারিত</span>
+                        <h3 class="text-lg font-extrabold text-slate-900 mt-2">Tuition Request Details</h3>
+                        <p class="text-xs text-slate-500 mt-1">অভিভাবকের দেওয়া সময়সূচি, বাসার ঠিকানা ও বেতনের তথ্য দেখুন।</p>
                     </div>
 
-                    <div class="bg-slate-950/40 border border-slate-800/80 rounded-2xl p-4.5 space-y-4">
-                        
-                        <!-- Budget salary offer -->
-                        <div class="flex items-center justify-between border-b border-slate-800/60 pb-3">
-                            <span class="text-xs text-slate-400">Offered Monthly Budget:</span>
-                            <span class="text-base font-extrabold text-emerald-400">${{ job.salary_offer|floatformat:0 }}/mo</span>
+                    <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                            <span class="text-xs text-slate-500 font-semibold">নির্ধারিত বেতন:</span>
+                            <span class="text-base font-extrabold text-emerald-700">৳{{ job.salary_offer|floatformat:0 }}/মাস</span>
                         </div>
 
-                        <!-- Specifications list -->
-                        <div class="space-y-3.5 text-xs">
+                        <div class="space-y-3 text-xs">
                             <div class="grid grid-cols-2 gap-3.5">
                                 <div>
-                                    <p class="text-[9px] uppercase font-bold tracking-widest text-slate-500">Student Class</p>
-                                    <p class="text-slate-200 font-semibold">{{ job.student_class }}</p>
+                                    <p class="text-[9px] uppercase font-bold tracking-widest text-slate-400">Student Class</p>
+                                    <p class="text-slate-900 font-bold">{{ job.student_class }}</p>
                                 </div>
                                 <div>
-                                    <p class="text-[9px] uppercase font-bold tracking-widest text-slate-500">Medium</p>
-                                    <p class="text-slate-200 font-semibold">{{ job.medium|default:"Not specified" }}</p>
+                                    <p class="text-[9px] uppercase font-bold tracking-widest text-slate-400">Medium</p>
+                                    <p class="text-slate-900 font-bold">{{ job.medium|default:"Not specified" }}</p>
                                 </div>
                             </div>
 
-                            <div class="grid grid-cols-2 gap-3.5 border-t border-slate-800/40 pt-3">
+                            <div class="grid grid-cols-2 gap-3.5 border-t border-slate-200 pt-3">
                                 <div>
-                                    <p class="text-[9px] uppercase font-bold tracking-widest text-slate-500">Days per week</p>
-                                    <p class="text-slate-200 font-semibold">{{ job.days_per_week }} Days</p>
+                                    <p class="text-[9px] uppercase font-bold tracking-widest text-slate-400">Days per week</p>
+                                    <p class="text-slate-900 font-bold">{{ job.days_per_week }} Days</p>
                                 </div>
                                 <div>
-                                    <p class="text-[9px] uppercase font-bold tracking-widest text-slate-500">Time Slot Preferred</p>
-                                    <p class="text-slate-200 font-semibold">{{ job.time_slot|default:"Flexible" }}</p>
+                                    <p class="text-[9px] uppercase font-bold tracking-widest text-slate-400">Time Slot</p>
+                                    <p class="text-slate-900 font-bold">{{ job.time_slot|default:"Flexible" }}</p>
                                 </div>
                             </div>
 
-                            <div class="border-t border-slate-800/40 pt-3 space-y-1">
-                                <p class="text-[9px] uppercase font-bold tracking-widest text-slate-500">Wanted Teacher Gender</p>
-                                <p class="text-slate-200 font-semibold uppercase">{{ job.get_wanted_teacher_gender_display }}</p>
+                            <div class="border-t border-slate-200 pt-3 space-y-1">
+                                <p class="text-[9px] uppercase font-bold tracking-widest text-slate-400">Student Details &amp; School</p>
+                                <p class="text-slate-800 font-semibold">{{ job.student_count_and_gender|default:"1 Student" }} &bull; {{ job.institute|default:"Local School" }}</p>
                             </div>
 
-                            <div class="border-t border-slate-800/40 pt-3 space-y-1">
-                                <p class="text-[9px] uppercase font-bold tracking-widest text-slate-500">Student Details & School</p>
-                                <p class="text-slate-200 font-medium">{{ job.student_count_and_gender|default:"1 Student" }} &bull; {{ job.institute|default:"Local School" }}</p>
-                            </div>
-
-                            <div class="border-t border-slate-800/40 pt-3 space-y-1">
-                                <p class="text-[9px] uppercase font-bold tracking-widest text-slate-500">Tuition Address & Location</p>
-                                <p class="text-slate-200 font-medium leading-relaxed">{{ job.location_details|default:job.location }}</p>
+                            <div class="border-t border-slate-200 pt-3 space-y-1">
+                                <p class="text-[9px] uppercase font-bold tracking-widest text-slate-400">Tuition Address &amp; Location</p>
+                                <p class="text-slate-800 font-semibold leading-relaxed">{{ job.location_details|default:job.location }}</p>
                             </div>
                         </div>
-
                     </div>
                 {% endif %}
             </div>
 
-            <!-- ========================================== -->
-            <!-- FLOATING DECISION BAR FOR GUARDIAN        -->
-            <!-- ========================================== -->
-            <div class="border-t border-slate-800/60 pt-5 mt-4">
+            <!-- DECISION BAR -->
+            <div class="border-t border-slate-100 pt-5 mt-4">
                 {% if application.status == 'INTERVIEWING' %}
                     {% if role == 'GUARDIAN' %}
-                        <!-- Active Interview: Guardian Actions -->
                         <div class="space-y-3">
-                            <p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest text-center">Decisive Matchmaking Console</p>
+                            <p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest text-center">চূড়ান্ত সিদ্ধান্ত (Final Decision)</p>
                             <div class="grid grid-cols-2 gap-3">
                                 <form method="post" action="{% url 'reject_tutor' application.id %}" hx-post="{% url 'reject_tutor' application.id %}">
                                     {% csrf_token %}
-                                    <button type="submit" class="w-full py-3 border border-rose-500/20 bg-rose-500/[0.04] hover:bg-rose-500/[0.08] text-rose-400 font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center justify-center space-x-1.5">
+                                    <button type="submit" class="w-full py-3 border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center justify-center space-x-1.5">
                                         <i class="fa-solid fa-circle-xmark"></i>
                                         <span>Pass / Reject</span>
                                     </button>
                                 </form>
                                 <form method="post" action="{% url 'finalize_hire' application.id %}" hx-post="{% url 'finalize_hire' application.id %}">
                                     {% csrf_token %}
-                                    <button type="submit" class="w-full py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs rounded-xl transition-all shadow-lg shadow-emerald-600/10 cursor-pointer flex items-center justify-center space-x-1.5">
+                                    <button type="submit" class="w-full py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs rounded-xl transition-all shadow-md cursor-pointer flex items-center justify-center space-x-1.5">
                                         <i class="fa-solid fa-circle-check"></i>
-                                        <span>Hire Candidate</span>
+                                        <span>নিয়োগ দিন (Hire)</span>
                                     </button>
                                 </form>
                             </div>
                         </div>
                     {% else %}
-                        <!-- Active Interview: Tutor View -->
-                        <div class="bg-indigo-500/[0.02] border border-indigo-500/10 rounded-2xl p-4 text-center space-y-1.5">
-                            <p class="text-xs font-semibold text-indigo-400 flex items-center justify-center space-x-1.5">
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-center space-y-1.5">
+                            <p class="text-xs font-bold text-emerald-800 flex items-center justify-center space-x-1.5">
                                 <i class="fa-solid fa-spinner animate-spin"></i>
-                                <span>Interview in Progress</span>
+                                <span>ইন্টারভিউ চলছে (In Progress)</span>
                             </p>
-                            <p class="text-[11px] text-slate-400 max-w-xs mx-auto">Please communicate professionally. The guardian will finalize their matching decision shortly.</p>
+                            <p class="text-[11px] text-emerald-700 max-w-xs mx-auto">অভিভাবক শীঘ্রই চূড়ান্ত নিয়োগের সিদ্ধান্ত নেবেন।</p>
                         </div>
                     {% endif %}
                 {% elif application.status == 'HIRED' %}
-                    <!-- Finalized Hired Banner -->
-                    <div class="bg-emerald-500/[0.03] border border-emerald-500/15 rounded-2xl p-5 text-center space-y-2 relative overflow-hidden">
-                        <!-- Confetti emoji overlays -->
-                        <div class="absolute -left-2 -top-2 text-xl opacity-20 rotate-12">🎉</div>
-                        <div class="absolute -right-2 -bottom-2 text-xl opacity-20 -rotate-12">🥳</div>
-                        
-                        <h4 class="text-sm font-black text-emerald-400 uppercase tracking-widest flex items-center justify-center space-x-2">
-                            <i class="fa-solid fa-trophy"></i>
-                            <span>Match Confirmed & Hired!</span>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 text-center space-y-2">
+                        <h4 class="text-sm font-extrabold text-emerald-800 uppercase tracking-wider flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-trophy text-emerald-600"></i>
+                            <span>নিয়োগ নিশ্চিত ও সম্পন্ন!</span>
                         </h4>
-                        <p class="text-xs text-slate-300 leading-relaxed max-w-sm mx-auto">The guardian has successfully hired {{ tutor.profile.user.username }} for this post. Contract completed!</p>
+                        <p class="text-xs text-emerald-800 leading-relaxed max-w-sm mx-auto">অভিভাবক সফলভাবে {{ tutor.profile.user.username }}-কে এই টিউশনের জন্য নিয়োগ দিয়েছেন।</p>
                     </div>
+
+                    {% if existing_review %}
+                        <div class="mt-4 bg-amber-50/70 border border-amber-200 rounded-2xl p-4 space-y-1.5">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="font-bold text-amber-800">আপনার রিভিউ</span>
+                                <span class="text-amber-700 font-bold">{{ existing_review.rating }} / 5 ★</span>
+                            </div>
+                            <p class="text-xs text-slate-700">{{ existing_review.comment|default:"No written comment." }}</p>
+                        </div>
+                    {% elif review_form %}
+                        <form method="post" action="{% url 'submit_review' application.id %}" hx-post="{% url 'submit_review' application.id %}" class="mt-4 bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+                            {% csrf_token %}
+                            <p class="text-xs font-bold text-slate-900">{{ tutor.profile.user.username }}-কে রেটিং দিন</p>
+                            <select name="rating" required class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900">
+                                <option value="5">5 ★ — অসাধারণ (Excellent)</option>
+                                <option value="4">4 ★ — খুব ভালো (Very Good)</option>
+                                <option value="3">3 ★ — ভালো (Good)</option>
+                                <option value="2">2 ★ — মোটামুটি (Fair)</option>
+                                <option value="1">1 ★ — দুর্বল (Poor)</option>
+                            </select>
+                            <textarea name="comment" rows="2" placeholder="আপনার অভিজ্ঞতা লিখুন..."
+                                      class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 placeholder-slate-400"></textarea>
+                            <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl cursor-pointer">
+                                রিভিউ জমা দিন
+                            </button>
+                        </form>
+                    {% endif %}
                 {% elif application.status == 'REJECTED' %}
-                    <!-- Finalized Rejected Banner -->
-                    <div class="bg-slate-950/40 border border-slate-800 rounded-2xl p-4.5 text-center space-y-1.5">
-                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Candidate Passed</h4>
-                        <p class="text-[11px] text-slate-500">The matchmaking pipeline for this candidate has concluded. The position remains filled or closed.</p>
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center space-y-1.5">
+                        <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Candidate Passed</h4>
+                        <p class="text-[11px] text-slate-500">The matchmaking pipeline for this candidate has concluded.</p>
                     </div>
                 {% endif %}
             </div>
-
         </div>
-
     </div>
 </div>
 
-<!-- ============================================================ -->
-<!-- JAVASCRIPT: BRING CAMERA PREVIEW ONLINE + CONTROLS           -->
-<!-- ============================================================ -->
 <script>
     (function() {
         const video = document.getElementById('webcam-stream');
@@ -308,25 +294,18 @@
         let timerInterval = null;
         let seconds = 0;
 
-        // 1. Request real user webcam feed inside browser
-        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        if (video && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
             navigator.mediaDevices.getUserMedia({ video: true, audio: false })
                 .then(stream => {
                     video.srcObject = stream;
-                    placeholder.classList.add('hidden');
+                    if (placeholder) placeholder.classList.add('hidden');
                     video.classList.remove('hidden');
                 })
-                .catch(err => {
-                    console.log("Webcam access not granted or not supported in this client environment.", err);
-                    // Fallback visual remains active beautifully
-                });
+                .catch(() => {});
         }
 
-        // 2. Incremental Call Duration Counter
-        function startCallTimer() {
-            const timerEl = document.getElementById('call-timer');
-            if (!timerEl) return;
-            
+        const timerEl = document.getElementById('call-timer');
+        if (timerEl) {
             timerInterval = setInterval(() => {
                 seconds++;
                 const mins = String(Math.floor(seconds / 60)).padStart(2, '0');
@@ -334,28 +313,23 @@
                 timerEl.textContent = `${mins}:${secs}`;
             }, 1000);
         }
-        startCallTimer();
 
-        // 3. Toggle Control buttons color
         window.toggleControl = function(btnId) {
             const btn = document.getElementById(btnId);
             if (!btn) return;
-            
-            if (btn.classList.contains('bg-slate-800')) {
-                btn.classList.remove('bg-slate-800', 'text-slate-300', 'border-slate-700/60');
-                btn.classList.add('bg-rose-600', 'text-white', 'border-rose-500');
+            if (btn.classList.contains('bg-slate-100')) {
+                btn.classList.remove('bg-slate-100', 'text-slate-700', 'border-slate-200');
+                btn.classList.add('bg-rose-600', 'text-white', 'border-rose-600');
             } else {
-                btn.classList.remove('bg-rose-600', 'text-white', 'border-rose-500');
-                btn.classList.add('bg-slate-800', 'text-slate-300', 'border-slate-700/60');
+                btn.classList.remove('bg-rose-600', 'text-white', 'border-rose-600');
+                btn.classList.add('bg-slate-100', 'text-slate-700', 'border-slate-200');
             }
         };
 
-        // Clean up stream and timers when HTMX replaces this content
         document.addEventListener('htmx:beforeSwap', function cleanUpCall() {
             if (timerInterval) clearInterval(timerInterval);
             if (video && video.srcObject) {
-                const tracks = video.srcObject.getTracks();
-                tracks.forEach(track => track.stop());
+                video.srcObject.getTracks().forEach(track => track.stop());
             }
             document.removeEventListener('htmx:beforeSwap', cleanUpCall);
         });

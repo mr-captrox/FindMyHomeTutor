@@ -6,6 +6,7 @@ cryptography==48.0.0
 dj-database-url==3.1.2
 Django==6.0.5
 django-allauth==65.17.0
+gunicorn==27.0.1
 idna==3.16
 psycopg2-binary==2.9.12
 pycparser==3.0
@@ -13,3 +14,4 @@ PyJWT==2.13.0
 requests==2.34.2
 sqlparse==0.5.5
 urllib3==2.7.0
+whitenoise==6.12.0

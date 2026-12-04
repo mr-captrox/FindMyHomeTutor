@@ -1,5 +1,14 @@
 from django.contrib import admin
-from .models import Profile, TutorProfile, TuitionJobPost, Application
+from .models import (
+    Application,
+    GuardianProfile,
+    Message,
+    Notification,
+    Profile,
+    Review,
+    TuitionJobPost,
+    TutorProfile,
+)
 
 # Define actions for TutorProfile and Application admins
 @admin.action(description="Verify selected tutors")
@@ -80,7 +89,39 @@ class ApplicationAdmin(admin.ModelAdmin):
     tutor_banned.boolean = True
     tutor_banned.short_description = 'Banned'
 
+class GuardianProfileAdmin(admin.ModelAdmin):
+    list_display = ('get_username', 'city', 'area', 'phone_number', 'is_verified')
+    list_filter = ('is_verified', 'city')
+    search_fields = ('profile__user__username', 'city', 'area', 'phone_number')
+
+    def get_username(self, obj):
+        return obj.profile.user.username
+    get_username.short_description = 'Guardian Username'
+
+
+class MessageAdmin(admin.ModelAdmin):
+    list_display = ('id', 'application', 'sender', 'is_system', 'created_at')
+    list_filter = ('is_system', 'created_at')
+    search_fields = ('body', 'sender__username')
+
+
+class NotificationAdmin(admin.ModelAdmin):
+    list_display = ('id', 'recipient', 'kind', 'title', 'is_read', 'created_at')
+    list_filter = ('kind', 'is_read', 'created_at')
+    search_fields = ('recipient__username', 'title', 'body')
+
+
+class ReviewAdmin(admin.ModelAdmin):
+    list_display = ('id', 'tutor', 'reviewer', 'rating', 'created_at')
+    list_filter = ('rating', 'created_at')
+    search_fields = ('tutor__profile__user__username', 'reviewer__username', 'comment')
+
+
 admin.site.register(Profile, ProfileAdmin)
+admin.site.register(GuardianProfile, GuardianProfileAdmin)
 admin.site.register(TutorProfile, TutorProfileAdmin)
 admin.site.register(TuitionJobPost, TuitionJobPostAdmin)
 admin.site.register(Application, ApplicationAdmin)
+admin.site.register(Message, MessageAdmin)
+admin.site.register(Notification, NotificationAdmin)
+admin.site.register(Review, ReviewAdmin)

@@ -1,5 +1,5 @@
 from django import forms
-from .models import Application, TuitionJobPost, TutorProfile
+from .models import Application, GuardianProfile, Review, TuitionJobPost, TutorProfile
 
 
 class TutorProfileForm(forms.ModelForm):
@@ -40,6 +40,14 @@ class TutorProfileForm(forms.ModelForm):
         if salary < 0:
             raise forms.ValidationError("Expected salary cannot be negative.")
         return salary
+
+
+class GuardianProfileForm(forms.ModelForm):
+    """Validates and updates Guardian contact and location details."""
+
+    class Meta:
+        model = GuardianProfile
+        fields = ['phone_number', 'city', 'area', 'bio']
 
 
 class TuitionJobPostForm(forms.ModelForm):
@@ -98,3 +106,17 @@ class SchedulingProposalForm(forms.ModelForm):
                 "Please provide at least one interview time slot or a contact phone number."
             )
         return cleaned
+
+
+class ReviewForm(forms.ModelForm):
+    """Validates a Guardian's post-hire rating and review comment."""
+
+    class Meta:
+        model = Review
+        fields = ['rating', 'comment']
+
+    def clean_rating(self):
+        rating = self.cleaned_data.get('rating')
+        if rating is None or rating < 1 or rating > 5:
+            raise forms.ValidationError("Rating must be between 1 and 5 stars.")
+        return rating

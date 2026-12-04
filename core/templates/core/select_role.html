@@ -1,51 +1,41 @@
 {% extends base_template %}
 
-{% block title %}Choose Your Role - FindMyHomeTutor{% endblock %}
+{% block title %}ভূমিকা নির্বাচন করুন - FindMyHomeTutor{% endblock %}
 
 {% block content %}
-<div class="max-w-4xl mx-auto h-[80vh] flex flex-col justify-center items-center px-4">
-    
-    <!-- Branding Header -->
+<div class="max-w-4xl mx-auto min-h-[75vh] flex flex-col justify-center items-center px-4">
+
     <div class="text-center space-y-3 mb-10 max-w-xl animate-fade-up">
-        <div class="inline-flex w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-500 to-purple-500 items-center justify-center shadow-xl shadow-indigo-500/20 mb-3">
-            <i class="fa-solid fa-graduation-cap text-white text-2xl animate-pulse"></i>
+        <div class="inline-flex w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 items-center justify-center shadow-lg shadow-emerald-600/20 mb-2">
+            <i class="fa-solid fa-graduation-cap text-white text-2xl"></i>
         </div>
-        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-200 to-indigo-300">
-            Welcome to FindMyHomeTutor
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+            FindMyHomeTutor-এ স্বাগতম
         </h1>
-        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
-            To get started, please select your primary account type. You can either hire professional tutors as a Guardian or offer your expertise as a Tutor.
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            আপনি কি টিউটর খুঁজছেন (অভিভাবক), নাকি টিউশন পড়াতে চান (টিউটর)? শুরু করতে নিচের একটি বেছে নিন।
         </p>
     </div>
 
-    <!-- Role Selection Form & Cards -->
-    <form method="post" class="w-full grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl animate-fade-up" style="animation-delay: 150ms;">
+    <form method="post" class="w-full grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl animate-fade-up" style="animation-delay: 120ms;">
         {% csrf_token %}
-        
+
         <!-- Guardian Role Option -->
         <label class="relative group cursor-pointer">
             <input type="radio" name="role" value="GUARDIAN" required class="peer sr-only" {% if preferred_role == 'GUARDIAN' %}checked{% endif %}>
-            
-            <div class="h-full bg-slate-900/60 hover:bg-slate-900/90 border border-slate-800/80 peer-checked:border-amber-500/50 peer-checked:bg-amber-500/[0.02] rounded-3xl p-8 flex flex-col items-center text-center space-y-5 transition-all duration-300 hover:shadow-2xl hover:shadow-amber-500/5 hover:-translate-y-1 relative overflow-hidden">
-                
-                <!-- Glowing effect on peer check -->
-                <div class="absolute -inset-px rounded-3xl bg-gradient-to-br from-amber-500/20 via-transparent to-transparent opacity-0 peer-checked:group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
-                
-                <!-- Icon Box -->
-                <div class="w-16 h-16 rounded-2xl bg-amber-500/10 text-amber-400 border border-amber-500/20 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform duration-300">
+            <div class="h-full bg-white border-2 border-slate-200 peer-checked:border-emerald-600 peer-checked:bg-emerald-50/50 rounded-3xl p-8 flex flex-col items-center text-center space-y-4 transition-all duration-300 hover:shadow-xl hover:shadow-emerald-900/5 hover:-translate-y-1">
+                <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
                     <i class="fa-solid fa-user-shield"></i>
                 </div>
-                
-                <div class="space-y-2">
-                    <h3 class="text-xl font-bold text-slate-100 group-hover:text-amber-400 transition-colors">I am a Guardian</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        Post tuition jobs, specify classes/subjects, search for qualified tutors, and conduct video interviews directly inside the browser.
+                <div class="space-y-1.5">
+                    <h3 class="text-xl font-extrabold text-slate-900">আমি একজন অভিভাবক (Guardian)</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        টিউশন পোস্ট করুন, যাচাইকৃত টিউটরদের প্রোফাইল দেখুন, বাসায় ভিজিটের তারিখ ঠিক করুন এবং ভিডিও ইন্টারভিউ নিন।
                     </p>
                 </div>
-                
-                <span class="inline-flex items-center space-x-1.5 text-xs font-semibold text-amber-400 opacity-0 peer-checked:opacity-100 transition-opacity duration-200">
+                <span class="inline-flex items-center space-x-1.5 text-xs font-bold text-emerald-700 opacity-0 peer-checked:opacity-100 transition-opacity">
                     <i class="fa-solid fa-circle-check"></i>
-                    <span>Selected</span>
+                    <span>নির্বাচিত</span>
                 </span>
             </div>
         </label>
@@ -53,36 +43,27 @@
         <!-- Tutor Role Option -->
         <label class="relative group cursor-pointer">
             <input type="radio" name="role" value="TUTOR" required class="peer sr-only" {% if preferred_role == 'TUTOR' %}checked{% endif %}>
-            
-            <div class="h-full bg-slate-900/60 hover:bg-slate-900/90 border border-slate-800/80 peer-checked:border-indigo-500/50 peer-checked:bg-indigo-500/[0.02] rounded-3xl p-8 flex flex-col items-center text-center space-y-5 transition-all duration-300 hover:shadow-2xl hover:shadow-indigo-500/5 hover:-translate-y-1 relative overflow-hidden">
-                
-                <!-- Glowing effect on peer check -->
-                <div class="absolute -inset-px rounded-3xl bg-gradient-to-br from-indigo-500/20 via-transparent to-transparent opacity-0 peer-checked:group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
-                
-                <!-- Icon Box -->
-                <div class="w-16 h-16 rounded-2xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform duration-300">
+            <div class="h-full bg-white border-2 border-slate-200 peer-checked:border-emerald-600 peer-checked:bg-emerald-50/50 rounded-3xl p-8 flex flex-col items-center text-center space-y-4 transition-all duration-300 hover:shadow-xl hover:shadow-emerald-900/5 hover:-translate-y-1">
+                <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
                     <i class="fa-solid fa-chalkboard-user"></i>
                 </div>
-                
-                <div class="space-y-2">
-                    <h3 class="text-xl font-bold text-slate-100 group-hover:text-indigo-400 transition-colors">I am a Tutor</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        Complete your detailed profile, apply to available listings on the job board, negotiate schedules, and lock down premium tuition contracts.
+                <div class="space-y-1.5">
+                    <h3 class="text-xl font-extrabold text-slate-900">আমি একজন টিউটর (Tutor)</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        আপনার একাডেমিক প্রোফাইল সাজান, এলাকার টিউশনগুলোতে আবেদন করুন এবং সরাসরি অভিভাবকদের সাথে যুক্ত হোন।
                     </p>
                 </div>
-                
-                <span class="inline-flex items-center space-x-1.5 text-xs font-semibold text-indigo-400 opacity-0 peer-checked:opacity-100 transition-opacity duration-200">
+                <span class="inline-flex items-center space-x-1.5 text-xs font-bold text-emerald-700 opacity-0 peer-checked:opacity-100 transition-opacity">
                     <i class="fa-solid fa-circle-check"></i>
-                    <span>Selected</span>
+                    <span>নির্বাচিত</span>
                 </span>
             </div>
         </label>
 
-        <!-- Submit Button -->
-        <div class="md:col-span-2 flex justify-center pt-6">
+        <div class="md:col-span-2 flex justify-center pt-4">
             <button type="submit"
-                    class="w-full sm:w-64 py-3.5 bg-gradient-to-r from-indigo-600 via-purple-600 to-purple-500 hover:from-indigo-500 hover:to-purple-400 text-white rounded-2xl font-bold text-sm transition-all duration-300 hover:shadow-xl hover:shadow-indigo-600/30 flex items-center justify-center space-x-2">
-                <span>Confirm Selection</span>
+                    class="w-full sm:w-72 py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-2xl font-bold text-sm transition-all shadow-lg shadow-emerald-600/20 flex items-center justify-center space-x-2 cursor-pointer">
+                <span>নিশ্চিত করুন (Confirm Selection)</span>
                 <i class="fa-solid fa-arrow-right text-xs"></i>
             </button>
         </div>
