@@ -1,4 +1,4 @@
-# 🎓 FindMyTutor (Etuition) - Two-Sided Matching Tuition Marketplace
+# 🎓 FindMyTutor - Two-Sided Matching Tuition Marketplace
 
 FindMyTutor is a production-grade, highly responsive web application built with **Django**, **PostgreSQL (Supabase)**, **Tailwind CSS**, **HTMX**, and **Daily.co**. It connects tutors with guardians through structured interview scheduling and live split-screen video interviews.
 
@@ -17,24 +17,34 @@ FindMyTutor is a production-grade, highly responsive web application built with 
 ## 📁 Project Structure
 
 ```
-etuition/
+FindMyTutor/
 ├── core/                       # Django core application
 │   ├── migrations/             # Database migration files
+│   ├── services/               # External integrations (Daily.co video rooms)
+│   │   └── daily.py
 │   ├── templates/              # HTML templates (HTMX + Tailwind)
+│   │   ├── account/            # Django Allauth login & signup templates
+│   │   ├── components/         # Sidebar & topbar partials
+│   │   ├── core/               # App-specific views (dashboards, job board, interview room)
+│   │   ├── partials/           # HTMX partial layouts (e.g. applied badge)
+│   │   ├── socialaccount/      # Google OAuth signup flow
 │   │   ├── base.html           # Main layout shell with HTMX and Tailwind
-│   │   ├── core/               # App-specific views (dashboards, job board)
-│   │   └── partials/           # HTMX partial layouts (e.g. applied badge)
+│   │   └── partial_base.html   # HTMX partial swap shell
 │   ├── admin.py                # Admin dashboard panels & tutor moderation actions
+│   ├── context_processors.py   # HTMX base template switcher
+│   ├── forms.py                # ModelForms for profiles, job posts, and scheduling
+│   ├── middleware.py           # Role onboarding enforcement
 │   ├── models.py               # Profile, TutorProfile, TuitionJobPost, and Application schemas
-│   ├── views.py                # Matching views & HTMX handlers
-│   └── urls.py                 # Core routing pathways
+│   ├── tests.py                # State machine, form validation, filter, and Daily.co tests
+│   ├── urls.py                 # Core routing pathways
+│   └── views.py                # Matching views & HTMX handlers
 │
 ├── etuition_project/           # Django project configuration
-│   ├── settings.py             # Settings, database, and authentication redirects
+│   ├── settings.py             # Settings, database, Daily.co, and Allauth config
 │   └── urls.py                 # Root URL routing entries
 │
-├── .venv/                      # Python virtual environment
 ├── manage.py                   # Django CLI tool entry point
+├── requirements.txt            # Python package dependencies
 └── README.md                   # Project documentation
 ```
 
