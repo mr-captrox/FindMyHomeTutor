@@ -298,13 +298,13 @@ class MatchmakingStateMachineTests(TestCase):
     def test_daily_room_provisions_and_persists_url(self, mock_post):
         """With DAILY_API_KEY, Daily room URL is provisioned and saved on Application."""
         mock_resp = MagicMock(ok=True)
-        mock_resp.json.return_value = {'name': 'findmytutor-room', 'url': 'https://example.daily.co/findmytutor-room'}
+        mock_resp.json.return_value = {'name': 'findmyhometutor-room', 'url': 'https://example.daily.co/findmyhometutor-room'}
         mock_post.return_value = mock_resp
 
         app = Application.objects.create(tutor=self.tutor_profile, job_post=self.job, status='INTERVIEWING')
         room_url = create_or_get_daily_room(app)
 
-        self.assertEqual(room_url, 'https://example.daily.co/findmytutor-room')
+        self.assertEqual(room_url, 'https://example.daily.co/findmyhometutor-room')
         app.refresh_from_db()
-        self.assertEqual(app.interview_room_url, 'https://example.daily.co/findmytutor-room')
+        self.assertEqual(app.interview_room_url, 'https://example.daily.co/findmyhometutor-room')
         mock_post.assert_called_once()

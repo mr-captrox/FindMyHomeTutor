@@ -25,7 +25,7 @@ def create_or_get_daily_room(application) -> Optional[str]:
     if not daily_api_key:
         return None
 
-    room_name = application.interview_room_name or f"findmytutor-{application.id}-{uuid.uuid4().hex[:8]}"
+    room_name = application.interview_room_name or f"findmyhometutor-{application.id}-{uuid.uuid4().hex[:8]}"
     payload = {
         'name': room_name,
         'privacy': 'public',

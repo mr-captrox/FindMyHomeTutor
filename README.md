@@ -1,6 +1,6 @@
-# 🎓 FindMyTutor - Two-Sided Matching Tuition Marketplace
+# 🎓 FindMyHomeTutor - Two-Sided Matching Tuition Marketplace
 
-FindMyTutor is a production-grade, highly responsive web application built with **Django**, **PostgreSQL (Supabase)**, **Tailwind CSS**, **HTMX**, and **Daily.co**. It connects tutors with guardians through structured interview scheduling and live split-screen video interviews.
+FindMyHomeTutor is a production-grade, highly responsive web application built with **Django**, **PostgreSQL (Supabase)**, **Tailwind CSS**, **HTMX**, and **Daily.co**. It connects tutors with guardians through structured interview scheduling and live split-screen video interviews.
 
 ---
 
@@ -17,7 +17,7 @@ FindMyTutor is a production-grade, highly responsive web application built with 
 ## 📁 Project Structure
 
 ```
-FindMyTutor/
+FindMyHomeTutor/
 ├── core/                       # Django core application
 │   ├── migrations/             # Database migration files
 │   ├── services/               # External integrations (Daily.co video rooms)
