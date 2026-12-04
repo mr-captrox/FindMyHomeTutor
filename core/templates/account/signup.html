@@ -1,0 +1,72 @@
+{% load socialaccount %}
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-950 text-slate-100">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Etuition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>body { font-family: 'Outfit', 'Inter', sans-serif; }</n></style>
+</head>
+<body class="h-full flex items-center justify-center p-6 bg-[radial-gradient(circle_at_top,_rgba(99,102,241,0.22),_transparent_35%),radial-gradient(circle_at_bottom_right,_rgba(168,85,247,0.18),_transparent_20%),#020617] text-slate-100">
+    <div class="w-full max-w-md bg-slate-900 border border-slate-800/80 rounded-3xl p-8 shadow-2xl relative overflow-hidden">
+        <div class="absolute -right-24 -top-24 w-52 h-52 bg-indigo-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute -left-24 -bottom-24 w-52 h-52 bg-purple-500/10 rounded-full blur-3xl"></div>
+
+        <div class="relative space-y-6">
+            <div class="flex flex-col items-center text-center space-y-2">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center shadow-lg shadow-indigo-500/30 mb-2">
+                    <i class="fa-solid fa-graduation-cap text-white text-xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-200 to-indigo-400">Create your Etuition account</h2>
+                <p class="text-xs text-slate-400">Use Google or sign up with email to start matching with tutors and guardians.</p>
+            </div>
+
+            <div class="space-y-4">
+                <a href="{% provider_login_url 'google' process='login' %}"
+                   class="w-full inline-flex items-center justify-center gap-3 rounded-xl border border-slate-800/90 bg-white/10 py-3 px-4 text-sm font-semibold text-white hover:bg-white/15 transition duration-200">
+                    <i class="fa-brands fa-google text-lg"></i>
+                    Continue with Google
+                </a>
+                <p class="text-center text-xs text-slate-500">Sign up or sign in with your existing Google account.</p>
+            </div>
+
+            <div class="flex items-center gap-2 text-slate-500 text-xs uppercase tracking-[0.24em]">
+                <span class="h-px flex-1 bg-slate-800"></span>
+                <span>or email</span>
+                <span class="h-px flex-1 bg-slate-800"></span>
+            </div>
+
+            <form method="post" class="space-y-4">
+                {% csrf_token %}
+                {% if form.errors %}
+                    <div class="bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs px-4 py-3 rounded-xl">
+                        {{ form.errors.as_ul }}
+                    </div>
+                {% endif %}
+
+                {% for field in form %}
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.help_text %}
+                            <p class="text-[11px] text-slate-500 mt-1">{{ field.help_text }}</p>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+
+                <button type="submit"
+                        class="w-full py-3 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white rounded-xl font-semibold text-sm transition-all duration-300 hover:shadow-lg hover:shadow-indigo-600/30">
+                    Sign Up
+                </button>
+
+                <div class="pt-4 text-center text-slate-400 text-sm">
+                    Already registered? <a href="{% url 'account_login' %}" class="text-indigo-300 hover:text-indigo-100">Sign In</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

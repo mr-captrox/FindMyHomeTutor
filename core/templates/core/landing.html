@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-950 text-slate-100">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etuition - Tutor & Guardian Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Outfit', 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(99,102,241,0.22),_transparent_35%),radial-gradient(circle_at_bottom_right,_rgba(168,85,247,0.18),_transparent_20%),#020617] text-slate-100">
+
+    <div class="relative overflow-hidden">
+        <div class="absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-slate-900/80 to-transparent pointer-events-none"></div>
+        <div class="min-h-screen flex flex-col justify-center px-5 py-10">
+            <div class="mx-auto w-full max-w-6xl grid gap-12 lg:grid-cols-[1.2fr_0.8fr] items-center">
+
+                <section class="space-y-8">
+                    <div class="max-w-xl space-y-4">
+                        <span class="inline-flex items-center gap-2 rounded-full bg-indigo-500/10 px-4 py-2 text-xs uppercase tracking-[0.24em] text-indigo-300 font-semibold">
+                            <i class="fa-solid fa-rocket"></i>
+                            Fast tuition matching
+                        </span>
+                        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white">Etuition connects Guardians with verified Tutors in one modern marketplace.</h1>
+                        <p class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-2xl">
+                            Post tuition requirements, browse expert tutor profiles, and manage your hiring process from application to interview — all in one place.
+                            Tutors can create a polished profile, apply to meaningful jobs, and close contracts faster.
+                        </p>
+                    </div>
+
+                    <div class="grid gap-4 sm:grid-cols-1">
+                        <a href="{% url 'account_login' %}"
+                           class="w-full inline-flex items-center justify-center gap-2 rounded-3xl bg-indigo-600/90 px-6 py-4 text-sm font-semibold text-white hover:bg-indigo-500 transition duration-200">
+                            <i class="fa-brands fa-google"></i>
+                            Sign in with Google to use our services
+                        </a>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:gap-3 text-sm text-slate-400">
+                        <span>Already have an account?</span>
+                        <a href="{% url 'account_login' %}" class="text-indigo-300 hover:text-white font-semibold">Sign in</a>
+                    </div>
+                </section>
+
+                <aside class="rounded-[2rem] border border-white/10 bg-white/5 p-8 shadow-2xl shadow-slate-950/20 backdrop-blur-xl">
+                    <div class="space-y-6">
+                        <div class="flex items-center justify-between gap-3 text-slate-200">
+                            <div>
+                                <p class="text-xs uppercase tracking-[0.32em] text-slate-400">How it works</p>
+                                <h2 class="mt-2 text-2xl font-bold text-white">One platform for both sides.</h2>
+                            </div>
+                            <div class="h-12 w-12 rounded-3xl bg-indigo-500/10 flex items-center justify-center text-indigo-300">
+                                <i class="fa-solid fa-people-group text-xl"></i>
+                            </div>
+                        </div>
+
+                        <div class="grid gap-4">
+                            <div class="rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5">
+                                <p class="text-sm font-semibold text-slate-100">Guardians</p>
+                                <p class="text-slate-400 text-sm mt-2">Post tuition jobs, review tutor applications, and hire the best match with in-app scheduling and messaging.</p>
+                            </div>
+                            <div class="rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5">
+                                <p class="text-sm font-semibold text-slate-100">Tutors</p>
+                                <p class="text-slate-400 text-sm mt-2">Build your tutoring profile, show your expertise, and apply to local tuition opportunities posted by families.</p>
+                            </div>
+                        </div>
+
+                        <div class="rounded-3xl border border-slate-800/80 bg-slate-950/90 p-5">
+                            <p class="text-xs uppercase tracking-[0.32em] text-slate-500 mb-3">Why Etuition?</p>
+                            <ul class="space-y-3 text-slate-400 text-sm">
+                                <li class="flex items-start gap-3"><span class="mt-1 text-indigo-300"><i class="fa-solid fa-check"></i></span>Verified tutor profiles with academic details and salary expectations.</li>
+                                <li class="flex items-start gap-3"><span class="mt-1 text-indigo-300"><i class="fa-solid fa-check"></i></span>Guardian job postings with clear class, location, and schedule requirements.</li>
+                                <li class="flex items-start gap-3"><span class="mt-1 text-indigo-300"><i class="fa-solid fa-check"></i></span>Seamless application-to-hire workflow with chat and interview stages.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

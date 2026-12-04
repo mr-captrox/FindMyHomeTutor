@@ -1,0 +1,364 @@
+{% extends base_template %}
+
+{% block title %}Video Interview Room - Etuition{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto space-y-6">
+    <!-- Top back navigation -->
+    <div class="flex items-center justify-between">
+        <a href="{% url 'structured_chat' application.id %}"
+           hx-get="{% url 'structured_chat' application.id %}"
+           hx-target="#dashboard-content"
+           hx-push-url="true"
+           class="flex items-center space-x-2 text-xs font-semibold text-slate-400 hover:text-white transition-colors cursor-pointer bg-slate-900 border border-slate-800 px-3.5 py-2 rounded-xl">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Back to Scheduling</span>
+        </a>
+        <div class="flex items-center space-x-2 bg-rose-500/10 border border-rose-500/20 px-3.5 py-1.5 rounded-xl">
+            <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+            <span class="text-xs font-bold text-rose-400 uppercase tracking-widest">Live Room</span>
+        </div>
+    </div>
+
+    <!-- Main Grid Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        
+        <!-- ========================================== -->
+        <!-- LEFT COLUMN: LIVE VIDEO FEED (6 cols)     -->
+        <!-- ========================================== -->
+        <div class="lg:col-span-7 flex flex-col justify-between bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-xl p-5 min-h-[500px] relative animate-fade-up">
+            
+            <!-- Video Container -->
+            <div class="relative flex-1 bg-slate-950 rounded-2xl overflow-hidden border border-slate-800/80 flex items-center justify-center min-h-[420px]">
+                {% if application.interview_room_url %}
+                    <!-- Live Daily.co WebRTC Room -->
+                    <iframe src="{{ application.interview_room_url }}"
+                            allow="camera; microphone; fullscreen; display-capture; autoplay"
+                            class="w-full h-full min-h-[420px] border-0 rounded-2xl"></iframe>
+                    <a href="{{ application.interview_room_url }}" target="_blank" rel="noopener noreferrer"
+                       class="absolute top-3 right-3 bg-black/70 hover:bg-black/90 text-xs text-indigo-300 px-3 py-1.5 rounded-lg border border-white/10 flex items-center space-x-1.5">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        <span>Open in Tab</span>
+                    </a>
+                {% else %}
+                    <!-- Live WebRTC Video Element (Local Preview Fallback) -->
+                    <video id="webcam-stream" autoplay playsinline class="hidden w-full h-full object-cover rounded-2xl"></video>
+
+                    <!-- Premium Radar Placeholder (shown by default, hidden when stream loads) -->
+                    <div id="webcam-placeholder" class="absolute inset-0 flex flex-col items-center justify-center text-center space-y-6 bg-slate-950">
+                        <div class="relative flex items-center justify-center">
+                            <!-- Pulsing concentric waves -->
+                            <div class="absolute w-36 h-36 bg-indigo-500/5 border border-indigo-500/10 rounded-full animate-ping" style="animation-duration: 3s;"></div>
+                            <div class="absolute w-24 h-24 bg-indigo-500/10 border border-indigo-500/20 rounded-full animate-ping" style="animation-duration: 2s;"></div>
+                            
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center border border-white/10 shadow-lg shadow-indigo-500/25 relative z-10">
+                                <i class="fa-solid fa-video text-white text-xl"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-200">Local Camera Preview</h4>
+                            <p class="text-xs text-slate-500 mt-1 max-w-xs mx-auto">Allow camera permissions to preview video, or set <code class="text-indigo-400">DAILY_API_KEY</code> in <code class="text-indigo-400">.env</code> for live multi-party rooms.</p>
+                        </div>
+                    </div>
+
+                    <!-- Video Overlays -->
+                    <div class="absolute top-4 left-4 flex items-center space-x-2 bg-black/60 backdrop-blur-md p-1.5 px-3 rounded-lg border border-white/5 text-[10px] font-bold text-white tracking-widest uppercase">
+                        <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse mr-1"></span>
+                        <span>PREVIEW</span>
+                        <span class="text-slate-500 font-semibold px-1">|</span>
+                        <span id="call-timer">00:00</span>
+                    </div>
+
+                    <div class="absolute top-4 right-4 flex items-center space-x-1 bg-black/60 backdrop-blur-md p-1.5 px-2.5 rounded-lg border border-white/5 text-[10px] font-bold text-emerald-400">
+                        <i class="fa-solid fa-signal mr-1.5 text-xs"></i>
+                        <span>READY</span>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Video Controls Bar -->
+            <div class="flex items-center justify-center space-x-3.5 pt-4 border-t border-slate-800/40 mt-3 relative z-10">
+                {% if not application.interview_room_url %}
+                    <button id="btn-mic" onclick="toggleControl('btn-mic')" class="w-11 h-11 rounded-xl bg-slate-800 hover:bg-slate-750 border border-slate-700/60 hover:border-slate-600 flex items-center justify-center text-slate-300 transition-all cursor-pointer">
+                        <i class="fa-solid fa-microphone-slash"></i>
+                    </button>
+                    <button id="btn-video" onclick="toggleControl('btn-video')" class="w-11 h-11 rounded-xl bg-slate-800 hover:bg-slate-750 border border-slate-700/60 hover:border-slate-600 flex items-center justify-center text-slate-300 transition-all cursor-pointer">
+                        <i class="fa-solid fa-video-slash"></i>
+                    </button>
+                    <button id="btn-share" onclick="alert('Screen sharing is available inside live Daily.co rooms.')" class="w-11 h-11 rounded-xl bg-slate-800 hover:bg-slate-750 border border-slate-700/60 hover:border-slate-600 flex items-center justify-center text-slate-300 transition-all cursor-pointer" title="Share Screen">
+                        <i class="fa-solid fa-desktop text-xs"></i>
+                    </button>
+                {% endif %}
+                <a href="{% url 'structured_chat' application.id %}"
+                   hx-get="{% url 'structured_chat' application.id %}"
+                   hx-target="#dashboard-content"
+                   hx-push-url="true"
+                   class="px-5 py-2.5 bg-rose-600/10 hover:bg-rose-600/20 border border-rose-500/20 text-rose-400 hover:text-rose-300 text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center space-x-2">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    <span>Leave Room</span>
+                </a>
+            </div>
+
+        </div>
+
+        <!-- ========================================== -->
+        <!-- RIGHT COLUMN: DETAILS SPECIFICATIONS (5 cols)-->
+        <!-- ========================================== -->
+        <div class="lg:col-span-5 flex flex-col justify-between bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl relative animate-fade-up" style="animation-delay: 100ms;">
+            
+            <div class="space-y-6 flex-1">
+                {% if role == 'GUARDIAN' %}
+                    <!-- GUARDIAN CONSOLE — REVIEWS TUTOR PROFILE -->
+                    <div>
+                        <span class="text-[9px] font-bold text-indigo-400 uppercase tracking-widest bg-indigo-500/10 px-2 py-0.5 border border-indigo-500/20 rounded">Candidate Assessment</span>
+                        <h3 class="text-lg font-extrabold text-slate-100 mt-2">Tutor Profile Specifications</h3>
+                        <p class="text-xs text-slate-400 mt-1">Review the academic achievements and expectancies of the shortlisted applicant in real-time.</p>
+                    </div>
+
+                    <div class="bg-slate-950/40 border border-slate-800/80 rounded-2xl p-4.5 space-y-4">
+                        
+                        <!-- Expected budget summary -->
+                        <div class="flex items-center justify-between border-b border-slate-800/60 pb-3">
+                            <span class="text-xs text-slate-400">Expected compensation:</span>
+                            <span class="text-base font-extrabold text-emerald-400">${{ tutor.expected_salary|floatformat:0 }}/mo</span>
+                        </div>
+
+                        <!-- Credentials -->
+                        <div class="space-y-3.5 text-xs">
+                            <div class="space-y-1">
+                                <p class="text-[9px] uppercase font-bold tracking-widest text-slate-500">Degree Background</p>
+                                <p class="text-slate-200 font-semibold leading-snug">{{ tutor.education_background }}</p>
+                                <p class="text-slate-400 text-[11px]">{{ tutor.institution }} ({{ tutor.academic_year }})</p>
+                            </div>
+                            
+                            {% if tutor.honours_univ %}
+                                <div class="grid grid-cols-2 gap-3.5 border-t border-slate-800/40 pt-3">
+                                    <div>
+                                        <p class="text-[9px] uppercase font-bold tracking-widest text-slate-500">Honours Univ</p>
+                                        <p class="text-slate-300 font-medium leading-snug">{{ tutor.honours_univ }}</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-[9px] uppercase font-bold tracking-widest text-slate-500">Honours Dept</p>
+                                        <p class="text-slate-300 font-medium leading-snug">{{ tutor.honours_dept }}</p>
+                                    </div>
+                                </div>
+                            {% endif %}
+
+                            <div class="grid grid-cols-2 gap-3.5 border-t border-slate-800/40 pt-3">
+                                <div>
+                                    <p class="text-[9px] uppercase font-bold tracking-widest text-slate-500">HSC Result</p>
+                                    <p class="text-slate-200 font-semibold">GPA {{ tutor.hsc_result }}</p>
+                                    <p class="text-slate-400 text-[10px] truncate">{{ tutor.hsc_college }}</p>
+                                </div>
+                                <div>
+                                    <p class="text-[9px] uppercase font-bold tracking-widest text-slate-500">SSC Result</p>
+                                    <p class="text-slate-200 font-semibold">GPA {{ tutor.ssc_result }}</p>
+                                    <p class="text-slate-400 text-[10px] truncate">{{ tutor.ssc_school }}</p>
+                                </div>
+                            </div>
+
+                            <div class="border-t border-slate-800/40 pt-3 space-y-1">
+                                <p class="text-[9px] uppercase font-bold tracking-widest text-slate-500">Expertise Subjects</p>
+                                <p class="text-slate-200 font-semibold">{{ tutor.expertise }}</p>
+                            </div>
+                        </div>
+
+                        {% if tutor.cv_url %}
+                            <a href="{{ tutor.cv_url }}" target="_blank" class="w-full flex items-center justify-between p-3 rounded-xl bg-indigo-500/[0.04] hover:bg-indigo-500/[0.08] border border-indigo-500/20 hover:border-indigo-500/30 transition-all text-xs font-semibold text-indigo-300 mt-2">
+                                <span class="flex items-center space-x-2">
+                                    <i class="fa-solid fa-file-pdf"></i>
+                                    <span>Download CV Document</span>
+                                </span>
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        {% endif %}
+
+                    </div>
+
+                {% else %}
+                    <!-- TUTOR CONSOLE — REVIEWS GUARDIAN JOB DESCRIPTION -->
+                    <div>
+                        <span class="text-[9px] font-bold text-amber-400 uppercase tracking-widest bg-amber-500/10 px-2 py-0.5 border border-amber-500/20 rounded">Tuition Specs</span>
+                        <h3 class="text-lg font-extrabold text-slate-100 mt-2">Tuition Request Details</h3>
+                        <p class="text-xs text-slate-400 mt-1">Review core specifications, location details, and student information provided by the Guardian.</p>
+                    </div>
+
+                    <div class="bg-slate-950/40 border border-slate-800/80 rounded-2xl p-4.5 space-y-4">
+                        
+                        <!-- Budget salary offer -->
+                        <div class="flex items-center justify-between border-b border-slate-800/60 pb-3">
+                            <span class="text-xs text-slate-400">Offered Monthly Budget:</span>
+                            <span class="text-base font-extrabold text-emerald-400">${{ job.salary_offer|floatformat:0 }}/mo</span>
+                        </div>
+
+                        <!-- Specifications list -->
+                        <div class="space-y-3.5 text-xs">
+                            <div class="grid grid-cols-2 gap-3.5">
+                                <div>
+                                    <p class="text-[9px] uppercase font-bold tracking-widest text-slate-500">Student Class</p>
+                                    <p class="text-slate-200 font-semibold">{{ job.student_class }}</p>
+                                </div>
+                                <div>
+                                    <p class="text-[9px] uppercase font-bold tracking-widest text-slate-500">Medium</p>
+                                    <p class="text-slate-200 font-semibold">{{ job.medium|default:"Not specified" }}</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3.5 border-t border-slate-800/40 pt-3">
+                                <div>
+                                    <p class="text-[9px] uppercase font-bold tracking-widest text-slate-500">Days per week</p>
+                                    <p class="text-slate-200 font-semibold">{{ job.days_per_week }} Days</p>
+                                </div>
+                                <div>
+                                    <p class="text-[9px] uppercase font-bold tracking-widest text-slate-500">Time Slot Preferred</p>
+                                    <p class="text-slate-200 font-semibold">{{ job.time_slot|default:"Flexible" }}</p>
+                                </div>
+                            </div>
+
+                            <div class="border-t border-slate-800/40 pt-3 space-y-1">
+                                <p class="text-[9px] uppercase font-bold tracking-widest text-slate-500">Wanted Teacher Gender</p>
+                                <p class="text-slate-200 font-semibold uppercase">{{ job.get_wanted_teacher_gender_display }}</p>
+                            </div>
+
+                            <div class="border-t border-slate-800/40 pt-3 space-y-1">
+                                <p class="text-[9px] uppercase font-bold tracking-widest text-slate-500">Student Details & School</p>
+                                <p class="text-slate-200 font-medium">{{ job.student_count_and_gender|default:"1 Student" }} &bull; {{ job.institute|default:"Local School" }}</p>
+                            </div>
+
+                            <div class="border-t border-slate-800/40 pt-3 space-y-1">
+                                <p class="text-[9px] uppercase font-bold tracking-widest text-slate-500">Tuition Address & Location</p>
+                                <p class="text-slate-200 font-medium leading-relaxed">{{ job.location_details|default:job.location }}</p>
+                            </div>
+                        </div>
+
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- ========================================== -->
+            <!-- FLOATING DECISION BAR FOR GUARDIAN        -->
+            <!-- ========================================== -->
+            <div class="border-t border-slate-800/60 pt-5 mt-4">
+                {% if application.status == 'INTERVIEWING' %}
+                    {% if role == 'GUARDIAN' %}
+                        <!-- Active Interview: Guardian Actions -->
+                        <div class="space-y-3">
+                            <p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest text-center">Decisive Matchmaking Console</p>
+                            <div class="grid grid-cols-2 gap-3">
+                                <form method="post" action="{% url 'reject_tutor' application.id %}" hx-post="{% url 'reject_tutor' application.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="w-full py-3 border border-rose-500/20 bg-rose-500/[0.04] hover:bg-rose-500/[0.08] text-rose-400 font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center justify-center space-x-1.5">
+                                        <i class="fa-solid fa-circle-xmark"></i>
+                                        <span>Pass / Reject</span>
+                                    </button>
+                                </form>
+                                <form method="post" action="{% url 'finalize_hire' application.id %}" hx-post="{% url 'finalize_hire' application.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="w-full py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs rounded-xl transition-all shadow-lg shadow-emerald-600/10 cursor-pointer flex items-center justify-center space-x-1.5">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        <span>Hire Candidate</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    {% else %}
+                        <!-- Active Interview: Tutor View -->
+                        <div class="bg-indigo-500/[0.02] border border-indigo-500/10 rounded-2xl p-4 text-center space-y-1.5">
+                            <p class="text-xs font-semibold text-indigo-400 flex items-center justify-center space-x-1.5">
+                                <i class="fa-solid fa-spinner animate-spin"></i>
+                                <span>Interview in Progress</span>
+                            </p>
+                            <p class="text-[11px] text-slate-400 max-w-xs mx-auto">Please communicate professionally. The guardian will finalize their matching decision shortly.</p>
+                        </div>
+                    {% endif %}
+                {% elif application.status == 'HIRED' %}
+                    <!-- Finalized Hired Banner -->
+                    <div class="bg-emerald-500/[0.03] border border-emerald-500/15 rounded-2xl p-5 text-center space-y-2 relative overflow-hidden">
+                        <!-- Confetti emoji overlays -->
+                        <div class="absolute -left-2 -top-2 text-xl opacity-20 rotate-12">🎉</div>
+                        <div class="absolute -right-2 -bottom-2 text-xl opacity-20 -rotate-12">🥳</div>
+                        
+                        <h4 class="text-sm font-black text-emerald-400 uppercase tracking-widest flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-trophy"></i>
+                            <span>Match Confirmed & Hired!</span>
+                        </h4>
+                        <p class="text-xs text-slate-300 leading-relaxed max-w-sm mx-auto">The guardian has successfully hired {{ tutor.profile.user.username }} for this post. Contract completed!</p>
+                    </div>
+                {% elif application.status == 'REJECTED' %}
+                    <!-- Finalized Rejected Banner -->
+                    <div class="bg-slate-950/40 border border-slate-800 rounded-2xl p-4.5 text-center space-y-1.5">
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Candidate Passed</h4>
+                        <p class="text-[11px] text-slate-500">The matchmaking pipeline for this candidate has concluded. The position remains filled or closed.</p>
+                    </div>
+                {% endif %}
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- JAVASCRIPT: BRING CAMERA PREVIEW ONLINE + CONTROLS           -->
+<!-- ============================================================ -->
+<script>
+    (function() {
+        const video = document.getElementById('webcam-stream');
+        const placeholder = document.getElementById('webcam-placeholder');
+        let timerInterval = null;
+        let seconds = 0;
+
+        // 1. Request real user webcam feed inside browser
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            navigator.mediaDevices.getUserMedia({ video: true, audio: false })
+                .then(stream => {
+                    video.srcObject = stream;
+                    placeholder.classList.add('hidden');
+                    video.classList.remove('hidden');
+                })
+                .catch(err => {
+                    console.log("Webcam access not granted or not supported in this client environment.", err);
+                    // Fallback visual remains active beautifully
+                });
+        }
+
+        // 2. Incremental Call Duration Counter
+        function startCallTimer() {
+            const timerEl = document.getElementById('call-timer');
+            if (!timerEl) return;
+            
+            timerInterval = setInterval(() => {
+                seconds++;
+                const mins = String(Math.floor(seconds / 60)).padStart(2, '0');
+                const secs = String(seconds % 60).padStart(2, '0');
+                timerEl.textContent = `${mins}:${secs}`;
+            }, 1000);
+        }
+        startCallTimer();
+
+        // 3. Toggle Control buttons color
+        window.toggleControl = function(btnId) {
+            const btn = document.getElementById(btnId);
+            if (!btn) return;
+            
+            if (btn.classList.contains('bg-slate-800')) {
+                btn.classList.remove('bg-slate-800', 'text-slate-300', 'border-slate-700/60');
+                btn.classList.add('bg-rose-600', 'text-white', 'border-rose-500');
+            } else {
+                btn.classList.remove('bg-rose-600', 'text-white', 'border-rose-500');
+                btn.classList.add('bg-slate-800', 'text-slate-300', 'border-slate-700/60');
+            }
+        };
+
+        // Clean up stream and timers when HTMX replaces this content
+        document.addEventListener('htmx:beforeSwap', function cleanUpCall() {
+            if (timerInterval) clearInterval(timerInterval);
+            if (video && video.srcObject) {
+                const tracks = video.srcObject.getTracks();
+                tracks.forEach(track => track.stop());
+            }
+            document.removeEventListener('htmx:beforeSwap', cleanUpCall);
+        });
+    })();
+</script>
+{% endblock %}

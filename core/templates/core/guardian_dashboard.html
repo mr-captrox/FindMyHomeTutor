@@ -1,0 +1,176 @@
+{% extends base_template %}
+
+{% block title %}Guardian Dashboard - Etuition{% endblock %}
+{% block page_title %}My Tuition Job Posts{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto space-y-8">
+    <!-- Header Block -->
+    <div class="relative bg-slate-900 border border-slate-800 rounded-2xl p-6 overflow-hidden">
+        <div class="absolute -right-10 -top-10 w-40 h-40 bg-purple-500/10 rounded-full blur-3xl"></div>
+        <div class="relative flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+                <h2 class="text-2xl font-bold text-slate-100">Welcome Back, {{ request.user.username }}</h2>
+                <p class="text-slate-400 text-sm mt-1">Manage your tuition requests and review applications from expert tutors.</p>
+            </div>
+            <!-- Create Job Button -->
+            <button class="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition-all duration-300 hover:shadow-lg hover:shadow-purple-600/30 flex items-center space-x-2 self-start md:self-auto">
+                <i class="fa-solid fa-plus text-xs"></i>
+                <span>Post a New Job</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Job Posts Section -->
+    <div class="space-y-6">
+        <h3 class="text-lg font-semibold text-slate-300 flex items-center space-x-2">
+            <i class="fa-solid fa-clipboard-list text-purple-400"></i>
+            <span>Your Posted Tuition Requests</span>
+        </h3>
+
+        {% if jobs %}
+            <div class="space-y-6">
+                {% for job in jobs %}
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-lg">
+                        <!-- Job Header -->
+                        <div class="p-6 border-b border-slate-800 bg-slate-900/60 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div class="space-y-1">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-lg font-bold text-slate-100">{{ job.subject }}</span>
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold 
+                                        {% if job.status == 'OPEN' %}bg-emerald-500/10 text-emerald-400 border border-emerald-500/20
+                                        {% elif job.status == 'ON-HOLD' %}bg-amber-500/10 text-amber-400 border border-amber-500/20
+                                        {% else %}bg-slate-500/10 text-slate-400 border border-slate-800{% endif %}">
+                                        {{ job.get_status_display }}
+                                    </span>
+                                </div>
+                                <p class="text-slate-400 text-xs">
+                                    Class: <span class="text-slate-300 font-semibold">{{ job.student_class }}</span> &bull; 
+                                    Days: <span class="text-slate-300 font-semibold">{{ job.days_per_week }} per week</span> &bull;
+                                    Location: <span class="text-slate-300 font-semibold">{{ job.location }}</span>
+                                </p>
+                            </div>
+                            <div class="text-right flex md:flex-col items-center md:items-end justify-between md:justify-start gap-2">
+                                <span class="text-xs text-slate-400 md:block">Offered Budget</span>
+                                <span class="text-lg font-extrabold text-emerald-400">${{ job.salary_offer|floatformat:0 }}/mo</span>
+                            </div>
+                        </div>
+
+                        <!-- Applicants Section -->
+                        <div class="p-6 bg-slate-950/30">
+                            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">
+                                <i class="fa-solid fa-users text-indigo-400 mr-1.5"></i>
+                                Applicants ({{ job.applications.all|length }})
+                            </h4>
+
+                            {% if job.applications.all %}
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    {% for app in job.applications.all %}
+                                        <div class="bg-slate-900/80 border border-slate-800 hover:border-slate-700/60 rounded-xl p-4 flex flex-col justify-between space-y-4 transition-all duration-300 hover:shadow-md">
+                                            <!-- Tutor Info -->
+                                            <div class="space-y-3">
+                                                <div class="flex items-start justify-between">
+                                                    <div class="flex items-center space-x-3">
+                                                        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center font-bold text-white text-xs">
+                                                            {{ app.tutor.profile.user.username|slice:":1"|upper }}
+                                                        </div>
+                                                        <div>
+                                                            <div class="flex items-center space-x-1.5">
+                                                                <span class="text-sm font-semibold text-slate-200">{{ app.tutor.profile.user.username }}</span>
+                                                                {% if app.tutor.is_verified %}
+                                                                    <span class="text-sky-400 text-xs" title="Verified Tutor">
+                                                                        <i class="fa-solid fa-circle-check"></i>
+                                                                    </span>
+                                                                {% endif %}
+                                                            </div>
+                                                            <p class="text-[11px] text-slate-400 leading-none mt-0.5">{{ app.tutor.institution }}</p>
+                                                        </div>
+                                                    </div>
+                                                    <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] uppercase font-bold tracking-wider 
+                                                        {% if app.status == 'PENDING' %}bg-amber-500/10 text-amber-400 border border-amber-500/20
+                                                        {% elif app.status == 'SCHEDULING' %}bg-indigo-500/10 text-indigo-400 border border-indigo-500/20
+                                                        {% elif app.status == 'INTERVIEWING' %}bg-rose-500/10 text-rose-400 border border-rose-500/20
+                                                        {% elif app.status == 'HIRED' %}bg-emerald-500/10 text-emerald-400 border border-emerald-500/20
+                                                        {% else %}bg-slate-800 text-slate-400 border border-slate-700{% endif %}">
+                                                        {% if app.status == 'SCHEDULING' %}Scheduling{% else %}{{ app.get_status_display }}{% endif %}
+                                                    </span>
+                                                </div>
+
+                                                <!-- Education & Expertise -->
+                                                <div class="text-xs space-y-1 bg-slate-950/40 p-2.5 rounded-lg border border-slate-800/40">
+                                                    <p class="text-slate-400"><strong class="text-slate-300">Degree:</strong> {{ app.tutor.education_background }}</p>
+                                                    <p class="text-slate-400"><strong class="text-slate-300">Expertise:</strong> {{ app.tutor.expertise }}</p>
+                                                </div>
+                                            </div>
+
+                                            <!-- Tutor Profile Link / Chat action -->
+                                            <div class="flex items-center justify-between border-t border-slate-800/60 pt-3">
+                                                <span class="text-[11px] text-slate-400">
+                                                    Expected: <span class="text-emerald-400 font-bold">${{ app.tutor.expected_salary|floatformat:0 }}/mo</span>
+                                                </span>
+                                                <div class="flex space-x-2">
+                                                    {% if app.status == 'PENDING' %}
+                                                        <form method="post" action="{% url 'shortlist_tutor' app.id %}" hx-post="{% url 'shortlist_tutor' app.id %}">
+                                                            {% csrf_token %}
+                                                            <button type="submit" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition-colors duration-200 flex items-center space-x-1 cursor-pointer">
+                                                                <i class="fa-solid fa-star text-[10px]"></i>
+                                                                <span>Shortlist & Schedule</span>
+                                                            </button>
+                                                        </form>
+                                                    {% elif app.status == 'SCHEDULING' %}
+                                                        <a href="{% url 'structured_chat' app.id %}"
+                                                           hx-get="{% url 'structured_chat' app.id %}"
+                                                           hx-target="#dashboard-content"
+                                                           hx-push-url="true"
+                                                           class="bg-indigo-600/10 hover:bg-indigo-600/20 text-indigo-400 border border-indigo-500/20 hover:border-indigo-500/30 text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors duration-200 flex items-center space-x-1 cursor-pointer">
+                                                            <i class="fa-solid fa-calendar-days text-[10px]"></i>
+                                                            <span>Scheduling Board</span>
+                                                        </a>
+                                                    {% elif app.status == 'INTERVIEWING' %}
+                                                        <a href="{% url 'interview_room' app.id %}"
+                                                           hx-get="{% url 'interview_room' app.id %}"
+                                                           hx-target="#dashboard-content"
+                                                           hx-push-url="true"
+                                                           class="bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs px-3.5 py-1.5 rounded-lg transition-colors duration-200 flex items-center space-x-1 cursor-pointer animate-pulse">
+                                                            <i class="fa-solid fa-video text-[10px]"></i>
+                                                            <span>Enter Interview</span>
+                                                        </a>
+                                                    {% elif app.status == 'HIRED' %}
+                                                        <span class="text-xs text-emerald-400 font-bold bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-lg flex items-center space-x-1">
+                                                            <i class="fa-solid fa-circle-check"></i>
+                                                            <span>Hired!</span>
+                                                        </span>
+                                                    {% else %}
+                                                        <span class="text-xs text-slate-500 border border-slate-800 px-3 py-1.5 rounded-lg">
+                                                            <span>Passed</span>
+                                                        </span>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                <div class="text-center py-6 bg-slate-900/30 rounded-xl border border-dashed border-slate-800">
+                                    <p class="text-slate-500 text-xs">No active applications for this job request yet.</p>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <!-- Empty State -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-16 flex flex-col items-center justify-center text-center space-y-4 max-w-xl mx-auto">
+                <div class="w-16 h-16 rounded-full bg-slate-800 flex items-center justify-center border border-slate-700 text-slate-500">
+                    <i class="fa-solid fa-folder-open text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-slate-200">No Job Posts Created</h3>
+                    <p class="text-slate-400 text-sm mt-1">You haven't posted any tuition job requests. Create your first job posting to match with professional tutors.</p>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,218 @@
+{% extends base_template %}
+
+{% block title %}Dashboard — Etuition{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto space-y-8">
+
+    {% if is_profile_incomplete %}
+    <!-- Profile Incomplete Warning Banner -->
+    <div class="bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent border border-amber-500/20 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 animate-fade-up">
+        <div class="flex items-start space-x-3.5">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20 flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <div class="space-y-1">
+                <h4 class="text-sm font-bold text-amber-400">Complete Your Tutor Profile</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Some mandatory fields (like your phone number, educational details, or expected salary) are still missing. You cannot apply to tuition job posts until your profile is completed.
+                </p>
+            </div>
+        </div>
+        <button hx-get="{% url 'profile_edit' %}"
+                hx-target="#dashboard-content"
+                hx-push-url="true"
+                class="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold rounded-xl transition-all shadow-lg shadow-amber-500/10 shrink-0 self-start sm:self-auto cursor-pointer">
+            Complete Profile Now
+        </button>
+    </div>
+    {% endif %}
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- Welcome Hero Card                                  -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <div class="relative bg-gradient-to-br from-slate-900 via-slate-900 to-slate-900/80 border border-slate-800/60 rounded-3xl p-8 lg:p-10 overflow-hidden shadow-2xl shadow-black/20">
+        <!-- Decorative blobs -->
+        <div class="absolute -right-20 -top-20 w-72 h-72 bg-gradient-to-br from-indigo-500/[0.07] to-purple-600/[0.07] rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-16 -bottom-16 w-56 h-56 bg-gradient-to-tr from-blue-500/[0.05] to-cyan-500/[0.05] rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-3 min-w-0">
+                <span class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest
+                    {% if profile.role == 'GUARDIAN' %}bg-amber-500/10 text-amber-400 border border-amber-500/20
+                    {% else %}bg-indigo-500/10 text-indigo-400 border border-indigo-500/20{% endif %}">
+                    <i class="fa-solid fa-circle text-[4px] opacity-60"></i>
+                    <span>{{ profile.get_role_display }} Overview</span>
+                </span>
+                <h1 class="text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
+                    Welcome back, {{ request.user.username }}
+                </h1>
+                <p class="text-slate-400 text-sm lg:text-base max-w-xl leading-relaxed">
+                    {% if profile.role == 'GUARDIAN' %}
+                        Manage your tuition postings, review applications from verified tutors, and streamline the hiring process — all from this dashboard.
+                    {% else %}
+                        Browse available tuition opportunities, track your applications, and polish your tutor profile to stand out.
+                    {% endif %}
+                </p>
+            </div>
+
+            <!-- Account Status Pill -->
+            <div class="shrink-0 flex items-center space-x-4 bg-slate-950/50 border border-slate-800/50 backdrop-blur-sm p-4 lg:p-5 rounded-2xl">
+                <div class="w-12 h-12 rounded-xl flex items-center justify-center
+                    {% if profile.role == 'GUARDIAN' %}bg-amber-500/10 text-amber-400 border border-amber-500/20
+                    {% else %}bg-indigo-500/10 text-indigo-400 border border-indigo-500/20{% endif %}">
+                    {% if profile.role == 'GUARDIAN' %}
+                        <i class="fa-solid fa-graduation-cap text-xl"></i>
+                    {% else %}
+                        <i class="fa-solid fa-briefcase text-xl"></i>
+                    {% endif %}
+                </div>
+                <div>
+                    <p class="text-[11px] text-slate-500 font-medium uppercase tracking-wider">Account Status</p>
+                    <p class="text-sm font-bold text-emerald-400 flex items-center space-x-1.5">
+                        <i class="fa-solid fa-circle-check text-xs"></i>
+                        <span>Active</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- Stats Grid                                         -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        {% if profile.role == 'GUARDIAN' %}
+            <!-- Guardian Stats -->
+            <div class="bg-slate-900/80 border border-slate-800/50 rounded-2xl p-6 flex items-center space-x-4 hover:border-blue-500/20 transition-colors duration-300 group">
+                <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-lg border border-blue-500/15 group-hover:shadow-lg group-hover:shadow-blue-500/5 transition-shadow">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-extrabold text-white">{{ total_posts|default:"0" }}</h3>
+                    <p class="text-xs text-slate-400 font-medium mt-0.5">Total Job Posts</p>
+                </div>
+            </div>
+            <div class="bg-slate-900/80 border border-slate-800/50 rounded-2xl p-6 flex items-center space-x-4 hover:border-amber-500/20 transition-colors duration-300 group">
+                <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-lg border border-amber-500/15 group-hover:shadow-lg group-hover:shadow-amber-500/5 transition-shadow">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-extrabold text-white">{{ total_applications|default:"0" }}</h3>
+                    <p class="text-xs text-slate-400 font-medium mt-0.5">Tutor Applications</p>
+                </div>
+            </div>
+            <div class="bg-slate-900/80 border border-slate-800/50 rounded-2xl p-6 flex items-center space-x-4 hover:border-purple-500/20 transition-colors duration-300 group">
+                <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-lg border border-purple-500/15 group-hover:shadow-lg group-hover:shadow-purple-500/5 transition-shadow">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-extrabold text-white">{{ active_chats|default:"0" }}</h3>
+                    <p class="text-xs text-slate-400 font-medium mt-0.5">Active Chats</p>
+                </div>
+            </div>
+
+        {% else %}
+            <!-- Tutor Stats -->
+            <div class="bg-slate-900/80 border border-slate-800/50 rounded-2xl p-6 flex items-center space-x-4 hover:border-blue-500/20 transition-colors duration-300 group">
+                <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-lg border border-blue-500/15 group-hover:shadow-lg group-hover:shadow-blue-500/5 transition-shadow">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-extrabold text-white">{{ total_applications|default:"0" }}</h3>
+                    <p class="text-xs text-slate-400 font-medium mt-0.5">Applications Sent</p>
+                </div>
+            </div>
+            <div class="bg-slate-900/80 border border-slate-800/50 rounded-2xl p-6 flex items-center space-x-4 hover:border-emerald-500/20 transition-colors duration-300 group">
+                <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-lg border border-emerald-500/15 group-hover:shadow-lg group-hover:shadow-emerald-500/5 transition-shadow">
+                    <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-extrabold text-white">{{ available_jobs|default:"0" }}</h3>
+                    <p class="text-xs text-slate-400 font-medium mt-0.5">Available Jobs</p>
+                </div>
+            </div>
+            <div class="bg-slate-900/80 border border-slate-800/50 rounded-2xl p-6 flex items-center space-x-4 hover:border-purple-500/20 transition-colors duration-300 group">
+                <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-lg border border-purple-500/15 group-hover:shadow-lg group-hover:shadow-purple-500/5 transition-shadow">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-extrabold text-white">{{ active_chats|default:"0" }}</h3>
+                    <p class="text-xs text-slate-400 font-medium mt-0.5">Active Chats</p>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- Quick Actions                                      -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <div class="bg-slate-900/80 border border-slate-800/50 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-base font-bold text-slate-200 mb-5 flex items-center space-x-2">
+            <i class="fa-solid fa-bolt text-indigo-400 text-sm"></i>
+            <span>Quick Actions</span>
+        </h2>
+        <div class="flex flex-wrap gap-3">
+            {% if profile.role == 'GUARDIAN' %}
+                <button hx-get="{% url 'create_job' %}"
+                        hx-target="#dashboard-content"
+                        hx-push-url="true"
+                        class="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500
+                               text-white text-xs font-semibold px-5 py-3 rounded-xl
+                               transition-all duration-300 hover:shadow-lg hover:shadow-indigo-600/20
+                               cursor-pointer flex items-center space-x-2">
+                    <i class="fa-solid fa-plus text-[10px]"></i>
+                    <span>Post a Tuition Request</span>
+                </button>
+                <button hx-get="{% url 'guardian_dashboard' %}"
+                        hx-target="#dashboard-content"
+                        hx-push-url="true"
+                        class="bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 text-xs font-semibold px-5 py-3 rounded-xl
+                               border border-slate-700/50 hover:border-slate-600/50
+                               transition-all duration-200 cursor-pointer flex items-center space-x-2">
+                    <i class="fa-solid fa-list-check text-[10px] text-slate-400"></i>
+                    <span>Manage Posted Jobs</span>
+                </button>
+            {% else %}
+                <button hx-get="{% url 'job_board' %}"
+                        hx-target="#dashboard-content"
+                        hx-push-url="true"
+                        class="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500
+                               text-white text-xs font-semibold px-5 py-3 rounded-xl
+                               transition-all duration-300 hover:shadow-lg hover:shadow-indigo-600/20
+                               cursor-pointer flex items-center space-x-2">
+                    <i class="fa-solid fa-magnifying-glass text-[10px]"></i>
+                    <span>Browse Tuition Board</span>
+                </button>
+                <button hx-get="{% url 'profile_edit' %}"
+                        hx-target="#dashboard-content"
+                        hx-push-url="true"
+                        class="bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 text-xs font-semibold px-5 py-3 rounded-xl
+                               border border-slate-700/50 hover:border-slate-600/50
+                               transition-all duration-200 cursor-pointer flex items-center space-x-2">
+                    <i class="fa-solid fa-user-pen text-[10px] text-slate-400"></i>
+                    <span>Update My Profile</span>
+                </button>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- Recent Activity (placeholder)                      -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <div class="bg-slate-900/80 border border-slate-800/50 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-base font-bold text-slate-200 mb-5 flex items-center space-x-2">
+            <i class="fa-solid fa-clock-rotate-left text-indigo-400 text-sm"></i>
+            <span>Recent Activity</span>
+        </h2>
+        <div class="flex flex-col items-center justify-center py-10 text-center">
+            <div class="w-14 h-14 rounded-2xl bg-slate-800/60 border border-slate-700/40 flex items-center justify-center text-slate-500 mb-4">
+                <i class="fa-solid fa-inbox text-xl"></i>
+            </div>
+            <p class="text-sm font-medium text-slate-400">No recent activity</p>
+            <p class="text-xs text-slate-500 mt-1 max-w-xs">Your latest actions, applications, and updates will appear here.</p>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,472 @@
+{% extends base_template %}
+
+{% block title %}Matchmaking Scheduler - Etuition{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto space-y-6">
+    <!-- Back Button -->
+    <div class="flex items-center">
+        {% if role == 'GUARDIAN' %}
+            <a href="{% url 'guardian_dashboard' %}"
+               hx-get="{% url 'guardian_dashboard' %}"
+               hx-target="#dashboard-content"
+               hx-push-url="true"
+               class="flex items-center space-x-2 text-xs font-semibold text-slate-400 hover:text-white transition-colors cursor-pointer bg-slate-900 border border-slate-800 px-3.5 py-2 rounded-xl">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Back to Dashboard</span>
+            </a>
+        {% else %}
+            <a href="{% url 'tutor_applications' %}"
+               hx-get="{% url 'tutor_applications' %}"
+               hx-target="#dashboard-content"
+               hx-push-url="true"
+               class="flex items-center space-x-2 text-xs font-semibold text-slate-400 hover:text-white transition-colors cursor-pointer bg-slate-900 border border-slate-800 px-3.5 py-2 rounded-xl">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Back to Applications</span>
+            </a>
+        {% endif %}
+    </div>
+
+    <!-- Main Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- ========================================== -->
+        <!-- LEFT COLUMN: TUTOR DETAILED PROFILE       -->
+        <!-- ========================================== -->
+        <div class="lg:col-span-5 bg-slate-900 border border-slate-800/80 rounded-3xl overflow-hidden shadow-xl animate-fade-up">
+            <!-- Header/Avatar Block -->
+            <div class="p-6 border-b border-slate-800/60 bg-gradient-to-b from-slate-850 to-slate-900 flex items-center space-x-4">
+                <div class="relative shrink-0">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 via-indigo-600 to-purple-600 flex items-center justify-center font-extrabold text-white text-xl border border-white/10 shadow-lg shadow-indigo-500/10">
+                        {{ tutor.profile.user.username|slice:":2"|upper }}
+                    </div>
+                    {% if tutor.is_verified %}
+                        <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-sky-500 border-2 border-slate-900 flex items-center justify-center text-[10px] text-white" title="Verified Tutor">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+                    {% endif %}
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-slate-100 flex items-center space-x-1.5">
+                        <span>{{ tutor.profile.user.username }}</span>
+                    </h3>
+                    <p class="text-xs text-indigo-400 font-medium">{{ tutor.institution }}</p>
+                    <p class="text-[10px] text-slate-500 mt-1 uppercase font-bold tracking-widest">Tutor Profile</p>
+                </div>
+            </div>
+
+            <!-- Profile Details Body -->
+            <div class="p-6 space-y-6 max-h-[60vh] overflow-y-auto custom-scrollbar">
+                <!-- Compensation Info -->
+                <div class="bg-slate-950/40 border border-slate-800/60 rounded-2xl p-4 flex items-center justify-between">
+                    <div>
+                        <p class="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Expected Salary</p>
+                        <p class="text-xl font-black text-emerald-400">${{ tutor.expected_salary|floatformat:0 }}/mo</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Current Location</p>
+                        <p class="text-xs font-semibold text-slate-300">{{ tutor.current_area }}, {{ tutor.city }}</p>
+                    </div>
+                </div>
+
+                <!-- Academic Block -->
+                <div class="space-y-4">
+                    <h4 class="text-xs font-extrabold uppercase text-slate-400 tracking-wider flex items-center space-x-2">
+                        <i class="fa-solid fa-graduation-cap text-indigo-400"></i>
+                        <span>Academic Credentials</span>
+                    </h4>
+                    
+                    <div class="grid grid-cols-1 gap-3 text-xs">
+                        <div class="bg-slate-950/20 border border-slate-800/40 p-3 rounded-xl space-y-1">
+                            <p class="text-[10px] uppercase font-bold tracking-widest text-slate-500">Degree & Department</p>
+                            <p class="text-slate-200 font-medium">{{ tutor.education_background }}</p>
+                            <p class="text-slate-400">{{ tutor.academic_year }} &bull; {{ tutor.medium }}</p>
+                        </div>
+
+                        {% if tutor.honours_univ %}
+                            <div class="bg-slate-950/20 border border-slate-800/40 p-3 rounded-xl space-y-1">
+                                <p class="text-[10px] uppercase font-bold tracking-widest text-indigo-400">Honours</p>
+                                <p class="text-slate-200 font-semibold">{{ tutor.honours_dept }}</p>
+                                <p class="text-slate-400 text-[11px]">{{ tutor.honours_univ }}</p>
+                            </div>
+                        {% endif %}
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-slate-950/20 border border-slate-800/40 p-3 rounded-xl space-y-1">
+                                <p class="text-[10px] uppercase font-bold tracking-widest text-slate-500">HSC (12th)</p>
+                                <p class="text-slate-200 font-semibold">GPA: {{ tutor.hsc_result }}</p>
+                                <p class="text-slate-400 text-[11px] truncate">{{ tutor.hsc_college }}</p>
+                            </div>
+                            <div class="bg-slate-950/20 border border-slate-800/40 p-3 rounded-xl space-y-1">
+                                <p class="text-[10px] uppercase font-bold tracking-widest text-slate-500">SSC (10th)</p>
+                                <p class="text-slate-200 font-semibold">GPA: {{ tutor.ssc_result }}</p>
+                                <p class="text-slate-400 text-[11px] truncate">{{ tutor.ssc_school }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personal Contact & Files -->
+                <div class="space-y-4 pt-2">
+                    <h4 class="text-xs font-extrabold uppercase text-slate-400 tracking-wider flex items-center space-x-2">
+                        <i class="fa-solid fa-address-card text-indigo-400"></i>
+                        <span>Contact & Documents</span>
+                    </h4>
+
+                    <div class="space-y-2.5">
+                        <!-- CV Link -->
+                        {% if tutor.cv_url %}
+                            <a href="{{ tutor.cv_url }}" target="_blank" class="w-full flex items-center justify-between p-3 rounded-xl bg-indigo-500/[0.04] hover:bg-indigo-500/[0.08] border border-indigo-500/20 hover:border-indigo-500/30 transition-all text-xs font-semibold text-indigo-300">
+                                <span class="flex items-center space-x-2">
+                                    <i class="fa-solid fa-file-pdf text-sm"></i>
+                                    <span>Download/View CV Resume</span>
+                                </span>
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        {% else %}
+                            <div class="p-3 bg-slate-950/40 border border-slate-800/40 rounded-xl text-center text-slate-500 text-xs">
+                                No CV document attached.
+                            </div>
+                        {% endif %}
+
+                        <!-- Basic Details -->
+                        <div class="bg-slate-950/20 border border-slate-800/40 p-3 rounded-xl text-xs space-y-2">
+                            <p class="flex items-center justify-between text-slate-400">
+                                <span>Expertise:</span>
+                                <span class="text-slate-200 font-medium">{{ tutor.expertise }}</span>
+                            </p>
+                            <p class="flex items-center justify-between text-slate-400">
+                                <span>Gender:</span>
+                                <span class="text-slate-200 font-medium uppercase">{{ tutor.get_gender_display }}</span>
+                            </p>
+                            <p class="flex items-center justify-between text-slate-400">
+                                <span>Contact Email:</span>
+                                <span class="text-slate-200 font-medium">{{ tutor.email_contact|default:tutor.profile.user.email }}</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- RIGHT COLUMN: MATCHMAKING SCHEDULER BOARD  -->
+        <!-- ========================================== -->
+        <div class="lg:col-span-7 space-y-6">
+            
+            <!-- Job Briefing Header Card -->
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl animate-fade-up" style="animation-delay: 100ms;">
+                <p class="text-[10px] text-slate-500 uppercase font-bold tracking-widest mb-1">Applying for Job Post</p>
+                <div class="flex items-start justify-between flex-wrap gap-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-100">{{ job.subject }}</h2>
+                        <p class="text-xs text-slate-400 mt-1">
+                            Class: <span class="text-slate-200 font-semibold">{{ job.student_class }}</span> &bull; 
+                            Days: <span class="text-slate-200 font-semibold">{{ job.days_per_week }}/week</span> &bull;
+                            Salary Offered: <span class="text-emerald-400 font-bold">${{ job.salary_offer|floatformat:0 }}/mo</span>
+                        </p>
+                    </div>
+                    <div class="bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 px-3.5 py-1.5 rounded-xl text-xs font-semibold">
+                        Status: {{ application.get_status_display }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Matchmaking Scheduling Board -->
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-xl animate-fade-up" style="animation-delay: 150ms;">
+                
+                <!-- Board Title -->
+                <div class="p-6 border-b border-slate-800/60 bg-gradient-to-r from-slate-900 via-slate-850 to-slate-900">
+                    <h3 class="text-md font-bold text-slate-200 flex items-center space-x-2">
+                        <i class="fa-solid fa-clock-rotate-left text-indigo-400 text-sm"></i>
+                        <span>Matchmaking Step-by-Step Flow</span>
+                    </h3>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    
+                    <!-- Progress Tracker Visualizer -->
+                    <div class="relative flex items-center justify-between max-w-md mx-auto py-2">
+                        <div class="absolute left-0 right-0 h-[2px] bg-slate-800 top-1/2 -translate-y-1/2 z-0"></div>
+                        
+                        <!-- Step 1: Shortlist -->
+                        <div class="relative z-10 flex flex-col items-center">
+                            <div class="w-7 h-7 rounded-full bg-indigo-500 border-2 border-indigo-400/50 flex items-center justify-center text-xs font-bold text-white shadow-lg shadow-indigo-500/20">
+                                <i class="fa-solid fa-check text-[10px]"></i>
+                            </div>
+                            <span class="text-[9px] font-bold text-slate-400 mt-1 uppercase tracking-wider">Shortlisted</span>
+                        </div>
+
+                        <!-- Step 2: Scheduling -->
+                        <div class="relative z-10 flex flex-col items-center">
+                            <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold border-2
+                                {% if application.status == 'SCHEDULING' %}
+                                    bg-indigo-600/30 border-indigo-500 text-indigo-300 animate-pulse
+                                {% else %}
+                                    bg-indigo-500 border-indigo-400/50 text-white
+                                {% endif %} shadow-lg">
+                                {% if application.status != 'SCHEDULING' %}
+                                    <i class="fa-solid fa-check text-[10px]"></i>
+                                {% else %}
+                                    <span>2</span>
+                                {% endif %}
+                            </div>
+                            <span class="text-[9px] font-bold text-slate-400 mt-1 uppercase tracking-wider">Scheduling</span>
+                        </div>
+
+                        <!-- Step 3: Interviewing -->
+                        <div class="relative z-10 flex flex-col items-center">
+                            <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold border-2
+                                {% if application.status == 'INTERVIEWING' %}
+                                    bg-rose-600/30 border-rose-500 text-rose-300 animate-pulse
+                                {% elif application.status == 'HIRED' or application.status == 'REJECTED' %}
+                                    bg-indigo-500 border-indigo-400/50 text-white
+                                {% else %}
+                                    bg-slate-900 border-slate-800 text-slate-600
+                                {% endif %} shadow-lg">
+                                {% if application.status == 'HIRED' or application.status == 'REJECTED' %}
+                                    <i class="fa-solid fa-check text-[10px]"></i>
+                                {% else %}
+                                    <span>3</span>
+                                {% endif %}
+                            </div>
+                            <span class="text-[9px] font-bold text-slate-400 mt-1 uppercase tracking-wider">Interview</span>
+                        </div>
+
+                        <!-- Step 4: Final Match -->
+                        <div class="relative z-10 flex flex-col items-center">
+                            <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold border-2
+                                {% if application.status == 'HIRED' %}
+                                    bg-emerald-500 border-emerald-400/50 text-white
+                                {% else %}
+                                    bg-slate-900 border-slate-800 text-slate-600
+                                {% endif %} shadow-lg">
+                                <span>4</span>
+                            </div>
+                            <span class="text-[9px] font-bold text-slate-400 mt-1 uppercase tracking-wider">Match</span>
+                        </div>
+                    </div>
+
+                    <!-- State Machine Body Rendering -->
+                    <div class="border border-slate-800/80 bg-slate-950/30 rounded-2xl p-6 space-y-6">
+                        
+                        <!-- STATE A: SCHEDULING (Active Scheduling Slot Input/Agreement) -->
+                        {% if application.status == 'SCHEDULING' %}
+                            
+                            <!-- A.1: Tutor proposed time during initial application -->
+                            {% if application.tutor_propose_time %}
+                                <div class="bg-indigo-500/[0.03] border border-indigo-500/10 rounded-xl p-4 flex items-start space-x-3">
+                                    <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-400 border border-indigo-500/15 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-comment-dots text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-[10px] text-indigo-400 font-bold uppercase tracking-wider">Tutor Application Note</p>
+                                        <p class="text-xs text-slate-300 mt-0.5">"I'm generally available: <strong class="text-slate-100 font-semibold">{{ application.tutor_propose_time }}</strong>"</p>
+                                    </div>
+                                </div>
+                            {% endif %}
+
+                            <!-- A.2: GUARDIAN INPUT BOARD -->
+                            {% if role == 'GUARDIAN' %}
+                                <form method="post" action="{% url 'propose_scheduling' application.id %}" hx-post="{% url 'propose_scheduling' application.id %}" hx-target="#dashboard-content" class="space-y-4">
+                                    {% csrf_token %}
+
+                                    {% if form.errors %}
+                                        <div class="bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs rounded-xl p-3 space-y-1">
+                                            {{ form.errors }}
+                                        </div>
+                                    {% endif %}
+                                    
+                                    <div class="space-y-1">
+                                        <h4 class="text-xs font-bold text-slate-200">Propose Interview Times</h4>
+                                        <p class="text-[11px] text-slate-500">Suggest up to 3 dates or time slots. The tutor will select one to finalize and lock the interview.</p>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 gap-3.5 pt-2">
+                                        <div>
+                                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Time Slot Option 1</label>
+                                            <input type="text" name="proposed_time_1" value="{{ application.proposed_time_1 }}" placeholder="e.g. Sunday, May 24th at 4:00 PM"
+                                                   class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-indigo-500 transition-colors">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Time Slot Option 2</label>
+                                            <input type="text" name="proposed_time_2" value="{{ application.proposed_time_2 }}" placeholder="e.g. Monday, May 25th at 6:30 PM"
+                                                   class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-indigo-500 transition-colors">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Time Slot Option 3</label>
+                                            <input type="text" name="proposed_time_3" value="{{ application.proposed_time_3 }}" placeholder="e.g. Tuesday, May 26th at 3:00 PM"
+                                                   class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-indigo-500 transition-colors">
+                                        </div>
+
+                                        <div class="border-t border-slate-800/60 pt-4 mt-2">
+                                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Guardian Contact Phone (Optional)</label>
+                                            <p class="text-[10px] text-slate-500 mb-2">Provide a number if you prefer the tutor to call you directly.</p>
+                                            <input type="text" name="guardian_phone_provided" value="{{ application.guardian_phone_provided }}" placeholder="e.g. +880 1712-345678 (WhatsApp)"
+                                                   class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-indigo-500 transition-colors">
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" class="w-full py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs rounded-xl transition-all duration-300 hover:shadow-lg hover:shadow-indigo-600/20 cursor-pointer flex items-center justify-center space-x-2">
+                                        <i class="fa-solid fa-paper-plane"></i>
+                                        <span>Propose slots & Save</span>
+                                    </button>
+                                </form>
+
+                                {% if application.proposed_time_1 %}
+                                    <div class="mt-4 p-4 rounded-2xl bg-indigo-500/[0.02] border border-indigo-500/10 text-center space-y-1">
+                                        <p class="text-xs font-semibold text-indigo-400">Waiting for Tutor response</p>
+                                        <p class="text-[11px] text-slate-400">You've successfully proposed slots. The tutor is currently reviewing and locking down their preferred time.</p>
+                                    </div>
+                                {% endif %}
+
+                            <!-- A.3: TUTOR SCHEDULING DECISION BOARD -->
+                            {% else %}
+                                
+                                {% if not application.proposed_time_1 and not application.guardian_phone_provided %}
+                                    <!-- Guardian hasn't proposed slots yet -->
+                                    <div class="flex flex-col items-center justify-center py-8 text-center space-y-4">
+                                        <div class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-500 animate-bounce">
+                                            <i class="fa-solid fa-hourglass-start text-lg"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-sm font-bold text-slate-200">Awaiting Guardian's Proposed Slots</h4>
+                                            <p class="text-xs text-slate-400 mt-1 max-w-xs mx-auto">The guardian has shortlisted you! They are currently setting up interview time slots or providing contact details.</p>
+                                        </div>
+                                    </div>
+                                {% else %}
+                                    <!-- Guardian has proposed slots or phone -->
+                                    <div class="space-y-4">
+                                        <div class="space-y-1">
+                                            <h4 class="text-xs font-bold text-slate-200">Action Required: Select an Interview Slot</h4>
+                                            <p class="text-[11px] text-slate-500">The guardian has provided the following options. Select one slot to immediately lock the booking and enter the Interviewing stage.</p>
+                                        </div>
+
+                                        <!-- Proposed Slot choices -->
+                                        <div class="grid grid-cols-1 gap-2.5 pt-2">
+                                            {% if application.proposed_time_1 %}
+                                                <form method="post" action="{% url 'accept_scheduling' application.id %}" hx-post="{% url 'accept_scheduling' application.id %}">
+                                                    {% csrf_token %}
+                                                    <input type="hidden" name="selected_slot" value="{{ application.proposed_time_1 }}">
+                                                    <button type="submit" class="w-full p-3.5 bg-slate-900 hover:bg-indigo-500/[0.04] border border-slate-800 hover:border-indigo-500/50 rounded-xl text-left transition-all duration-200 group cursor-pointer flex items-center justify-between">
+                                                        <span class="text-xs font-semibold text-slate-200 group-hover:text-indigo-400 transition-colors">{{ application.proposed_time_1 }}</span>
+                                                        <span class="text-[10px] font-bold text-indigo-400 uppercase opacity-0 group-hover:opacity-100 transition-opacity">Select Slot &rarr;</span>
+                                                    </button>
+                                                </form>
+                                            {% endif %}
+
+                                            {% if application.proposed_time_2 %}
+                                                <form method="post" action="{% url 'accept_scheduling' application.id %}" hx-post="{% url 'accept_scheduling' application.id %}">
+                                                    {% csrf_token %}
+                                                    <input type="hidden" name="selected_slot" value="{{ application.proposed_time_2 }}">
+                                                    <button type="submit" class="w-full p-3.5 bg-slate-900 hover:bg-indigo-500/[0.04] border border-slate-800 hover:border-indigo-500/50 rounded-xl text-left transition-all duration-200 group cursor-pointer flex items-center justify-between">
+                                                        <span class="text-xs font-semibold text-slate-200 group-hover:text-indigo-400 transition-colors">{{ application.proposed_time_2 }}</span>
+                                                        <span class="text-[10px] font-bold text-indigo-400 uppercase opacity-0 group-hover:opacity-100 transition-opacity">Select Slot &rarr;</span>
+                                                    </button>
+                                                </form>
+                                            {% endif %}
+
+                                            {% if application.proposed_time_3 %}
+                                                <form method="post" action="{% url 'accept_scheduling' application.id %}" hx-post="{% url 'accept_scheduling' application.id %}">
+                                                    {% csrf_token %}
+                                                    <input type="hidden" name="selected_slot" value="{{ application.proposed_time_3 }}">
+                                                    <button type="submit" class="w-full p-3.5 bg-slate-900 hover:bg-indigo-500/[0.04] border border-slate-800 hover:border-indigo-500/50 rounded-xl text-left transition-all duration-200 group cursor-pointer flex items-center justify-between">
+                                                        <span class="text-xs font-semibold text-slate-200 group-hover:text-indigo-400 transition-colors">{{ application.proposed_time_3 }}</span>
+                                                        <span class="text-[10px] font-bold text-indigo-400 uppercase opacity-0 group-hover:opacity-100 transition-opacity">Select Slot &rarr;</span>
+                                                    </button>
+                                                </form>
+                                            {% endif %}
+                                        </div>
+
+                                        <!-- Phone Option Display -->
+                                        {% if application.guardian_phone_provided %}
+                                            <div class="border-t border-slate-800/60 pt-4 mt-3 space-y-2">
+                                                <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Direct Phone Contact Provided</p>
+                                                <div class="bg-emerald-500/[0.03] border border-emerald-500/10 rounded-xl p-4 flex items-center justify-between">
+                                                    <div class="flex items-center space-x-3">
+                                                        <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/15 flex items-center justify-center shrink-0">
+                                                            <i class="fa-solid fa-phone text-sm"></i>
+                                                        </div>
+                                                        <div>
+                                                            <p class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Contact Number</p>
+                                                            <p class="text-sm font-bold text-slate-200 mt-0.5">{{ application.guardian_phone_provided }}</p>
+                                                        </div>
+                                                    </div>
+                                                    <!-- WhatsApp Action -->
+                                                    <a href="https://wa.me/{{ application.guardian_phone_provided|cut:' ' }}" target="_blank"
+                                                       class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-lg transition-all flex items-center space-x-1.5 cursor-pointer">
+                                                        <i class="fa-brands fa-whatsapp text-sm"></i>
+                                                        <span>WhatsApp</span>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                {% endif %}
+
+                            {% endif %}
+
+                        <!-- STATE B: INTERVIEWING (Schedules Locked, room active) -->
+                        {% elif application.status == 'INTERVIEWING' %}
+                            <div class="flex flex-col items-center justify-center py-6 text-center space-y-5">
+                                <div class="w-14 h-14 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-500 flex items-center justify-center animate-pulse">
+                                    <i class="fa-solid fa-video text-xl"></i>
+                                </div>
+                                <div class="space-y-1">
+                                    <h4 class="text-base font-bold text-slate-100">Live Interview is Scheduled!</h4>
+                                    <p class="text-xs text-slate-400 max-w-sm mx-auto leading-relaxed">Your scheduling is confirmed. Enter the custom split-screen interview room to begin the video feed.</p>
+                                </div>
+
+                                <div class="bg-slate-900 border border-slate-800 p-3 px-5 rounded-2xl inline-flex items-center space-x-2 text-xs font-semibold text-indigo-300">
+                                    <i class="fa-solid fa-clock"></i>
+                                    <span>Confirmed Slot: {{ application.selected_time }}</span>
+                                </div>
+
+                                <a href="{% url 'interview_room' application.id %}"
+                                   hx-get="{% url 'interview_room' application.id %}"
+                                   hx-target="#dashboard-content"
+                                   hx-push-url="true"
+                                   class="bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm px-6 py-3 rounded-2xl transition-all duration-300 hover:shadow-lg hover:shadow-rose-600/30 flex items-center space-x-2 cursor-pointer">
+                                    <i class="fa-solid fa-video text-xs"></i>
+                                    <span>Enter Split-Screen Video Room</span>
+                                </a>
+                            </div>
+
+                        <!-- STATE C: HIRED -->
+                        {% elif application.status == 'HIRED' %}
+                            <div class="flex flex-col items-center justify-center py-6 text-center space-y-4">
+                                <div class="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                                    <i class="fa-solid fa-party-horn text-2xl"></i>
+                                </div>
+                                <div class="space-y-1">
+                                    <h4 class="text-lg font-black text-white">🎉 Matchmaking Successful!</h4>
+                                    <p class="text-xs text-slate-400 max-w-sm leading-relaxed">Contract finalized. The job listing is officially closed and the tutor has been hired at the specified budget offer.</p>
+                                </div>
+                                <div class="bg-emerald-500/10 border border-emerald-500/20 p-3 px-5 rounded-2xl inline-flex items-center space-x-2 text-xs font-bold text-emerald-400">
+                                    <span>Final Salary: ${{ job.salary_offer|floatformat:0 }}/mo</span>
+                                </div>
+                            </div>
+
+                        <!-- STATE D: REJECTED / PASSED -->
+                        {% else %}
+                            <div class="flex flex-col items-center justify-center py-6 text-center space-y-4">
+                                <div class="w-14 h-14 rounded-2xl bg-slate-900 border border-slate-800 text-slate-500 flex items-center justify-center">
+                                    <i class="fa-solid fa-circle-xmark text-xl"></i>
+                                </div>
+                                <div class="space-y-1">
+                                    <h4 class="text-md font-bold text-slate-200">Application Status: Closed</h4>
+                                    <p class="text-xs text-slate-400 max-w-sm">This matchmaking flow has concluded. The tutor has been passed on or the tuition request has been filled by another applicant.</p>
+                                </div>
+                            </div>
+                        {% endif %}
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+{% endblock %}

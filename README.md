@@ -1,36 +1,16 @@
-# 🎓 Etuition - Real-Time Tuition Matchmaking Platform
+# 🎓 FindMyTutor (Etuition) - Two-Sided Matching Tuition Marketplace
 
-Etuition is a production-grade, highly responsive Next.js web application designed to connect tutors with guardians seeking personalized educational services. Built with a modern, dynamic, and polished Tailwind CSS interface, the platform features robust matchmaking, instant messaging, and a fully integrated video interview environment.
-
----
-
-## 🚀 Key Features
-
-### 📬 Guardian Dashboard
-* **Create Tuition Ads:** Form to post new tutoring positions with custom requirements (subject, class, medium, salary).
-* **Manage Applicants:** Review active tutor profiles, accept profiles to chat, or schedule interviews.
-* **Confirm Hire:** Finalize contracts directly inside the video interview call page.
-
-### 🎓 Tutor Dashboard
-* **Dynamic Job Board:** Search, filter, and apply to tuition listings in real-time.
-* **Active Status Trackers:** Monitor accepted, pending, or scheduled application states with smart notifications.
-* **Unified Flow:** Agree on schedules via chat, join video calls, and sign final agreements.
-
-### 💬 Real-Time & Video Core
-* **Real-Time WebSocket Chat:** Responsive direct messaging driven by **Supabase WebSockets (Realtime Postgres channels)**.
-* **WebRTC Video Rooms:** One-click instant WebRTC room creation powered by the **Daily.co API**.
-* **Synchronized Action States:** Shared confirmations (hiring and calling status updates) propagate across panels instantly.
+FindMyTutor is a production-grade, highly responsive web application built with **Django**, **PostgreSQL (Supabase)**, **Tailwind CSS**, **HTMX**, and **Daily.co**. It connects tutors with guardians through structured interview scheduling and live split-screen video interviews.
 
 ---
 
 ## 🛠 Tech Stack
 
-* **Frontend Framework:** Next.js 16.2.6 (Turbopack, App Router)
-* **Language:** TypeScript (Strictly typed, global single source of truth)
-* **Database & Realtime:** Supabase (PostgreSQL with Row Level Security)
-* **Video Communications:** Daily.co WebRTC Rooms
-* **Styling & Icons:** Tailwind CSS (curated high-contrast HSL scales) + Lucide Icons
-* **State Syncing:** Real-time write-ahead-log replication via WebSockets
+* **Backend Framework:** Django 6 (session auth + Google OAuth via `django-allauth`)
+* **Interactivity:** HTMX (Asynchronous HTML partial swaps & live job filtering)
+* **Styling & Icons:** Tailwind CSS (dark-indigo aesthetics) + FontAwesome 6
+* **Database:** PostgreSQL via `DATABASE_URL` (Supabase PostgreSQL in production, SQLite fallback locally)
+* **Video Interviews:** Daily.co WebRTC rooms (with local camera preview fallback)
 
 ---
 
@@ -38,91 +18,67 @@ Etuition is a production-grade, highly responsive Next.js web application design
 
 ```
 etuition/
-├── app/
-│   ├── (auth)/              # Authentication pages (Login, Setup)
-│   ├── (dashboard)/         # Dashboard routes for guardians and tutors
-│   ├── actions/             # Standard server-side database mutations
-│   ├── api/                 # Endpoint handlers (Daily.co WebRTC generator)
-│   ├── chat/                # Real-time WebSocket chat room [applicationId]
-│   ├── interview/           # WebRTC video room & contract manager [applicationId]
-│   ├── posters/             # Job creation and tutor browse boards
-│   ├── tuitions/            # Job board search and listing filter feed
-│   └── layout.tsx           # Global CSS layout and providers
+├── core/                       # Django core application
+│   ├── migrations/             # Database migration files
+│   ├── templates/              # HTML templates (HTMX + Tailwind)
+│   │   ├── base.html           # Main layout shell with HTMX and Tailwind
+│   │   ├── core/               # App-specific views (dashboards, job board)
+│   │   └── partials/           # HTMX partial layouts (e.g. applied badge)
+│   ├── admin.py                # Admin dashboard panels & tutor moderation actions
+│   ├── models.py               # Profile, TutorProfile, TuitionJobPost, and Application schemas
+│   ├── views.py                # Matching views & HTMX handlers
+│   └── urls.py                 # Core routing pathways
 │
-├── components/
-│   ├── features/            # Feature-focused stateful client interfaces
-│   └── ui/                  # Presentational UI components (Hero, Navbar, etc.)
+├── etuition_project/           # Django project configuration
+│   ├── settings.py             # Settings, database, and authentication redirects
+│   └── urls.py                 # Root URL routing entries
 │
-├── lib/
-│   ├── supabase.ts          # Singleton browser Supabase helper
-│   ├── supabase-server.ts   # Server-side Supabase and Auth client instances
-│   └── toast.ts             # High-contrast reactive notify alerts
-│
-├── types/
-│   └── index.ts             # Global TS interfaces mirroring schema.sql
-│
-└── schema.sql               # Loop-free PostgreSQL tables, indexes & RLS policies
+├── .venv/                      # Python virtual environment
+├── manage.py                   # Django CLI tool entry point
+└── README.md                   # Project documentation
 ```
 
 ---
 
 ## ⚙️ Quick Start
 
-### 1. Configure Local Environment
-Create `.env.local` in the root directory:
-
-```env
-NEXT_PUBLIC_SUPABASE_URL=https://your-supabase-url.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-api-key
-NEXT_PUBLIC_DAILY_API_KEY=your-daily-co-private-key
-NEXT_PUBLIC_APP_URL=http://localhost:3000
-```
-
-### 2. Prepare Database Schema
-1. Open your [Supabase SQL Editor](https://supabase.com/dashboard).
-2. Copy and paste the entire contents of [schema.sql](file:///Users/captrox/Study/Github/etuition/schema.sql).
-3. Execute the script to instantiate all tables, index registers, RLS policies, and recursion-proof functions.
-
-### 3. Launch Development Server
+### 1. Install Dependencies & Set Up Environment Variables
 ```bash
-# Install dependencies
-npm install
-
-# Start Next.js development server (Turbopack)
-npm run dev
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
-Go to `http://localhost:3000` to preview.
+Configure `.env` (or environment variables) for PostgreSQL, Google OAuth, and Daily.co:
 
----
+```bash
+export DATABASE_URL="postgresql://postgres:[password]@db.[project-id].supabase.co:5432/postgres"
+export GOOGLE_CLIENT_ID="your-google-client-id"
+export GOOGLE_CLIENT_SECRET="your-google-client-secret"
+export DAILY_API_KEY="your-daily-co-api-key"  # optional; enables live multi-party video rooms
+export DJANGO_SECRET_KEY="your-production-secret-key"
+export DJANGO_DEBUG="False"
+export DJANGO_ALLOWED_HOSTS="your-domain.com"
+```
 
-## 🔐 Security & Database Architecture
+### 2. Run Database Migrations
+Run the migrations to sync the schema to your Supabase PostgreSQL database:
 
-Etuition prioritizes security and performance at the database tier using **PostgreSQL Row Level Security (RLS)**:
+```bash
+# Execute database migrations
+python manage.py migrate
+```
 
-* **Recursion-Proof Helpers:** Standard database relations often encounter circular dependencies. Etuition breaks this using `SECURITY DEFINER` helper functions (`tutor_has_applied` and `guardian_owns_poster`) that bypass RLS lookups internally to guarantee zero RLS crashes.
-* **WebSocket Decoupling:** Chat (`messages`) and video call (`interviews`) systems are independent of `posters` table queries, allowing instant data streaming even when listings transition to `'ON-HOLD'`.
-* **Page-Level Protection:** Pages check backend session roles strictly before rendering client scripts.
+### 3. Create a Superuser
+Create an administrator to access the admin backoffice panel:
 
----
+```bash
+python manage.py createsuperuser
+```
 
-## 📡 Core API Reference (Server Actions)
+### 4. Launch Local Development Server
+```bash
+python manage.py runserver
+```
 
-### Applications Management (`app/actions/applications.ts`)
-* **`applyToPoster(posterId)`**: Submits a tutor application for a specific listing.
-* **`acceptToChat(applicationId)`**: Transition application status to `'CHATTING'` and creates the initial chat room.
-
-### Real-Time Chat Engine (`app/actions/sendMessage.ts`)
-* **`sendMessage(applicationId, content)`**: Inserts a new secure text message into the messages table, immediately triggering the WebSocket broadcaster.
-
-### WebRTC Interview & Contract Sign-off (`app/actions/interview.ts`)
-* **`createInterview(applicationId)`**: Queries or instantiates a unique private WebRTC room via Daily.co.
-* **`confirmHire(interviewId)`**: Registers confirmation inputs. Once both the tutor and the guardian submit, the poster state automatically locks to `'FILLED'`.
-
----
-
-## 📄 License
-
-Distributed under the MIT License. See `LICENSE` for more information.
-
-**Built with ❤️ for education. Happy matchmaking! 🎓**
+Open `http://127.0.0.1:8000/login/` to access the portal.

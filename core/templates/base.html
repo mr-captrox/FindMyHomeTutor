@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-950 text-slate-100">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Etuition — the modern two-sided marketplace connecting guardians with expert tutors.">
+    <title>{% block title %}Etuition — Tuition Marketplace{% endblock %}</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'Inter', 'sans-serif'],
+                    },
+                    keyframes: {
+                        shimmer: {
+                            '0%':   { transform: 'translateX(-100%)' },
+                            '100%': { transform: 'translateX(400%)' },
+                        },
+                        fadeUp: {
+                            '0%':   { opacity: '0', transform: 'translateY(8px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                    },
+                    animation: {
+                        shimmer: 'shimmer 1.5s ease-in-out infinite',
+                        'fade-up': 'fadeUp 0.35s ease-out both',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- HTMX CDN -->
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        /* HTMX loading indicator */
+        .htmx-indicator { opacity: 0; transition: opacity 150ms ease-in; }
+        .htmx-request .htmx-indicator,
+        .htmx-request.htmx-indicator { opacity: 1; }
+
+        /* Animate swapped content */
+        #dashboard-content > *:first-child { animation: fadeUp 0.35s ease-out both; }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Details/summary dropdown helpers */
+        details summary { list-style: none; }
+        details summary::-webkit-details-marker { display: none; }
+        details[open] > summary::before {
+            content: ''; position: fixed; inset: 0; z-index: 15; /* click-away layer */
+        }
+    </style>
+</head>
+
+<body class="h-full bg-slate-950 text-slate-100 overflow-hidden font-sans"
+      hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+      hx-indicator="#page-loader">
+
+    <!-- ─── HTMX Page-wide Loading Bar ─── -->
+    <div id="page-loader" class="htmx-indicator fixed top-0 left-0 right-0 h-[2px] z-[100] overflow-hidden">
+        <div class="h-full w-1/3 bg-gradient-to-r from-transparent via-indigo-400 to-transparent animate-shimmer"></div>
+    </div>
+
+    <!-- ─── Mobile Sidebar State (CSS-only, no JS) ─── -->
+    <input type="checkbox" id="sidebar-toggle" class="peer hidden" aria-hidden="true">
+
+    <!-- Mobile Overlay Backdrop -->
+    <label for="sidebar-toggle"
+           class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40
+                  opacity-0 pointer-events-none
+                  peer-checked:opacity-100 peer-checked:pointer-events-auto
+                  md:hidden transition-opacity duration-300"
+           aria-hidden="true"></label>
+
+    <!-- ─── Layout Shell: Sidebar + Right Container ─── -->
+    <div class="flex h-full">
+
+        <!-- Sidebar Wrapper (slide-in on mobile, static on desktop) -->
+        <div class="fixed inset-y-0 left-0 z-50
+                    -translate-x-full peer-checked:translate-x-0
+                    md:static md:translate-x-0
+                    transition-transform duration-300 ease-out">
+            {% include "components/sidebar.html" %}
+        </div>
+
+        <!-- Right Side Container (Topbar + Content) -->
+        <div class="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
+            <!-- Persistent Topbar -->
+            {% include "components/topbar.html" %}
+
+            <!-- Central Main Content Area -->
+            <main id="dashboard-content" class="flex-1 overflow-y-auto p-5 lg:p-8 bg-slate-950">
+                {% block content %}
+                <!-- HTMX dynamic content swaps into here -->
+                {% endblock %}
+            </main>
+        </div>
+
+    </div>
+
+</body>
+</html>
