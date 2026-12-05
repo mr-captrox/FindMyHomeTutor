@@ -155,10 +155,15 @@
             <!-- Hero Visual: Tutor Giving Lecture to Student -->
             <div class="lg:col-span-6 relative animate-fade-up" style="animation-delay: 140ms;">
                 <div class="relative rounded-[2rem] bg-white p-3 border border-emerald-100 shadow-2xl shadow-emerald-900/10">
-                    <div class="overflow-hidden rounded-[1.5rem]">
-                        <img src="{% static 'core/images/tutor_lecture.jpg' %}"
-                             alt="Bangladeshi home tutor teaching student at home"
-                             class="w-full h-auto object-cover aspect-[4/3] transition-transform duration-700 hover:scale-105">
+                    <div class="overflow-hidden rounded-[1.5rem] relative">
+                        <picture>
+                            <source type="image/webp" srcset="{% static 'core/images/tutor_lecture.webp' %}">
+                            <img src="{% static 'core/images/tutor_lecture.jpg' %}"
+                                 alt="Bangladeshi home tutor teaching student at home"
+                                 class="w-full h-auto object-cover aspect-[4/3] transition-transform duration-700 hover:scale-105"
+                                 loading="lazy"
+                                 style="background-image: url('data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADQAwCdASoUAA8AP3Ggxlk0q6ejsAgCkC4JYgC2yBMNPTgPcUz2RoAA/tOVRz39WNJ6+wNjbiunTIBUX+MSq35uWGvIx7ZU4YwFP9NXTnogou9PKXyaf/TstzIrveXT9SEiz36V/u6Mm6TN0CJte7cu3QAAAA=='); background-size: cover; background-position: center;">
+                        </picture>
                     </div>
 
                     <!-- Animated Floating Badge Top-Left -->
