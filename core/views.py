@@ -521,13 +521,11 @@ def interview_room_view(request, app_id):
     if application.status not in allowed_states:
         return HttpResponseForbidden("Access Denied: The interview has not been scheduled yet.")
 
-    embed_url = None
-    if application.status == 'INTERVIEWING':
-        embed_url = get_interview_embed_url(
-            application,
-            request.user,
-            is_owner=(profile.role == 'GUARDIAN'),
-        )
+    embed_url = get_interview_embed_url(
+        application,
+        request.user,
+        is_owner=(profile.role == 'GUARDIAN'),
+    )
 
     existing_review = getattr(application, 'review', None)
     context = {

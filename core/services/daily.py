@@ -112,4 +112,4 @@ def get_interview_embed_url(application, user, is_owner: bool = False) -> Option
     if token:
         separator = '&' if '?' in room_url else '?'
         return f"{room_url}{separator}t={token}"
-    return room_url
+    return None

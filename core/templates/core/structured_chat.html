@@ -97,7 +97,7 @@
             <div id="chat-messages-box"
                  class="p-5 space-y-4 h-[440px] overflow-y-auto bg-slate-50/70"
                  hx-get="{% url 'application_messages' application.id %}"
-                 hx-vals='js:{"after": (function(){var els=document.querySelectorAll("#chat-messages-box [data-msg-id]"); return els.length ? els[els.length-1].dataset.msgId : 0;})()}'
+                 hx-vals='{"after": 0}'
                  hx-trigger="every 3s"
                  hx-swap="beforeend">
                 {% include "partials/chat_messages.html" with chat_messages=chat_messages current_user=request.user guardian_user_id=guardian_user_id %}
@@ -110,7 +110,7 @@
                       hx-post="{% url 'application_messages' application.id %}"
                       hx-target="#chat-messages-box"
                       hx-swap="beforeend"
-                      hx-on::after-request="if(event.detail.successful){ this.reset(); var box=document.getElementById('chat-messages-box'); box.scrollTop=box.scrollHeight; }"
+                      hx-on:htmx:afterRequest="if(event.detail.successful){ this.reset(); var box=document.getElementById('chat-messages-box'); box.scrollTop=box.scrollHeight; }"
                       class="p-4 border-t border-slate-100 flex items-center gap-3 bg-white">
                     {% csrf_token %}
                     <input type="text" name="body" required maxlength="2000" autocomplete="off"
