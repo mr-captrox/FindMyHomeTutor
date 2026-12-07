@@ -1,0 +1,108 @@
+{% comment %}
+Unified Form Input Component
+Usage: {% include "components/input.html" with type="text" name="email" label="Email" placeholder="you@example.com" value="" required=True error="" hint="" icon_left="fa-solid fa-envelope" %}
+Types: text, email, password, number, tel, url, search, date, datetime-local, textarea, select, checkbox, radio, file
+Sizes: sm, md, lg
+{% endcomment %}
+
+{% with type=type|default:"text" name=name|default:"" id=id|default:name label=label|default:"" placeholder=placeholder|default:"" value=value|default:"" required=required|default:False disabled=disabled|default:False error=error|default:"" hint=hint|default:"" icon_left=icon_left|default:"" icon_right=icon_right|default:"" size=size|default:"md" classes=classes|default:"" autocomplete=autocomplete|default:"off" readonly=readonly|default:False multiple=multiple|default:False options=options|default:None %}
+<div class="form-field form-field-{{ size }} {{ classes }}">
+  {% if label %}
+    <label for="{{ id }}" class="form-label">
+      {{ label }}
+      {% if required %}<span class="form-required" aria-hidden="true">*</span>{% endif %}
+    </label>
+  {% endif %}
+
+  {% if type == "textarea" %}
+    <div class="form-control-wrapper">
+      <textarea id="{{ id }}"
+                name="{{ name }}"
+                placeholder="{{ placeholder }}"
+                class="form-input form-textarea {% if error %}form-input-error{% endif %} {% if disabled %}form-input-disabled{% endif %}"
+                {% if required %}required{% endif %}
+                {% if disabled %}disabled{% endif %}
+                {% if readonly %}readonly{% endif %}
+                rows="{{ rows|default:4 }}"
+                aria-describedby="{{ id }}-hint {{ id }}-error">{{ value }}</textarea>
+      {% if icon_left %}<i class="{{ icon_left }} form-icon form-icon-left" aria-hidden="true"></i>{% endif %}
+    </div>
+
+  {% elif type == "select" %}
+    <div class="form-control-wrapper form-select-wrapper">
+      <select id="{{ id }}"
+              name="{{ name }}"
+              class="form-input form-select {% if error %}form-input-error{% endif %} {% if disabled %}form-input-disabled{% endif %}"
+              {% if required %}required{% endif %}
+              {% if disabled %}disabled{% endif %}
+              {% if multiple %}multiple{% endif %}
+              aria-describedby="{{ id }}-hint {{ id }}-error">
+        <option value="" disabled selected>{{ placeholder }}</option>
+        {% for opt_value, opt_label in options %}
+          <option value="{{ opt_value }}" {% if opt_value == value %}selected{% endif %}>{{ opt_label }}</option>
+        {% endfor %}
+      </select>
+      <i class="fa-solid fa-chevron-down form-select-arrow" aria-hidden="true"></i>
+    </div>
+
+  {% elif type == "checkbox" or type == "radio" %}
+    <div class="form-check">
+      <input type="{{ type }}"
+             id="{{ id }}"
+             name="{{ name }}"
+             value="{{ value|default:'on' }}"
+             class="form-check-input {% if error %}form-check-input-error{% endif %}"
+             {% if required %}required{% endif %}
+             {% if disabled %}disabled{% endif %}
+             {% if value %}checked{% endif %}>
+      <label for="{{ id }}" class="form-check-label">{{ label }}</label>
+    </div>
+
+  {% elif type == "file" %}
+    <div class="form-file-wrapper">
+      <input type="file"
+             id="{{ id }}"
+             name="{{ name }}"
+             class="form-file-input {% if error %}form-file-input-error{% endif %}"
+             {% if required %}required{% endif %}
+             {% if disabled %}disabled{% endif %}
+             {% if multiple %}multiple{% endif %}
+             accept="{{ accept|default:'' }}"
+             aria-describedby="{{ id }}-hint {{ id }}-error">
+      <label for="{{ id }}" class="form-file-label">
+        <i class="fa-solid fa-upload form-file-icon" aria-hidden="true"></i>
+        <span class="form-file-text">{{ label|default:"Choose file" }}</span>
+        <span class="form-file-hint">{{ hint|default:"Drag & drop or click to upload" }}</span>
+      </label>
+      <div class="form-file-preview" id="{{ id }}-preview" aria-live="polite"></div>
+    </div>
+
+  {% else %}
+    <div class="form-control-wrapper">
+      <input type="{{ type }}"
+             id="{{ id }}"
+             name="{{ name }}"
+             value="{{ value|default:'' }}"
+             placeholder="{{ placeholder }}"
+             class="form-input {% if error %}form-input-error{% endif %} {% if disabled %}form-input-disabled{% endif %} {% if icon_left %}form-input-icon-left{% endif %} {% if icon_right %}form-input-icon-right{% endif %}"
+             {% if required %}required{% endif %}
+             {% if disabled %}disabled{% endif %}
+             {% if readonly %}readonly{% endif %}
+             {% if autocomplete %}autocomplete="{{ autocomplete }}"{% endif %}
+             aria-describedby="{{ id }}-hint {{ id }}-error">
+      {% if icon_left %}<i class="{{ icon_left }} form-icon form-icon-left" aria-hidden="true"></i>{% endif %}
+      {% if icon_right %}<i class="{{ icon_right }} form-icon form-icon-right" aria-hidden="true"></i>{% endif %}
+    </div>
+  {% endif %}
+
+  {% if hint %}
+    <div id="{{ id }}-hint" class="form-hint">{{ hint }}</div>
+  {% endif %}
+  {% if error %}
+    <div id="{{ id }}-error" class="form-error" role="alert">
+      <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+      <span>{{ error }}</span>
+    </div>
+  {% endif %}
+</div>
+{% endwith %}

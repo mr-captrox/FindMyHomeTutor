@@ -19,9 +19,13 @@
         {% csrf_token %}
 
         {% if form.errors %}
-            <div class="bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-2xl p-4 space-y-1">
+            <div class="bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-2xl p-4 space-y-1" role="alert">
                 <p class="font-bold uppercase tracking-wider">অনুগ্রহ করে নিচের ত্রুটিগুলো ঠিক করুন:</p>
-                {{ form.errors }}
+                {% if form.non_field_errors %}
+                    {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                {% endif %}
             </div>
         {% endif %}
 
@@ -35,15 +39,19 @@
                 <div>
                     <label for="subject" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Subject(s) / বিষয়</label>
                     <input type="text" id="subject" name="subject" required value="{{ form.subject.value|default:'' }}"
-                           class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500"
+                           {% if form.subject.errors %}aria-invalid="true" aria-describedby="err_subject"{% endif %}
+                           class="w-full bg-white border {% if form.subject.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500"
                            placeholder="e.g. Mathematics, Physics">
+                    {% if form.subject.errors %}<p id="err_subject" class="mt-1 text-xs text-rose-600 font-medium">{{ form.subject.errors.0 }}</p>{% endif %}
                 </div>
 
                 <div>
                     <label for="student_class" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Class / Grade (শ্রেণি)</label>
                     <input type="text" id="student_class" name="student_class" required value="{{ form.student_class.value|default:'' }}"
-                           class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500"
+                           {% if form.student_class.errors %}aria-invalid="true" aria-describedby="err_student_class"{% endif %}
+                           class="w-full bg-white border {% if form.student_class.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500"
                            placeholder="e.g. Class 8, HSC 1st Year">
+                    {% if form.student_class.errors %}<p id="err_student_class" class="mt-1 text-xs text-rose-600 font-medium">{{ form.student_class.errors.0 }}</p>{% endif %}
                 </div>
 
                 <div>
@@ -98,7 +106,9 @@
                 <div>
                     <label for="days_per_week" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Days Per Week (সপ্তাহে কত দিন)</label>
                     <input type="number" id="days_per_week" name="days_per_week" min="1" max="7" value="{{ form.days_per_week.value|default:'3' }}" required
-                           class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500">
+                           {% if form.days_per_week.errors %}aria-invalid="true" aria-describedby="err_days_per_week"{% endif %}
+                           class="w-full bg-white border {% if form.days_per_week.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500">
+                    {% if form.days_per_week.errors %}<p id="err_days_per_week" class="mt-1 text-xs text-rose-600 font-medium">{{ form.days_per_week.errors.0 }}</p>{% endif %}
                 </div>
 
                 <div>
@@ -111,15 +121,19 @@
                 <div>
                     <label for="salary_offer" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Offered Monthly Salary (৳ BDT)</label>
                     <input type="number" id="salary_offer" name="salary_offer" min="0" step="1" required value="{{ form.salary_offer.value|default:'' }}"
-                           class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500"
+                           {% if form.salary_offer.errors %}aria-invalid="true" aria-describedby="err_salary_offer"{% endif %}
+                           class="w-full bg-white border {% if form.salary_offer.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500"
                            placeholder="e.g. 6000">
+                    {% if form.salary_offer.errors %}<p id="err_salary_offer" class="mt-1 text-xs text-rose-600 font-medium">{{ form.salary_offer.errors.0 }}</p>{% endif %}
                 </div>
 
                 <div>
                     <label for="joining_date" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Starting Date / Month</label>
                     <input type="text" id="joining_date" name="joining_date" value="{{ form.joining_date.value|default:'' }}"
-                           class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500"
+                           {% if form.joining_date.errors %}aria-invalid="true" aria-describedby="err_joining_date"{% endif %}
+                           class="w-full bg-white border {% if form.joining_date.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500"
                            placeholder="e.g. Immediate, 1st January">
+                    {% if form.joining_date.errors %}<p id="err_joining_date" class="mt-1 text-xs text-rose-600 font-medium">{{ form.joining_date.errors.0 }}</p>{% endif %}
                 </div>
             </div>
         </div>
@@ -134,8 +148,10 @@
                 <div>
                     <label for="location" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Area / City (এলাকা)</label>
                     <input type="text" id="location" name="location" required value="{{ form.location.value|default:'' }}"
-                           class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500"
+                           {% if form.location.errors %}aria-invalid="true" aria-describedby="err_location"{% endif %}
+                           class="w-full bg-white border {% if form.location.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500"
                            placeholder="e.g. Dhanmondi, Dhaka">
+                    {% if form.location.errors %}<p id="err_location" class="mt-1 text-xs text-rose-600 font-medium">{{ form.location.errors.0 }}</p>{% endif %}
                 </div>
                 <div>
                     <label for="location_details" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Detailed Address / Landmark</label>

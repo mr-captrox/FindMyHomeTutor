@@ -1,6 +1,9 @@
 <!-- Sidebar Navigation -->
 {% load static %}
-<aside class="w-64 bg-white border-r border-slate-200/80 flex flex-col h-full shrink-0 shadow-xs">
+<aside class="w-64 bg-white border-r border-slate-200/80 flex flex-col h-full shrink-0 shadow-xs"
+       role="navigation"
+       aria-label="Main navigation"
+       id="sidebar">
 
     <!-- ─── Logo Header ─── -->
     <div class="h-16 flex items-center px-5 border-b border-slate-100">
@@ -39,7 +42,8 @@
     </div>
 
     <!-- ─── Navigation Links ─── -->
-    <nav class="flex-1 px-3 py-5 space-y-1 overflow-y-auto">
+    <nav class="flex-1 px-3 py-5 space-y-1 overflow-y-auto"
+         aria-label="Dashboard navigation">
 
         {% if request.user.profile.role == 'GUARDIAN' %}
             <p class="px-3 pb-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">প্রধান মেনু &bull; Main</p>
@@ -48,11 +52,11 @@
                hx-get="{% url 'dashboard_dispatch' %}"
                hx-target="#dashboard-content"
                hx-push-url="true"
-               class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold
+               class="flex items-center space-x-3 px-3 py-3 rounded-xl text-[13px] font-semibold
                       text-slate-600 hover:text-emerald-700 hover:bg-emerald-50
                       focus:bg-emerald-50 focus:text-emerald-700 focus:outline-none
-                      transition-all duration-200 cursor-pointer group">
-                <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors">
+                      transition-all duration-200 cursor-pointer group min-h-[44px]">
+                <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                     <i class="fa-solid fa-house text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                 </span>
                 <span>ড্যাশবোর্ড (Dashboard)</span>
@@ -64,11 +68,11 @@
                hx-get="{% url 'create_job' %}"
                hx-target="#dashboard-content"
                hx-push-url="true"
-               class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold
+               class="flex items-center space-x-3 px-3 py-3 rounded-xl text-[13px] font-semibold
                       text-slate-600 hover:text-emerald-700 hover:bg-emerald-50
                       focus:bg-emerald-50 focus:text-emerald-700 focus:outline-none
-                      transition-all duration-200 cursor-pointer group">
-                <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors">
+                      transition-all duration-200 cursor-pointer group min-h-[44px]">
+                <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                     <i class="fa-solid fa-circle-plus text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                 </span>
                 <span>টিউশন পোস্ট করুন</span>
@@ -78,11 +82,11 @@
                hx-get="{% url 'guardian_dashboard' %}"
                hx-target="#dashboard-content"
                hx-push-url="true"
-               class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold
+               class="flex items-center space-x-3 px-3 py-3 rounded-xl text-[13px] font-semibold
                       text-slate-600 hover:text-emerald-700 hover:bg-emerald-50
                       focus:bg-emerald-50 focus:text-emerald-700 focus:outline-none
-                      transition-all duration-200 cursor-pointer group">
-                <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors">
+                      transition-all duration-200 cursor-pointer group min-h-[44px]">
+                <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                     <i class="fa-solid fa-list-check text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                 </span>
                 <span>আমার পোস্টসমূহ</span>
@@ -92,11 +96,11 @@
                hx-get="{% url 'conversations' %}"
                hx-target="#dashboard-content"
                hx-push-url="true"
-               class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold
+               class="flex items-center space-x-3 px-3 py-3 rounded-xl text-[13px] font-semibold
                       text-slate-600 hover:text-emerald-700 hover:bg-emerald-50
                       focus:bg-emerald-50 focus:text-emerald-700 focus:outline-none
-                      transition-all duration-200 cursor-pointer group">
-                <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors">
+                      transition-all duration-200 cursor-pointer group min-h-[44px]">
+                <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                     <i class="fa-solid fa-comments text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                 </span>
                 <span>কথোপকথন (Messages)</span>
@@ -106,11 +110,11 @@
                hx-get="{% url 'profile_edit' %}"
                hx-target="#dashboard-content"
                hx-push-url="true"
-               class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold
+               class="flex items-center space-x-3 px-3 py-3 rounded-xl text-[13px] font-semibold
                       text-slate-600 hover:text-emerald-700 hover:bg-emerald-50
                       focus:bg-emerald-50 focus:text-emerald-700 focus:outline-none
-                      transition-all duration-200 cursor-pointer group">
-                <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors">
+                      transition-all duration-200 cursor-pointer group min-h-[44px]">
+                <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                     <i class="fa-solid fa-user-gear text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                 </span>
                 <span>অভিভাবক প্রোফাইল</span>
@@ -123,11 +127,11 @@
                hx-get="{% url 'dashboard_dispatch' %}"
                hx-target="#dashboard-content"
                hx-push-url="true"
-               class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold
+               class="flex items-center space-x-3 px-3 py-3 rounded-xl text-[13px] font-semibold
                       text-slate-600 hover:text-emerald-700 hover:bg-emerald-50
                       focus:bg-emerald-50 focus:text-emerald-700 focus:outline-none
-                      transition-all duration-200 cursor-pointer group">
-                <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors">
+                      transition-all duration-200 cursor-pointer group min-h-[44px]">
+                <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                     <i class="fa-solid fa-house text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                 </span>
                 <span>ড্যাশবোর্ড</span>
@@ -137,11 +141,11 @@
                hx-get="{% url 'job_board' %}"
                hx-target="#dashboard-content"
                hx-push-url="true"
-               class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold
+               class="flex items-center space-x-3 px-3 py-3 rounded-xl text-[13px] font-semibold
                       text-slate-600 hover:text-emerald-700 hover:bg-emerald-50
                       focus:bg-emerald-50 focus:text-emerald-700 focus:outline-none
-                      transition-all duration-200 cursor-pointer group">
-                <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors">
+                      transition-all duration-200 cursor-pointer group min-h-[44px]">
+                <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                     <i class="fa-solid fa-briefcase text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                 </span>
                 <span>টিউশন বোর্ড (Jobs)</span>
@@ -153,11 +157,11 @@
                hx-get="{% url 'tutor_applications' %}"
                hx-target="#dashboard-content"
                hx-push-url="true"
-               class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold
+               class="flex items-center space-x-3 px-3 py-3 rounded-xl text-[13px] font-semibold
                       text-slate-600 hover:text-emerald-700 hover:bg-emerald-50
                       focus:bg-emerald-50 focus:text-emerald-700 focus:outline-none
-                      transition-all duration-200 cursor-pointer group">
-                <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors">
+                      transition-all duration-200 cursor-pointer group min-h-[44px]">
+                <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                     <i class="fa-solid fa-paper-plane text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                 </span>
                 <span>আমার আবেদনসমূহ</span>
@@ -167,11 +171,11 @@
                hx-get="{% url 'profile_edit' %}"
                hx-target="#dashboard-content"
                hx-push-url="true"
-               class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold
+               class="flex items-center space-x-3 px-3 py-3 rounded-xl text-[13px] font-semibold
                       text-slate-600 hover:text-emerald-700 hover:bg-emerald-50
                       focus:bg-emerald-50 focus:text-emerald-700 focus:outline-none
-                      transition-all duration-200 cursor-pointer group">
-                <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors">
+                      transition-all duration-200 cursor-pointer group min-h-[44px]">
+                <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                     <i class="fa-solid fa-user-pen text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                 </span>
                 <span>প্রোফাইল সম্পাদনা</span>
@@ -181,11 +185,11 @@
                hx-get="{% url 'conversations' %}"
                hx-target="#dashboard-content"
                hx-push-url="true"
-               class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold
+               class="flex items-center space-x-3 px-3 py-3 rounded-xl text-[13px] font-semibold
                       text-slate-600 hover:text-emerald-700 hover:bg-emerald-50
                       focus:bg-emerald-50 focus:text-emerald-700 focus:outline-none
-                      transition-all duration-200 cursor-pointer group">
-                <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors">
+                      transition-all duration-200 cursor-pointer group min-h-[44px]">
+                <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                     <i class="fa-solid fa-comments text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                 </span>
                 <span>কথোপকথন (Messages)</span>
@@ -195,9 +199,9 @@
         {% if request.user.is_staff %}
             <div class="pt-4 mt-4 border-t border-slate-100">
                 <a href="/admin/" target="_blank"
-                   class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold
-                          text-slate-600 hover:text-rose-600 hover:bg-rose-50 transition-all duration-200 group">
-                    <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-rose-100 flex items-center justify-center transition-colors">
+                   class="flex items-center space-x-3 px-3 py-3 rounded-xl text-[13px] font-semibold
+                         text-slate-600 hover:text-rose-600 hover:bg-rose-50 transition-all duration-200 group min-h-[44px]">
+                    <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-rose-100 flex items-center justify-center transition-colors flex-shrink-0">
                         <i class="fa-solid fa-shield-halved text-sm text-slate-500 group-hover:text-rose-600 transition-colors"></i>
                     </span>
                     <span>Admin Backoffice</span>
@@ -211,10 +215,10 @@
         <form method="post" action="{% url 'account_logout' %}">
             {% csrf_token %}
             <button type="submit"
-                    class="w-full flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl
+                    class="w-full flex items-center justify-center space-x-2 px-4 py-3 rounded-xl
                            border border-slate-200 hover:border-rose-300 hover:bg-rose-50
                            text-slate-600 hover:text-rose-600
-                           text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer">
+                           text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer min-h-[44px]">
                 <i class="fa-solid fa-arrow-right-from-bracket"></i>
                 <span>সাইন আউট (Sign Out)</span>
             </button>
@@ -222,3 +226,96 @@
     </div>
 
 </aside>
+
+<!-- Mobile sidebar focus trap & swipe-to-close -->
+<script>
+(function() {
+    const sidebar = document.getElementById('sidebar');
+    const sidebarToggle = document.getElementById('sidebar-toggle');
+    const overlay = document.querySelector('label[for="sidebar-toggle"]');
+    
+    if (!sidebar || !sidebarToggle) return;
+
+    // Focus trap for mobile sidebar
+    let lastFocusedElement = null;
+    const focusableElementsSelector = 'a[href], button, textarea, input, select, [tabindex]:not([tabindex="-1"])';
+    
+    function trapFocus(e) {
+        if (e.key !== 'Tab') return;
+        
+        const focusableElements = sidebar.querySelectorAll(focusableElementsSelector);
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+        
+        if (e.shiftKey && document.activeElement === firstElement) {
+            e.preventDefault();
+            lastElement.focus();
+        } else if (!e.shiftKey && document.activeElement === lastElement) {
+            e.preventDefault();
+            firstElement.focus();
+        }
+    }
+    
+    // Enable focus trap when sidebar opens on mobile
+    const observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+            if (mutation.attributeName === 'class' && sidebar.classList.contains('peer-checked:translate-x-0')) {
+                // Check if we're on mobile (sidebar is actually transformed)
+                const isMobile = window.innerWidth < 768;
+                const isOpen = sidebarToggle.checked;
+                
+                if (isMobile && isOpen) {
+                    lastFocusedElement = document.activeElement;
+                    sidebar.addEventListener('keydown', trapFocus);
+                    // Focus first focusable element
+                    const firstFocusable = sidebar.querySelector(focusableElementsSelector);
+                    if (firstFocusable) firstFocusable.focus();
+                    // Set inert on main content
+                    document.querySelector('main')?.setAttribute('inert', '');
+                    overlay?.setAttribute('aria-hidden', 'false');
+                } else {
+                    sidebar.removeEventListener('keydown', trapFocus);
+                    document.querySelector('main')?.removeAttribute('inert');
+                    overlay?.setAttribute('aria-hidden', 'true');
+                    if (lastFocusedElement) lastFocusedElement.focus();
+                }
+            }
+        });
+    });
+    
+    observer.observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+    
+    // Swipe to close on mobile
+    let touchStartX = 0;
+    let touchEndX = 0;
+    
+    sidebar.addEventListener('touchstart', function(e) {
+        touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    
+    sidebar.addEventListener('touchend', function(e) {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+    }, { passive: true });
+    
+    function handleSwipe() {
+        const swipeThreshold = 100;
+        const isMobile = window.innerWidth < 768;
+        const isOpen = sidebarToggle.checked;
+        
+        if (isMobile && isOpen && (touchStartX - touchEndX) > swipeThreshold) {
+            // Swipe left to close
+            sidebarToggle.checked = false;
+            sidebarToggle.dispatchEvent(new Event('change'));
+        }
+    }
+    
+    // Close on Escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && sidebarToggle.checked) {
+            sidebarToggle.checked = false;
+            sidebarToggle.dispatchEvent(new Event('change'));
+        }
+    });
+})();
+</script>

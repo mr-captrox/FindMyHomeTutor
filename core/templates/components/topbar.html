@@ -28,7 +28,10 @@
                           text-xs text-slate-900 placeholder-slate-400
                           focus:outline-none focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15
                           transition-all duration-200"
-                   placeholder="{% if request.user.profile.role == 'TUTOR' %}বিষয় বা এলাকা খুঁজুন (e.g. Math, Dhanmondi)…{% else %}আপনার পোস্ট খুঁজুন…{% endif %}">
+                   placeholder="{% if request.user.profile.role == 'TUTOR' %}বিষয় বা এলাকা খুঁজুন (e.g. Math, Dhanmondi)…{% else %}আপনার পোস্ট খুঁজুন…{% endif %}"
+                   aria-label="{% if request.user.profile.role == 'TUTOR' %}Search jobs{% else %}Search your posts{% endif %}"
+                   aria-describedby="search-clear"
+                   hx-trigger="keyup changed delay:300ms">
         </form>
         {% endif %}
     </div>
@@ -41,7 +44,7 @@
             <summary class="flex items-center justify-center w-9 h-9 rounded-xl
                            text-slate-500 hover:text-emerald-700 hover:bg-emerald-50
                            cursor-pointer transition-all duration-200 select-none"
-                     title="Notifications">
+                   title="Notifications">
                 <span class="relative" id="notification-bell-indicator">
                     <i class="fa-regular fa-bell text-[15px]"></i>
                 </span>
@@ -50,7 +53,8 @@
                  hx-get="{% url 'notifications_partial' %}"
                  hx-trigger="load, every 30s"
                  hx-swap="innerHTML"
-                 class="absolute right-0 top-full mt-2 w-80 bg-white border border-slate-200 rounded-2xl shadow-xl shadow-slate-900/10 overflow-hidden z-50 animate-fade-up">
+                 class="absolute right-0 top-full mt-2 w-80 bg-white border border-slate-200 rounded-2xl shadow-xl shadow-slate-900/10 overflow-hidden z-50 animate-fade-up"
+                 aria-label="Notifications panel">
                 <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
                     <h3 class="text-sm font-bold text-slate-900">নোটিফিকেশন</h3>
                     <span class="text-[10px] uppercase font-bold tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">Loading</span>

@@ -483,6 +483,7 @@ def propose_scheduling_view(request, app_id):
                 'form': form,
                 'chat_messages': messages_list,
                 'last_message_id': messages_list.last().id if messages_list else 0,
+                'guardian_user_id': application.job_post.guardian.user_id,
             },
         )
 

@@ -1,0 +1,20 @@
+{% comment %}
+Unified Card Component
+Usage: {% include "components/card.html" with variant="default" hoverable=True clickable=False %}
+Variants: default, bordered, elevated, flat, interactive
+Slots: header, body, footer (pass as template fragments or use block.super pattern)
+{% endcomment %}
+
+{% with variant=variant|default:"default" hoverable=hoverable|default:False clickable=clickable|default:False classes=classes|default:"" id=id|default:"" %}
+<div class="card card-{{ variant }} {% if hoverable %}card-hoverable{% endif %} {% if clickable %}card-clickable{% endif %} {{ classes }}" {% if id %}id="{{ id }}"{% endif %}>
+  {% if header %}
+    <div class="card-header">{{ header }}</div>
+  {% endif %}
+  <div class="card-body">
+    {% if body %}{{ body }}{% else %}{% block card_content %}{% endblock %}{% endif %}
+  </div>
+  {% if footer %}
+    <div class="card-footer">{{ footer }}</div>
+  {% endif %}
+</div>
+{% endwith %}

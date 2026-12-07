@@ -1,0 +1,30 @@
+{% comment %}
+Dashboard Stat Card Component
+Usage: {% include "components/stat_card.html" with label="Total Posts" value="42" icon="fa-solid fa-clipboard-list" color="emerald" trend="+12%" trend_dir="up" link_url="/guardian/" link_text="View all" %}
+Colors: emerald, teal, amber, rose, blue, indigo, purple
+Trend directions: up, down, neutral
+{% endcomment %}
+
+{% with label=label|default:"" value=value|default:"0" icon=icon|default:"fa-solid fa-chart-bar" color=color|default:"emerald" trend=trend|default:"" trend_dir=trend_dir|default:"neutral" link_url=link_url|default:"" link_text=link_text|default:"" classes=classes|default:"" animate=animate|default:True %}
+<div class="stat-card {% if animate %}stat-card-animate{% endif %} {{ classes }}">
+  <div class="stat-icon stat-icon-{{ color }}">
+    <i class="{{ icon }}"></i>
+  </div>
+  <div class="stat-content">
+    <p class="stat-label">{{ label }}</p>
+    <p class="stat-value" {% if animate %}data-count="{{ value }}"{% endif %}>{{ value }}</p>
+    {% if trend %}
+      <span class="stat-trend stat-trend-{{ trend_dir }}">
+        <i class="fa-solid {% if trend_dir == 'up' %}fa-arrow-up{% elif trend_dir == 'down' %}fa-arrow-down{% else %}fa-minus{% endif %}" aria-hidden="true"></i>
+        <span>{{ trend }}</span>
+      </span>
+    {% endif %}
+  </div>
+  {% if link_url %}
+    <a href="{{ link_url }}" class="stat-link" aria-label="{{ link_text|default:'View details' }}">
+      <span>{{ link_text|default:"View all" }}</span>
+      <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+    </a>
+  {% endif %}
+</div>
+{% endwith %}

@@ -47,7 +47,7 @@
                            hx-get="{% url 'structured_chat' app.id %}"
                            hx-target="#dashboard-content"
                            hx-push-url="true"
-                           class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition-colors shadow-xs">
+                           class="min-h-[44px] inline-flex items-center px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition-colors shadow-xs">
                             চ্যাট খুলুন (Open Chat)
                         </a>
                         {% if app.status == 'INTERVIEWING' %}
@@ -55,7 +55,7 @@
                                hx-get="{% url 'interview_room' app.id %}"
                                hx-target="#dashboard-content"
                                hx-push-url="true"
-                               class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl transition-colors">
+                               class="min-h-[44px] inline-flex items-center px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl transition-colors">
                                 Interview Room
                             </a>
                         {% endif %}
@@ -64,19 +64,7 @@
             {% endfor %}
         </div>
     {% else %}
-        <div class="bg-white border border-slate-200 rounded-2xl p-14 text-center space-y-3 shadow-xs">
-            <div class="w-14 h-14 rounded-full bg-emerald-50 flex items-center justify-center mx-auto text-emerald-600">
-                <i class="fa-solid fa-comments text-xl"></i>
-            </div>
-            <h3 class="text-base font-extrabold text-slate-900">এখনো কোনো কথোপকথন শুরু হয়নি</h3>
-            <p class="text-xs text-slate-500 max-w-md mx-auto">
-                {% if role == 'GUARDIAN' %}
-                    টিউটর শর্টলিস্ট করলে এখানে চ্যাট ও ভিজিট শিডিউল থ্রেড তৈরি হবে।
-                {% else %}
-                    অভিভাবক আপনাকে শর্টলিস্ট করলে এখানে সরাসরি চ্যাট ও শিডিউল করতে পারবেন।
-                {% endif %}
-            </p>
-        </div>
+        {% include "components/empty_state.html" with illustration="chat" title="এখনো কোনো কথোপকথন শুরু হয়নি" description="শর্টলিস্ট করা প্রার্থীদের সাথে এখানে সরাসরি চ্যাট ও ভিজিট শিডিউল করতে পারবেন।" %}
     {% endif %}
 </div>
 {% endblock %}

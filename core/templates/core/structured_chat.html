@@ -97,7 +97,6 @@
             <div id="chat-messages-box"
                  class="p-5 space-y-4 h-[440px] overflow-y-auto bg-slate-50/70"
                  hx-get="{% url 'application_messages' application.id %}"
-                 hx-vals='{"after": 0}'
                  hx-trigger="every 3s"
                  hx-swap="beforeend">
                 {% include "partials/chat_messages.html" with chat_messages=chat_messages current_user=request.user guardian_user_id=guardian_user_id %}
@@ -117,7 +116,8 @@
                            placeholder="এখানে মেসেজ লিখুন..."
                            class="flex-1 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-emerald-500 transition-colors">
                     <button type="submit"
-                            class="px-5 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold rounded-2xl transition-all cursor-pointer flex items-center space-x-1.5 shadow-sm">
+                            class="min-h-[44px] px-5 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold rounded-2xl transition-all cursor-pointer flex items-center space-x-1.5 shadow-sm"
+                            aria-label="Send message">
                         <i class="fa-solid fa-paper-plane text-[11px]"></i>
                         <span>পাঠান</span>
                     </button>
@@ -285,9 +285,11 @@
                                     <form method="post" action="{% url 'propose_scheduling' application.id %}" hx-post="{% url 'propose_scheduling' application.id %}" hx-target="#dashboard-content" class="space-y-4 pt-3">
                                         {% csrf_token %}
 
-                                        {% if form.errors %}
-                                            <div class="bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-xl p-3 space-y-1">
-                                                {{ form.errors }}
+                                        {% if form.non_field_errors %}
+                                            <div class="bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-xl p-3 space-y-1" role="alert">
+                                                {% for error in form.non_field_errors %}
+                                                    <p>{{ error }}</p>
+                                                {% endfor %}
                                             </div>
                                         {% endif %}
 
@@ -295,28 +297,46 @@
 
                                         <div class="grid grid-cols-1 gap-3">
                                             <div>
-                                                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">তারিখ ও সময় ১ (Option 1)</label>
-                                                <input type="text" name="proposed_time_1" value="{{ application.proposed_time_1 }}" placeholder="e.g. রবিবার বিকাল ৪টা"
-                                                       class="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-emerald-500">
+                                                <label for="id_proposed_time_1" class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">তারিখ ও সময় ১ (Option 1)</label>
+                                                <input type="text" id="id_proposed_time_1" name="proposed_time_1" value="{{ form.proposed_time_1.value|default:application.proposed_time_1 }}" placeholder="e.g. রবিবার বিকাল ৪টা"
+                                                       {% if form.proposed_time_1.errors %}aria-invalid="true" aria-describedby="err_proposed_time_1"{% endif %}
+                                                       class="w-full bg-white border {% if form.proposed_time_1.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl px-4 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-emerald-500">
+                                                {% if form.proposed_time_1.errors %}
+                                                    <p id="err_proposed_time_1" class="mt-1 text-[11px] text-rose-600 font-medium">{{ form.proposed_time_1.errors.0 }}</p>
+                                                {% endif %}
                                             </div>
                                             <div>
-                                                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">তারিখ ও সময় ২ (Option 2)</label>
-                                                <input type="text" name="proposed_time_2" value="{{ application.proposed_time_2 }}" placeholder="e.g. সোমবার সন্ধ্যা ৬টা"
-                                                       class="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-emerald-500">
+                                                <label for="id_proposed_time_2" class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">তারিখ ও সময় ২ (Option 2)</label>
+                                                <input type="text" id="id_proposed_time_2" name="proposed_time_2" value="{{ form.proposed_time_2.value|default:application.proposed_time_2 }}" placeholder="e.g. সোমবার সন্ধ্যা ৬টা"
+                                                       {% if form.proposed_time_2.errors %}aria-invalid="true" aria-describedby="err_proposed_time_2"{% endif %}
+                                                       class="w-full bg-white border {% if form.proposed_time_2.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl px-4 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-emerald-500">
+                                                {% if form.proposed_time_2.errors %}
+                                                    <p id="err_proposed_time_2" class="mt-1 text-[11px] text-rose-600 font-medium">{{ form.proposed_time_2.errors.0 }}</p>
+                                                {% endif %}
                                             </div>
                                             <div>
-                                                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">তারিখ ও সময় ৩ (Option 3)</label>
-                                                <input type="text" name="proposed_time_3" value="{{ application.proposed_time_3 }}" placeholder="e.g. মঙ্গলবার বিকাল ৫টা"
-                                                       class="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-emerald-500">
+                                                <label for="id_proposed_time_3" class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">তারিখ ও সময় ৩ (Option 3)</label>
+                                                <input type="text" id="id_proposed_time_3" name="proposed_time_3" value="{{ form.proposed_time_3.value|default:application.proposed_time_3 }}" placeholder="e.g. মঙ্গলবার বিকাল ৫টা"
+                                                       {% if form.proposed_time_3.errors %}aria-invalid="true" aria-describedby="err_proposed_time_3"{% endif %}
+                                                       class="w-full bg-white border {% if form.proposed_time_3.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl px-4 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-emerald-500">
+                                                {% if form.proposed_time_3.errors %}
+                                                    <p id="err_proposed_time_3" class="mt-1 text-[11px] text-rose-600 font-medium">{{ form.proposed_time_3.errors.0 }}</p>
+                                                {% endif %}
                                             </div>
                                             <div class="border-t border-slate-200 pt-3">
-                                                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">অভিভাবকের ফোন নম্বর (ঐচ্ছিক)</label>
-                                                <input type="text" name="guardian_phone_provided" value="{{ application.guardian_phone_provided }}" placeholder="e.g. +880 1712-345678"
-                                                       class="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-emerald-500">
+                                                <label for="id_guardian_phone_provided" class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">অভিভাবকের ফোন নম্বর (ঐচ্ছিক)</label>
+                                                <input type="text" id="id_guardian_phone_provided" name="guardian_phone_provided" value="{{ form.guardian_phone_provided.value|default:application.guardian_phone_provided }}" placeholder="e.g. +880 1712-345678"
+                                                       {% if form.guardian_phone_provided.errors %}aria-invalid="true" aria-describedby="err_guardian_phone_provided"{% endif %}
+                                                       class="w-full bg-white border {% if form.guardian_phone_provided.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl px-4 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-emerald-500">
+                                                {% if form.guardian_phone_provided.errors %}
+                                                    <p id="err_guardian_phone_provided" class="mt-1 text-[11px] text-rose-600 font-medium">{{ form.guardian_phone_provided.errors.0 }}</p>
+                                                {% endif %}
                                             </div>
                                         </div>
 
-                                        <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center justify-center space-x-2 shadow-sm">
+                                        <button type="submit"
+                                                onclick="if(window.showToast){ setTimeout(function(){ showToast('ভিজিট ও শিডিউল সেভ করা হচ্ছে...'); }, 100); }"
+                                                class="w-full min-h-[44px] py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center justify-center space-x-2 shadow-sm">
                                             <i class="fa-solid fa-paper-plane"></i>
                                             <span>তারিখ সেভ ও পাঠান</span>
                                         </button>
@@ -498,6 +518,37 @@
         var box = document.getElementById('chat-messages-box');
         if (!box) return;
         box.scrollTop = box.scrollHeight;
+
+        function getMaxMsgId() {
+            var els = box.querySelectorAll('[data-msg-id]');
+            var maxId = 0;
+            for (var i = 0; i < els.length; i++) {
+                var val = parseInt(els[i].getAttribute('data-msg-id'), 10);
+                if (!isNaN(val) && val > maxId) maxId = val;
+            }
+            return maxId;
+        }
+
+        box.addEventListener('htmx:configRequest', function(evt) {
+            if (evt.detail && evt.detail.parameters) {
+                evt.detail.parameters.after = getMaxMsgId();
+            }
+        });
+
+        box.addEventListener('htmx:beforeSwap', function(evt) {
+            if (!evt.detail || !evt.detail.serverResponse) return;
+            var tmp = document.createElement('div');
+            tmp.innerHTML = evt.detail.serverResponse;
+            var incoming = tmp.querySelectorAll('[data-msg-id]');
+            for (var i = 0; i < incoming.length; i++) {
+                var id = incoming[i].getAttribute('data-msg-id');
+                if (id && box.querySelector('[data-msg-id="' + id + '"]')) {
+                    incoming[i].remove();
+                }
+            }
+            evt.detail.serverResponse = tmp.innerHTML;
+        });
+
         document.body.addEventListener('htmx:afterSwap', function(evt) {
             if (evt.detail && evt.detail.target && evt.detail.target.id === 'chat-messages-box') {
                 box.scrollTop = box.scrollHeight;

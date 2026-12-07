@@ -13,9 +13,11 @@
     <form method="post" class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xs">
         {% csrf_token %}
 
-        {% if form.errors %}
-            <div class="bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-xl p-4">
-                {{ form.errors }}
+        {% if form.non_field_errors %}
+            <div class="bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-xl p-4" role="alert">
+                {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
             </div>
         {% endif %}
 
@@ -24,25 +26,41 @@
                 <label for="id_phone_number" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Phone Number</label>
                 <input type="text" id="id_phone_number" name="phone_number" value="{{ form.phone_number.value|default:'' }}"
                        placeholder="+8801700000000"
-                       class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500">
+                       {% if form.phone_number.errors %}aria-invalid="true" aria-describedby="err_phone_number"{% endif %}
+                       class="w-full bg-white border {% if form.phone_number.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500">
+                {% if form.phone_number.errors %}
+                    <p id="err_phone_number" class="mt-1 text-xs text-rose-600 font-medium">{{ form.phone_number.errors.0 }}</p>
+                {% endif %}
             </div>
             <div>
                 <label for="id_city" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">City (শহর)</label>
                 <input type="text" id="id_city" name="city" value="{{ form.city.value|default:'' }}"
                        placeholder="Dhaka"
-                       class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500">
+                       {% if form.city.errors %}aria-invalid="true" aria-describedby="err_city"{% endif %}
+                       class="w-full bg-white border {% if form.city.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500">
+                {% if form.city.errors %}
+                    <p id="err_city" class="mt-1 text-xs text-rose-600 font-medium">{{ form.city.errors.0 }}</p>
+                {% endif %}
             </div>
             <div class="sm:col-span-2">
                 <label for="id_area" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Neighborhood / Area (এলাকা)</label>
                 <input type="text" id="id_area" name="area" value="{{ form.area.value|default:'' }}"
                        placeholder="Dhanmondi, Gulshan, Uttara..."
-                       class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500">
+                       {% if form.area.errors %}aria-invalid="true" aria-describedby="err_area"{% endif %}
+                       class="w-full bg-white border {% if form.area.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500">
+                {% if form.area.errors %}
+                    <p id="err_area" class="mt-1 text-xs text-rose-600 font-medium">{{ form.area.errors.0 }}</p>
+                {% endif %}
             </div>
             <div class="sm:col-span-2">
                 <label for="id_bio" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Family / Tuition Preferences</label>
                 <textarea id="id_bio" name="bio" rows="3"
                           placeholder="শিক্ষার্থীর পড়াশোনা সম্পর্কিত বিশেষ কোনো নির্দেশনা লিখুন..."
-                          class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500">{{ form.bio.value|default:'' }}</textarea>
+                          {% if form.bio.errors %}aria-invalid="true" aria-describedby="err_bio"{% endif %}
+                          class="w-full bg-white border {% if form.bio.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500">{{ form.bio.value|default:'' }}</textarea>
+                {% if form.bio.errors %}
+                    <p id="err_bio" class="mt-1 text-xs text-rose-600 font-medium">{{ form.bio.errors.0 }}</p>
+                {% endif %}
             </div>
         </div>
 

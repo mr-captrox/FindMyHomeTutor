@@ -1,0 +1,21 @@
+{% comment %}
+Unified Badge/Status Pill Component
+Usage: {% include "components/badge.html" with variant="emerald" size="md" label="Active" icon="fa-solid fa-check" %}
+Variants: emerald, teal, amber, rose, slate, blue, purple, indigo
+Sizes: xs, sm, md, lg
+Styles: solid, outline, soft, dot
+{% endcomment %}
+
+{% with variant=variant|default:"emerald" size=size|default:"md" label=label|default:"" icon=icon|default:"" style=style|default:"solid" dot=dot|default:False classes=classes|default:"" %}
+  {% with variant_classes="badge-{{ variant }}-{{ style }}" size_classes="badge-{{ size }}" %}
+    <span class="badge {{ variant_classes }} {{ size_classes }} {{ classes }}"
+          {% if dot %}data-badge-dot="true"{% endif %}>
+      {% if dot %}
+        <span class="badge-dot" aria-hidden="true"></span>
+      {% elif icon %}
+        <i class="{{ icon }} badge-icon" aria-hidden="true"></i>
+      {% endif %}
+      <span class="badge-label">{{ label }}</span>
+    </span>
+  {% endwith %}
+{% endwith %}

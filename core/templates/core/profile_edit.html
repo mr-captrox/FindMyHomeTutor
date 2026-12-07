@@ -27,9 +27,11 @@
         {% csrf_token %}
 
         {% if form.errors %}
-            <div class="m-6 mb-0 bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-xl p-4 space-y-1">
+            <div class="m-6 mb-0 bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-xl p-4 space-y-1" role="alert">
                 <p class="font-bold uppercase tracking-wider">অনুগ্রহ করে নিচের ত্রুটিগুলো ঠিক করুন:</p>
-                {{ form.errors }}
+                {% if form.non_field_errors %}
+                    {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+                {% endif %}
             </div>
         {% endif %}
 
@@ -66,36 +68,46 @@
                     <div>
                         <label for="phone_number" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Phone (WhatsApp Preferred)</label>
                         <input type="text" id="phone_number" name="phone_number" value="{{ form.phone_number.value|default:tutor.phone_number }}" required
-                               class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
+                               {% if form.phone_number.errors %}aria-invalid="true" aria-describedby="err_phone_number"{% endif %}
+                               class="w-full bg-white border {% if form.phone_number.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
                                placeholder="+8801700000000">
+                        {% if form.phone_number.errors %}<p id="err_phone_number" class="mt-1 text-xs text-rose-600 font-medium">{{ form.phone_number.errors.0 }}</p>{% endif %}
                     </div>
 
                     <div>
                         <label for="email_contact" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Contact Email</label>
                         <input type="email" id="email_contact" name="email_contact" value="{{ form.email_contact.value|default:tutor.email_contact|default:request.user.email }}" required
-                               class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
+                               {% if form.email_contact.errors %}aria-invalid="true" aria-describedby="err_email_contact"{% endif %}
+                               class="w-full bg-white border {% if form.email_contact.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
                                placeholder="tutor@gmail.com">
+                        {% if form.email_contact.errors %}<p id="err_email_contact" class="mt-1 text-xs text-rose-600 font-medium">{{ form.email_contact.errors.0 }}</p>{% endif %}
                     </div>
 
                     <div>
                         <label for="expected_salary" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Expected Monthly Salary (৳ BDT)</label>
-                        <input type="number" step="1" id="expected_salary" name="expected_salary" value="{{ tutor.expected_salary|floatformat:0 }}" required
-                               class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
+                        <input type="number" step="1" id="expected_salary" name="expected_salary" value="{{ form.expected_salary.value|default:tutor.expected_salary|floatformat:0 }}" required
+                               {% if form.expected_salary.errors %}aria-invalid="true" aria-describedby="err_expected_salary"{% endif %}
+                               class="w-full bg-white border {% if form.expected_salary.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
                                placeholder="5000">
+                        {% if form.expected_salary.errors %}<p id="err_expected_salary" class="mt-1 text-xs text-rose-600 font-medium">{{ form.expected_salary.errors.0 }}</p>{% endif %}
                     </div>
 
                     <div>
                         <label for="city" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">City (শহর)</label>
                         <input type="text" id="city" name="city" value="{{ form.city.value|default:tutor.city }}" required
-                               class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
+                               {% if form.city.errors %}aria-invalid="true" aria-describedby="err_city"{% endif %}
+                               class="w-full bg-white border {% if form.city.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
                                placeholder="Dhaka">
+                        {% if form.city.errors %}<p id="err_city" class="mt-1 text-xs text-rose-600 font-medium">{{ form.city.errors.0 }}</p>{% endif %}
                     </div>
 
                     <div>
                         <label for="current_area" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Current Area (বর্তমান এলাকা)</label>
                         <input type="text" id="current_area" name="current_area" value="{{ form.current_area.value|default:tutor.current_area }}" required
-                               class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
+                               {% if form.current_area.errors %}aria-invalid="true" aria-describedby="err_current_area"{% endif %}
+                               class="w-full bg-white border {% if form.current_area.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
                                placeholder="Banani, Mirpur, Uttara...">
+                        {% if form.current_area.errors %}<p id="err_current_area" class="mt-1 text-xs text-rose-600 font-medium">{{ form.current_area.errors.0 }}</p>{% endif %}
                     </div>
                 </div>
 
@@ -124,26 +136,34 @@
                         <div>
                             <label for="institution" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">University / Institution</label>
                             <input type="text" id="institution" name="institution" value="{{ form.institution.value|default:tutor.institution }}" required
-                                   class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
+                                   {% if form.institution.errors %}aria-invalid="true" aria-describedby="err_institution"{% endif %}
+                                   class="w-full bg-white border {% if form.institution.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
                                    placeholder="e.g. Dhaka University, BUET">
+                            {% if form.institution.errors %}<p id="err_institution" class="mt-1 text-xs text-rose-600 font-medium">{{ form.institution.errors.0 }}</p>{% endif %}
                         </div>
                         <div>
                             <label for="academic_year" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Academic Year / Status</label>
                             <input type="text" id="academic_year" name="academic_year" value="{{ form.academic_year.value|default:tutor.academic_year }}" required
-                                   class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
+                                   {% if form.academic_year.errors %}aria-invalid="true" aria-describedby="err_academic_year"{% endif %}
+                                   class="w-full bg-white border {% if form.academic_year.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
                                    placeholder="e.g. 4th Year, Graduate">
+                            {% if form.academic_year.errors %}<p id="err_academic_year" class="mt-1 text-xs text-rose-600 font-medium">{{ form.academic_year.errors.0 }}</p>{% endif %}
                         </div>
                         <div class="sm:col-span-2">
                             <label for="expertise" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Expertise / Core Subjects</label>
                             <input type="text" id="expertise" name="expertise" value="{{ form.expertise.value|default:tutor.expertise }}" required
-                                   class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
+                                   {% if form.expertise.errors %}aria-invalid="true" aria-describedby="err_expertise"{% endif %}
+                                   class="w-full bg-white border {% if form.expertise.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
                                    placeholder="e.g. Mathematics, Physics, Chemistry">
+                            {% if form.expertise.errors %}<p id="err_expertise" class="mt-1 text-xs text-rose-600 font-medium">{{ form.expertise.errors.0 }}</p>{% endif %}
                         </div>
                         <div class="sm:col-span-2">
                             <label for="education_background" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Brief Summary of Education Background</label>
                             <textarea id="education_background" name="education_background" rows="3" required
-                                      class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
+                                      {% if form.education_background.errors %}aria-invalid="true" aria-describedby="err_education_background"{% endif %}
+                                      class="w-full bg-white border {% if form.education_background.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
                                       placeholder="Summarize your qualifications and tutoring experience...">{{ form.education_background.value|default:tutor.education_background }}</textarea>
+                            {% if form.education_background.errors %}<p id="err_education_background" class="mt-1 text-xs text-rose-600 font-medium">{{ form.education_background.errors.0 }}</p>{% endif %}
                         </div>
                     </div>
                 </div>
@@ -224,8 +244,10 @@
                             <div>
                                 <label for="medium" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Language Medium</label>
                                 <input type="text" id="medium" name="medium" value="{{ form.medium.value|default:tutor.medium }}" required
-                                       class="w-full bg-white border border-slate-200 rounded-lg py-2.5 px-3 text-xs text-slate-900 focus:outline-none focus:border-emerald-500"
+                                       {% if form.medium.errors %}aria-invalid="true" aria-describedby="err_medium"{% endif %}
+                                       class="w-full bg-white border {% if form.medium.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-lg py-2.5 px-3 text-xs text-slate-900 focus:outline-none focus:border-emerald-500"
                                        placeholder="Bangla Medium, English Version">
+                                {% if form.medium.errors %}<p id="err_medium" class="mt-1 text-xs text-rose-600 font-medium">{{ form.medium.errors.0 }}</p>{% endif %}
                             </div>
                         </div>
                     </div>
@@ -280,6 +302,9 @@
                 switchTab('personal');
             }
         }, true);
+        if (academicTab.querySelector('[aria-invalid="true"]') && !personalTab.querySelector('[aria-invalid="true"]')) {
+            switchTab('academic');
+        }
     })();
 </script>
 {% endblock %}

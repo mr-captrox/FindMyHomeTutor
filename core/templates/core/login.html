@@ -22,7 +22,7 @@
         <form method="post" class="space-y-4">
             {% csrf_token %}
             {% if form.errors %}
-                <div class="bg-rose-50 border border-rose-200 text-rose-700 text-xs px-4 py-3 rounded-xl flex items-center space-x-2">
+                <div id="login-error" class="bg-rose-50 border border-rose-200 text-rose-700 text-xs px-4 py-3 rounded-xl flex items-center space-x-2" role="alert">
                     <i class="fa-solid fa-circle-exclamation shrink-0"></i>
                     <span>Invalid username or password. Please try again.</span>
                 </div>
@@ -31,16 +31,18 @@
             <div>
                 <label for="id_username" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Username</label>
                 <input type="text" name="username" id="id_username" required
-                       class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
+                       {% if form.errors %}aria-invalid="true" aria-describedby="login-error"{% endif %}
+                       class="w-full bg-white border {% if form.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
                        placeholder="Enter your username">
             </div>
             <div>
                 <label for="id_password" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Password</label>
                 <input type="password" name="password" id="id_password" required
-                       class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
+                       {% if form.errors %}aria-invalid="true" aria-describedby="login-error"{% endif %}
+                       class="w-full bg-white border {% if form.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
                        placeholder="••••••••">
             </div>
-            <button type="submit" class="w-full py-3 bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-xl font-bold text-sm cursor-pointer">
+            <button type="submit" class="w-full min-h-[44px] py-3 bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-xl font-bold text-sm cursor-pointer">
                 Sign In
             </button>
         </form>

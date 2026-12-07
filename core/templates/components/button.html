@@ -1,0 +1,33 @@
+{% comment %}
+Unified Button Component
+Usage: {% include "components/button.html" with variant="primary" size="md" label="Click me" icon_left="fa-solid fa-plus" url="/path/" %}
+Variants: primary, secondary, outline, ghost, danger, success
+Sizes: sm, md, lg, xl
+{% endcomment %}
+{% load static %}
+
+{% with variant=variant|default:"primary" size=size|default:"md" label=label|default:"" icon_left=icon_left|default:"" icon_right=icon_right|default:"" url=url|default:"#" type=type|default:"button" disabled=disabled|default:False loading=loading|default:False classes=classes|default:"" target=target|default:"" method=method|default:"" form_id=form_id|default:"" aria_label=aria_label|default:"" %}
+  {% if url != "#" and type == "button" %}
+    <a href="{{ url }}"
+       class="btn btn-{{ variant }} btn-{{ size }} {{ classes }}"
+       {% if target %}target="{{ target }}"{% endif %}
+       {% if aria_label %}aria-label="{{ aria_label }}"{% endif %}
+       {% if disabled %}aria-disabled="true" tabindex="-1"{% endif %}>
+      {% if icon_left %}<i class="{{ icon_left }} btn-icon btn-icon-left" aria-hidden="true"></i>{% endif %}
+      <span class="btn-label">{{ label }}</span>
+      {% if icon_right %}<i class="{{ icon_right }} btn-icon btn-icon-right" aria-hidden="true"></i>{% endif %}
+      {% if loading %}<span class="btn-spinner" aria-hidden="true"></span>{% endif %}
+    </a>
+  {% else %}
+    <button type="{{ type }}"
+            class="btn btn-{{ variant }} btn-{{ size }} {{ classes }}"
+            {% if disabled %}disabled aria-disabled="true"{% endif %}
+            {% if form_id %}form="{{ form_id }}"{% endif %}
+            {% if aria_label %}aria-label="{{ aria_label }}"{% endif %}>
+      {% if icon_left %}<i class="{{ icon_left }} btn-icon btn-icon-left" aria-hidden="true"></i>{% endif %}
+      <span class="btn-label">{{ label }}</span>
+      {% if icon_right %}<i class="{{ icon_right }} btn-icon btn-icon-right" aria-hidden="true"></i>{% endif %}
+      {% if loading %}<span class="btn-spinner" aria-hidden="true"></span>{% endif %}
+    </button>
+  {% endif %}
+{% endwith %}

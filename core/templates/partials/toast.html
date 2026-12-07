@@ -1,0 +1,36 @@
+<div class="fixed bottom-4 right-4 w-64 h-20 bg-white border border-slate-200/80 rounded-2xl shadow-lg shadow-slate-900/10 p-3 flex items-center gap-3 animate-fade-in duration-300" role="alert" aria-live="polite" id="toast-container">
+    <div class="flex items-center gap-3">
+        <div class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center">
+            <i class="fa-solid fa-check text-sm"></i>
+        </div>
+        <div class="flex-1">
+            <p class="text-sm text-slate-800" id="toast-message">Action completed successfully!</p>
+        </div>
+        <div class="flex items-center">
+            <button type="button" class="w-6 h-6 rounded-full bg-slate-500 text-white flex items-center justify-center" onclick="toastClose()">
+                <i class="fa-solid fa-x text-sm"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+function toastClose() {
+    const toast = document.getElementById('toast-container');
+    toast.classList.add('animate-fade-out');
+    setTimeout(() => {
+        toast.remove();
+    }, 300);
+}
+
+function showToast(message) {
+    const toast = document.getElementById('toast-container');
+    const messageEl = document.getElementById('toast-message');
+    messageEl.textContent = message;
+    toast.classList.remove('animate-fade-out');
+    document.body.appendChild(toast);
+    setTimeout(() => {
+        toastClose();
+    }, 5000);
+}
+</script>

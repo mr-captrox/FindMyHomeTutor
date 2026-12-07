@@ -1,0 +1,78 @@
+{% comment %}
+Skeleton Loading Component
+Usage: {% include "components/skeleton.html" with type="card" count=3 %}
+Types: card, table-row, list-item, avatar, text, button, stat
+{% endcomment %}
+
+{% with type=type|default:"card" count=count|default:1 classes=classes|default:"" %}
+{% if type == "card" %}
+  <div class="skeleton-grid {{ classes }}">
+    {% for i in ""|center:count %}
+      <div class="skeleton-card" aria-hidden="true" aria-label="Loading card {{ forloop.counter }}">
+        <div class="skeleton skeleton-image"></div>
+        <div class="skeleton skeleton-text skeleton-text-lg"></div>
+        <div class="skeleton skeleton-text"></div>
+        <div class="skeleton skeleton-text skeleton-text-short"></div>
+        <div class="skeleton skeleton-button"></div>
+      </div>
+    {% endfor %}
+  </div>
+
+{% elif type == "table-row" %}
+  <div class="skeleton-table" aria-hidden="true" aria-label="Loading table rows">
+    {% for i in ""|center:count %}
+      <div class="skeleton-table-row">
+        <div class="skeleton skeleton-avatar"></div>
+        <div class="skeleton skeleton-text"></div>
+        <div class="skeleton skeleton-text skeleton-text-short"></div>
+        <div class="skeleton skeleton-badge"></div>
+        <div class="skeleton skeleton-text skeleton-text-short"></div>
+        <div class="skeleton skeleton-button skeleton-button-sm"></div>
+      </div>
+    {% endfor %}
+  </div>
+
+{% elif type == "list-item" %}
+  <div class="skeleton-list" aria-hidden="true" aria-label="Loading list items">
+    {% for i in ""|center:count %}
+      <div class="skeleton-list-item">
+        <div class="skeleton skeleton-avatar"></div>
+        <div class="skeleton-list-content">
+          <div class="skeleton skeleton-text skeleton-text-lg"></div>
+          <div class="skeleton skeleton-text"></div>
+          <div class="skeleton skeleton-text skeleton-text-short"></div>
+        </div>
+        <div class="skeleton skeleton-badge"></div>
+      </div>
+    {% endfor %}
+  </div>
+
+{% elif type == "avatar" %}
+  <div class="skeleton-avatar-group {{ classes }}" aria-hidden="true">
+    {% for i in ""|center:count %}
+      <div class="skeleton skeleton-avatar"></div>
+    {% endfor %}
+  </div>
+
+{% elif type == "text" %}
+  <div class="skeleton-text-block {{ classes }}" aria-hidden="true">
+    {% for i in ""|center:count|add:"3" %}
+      <div class="skeleton skeleton-text {% if forloop.last %}skeleton-text-short{% endif %}"></div>
+    {% endfor %}
+  </div>
+
+{% elif type == "stat" %}
+  <div class="skeleton-stats {{ classes }}" aria-hidden="true">
+    {% for i in ""|center:count %}
+      <div class="skeleton-stat">
+        <div class="skeleton skeleton-stat-icon"></div>
+        <div class="skeleton skeleton-text skeleton-text-lg"></div>
+        <div class="skeleton skeleton-text skeleton-text-xl"></div>
+      </div>
+    {% endfor %}
+  </div>
+
+{% else %}
+  <div class="skeleton skeleton-{{ type }} {{ classes }}" aria-hidden="true"></div>
+{% endif %}
+{% endwith %}

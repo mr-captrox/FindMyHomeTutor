@@ -140,10 +140,11 @@
                                 {% endif %}
 
                                 {% if not app.is_terminal %}
-                                    <form method="post" action="{% url 'withdraw_application' app.id %}" hx-post="{% url 'withdraw_application' app.id %}">
+                                    <form method="post" action="{% url 'withdraw_application' app.id %}" hx-post="{% url 'withdraw_application' app.id %}"
+                                          hx-on:htmx:afterRequest="if(event.detail.successful && window.showToast){ showToast('আবেদন প্রত্যাহার করা হয়েছে'); }">
                                         {% csrf_token %}
                                         <button type="submit"
-                                                class="px-3 py-2 bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-200 text-slate-500 hover:text-rose-700 text-xs font-semibold rounded-xl transition-colors cursor-pointer">
+                                                class="min-h-[44px] px-3 py-2 bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-200 text-slate-500 hover:text-rose-700 text-xs font-semibold rounded-xl transition-colors cursor-pointer">
                                             Withdraw
                                         </button>
                                     </form>
@@ -155,21 +156,8 @@
                 {% endfor %}
             </div>
         {% else %}
-            <div class="bg-white border border-slate-200 rounded-3xl p-16 flex flex-col items-center justify-center text-center space-y-4 max-w-xl mx-auto shadow-xs">
-                <div class="w-16 h-16 rounded-full bg-emerald-50 flex items-center justify-center border border-emerald-100 text-emerald-600">
-                    <i class="fa-solid fa-paper-plane text-2xl"></i>
-                </div>
-                <div>
-                    <h3 class="text-lg font-extrabold text-slate-900">কোনো আবেদন করা হয়নি</h3>
-                    <p class="text-slate-500 text-sm mt-1">টিউশন বোর্ড থেকে আপনার পছন্দের টিউশনে আবেদন শুরু করুন।</p>
-                </div>
-                <button hx-get="{% url 'job_board' %}"
-                        hx-target="#dashboard-content"
-                        hx-push-url="true"
-                        class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-5 py-3 rounded-xl transition-all cursor-pointer">
-                    টিউশন বোর্ড দেখুন
-                </button>
-            </div>
+            {% url 'job_board' as job_board_url %}
+            {% include "components/empty_state.html" with illustration="inbox" title="কোনো আবেদন করা হয়নি" description="টিউশন বোর্ড থেকে আপনার পছন্দের টিউশনে আবেদন শুরু করুন।" action_label="টিউশন বোর্ড দেখুন" action_url=job_board_url action_icon="fa-solid fa-magnifying-glass" %}
         {% endif %}
     </div>
 </div>

@@ -1,0 +1,44 @@
+{% comment %}
+Empty State Component
+Usage: {% include "components/empty_state.html" with illustration="inbox" title="No messages yet" description="When you receive messages, they'll appear here." action_label="Start a conversation" action_url="/conversations/" %}
+Illustrations: inbox, search, users, clipboard, calendar, shield, star, folder, chat, document
+Sizes: sm, md, lg
+{% endcomment %}
+
+{% with illustration=illustration|default:"inbox" title=title|default:"Nothing here" description=description|default:"" action_label=action_label|default:"" action_url=action_url|default:"" action_icon=action_icon|default:"fa-solid fa-plus" size=size|default:"md" classes=classes|default:"" %}
+<div class="empty-state empty-state-{{ size }} {{ classes }}">
+  <div class="empty-illustration empty-illustration-{{ illustration }}">
+    {% if illustration == "inbox" %}
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="8" y="16" width="48" height="36" rx="4" stroke="currentColor" stroke-width="1.5"/><path d="M8 28h48" stroke="currentColor" stroke-width="1.5"/><circle cx="32" cy="36" r="6" stroke="currentColor" stroke-width="1.5"/></svg>
+    {% elif illustration == "search" %}
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="28" cy="28" r="14" stroke="currentColor" stroke-width="1.5"/><path d="M40 40L52 52" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    {% elif illustration == "users" %}
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="20" cy="24" r="10" stroke="currentColor" stroke-width="1.5"/><path d="M4 52c0-11 9-20 20-20s20 9 20 20" stroke="currentColor" stroke-width="1.5"/><circle cx="44" cy="36" r="10" stroke="currentColor" stroke-width="1.5"/></svg>
+    {% elif illustration == "clipboard" %}
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="14" y="10" width="36" height="44" rx="4" stroke="currentColor" stroke-width="1.5"/><rect x="24" y="4" width="16" height="8" rx="2" fill="currentColor"/><path d="M20 24h24M20 32h16M20 40h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    {% elif illustration == "calendar" %}
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="10" y="16" width="44" height="36" rx="4" stroke="currentColor" stroke-width="1.5"/><path d="M10 26h44M22 16v-6M42 16v-6" stroke="currentColor" stroke-width="1.5"/><circle cx="32" cy="38" r="4" fill="currentColor"/></svg>
+    {% elif illustration == "shield" %}
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M32 8L56 20v28c0 10-8 18-24 22-16-4-24-12-24-22V20L32 8z" stroke="currentColor" stroke-width="1.5"/><path d="M32 18v16M32 34l6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    {% elif illustration == "star" %}
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M32 8l4 12h13l-10 8 4 12-11-7-11 7 4-12-10-8h13z" stroke="currentColor" stroke-width="1.5"/></svg>
+    {% elif illustration == "folder" %}
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M14 26v28c0 6 5 11 11 11h28c6 0 11-5 11-11V26" stroke="currentColor" stroke-width="1.5"/><path d="M18 18h6c0-4 3-7 7-7h16c4 0 7 3 7 7h6" stroke="currentColor" stroke-width="1.5"/></svg>
+    {% elif illustration == "chat" %}
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 16h48c6 0 10 4 10 10v24c0 6-4 10-10 10H18l-6 6v-6c0-6 4-10 10-10z" stroke="currentColor" stroke-width="1.5"/></svg>
+    {% elif illustration == "document" %}
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="14" y="10" width="36" height="44" rx="4" stroke="currentColor" stroke-width="1.5"/><path d="M22 24h20M22 32h20M22 40h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    {% else %}
+      <i class="fa-solid {{ illustration }}"></i>
+    {% endif %}
+  </div>
+  <h3 class="empty-title">{{ title }}</h3>
+  {% if description %}<p class="empty-description">{{ description }}</p>{% endif %}
+  {% if action_label and action_url %}
+    <a href="{{ action_url }}" class="btn btn-primary btn-md empty-action">
+      <i class="{{ action_icon }}" aria-hidden="true"></i>
+      <span>{{ action_label }}</span>
+    </a>
+  {% endif %}
+</div>
+{% endwith %}
