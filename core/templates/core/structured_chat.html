@@ -103,7 +103,11 @@
             </div>
 
             <!-- Compose Bar -->
-            {% if not application.is_terminal or application.status == 'HIRED' %}
+            {% if application.status == 'PENDING' %}
+                <div class="p-3.5 border-t border-slate-100 text-center text-[11px] text-amber-700 bg-amber-50/70">
+                    অভিভাবক আবেদনটি শর্টলিস্ট/গ্রহণ করলে মেসেজ পাঠানো যাবে। (Messaging unlocks after the guardian accepts your request.)
+                </div>
+            {% elif not application.is_terminal or application.status == 'HIRED' %}
                 <form method="post"
                       action="{% url 'application_messages' application.id %}"
                       hx-post="{% url 'application_messages' application.id %}"
