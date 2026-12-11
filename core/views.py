@@ -2,7 +2,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db import DatabaseError, connection
 from django.db.models import Avg, Count, Prefetch, Q
-from django.http import HttpResponse, HttpResponseForbidden, JsonResponse
+from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_GET, require_POST
@@ -35,14 +35,20 @@ from .services.matchmaking import (
 HTMX_STOP_POLLING_STATUS = 286
 
 
+def _forbidden(request, message):
+    """Render the styled 403 template (status preserved) instead of bare text."""
+    return render(request, "403.html", {"exception": message}, status=403)
+
+
+
 def _require_profile(request, expected_role=None):
     """Return (profile, None) or (None, HttpResponseForbidden) for role checks."""
     try:
         profile = request.user.profile
     except Profile.DoesNotExist:
-        return None, HttpResponseForbidden("Access Denied: User profile not found.")
+        return None, _forbidden(request, "Access Denied: User profile not found.")
     if expected_role and profile.role != expected_role:
-        return None, HttpResponseForbidden(f"Access Denied: Only {expected_role.title()}s can access this page.")
+        return None, _forbidden(request, f"Access Denied: Only {expected_role.title()}s can access this page.")
     return profile, None
 
 
@@ -54,9 +60,9 @@ def _require_tutor(request, allow_banned=False):
     try:
         tutor_profile = profile.tutor_profile
     except TutorProfile.DoesNotExist:
-        return None, None, HttpResponseForbidden("Access Denied: Please set up your Tutor Profile first.")
+        return None, None, _forbidden(request, "Access Denied: Please set up your Tutor Profile first.")
     if not allow_banned and tutor_profile.is_banned:
-        return None, None, HttpResponseForbidden("Your account has been banned. Access is restricted.")
+        return None, None, _forbidden(request, "Your account has been banned. Access is restricted.")
     return profile, tutor_profile, None
 
 
@@ -82,7 +88,7 @@ def _get_participant_application(request, app_id, allow_banned=False):
             tutor=tutor_profile,
         )
         return profile, app, None
-    return None, None, HttpResponseForbidden("Access Denied: Role not configured.")
+    return None, None, _forbidden(request, "Access Denied: Role not configured.")
 
 
 def _redirect_response(request, target_url):
@@ -104,6 +110,17 @@ def healthz_view(request):
     except DatabaseError:
         return JsonResponse({'status': 'error', 'database': 'unavailable'}, status=503)
     return JsonResponse({'status': 'ok', 'database': 'connected'})
+
+
+def favicon_view(request):
+    """Serve the inline SVG brand icon so browsers never 404 on /favicon.ico."""
+    svg = (
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>"
+        "<rect width='64' height='64' rx='16' fill='#059669'/>"
+        "<path d='M32 16L10 26l22 10 18-8.2V42h4V26L32 16zm-12 16.4V42c0 4.4 5.4 8 12 8s12-3.6 12-8v-9.6L32 38l-12-5.6z' fill='white'/>"
+        "</svg>"
+    )
+    return HttpResponse(svg, content_type="image/svg+xml")
 
 
 def landing_view(request):
@@ -311,12 +328,12 @@ def profile_edit_view(request):
         )
 
     if profile.role != 'TUTOR':
-        return HttpResponseForbidden("Access Denied: Role not configured.")
+        return _forbidden(request, "Access Denied: Role not configured.")
 
     try:
         tutor = profile.tutor_profile
     except TutorProfile.DoesNotExist:
-        return HttpResponseForbidden("Access Denied: Tutor Profile not found.")
+        return _forbidden(request, "Access Denied: Tutor Profile not found.")
 
     warning_msg = None
     if request.GET.get('warning') == 'complete_profile':
@@ -365,7 +382,7 @@ def edit_job_view(request, job_id):
 
     job = get_object_or_404(TuitionJobPost, id=job_id, guardian=profile)
     if job.status == 'FILLED':
-        return HttpResponseForbidden("Filled job posts cannot be edited.")
+        return _forbidden(request, "Filled job posts cannot be edited.")
 
     if request.method == 'POST':
         form = TuitionJobPostForm(request.POST, instance=job)
@@ -401,14 +418,14 @@ def tutor_detail_view(request, tutor_id):
     if err:
         return err
     if profile.role not in ('GUARDIAN', 'TUTOR'):
-        return HttpResponseForbidden("Access Denied.")
+        return _forbidden(request, "Access Denied.")
 
     tutor = get_object_or_404(
         TutorProfile.objects.select_related('profile__user'),
         id=tutor_id,
     )
     if profile.role == 'TUTOR' and tutor.profile_id != profile.id:
-        return HttpResponseForbidden("Access Denied.")
+        return _forbidden(request, "Access Denied.")
 
     reviews = tutor.reviews.select_related('reviewer', 'application__job_post').all()
     stats = reviews.aggregate(avg_rating=Avg('rating'), review_count=Count('id'))
@@ -520,7 +537,7 @@ def interview_room_view(request, app_id):
 
     allowed_states = ('INTERVIEWING', 'WAITING_CONFIRMATION', 'ACCEPTED', 'HIRED', 'REJECTED')
     if application.status not in allowed_states:
-        return HttpResponseForbidden("Access Denied: The interview has not been scheduled yet.")
+        return _forbidden(request, "Access Denied: The interview has not been scheduled yet.")
 
     embed_url = get_interview_embed_url(
         application,
@@ -643,7 +660,7 @@ def conversations_view(request):
             .order_by('-updated_at')
         )
     else:
-        return HttpResponseForbidden("Access Denied: Role not configured.")
+        return _forbidden(request, "Access Denied: Role not configured.")
 
     for thread in threads:
         thread.last_message = thread.ordered_messages[0] if thread.ordered_messages else None

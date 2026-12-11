@@ -3,6 +3,8 @@ from . import views
 
 urlpatterns = [
     path('healthz', views.healthz_view, name='healthz'),
+    path('health', views.healthz_view, name='health'),
+    path('favicon.ico', views.favicon_view, name='favicon'),
     path('', views.landing_view, name='home'),
     path('dashboard/', views.dashboard_home_view, name='dashboard_dispatch'),
     path('signup/guardian/', views.signup_role_view, {'role': 'GUARDIAN'}, name='signup_guardian'),

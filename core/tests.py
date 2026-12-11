@@ -363,6 +363,25 @@ class ExtendedSystemAndAuthTests(TestCase):
         self.assertEqual(resp.status_code, 200)
         self.assertEqual(resp.json()['status'], 'ok')
 
+    def test_health_alias_endpoint(self):
+        # External monitors poll /health; it must mirror /healthz, not 404.
+        resp = self.client.get('/health')
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.json()['status'], 'ok')
+
+    def test_favicon_endpoint(self):
+        resp = self.client.get(reverse('favicon'))
+        self.assertEqual(resp.status_code, 200)
+        self.assertIn('image/svg+xml', resp['Content-Type'])
+
+    def test_unscheduled_interview_uses_styled_403_page(self):
+        app = Application.objects.create(tutor=self.tutor_profile, job_post=self.job, status='PENDING')
+        self.client.login(username='guardian1', password='password123')
+        resp = self.client.get(reverse('interview_room', args=[app.id]))
+        self.assertEqual(resp.status_code, 403)
+        self.assertTemplateUsed(resp, '403.html')
+        self.assertContains(resp, 'অনুমতি না দেওয়া', status_code=403)
+
     def test_signup_template_uses_styled_light_emerald_inputs(self):
         resp = self.client.get(reverse('account_signup'))
         self.assertEqual(resp.status_code, 200)

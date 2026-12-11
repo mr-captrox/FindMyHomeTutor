@@ -13,6 +13,8 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 import os
 from pathlib import Path
 
+from django.core.exceptions import ImproperlyConfigured
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -52,6 +54,18 @@ CSRF_TRUSTED_ORIGINS = [
     for origin in os.environ.get('DJANGO_CSRF_TRUSTED_ORIGINS', '').split(',')
     if origin.strip()
 ]
+
+# Fail fast in production instead of silently falling back to the
+# development-only insecure SECRET_KEY above or an empty ALLOWED_HOSTS.
+if not DEBUG:
+    if SECRET_KEY.startswith('django-insecure-') or len(SECRET_KEY) < 50:
+        raise ImproperlyConfigured(
+            'DJANGO_SECRET_KEY must be set to a long random value when DJANGO_DEBUG=False.'
+        )
+    if not ALLOWED_HOSTS:
+        raise ImproperlyConfigured(
+            'DJANGO_ALLOWED_HOSTS must be set when DJANGO_DEBUG=False.'
+        )
 
 DAILY_API_KEY = os.environ.get('DAILY_API_KEY', '')
 
@@ -223,6 +237,7 @@ if not DEBUG:
     SECURE_CONTENT_TYPE_NOSNIFF = True
     SECURE_HSTS_SECONDS = 31536000
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_HSTS_PRELOAD = True
     X_FRAME_OPTIONS = 'DENY'
     ACCOUNT_DEFAULT_HTTP_PROTOCOL = 'https'
 
