@@ -7,7 +7,7 @@ class RoleRequiredMiddleware:
     before they can access the dashboard. Redirects to the role selection
     page if no role is set on the user's Profile.
     """
-    EXEMPT_PREFIXES = ['/select-role/', '/accounts/', '/admin/', '/static/', '/healthz', '/health', '/jobs/']
+    EXEMPT_PREFIXES = ['/select-role/', '/accounts/', '/admin/', '/static/', '/healthz', '/health', '/jobs/', '/api/locations/']
 
     def __init__(self, get_response):
         self.get_response = get_response

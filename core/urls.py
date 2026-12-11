@@ -11,6 +11,7 @@ urlpatterns = [
     path('signup/tutor/', views.signup_role_view, {'role': 'TUTOR'}, name='signup_tutor'),
     path('select-role/', views.select_role_view, name='select_role'),
     path('jobs/', views.job_board_view, name='job_board'),
+    path('api/locations/', views.locations_api, name='locations_api'),
     path('guardian/dashboard/', views.guardian_dashboard_view, name='guardian_dashboard'),
     path('jobs/create/', views.create_job_view, name='create_job'),
     path('jobs/<int:job_id>/edit/', views.edit_job_view, name='edit_job'),

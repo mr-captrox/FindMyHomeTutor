@@ -92,6 +92,10 @@
                         {% if form.expected_salary.errors %}<p id="err_expected_salary" class="mt-1 text-xs text-rose-600 font-medium">{{ form.expected_salary.errors.0 }}</p>{% endif %}
                     </div>
 
+                    <div class="sm:col-span-2">
+                        {% include "components/location_cascade.html" with id_prefix="tutor-geo" area_name="preferred_area" city_input_id="city" area_input_id="current_area" label_class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5" select_class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500" %}
+                    </div>
+
                     <div>
                         <label for="city" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">City (শহর)</label>
                         <input type="text" id="city" name="city" value="{{ form.city.value|default:tutor.city }}" required

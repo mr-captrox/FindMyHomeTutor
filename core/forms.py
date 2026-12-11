@@ -1,5 +1,29 @@
 from django import forms
+
+from . import bd_locations
 from .models import Application, GuardianProfile, Review, TuitionJobPost, TutorProfile
+
+
+def _clean_geo(cleaned, fields=('division', 'district', 'upazila', 'ward_union', 'area'), area_field='area', strict_area=True):
+    """Canonicalise + validate a structured geo path present in cleaned_data."""
+    values = {f: (cleaned.get(f) or '').strip() for f in fields}
+    geo_values = {k: values.get(k, '') for k in ('division', 'district', 'upazila', 'ward_union')}
+    geo_values['area'] = (cleaned.get(area_field) or '').strip()
+    if not any(geo_values.values()):
+        return values
+    if not strict_area and not any(geo_values[k] for k in ('division', 'district', 'upazila', 'ward_union')):
+        # Free-text area only (legacy profile behaviour) - no cascade to validate.
+        return values
+    canon = bd_locations.canonicalise(**geo_values)
+    for key in fields:
+        if key == area_field:
+            cleaned[key] = canon['area']
+        elif key in canon:
+            cleaned[key] = canon[key]
+    errors = bd_locations.validate_path(**canon)
+    if errors:
+        raise forms.ValidationError(errors)
+    return values
 
 
 def validate_bangladeshi_phone(phone: str) -> str:
@@ -41,6 +65,11 @@ class TutorProfileForm(forms.ModelForm):
             'expected_salary',
             'city',
             'current_area',
+            'division',
+            'district',
+            'upazila',
+            'ward_union',
+            'preferred_area',
             'avatar_url',
             'cv_url',
             'institution',
@@ -59,6 +88,21 @@ class TutorProfileForm(forms.ModelForm):
             'ssc_school',
             'medium',
         ]
+
+    def clean(self):
+        cleaned = super().clean()
+        _clean_geo(
+            cleaned,
+            fields=('division', 'district', 'upazila', 'ward_union', 'preferred_area'),
+            area_field='preferred_area',
+            strict_area=False,
+        )
+        # Keep legacy free-text fields in sync with the structured cascade.
+        if cleaned.get('district'):
+            cleaned['city'] = cleaned['district']
+        if cleaned.get('preferred_area'):
+            cleaned['current_area'] = cleaned['preferred_area']
+        return cleaned
 
     def clean_phone_number(self):
         return validate_bangladeshi_phone(self.cleaned_data.get('phone_number'))
@@ -195,7 +239,19 @@ class GuardianProfileForm(forms.ModelForm):
 
     class Meta:
         model = GuardianProfile
-        fields = ['phone_number', 'city', 'area', 'bio']
+        fields = ['phone_number', 'city', 'area', 'bio', 'division', 'district', 'upazila', 'ward_union']
+
+    def clean(self):
+        cleaned = super().clean()
+        _clean_geo(
+            cleaned,
+            fields=('division', 'district', 'upazila', 'ward_union', 'area'),
+            area_field='area',
+            strict_area=False,
+        )
+        if cleaned.get('district'):
+            cleaned['city'] = cleaned['district']
+        return cleaned
 
     def clean_phone_number(self):
         return validate_bangladeshi_phone(self.cleaned_data.get('phone_number'))
@@ -228,6 +284,10 @@ class GuardianProfileForm(forms.ModelForm):
 class TuitionJobPostForm(forms.ModelForm):
     """Validates Guardian tuition job postings."""
 
+    # Free-text location becomes optional when the structured cascade is used;
+    # clean() derives it from the cascade when left blank.
+    location = forms.CharField(required=False, max_length=255)
+
     class Meta:
         model = TuitionJobPost
         fields = [
@@ -243,7 +303,29 @@ class TuitionJobPostForm(forms.ModelForm):
             'joining_date',
             'location',
             'location_details',
+            'division',
+            'district',
+            'upazila',
+            'ward_union',
+            'area',
         ]
+
+    def clean(self):
+        cleaned = super().clean()
+        _clean_geo(cleaned)
+        if not (cleaned.get('location') or '').strip():
+            derived = bd_locations.display_location(
+                cleaned.get('division', ''),
+                cleaned.get('district', ''),
+                cleaned.get('upazila', ''),
+                cleaned.get('ward_union', ''),
+                cleaned.get('area', ''),
+            )
+            if derived:
+                cleaned['location'] = derived
+            else:
+                raise forms.ValidationError('Please select a location from the cascade or type an area/city.')
+        return cleaned
 
     def clean_days_per_week(self):
         days = self.cleaned_data.get('days_per_week')

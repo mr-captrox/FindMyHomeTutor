@@ -145,9 +145,11 @@
             </h3>
 
             <div class="space-y-4">
+                {% include "components/location_cascade.html" with id_prefix="job-geo" location_input_id="location" label_class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5" select_class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500" %}
+                <p class="text-[11px] text-slate-500">আপনার এলাকা তালিকায় না থাকলে ক্যাসকেড ফাঁকা রেখে নিচে সরাসরি ঠিকানা লিখুন।</p>
                 <div>
-                    <label for="location" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Area / City (এলাকা)</label>
-                    <input type="text" id="location" name="location" required value="{{ form.location.value|default:'' }}"
+                    <label for="location" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Full Address / ঠিকানা (ক্যাসকেড থেকে অটো-ফিল হবে)</label>
+                    <input type="text" id="location" name="location" value="{{ form.location.value|default:'' }}"
                            {% if form.location.errors %}aria-invalid="true" aria-describedby="err_location"{% endif %}
                            class="w-full bg-white border {% if form.location.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500"
                            placeholder="e.g. Dhanmondi, Dhaka">

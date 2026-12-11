@@ -1,0 +1,71 @@
+{% comment %}
+Structured Bangladesh location cascade (Division -> District -> Upazila -> Ward/Union -> Area).
+
+Include with:
+  {% include "components/location_cascade.html" with id_prefix="job-geo" %}
+Optional params:
+  area_name="preferred_area"   (Tutor profile form; default "area")
+  city_input_id="city" area_input_id="current_area" location_input_id="location"
+  *_placeholder="All Divisions" etc.
+  select_class / label_class to match the hosting form.
+Server context must provide geo_divisions / geo_districts / geo_upazilas /
+geo_wards / geo_areas / geo_selected (see views._geo_context). JS in
+core/static/core/js/location_cascade.js refreshes dependent selects.
+{% endcomment %}
+<div data-geo-cascade
+     data-api-url="{% url 'locations_api' %}"
+     {% if city_input_id %}data-sync-city="{{ city_input_id }}"{% endif %}
+     {% if area_input_id %}data-sync-area="{{ area_input_id }}"{% endif %}
+     {% if location_input_id %}data-sync-location="{{ location_input_id }}"{% endif %}
+     class="grid grid-cols-1 sm:grid-cols-2 {% if columns == '5' %}lg:grid-cols-5{% else %}lg:grid-cols-3{% endif %} gap-3 {{ wrapper_class|default:'' }}">
+
+    <div>
+        <label for="{{ id_prefix }}-division" class="{{ label_class|default:'mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500' }}">বিভাগ (Division)</label>
+        <select id="{{ id_prefix }}-division" name="division" data-geo-level="division"
+                data-selected="{{ geo_selected.division }}" {% if geo_hx %}hx-trigger="change"{% endif %}
+                class="{{ select_class|default:'w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/15' }}">
+            <option value="">{% firstof division_placeholder 'Select Division' %}</option>
+            {% for option in geo_divisions %}<option value="{{ option }}" {% if geo_selected.division == option %}selected{% endif %}>{{ option }}</option>{% endfor %}
+        </select>
+    </div>
+
+    <div>
+        <label for="{{ id_prefix }}-district" class="{{ label_class|default:'mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500' }}">জেলা (District)</label>
+        <select id="{{ id_prefix }}-district" name="district" data-geo-level="district"
+                data-selected="{{ geo_selected.district }}" {% if geo_hx %}hx-trigger="change"{% endif %}
+                class="{{ select_class|default:'w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/15' }}">
+            <option value="">{% firstof district_placeholder 'Select District' %}</option>
+            {% for option in geo_districts %}<option value="{{ option }}" {% if geo_selected.district == option %}selected{% endif %}>{{ option }}</option>{% endfor %}
+        </select>
+    </div>
+
+    <div>
+        <label for="{{ id_prefix }}-upazila" class="{{ label_class|default:'mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500' }}">থানা / উপজেলা (Thana/Upazila)</label>
+        <select id="{{ id_prefix }}-upazila" name="upazila" data-geo-level="upazila"
+                data-selected="{{ geo_selected.upazila }}" {% if geo_hx %}hx-trigger="change"{% endif %}
+                class="{{ select_class|default:'w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/15' }}">
+            <option value="">{% firstof upazila_placeholder 'Select Thana/Upazila' %}</option>
+            {% for option in geo_upazilas %}<option value="{{ option }}" {% if geo_selected.upazila == option %}selected{% endif %}>{{ option }}</option>{% endfor %}
+        </select>
+    </div>
+
+    <div>
+        <label for="{{ id_prefix }}-ward_union" class="{{ label_class|default:'mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500' }}">ওয়ার্ড / ইউনিয়ন (Ward/Union)</label>
+        <select id="{{ id_prefix }}-ward_union" name="ward_union" data-geo-level="ward_union"
+                data-selected="{{ geo_selected.ward_union }}" {% if geo_hx %}hx-trigger="change"{% endif %}
+                class="{{ select_class|default:'w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/15' }}">
+            <option value="">{% firstof ward_placeholder 'Select Ward/Union' %}</option>
+            {% for option in geo_wards %}<option value="{{ option }}" {% if geo_selected.ward_union == option %}selected{% endif %}>{{ option }}</option>{% endfor %}
+        </select>
+    </div>
+
+    <div>
+        <label for="{{ id_prefix }}-area" class="{{ label_class|default:'mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500' }}">এলাকা (Area)</label>
+        <select id="{{ id_prefix }}-area" name="{{ area_name|default:'area' }}" data-geo-level="area"
+                data-selected="{{ geo_selected.area }}" {% if geo_hx %}hx-trigger="change"{% endif %}
+                class="{{ select_class|default:'w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/15' }}">
+            <option value="">{% firstof area_placeholder 'Select Area' %}</option>
+            {% for option in geo_areas %}<option value="{{ option }}" {% if geo_selected.area == option %}selected{% endif %}>{{ option }}</option>{% endfor %}
+        </select>
+    </div>
+</div>

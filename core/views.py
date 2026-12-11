@@ -18,6 +18,7 @@ from .forms import (
     TuitionJobPostForm,
     TutorProfileForm,
 )
+from . import bd_locations
 from .models import Application, Message, Notification, Profile, TuitionJobPost, TutorProfile
 from .services.daily import get_interview_embed_url
 from .services.matchmaking import (
@@ -37,6 +38,78 @@ from .services.matchmaking import (
 )
 
 HTMX_STOP_POLLING_STATUS = 286
+
+
+def _geo_context(values=None):
+    """Server-rendered cascade options for the currently selected geo path.
+
+    JS enhances this via /api/locations/, but the selects are usable without JS
+    for the levels below the selected parent.
+    """
+    values = values or {}
+    division = (values.get('division') or '').strip()
+    district = (values.get('district') or '').strip()
+    upazila = (values.get('upazila') or '').strip()
+    ward_union = (values.get('ward_union') or '').strip()
+    area = (values.get('area') or values.get('preferred_area') or '').strip()
+    return {
+        'geo_divisions': bd_locations.list_divisions(),
+        'geo_districts': bd_locations.list_districts(division),
+        'geo_upazilas': bd_locations.list_upazilas(division, district),
+        'geo_wards': bd_locations.list_wards(division, district, upazila),
+        'geo_areas': bd_locations.list_areas(division, district, upazila),
+        'geo_selected': {
+            'division': division,
+            'district': district,
+            'upazila': upazila,
+            'ward_union': ward_union,
+            'area': area,
+        },
+    }
+
+
+def _form_geo_values(request, instance=None):
+    keys = ('division', 'district', 'upazila', 'ward_union', 'area', 'preferred_area')
+    if request.method == 'POST':
+        return {k: request.POST.get(k, '') for k in keys}
+    if instance is not None:
+        return {k: getattr(instance, k, '') or '' for k in keys}
+    return {k: '' for k in keys}
+
+
+@require_GET
+def locations_api(request):
+    """Public cascade endpoint: ?division=&district=&upazila=&ward_union=
+
+    Returns the options for the next level below the deepest parent supplied
+    (divisions when no parent is given). Unknown parents yield empty options.
+    """
+    division = request.GET.get('division', '').strip()
+    district = request.GET.get('district', '').strip()
+    upazila = request.GET.get('upazila', '').strip()
+    ward_union = request.GET.get('ward_union', '').strip()
+
+    # Also accept thana as an alias for upazila.
+    if not upazila:
+        upazila = request.GET.get('thana', '').strip()
+
+    if not division:
+        options = bd_locations.list_divisions()
+        level = 'divisions'
+    elif not district:
+        options = bd_locations.list_districts(division)
+        level = 'districts'
+    elif not upazila:
+        options = bd_locations.list_upazilas(division, district)
+        level = 'upazilas'
+    elif not ward_union:
+        options = bd_locations.list_wards(division, district, upazila)
+        level = 'wards'
+    else:
+        options = bd_locations.list_areas(division, district, upazila)
+        level = 'areas'
+
+    return JsonResponse({'level': level, 'options': options})
 
 
 def _forbidden(request, message):
@@ -245,6 +318,18 @@ def job_board_view(request):
         .values_list('guardian__guardian_profile__city', flat=True)
         .distinct()
         .order_by('guardian__guardian_profile__city')[:50],
+        open_jobs_qs.exclude(area='')
+        .values_list('area', flat=True)
+        .distinct()
+        .order_by('area')[:50],
+        open_jobs_qs.exclude(upazila='')
+        .values_list('upazila', flat=True)
+        .distinct()
+        .order_by('upazila')[:50],
+        open_jobs_qs.exclude(district='')
+        .values_list('district', flat=True)
+        .distinct()
+        .order_by('district')[:50],
     ):
         for value in values:
             value = (value or '').strip()
@@ -263,6 +348,14 @@ def job_board_view(request):
     medium_filter = request.GET.get('medium', '').strip()
     gender_filter = request.GET.get('gender', '').strip()
     near_me = request.GET.get('near_me', '').strip().lower() in ('1', 'true', 'yes', 'on')
+    geo_filters = {
+        'division': request.GET.get('division', '').strip(),
+        'district': request.GET.get('district', '').strip(),
+        'upazila': request.GET.get('upazila', '') or request.GET.get('thana', ''),
+        'ward_union': request.GET.get('ward_union', '').strip(),
+        'area': request.GET.get('area', '').strip(),
+    }
+    geo_filters = {k: (v or '').strip() for k, v in geo_filters.items()}
 
     if search_query:
         jobs_qs = jobs_qs.filter(
@@ -272,6 +365,11 @@ def job_board_view(request):
             | Q(location__icontains=search_query)
             | Q(location_details__icontains=search_query)
             | Q(institute__icontains=search_query)
+            | Q(division__icontains=search_query)
+            | Q(district__icontains=search_query)
+            | Q(upazila__icontains=search_query)
+            | Q(ward_union__icontains=search_query)
+            | Q(area__icontains=search_query)
         )
 
     if code_filter:
@@ -289,7 +387,20 @@ def job_board_view(request):
             | Q(location_details__icontains=location_filter)
             | Q(guardian__guardian_profile__area__icontains=location_filter)
             | Q(guardian__guardian_profile__city__icontains=location_filter)
+            | Q(division__icontains=location_filter)
+            | Q(district__icontains=location_filter)
+            | Q(upazila__icontains=location_filter)
+            | Q(ward_union__icontains=location_filter)
+            | Q(area__icontains=location_filter)
         )
+    # Structured cascade filters: exact on the geo fields, with a free-text
+    # fallback so legacy posts (no structured geo) can still match by location.
+    for geo_field in ('division', 'district', 'upazila', 'ward_union', 'area'):
+        geo_value = geo_filters.get(geo_field, '')
+        if geo_value:
+            jobs_qs = jobs_qs.filter(
+                Q(**{f'{geo_field}__iexact': geo_value}) | Q(location__icontains=geo_value)
+            )
     if medium_filter:
         jobs_qs = jobs_qs.filter(medium__icontains=medium_filter)
     if gender_filter in ('MALE', 'FEMALE', 'ANY'):
@@ -297,7 +408,9 @@ def job_board_view(request):
 
     tutor_area_terms = []
     if tutor_profile:
-        for term in (tutor_profile.current_area, tutor_profile.city):
+        for term in (tutor_profile.preferred_area, tutor_profile.current_area,
+                     tutor_profile.upazila, tutor_profile.district,
+                     tutor_profile.city, tutor_profile.division):
             term = (term or '').strip()
             if term and term not in tutor_area_terms:
                 tutor_area_terms.append(term)
@@ -309,6 +422,10 @@ def job_board_view(request):
             | Q(location_details__icontains=term)
             | Q(guardian__guardian_profile__area__icontains=term)
             | Q(guardian__guardian_profile__city__icontains=term)
+            | Q(division__icontains=term)
+            | Q(district__icontains=term)
+            | Q(upazila__icontains=term)
+            | Q(area__icontains=term)
         )
 
     near_me_active = bool(near_me and tutor_area_terms)
@@ -378,6 +495,13 @@ def job_board_view(request):
         'medium_options': medium_options,
         'location_suggestions': location_suggestions,
         'querystring_without_page': querystring_without_page,
+        'geo_filters': geo_filters,
+        'division_filter': geo_filters['division'],
+        'district_filter': geo_filters['district'],
+        'upazila_filter': geo_filters['upazila'],
+        'ward_union_filter': geo_filters['ward_union'],
+        'area_filter': geo_filters['area'],
+        **_geo_context(geo_filters),
     }
     return render(request, 'core/job_board.html', context)
 
@@ -404,6 +528,11 @@ def guardian_dashboard_view(request):
             Q(subject__icontains=search_query)
             | Q(student_class__icontains=search_query)
             | Q(location__icontains=search_query)
+            | Q(location_details__icontains=search_query)
+            | Q(division__icontains=search_query)
+            | Q(district__icontains=search_query)
+            | Q(upazila__icontains=search_query)
+            | Q(area__icontains=search_query)
             | Q(institute__icontains=search_query)
         )
 
@@ -464,7 +593,8 @@ def profile_edit_view(request):
         return render(
             request,
             'core/guardian_profile_edit.html',
-            {'guardian_profile': guardian_profile, 'form': form, 'saved_ok': saved_ok},
+            {'guardian_profile': guardian_profile, 'form': form, 'saved_ok': saved_ok,
+             **_geo_context(_form_geo_values(request, guardian_profile))},
         )
 
     if profile.role != 'TUTOR':
@@ -490,7 +620,8 @@ def profile_edit_view(request):
     return render(
         request,
         'core/profile_edit.html',
-        {'tutor': tutor, 'form': form, 'message_warning': warning_msg},
+        {'tutor': tutor, 'form': form, 'message_warning': warning_msg,
+         **_geo_context(_form_geo_values(request, tutor))},
     )
 
 
@@ -511,7 +642,8 @@ def create_job_view(request):
     else:
         form = TuitionJobPostForm()
 
-    return render(request, 'core/create_job.html', {'form': form, 'is_edit': False})
+    return render(request, 'core/create_job.html', {'form': form, 'is_edit': False,
+                                                    **_geo_context(_form_geo_values(request))})
 
 
 @login_required
@@ -532,7 +664,8 @@ def edit_job_view(request, job_id):
     else:
         form = TuitionJobPostForm(instance=job)
 
-    return render(request, 'core/create_job.html', {'form': form, 'job': job, 'is_edit': True})
+    return render(request, 'core/create_job.html', {'form': form, 'job': job, 'is_edit': True,
+                                                    **_geo_context(_form_geo_values(request, job))})
 
 
 @login_required

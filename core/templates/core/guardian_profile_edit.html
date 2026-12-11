@@ -21,6 +21,7 @@
             </div>
         {% endif %}
 
+        {% include "components/location_cascade.html" with id_prefix="guardian-geo" area_name="geo_area" city_input_id="id_city" area_input_id="id_area" label_class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5" select_class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500" %}
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
                 <label for="id_phone_number" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Phone Number</label>

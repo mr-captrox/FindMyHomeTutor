@@ -506,6 +506,114 @@ class ExtendedSystemAndAuthTests(TestCase):
         resp2 = self.client.get(reverse('job_board'), {'q': 'Physics'})
         self.assertIn(b'page=2&q=Physics', resp2.content)
 
+    def test_locations_api_cascade_levels(self):
+        url = reverse('locations_api')
+        resp = self.client.get(url)
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.json()['level'], 'divisions')
+        self.assertIn('Dhaka', resp.json()['options'])
+        self.assertIn('Chattogram', resp.json()['options'])
+
+        resp = self.client.get(url, {'division': 'Dhaka'})
+        self.assertEqual(resp.json()['level'], 'districts')
+        self.assertIn('Gazipur', resp.json()['options'])
+
+        resp = self.client.get(url, {'division': 'Dhaka', 'district': 'Dhaka'})
+        self.assertEqual(resp.json()['level'], 'upazilas')
+        self.assertIn('Gulshan', resp.json()['options'])
+
+        resp = self.client.get(url, {'division': 'Dhaka', 'district': 'Dhaka', 'upazila': 'Gulshan'})
+        self.assertEqual(resp.json()['level'], 'wards')
+        self.assertIn('Ward 19', resp.json()['options'])
+
+        resp = self.client.get(url, {'division': 'Dhaka', 'district': 'Dhaka', 'upazila': 'Gulshan', 'ward_union': 'Ward 19'})
+        self.assertEqual(resp.json()['level'], 'areas')
+        self.assertIn('Banani', resp.json()['options'])
+
+        resp = self.client.get(url, {'division': 'Nowhereland', 'district': 'X'})
+        self.assertEqual(resp.json()['options'], [])
+
+    def test_job_board_structured_geo_filters_and_card_display(self):
+        structured = TuitionJobPost.objects.create(
+            guardian=self.guardian_profile, subject='Higher Math', student_class='Class 10',
+            medium='English Medium', salary_offer=6000, days_per_week=3,
+            location='Banani, Dhaka', location_details='Road 11',
+            division='Dhaka', district='Dhaka', upazila='Gulshan',
+            ward_union='Ward 19', area='Banani', status='OPEN',
+        )
+        TuitionJobPost.objects.create(
+            guardian=self.guardian_profile, subject='English', student_class='Class 9',
+            medium='Bangla Medium', salary_offer=3000, days_per_week=2,
+            location='Banani Road, somewhere', status='OPEN',
+        )
+
+        resp = self.client.get(reverse('job_board'), {
+            'division': 'Dhaka', 'district': 'Dhaka', 'upazila': 'Gulshan', 'area': 'Banani',
+        })
+        ids = [j.id for j in resp.context['jobs']]
+        self.assertIn(structured.id, ids)
+
+        # Legacy free-text fallback: area filter also matches location text.
+        resp_area = self.client.get(reverse('job_board'), {'area': 'Banani'})
+        self.assertEqual(len(resp_area.context['jobs']), 3)  # structured + legacy-location + setUp Banani job
+
+        resp_ward = self.client.get(reverse('job_board'), {'ward_union': 'Ward 19'})
+        self.assertEqual([j.id for j in resp_ward.context['jobs']], [structured.id])
+
+        guest = self.client.get(reverse('job_board'), {'area': 'Banani'})
+        self.assertContains(guest, 'Banani, Ward 19, Gulshan, Dhaka')
+
+    def test_create_job_geo_cascade_derives_location_and_rejects_bad_path(self):
+        self.client.login(username='guardian1', password='password123')
+        before = TuitionJobPost.objects.count()
+
+        bad = self.client.post(reverse('create_job'), {
+            'subject': 'Physics', 'student_class': 'Class 11', 'days_per_week': '3',
+            'salary_offer': '7000', 'location': '', 'wanted_teacher_gender': 'ANY',
+            'division': 'Dhaka', 'district': 'Rajshahi',
+        })
+        self.assertEqual(bad.status_code, 200)
+        self.assertEqual(TuitionJobPost.objects.count(), before)
+
+        ok = self.client.post(reverse('create_job'), {
+            'subject': 'Chemistry', 'student_class': 'Class 11', 'days_per_week': '3',
+            'salary_offer': '7000', 'location': '', 'wanted_teacher_gender': 'ANY',
+            'division': 'Dhaka', 'district': 'Dhaka', 'upazila': 'Gulshan',
+            'ward_union': 'Ward 19', 'area': 'Banani',
+            'location_details': 'Near Banani lake',
+        })
+        self.assertRedirects(ok, reverse('guardian_dashboard'))
+        job = TuitionJobPost.objects.latest('id')
+        self.assertEqual((job.division, job.district, job.upazila, job.ward_union, job.area),
+                         ('Dhaka', 'Dhaka', 'Gulshan', 'Ward 19', 'Banani'))
+        self.assertEqual(job.location, 'Banani, Ward 19, Gulshan, Dhaka')
+        self.assertEqual(job.structured_location, 'Banani, Ward 19, Gulshan, Dhaka')
+
+    def test_tutor_profile_geo_cascade_syncs_city_and_area(self):
+        self.client.login(username='tutor1', password='password123')
+        resp = self.client.post(reverse('profile_edit'), {
+            'phone_number': '+8801700000000', 'expected_salary': '8000',
+            'city': 'Stale City', 'current_area': 'Stale Area',
+            'division': 'Dhaka', 'district': 'Dhaka', 'upazila': 'Gulshan',
+            'ward_union': 'Ward 19', 'preferred_area': 'Banani',
+            'institution': 'BUET', 'academic_year': '4th Year', 'expertise': 'Math',
+            'education_background': 'BSc', 'medium': 'Bangla Medium',
+        })
+        self.assertRedirects(resp, reverse('dashboard_dispatch'))
+        self.tutor_profile.refresh_from_db()
+        self.assertEqual(self.tutor_profile.city, 'Dhaka')
+        self.assertEqual(self.tutor_profile.current_area, 'Banani')
+        self.assertEqual(self.tutor_profile.preferred_area, 'Banani')
+        self.assertEqual(self.tutor_profile.upazila, 'Gulshan')
+
+    def test_infer_from_text_for_backfill(self):
+        from core.bd_locations import infer_from_text
+        geo = infer_from_text('House 5, Banani, Dhaka')
+        self.assertEqual(geo['division'], 'Dhaka')
+        self.assertEqual(geo['district'], 'Dhaka')
+        self.assertEqual(geo['upazila'], 'Gulshan')
+        self.assertEqual(geo['area'], 'Banani')
+
     def test_banned_tutor_blocked_everywhere(self):
         app = Application.objects.create(tutor=self.tutor_profile, job_post=self.job, status='SCHEDULING')
         self.tutor_profile.is_banned = True

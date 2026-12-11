@@ -24,6 +24,11 @@ class GuardianProfile(models.Model):
     phone_number = models.CharField(max_length=20, blank=True, default='')
     city = models.CharField(max_length=100, blank=True, default='')
     area = models.CharField(max_length=100, blank=True, default='')
+    # Structured geo hierarchy (Phase 2 cascade; see core.bd_locations)
+    division = models.CharField(max_length=100, blank=True, default='')
+    district = models.CharField(max_length=100, blank=True, default='')
+    upazila = models.CharField(max_length=100, blank=True, default='')
+    ward_union = models.CharField(max_length=100, blank=True, default='')
     bio = models.TextField(blank=True, default='')
     is_verified = models.BooleanField(default=False)
 
@@ -46,6 +51,12 @@ class TutorProfile(models.Model):
     email_contact = models.EmailField(blank=True, default='')
     city = models.CharField(max_length=100, blank=True, default='')
     current_area = models.CharField(max_length=100, blank=True, default='')
+    # Structured geo hierarchy (Phase 2 cascade; see core.bd_locations)
+    division = models.CharField(max_length=100, blank=True, default='')
+    district = models.CharField(max_length=100, blank=True, default='')
+    upazila = models.CharField(max_length=100, blank=True, default='')
+    ward_union = models.CharField(max_length=100, blank=True, default='')
+    preferred_area = models.CharField(max_length=100, blank=True, default='', help_text="Preferred neighbourhood (mirror of current_area)")
     avatar_url = models.TextField(blank=True, default='', help_text="URL of profile avatar image")
     cv_url = models.TextField(blank=True, default='', help_text="URL of uploaded CV/resume")
 
@@ -112,13 +123,32 @@ class TuitionJobPost(models.Model):
     time_slot = models.CharField(max_length=100, blank=True, default='', help_text="e.g. 4PM - 5PM")
     joining_date = models.CharField(max_length=100, blank=True, default='', help_text="e.g. June")
     location_details = models.TextField(blank=True, default='', help_text="Specific details about the address")
+    # Structured geo hierarchy (Phase 2 cascade; see core.bd_locations).
+    # Blank = legacy free-text-only post; `location` stays the human-readable fallback.
+    division = models.CharField(max_length=100, blank=True, default='')
+    district = models.CharField(max_length=100, blank=True, default='')
+    upazila = models.CharField(max_length=100, blank=True, default='')
+    ward_union = models.CharField(max_length=100, blank=True, default='')
+    area = models.CharField(max_length=100, blank=True, default='')
 
     class Meta:
         indexes = [
             models.Index(fields=['status', '-created_at'], name='job_status_created_idx'),
             models.Index(fields=['guardian', '-created_at'], name='job_guardian_created_idx'),
             models.Index(fields=['wanted_teacher_gender', 'status'], name='job_gender_status_idx'),
+            models.Index(fields=['status', 'division', 'district'], name='job_geo_idx'),
         ]
+
+    @property
+    def structured_location(self):
+        """Human-readable structured address, or '' when only free text is set."""
+        parts = [self.area, self.ward_union, self.upazila, self.district, self.division]
+        seen = []
+        for part in parts:
+            part = (part or '').strip()
+            if part and part not in seen:
+                seen.append(part)
+        return ', '.join(seen)
 
     def __str__(self):
         return f"{self.subject} for class {self.student_class} by {self.guardian.user.username}"
