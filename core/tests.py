@@ -283,6 +283,7 @@ class MatchmakingStateMachineTests(TestCase):
         resp_q = self.client.get(reverse('job_board'), {'q': 'Chemistry'})
         self.assertEqual(len(resp_q.context['jobs']), 1)
         self.assertEqual(resp_q.context['jobs'][0].subject, 'Chemistry')
+        self.assertContains(resp_q, '>1</span> টি টিউশন পাওয়া গেছে')
 
         resp_gender = self.client.get(reverse('job_board'), {'gender': 'FEMALE'})
         self.assertEqual(len(resp_gender.context['jobs']), 1)

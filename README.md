@@ -4,6 +4,22 @@ FindMyHomeTutor is a production-grade, highly responsive web application built w
 
 ---
 
+## 📸 Screenshots
+
+### Landing page
+![FindMyHomeTutor landing page](docs/screenshots/landing.jpg)
+
+### Guardian dashboard
+![Guardian dashboard](docs/screenshots/guardian-dashboard.jpg)
+
+### Tutor job board
+![Tutor job board](docs/screenshots/tutor-job-board.jpg)
+
+### Structured chat & scheduling flow
+![Structured chat and scheduling](docs/screenshots/tutor-chat-scheduling.jpg)
+
+---
+
 ## 🛠 Tech Stack
 
 * **Backend Framework:** Django 6 (session auth + Google OAuth via `django-allauth`)
