@@ -435,13 +435,86 @@ class ExtendedSystemAndAuthTests(TestCase):
         self.assertEqual(self.job.status, 'CLOSED')
         self.assertEqual(app.status, 'REJECTED')
 
+    def test_public_job_board_guest_sees_address_and_code_but_not_guardian_username(self):
+        self.job.location_details = 'Road 12 near Banani lake'
+        self.job.institute = 'Banani Model School'
+        self.job.save(update_fields=['location_details', 'institute'])
+        resp = self.client.get(reverse('job_board'))
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, f'FMHT-{self.job.id:05d}')
+        self.assertContains(resp, 'Banani, Dhaka')
+        self.assertContains(resp, 'Road 12 near Banani lake')
+        self.assertContains(resp, 'Login to Apply')
+        self.assertNotContains(resp, 'guardian1')
+
+    def test_job_board_code_class_and_location_filters(self):
+        other = TuitionJobPost.objects.create(
+            guardian=self.guardian_profile, subject='Chemistry', student_class='Class 9',
+            medium='Bangla Medium', wanted_teacher_gender='FEMALE', salary_offer=4000,
+            days_per_week=3, location='Chittagong', location_details='Agrabad road',
+            status='OPEN',
+        )
+        resp_code = self.client.get(reverse('job_board'), {'code': f'FMHT-{other.id:05d}'})
+        self.assertEqual([j.id for j in resp_code.context['jobs']], [other.id])
+
+        resp_code_num = self.client.get(reverse('job_board'), {'code': str(other.id)})
+        self.assertEqual(len(resp_code_num.context['jobs']), 1)
+
+        resp_bad_code = self.client.get(reverse('job_board'), {'code': 'FMHT-XYZ'})
+        self.assertEqual(len(resp_bad_code.context['jobs']), 0)
+
+        resp_class = self.client.get(reverse('job_board'), {'student_class': 'Class 9'})
+        self.assertEqual([j.id for j in resp_class.context['jobs']], [other.id])
+
+        resp_loc = self.client.get(reverse('job_board'), {'location': 'Agrabad'})
+        self.assertEqual([j.id for j in resp_loc.context['jobs']], [other.id])
+
+        resp_q = self.client.get(reverse('job_board'), {'q': 'Agrabad'})
+        self.assertIn(other.id, [j.id for j in resp_q.context['jobs']])
+
+    def test_guardian_and_no_role_browse_job_board(self):
+        other_guardian_job = TuitionJobPost.objects.create(
+            guardian=self.other_guardian_profile, subject='Biology', student_class='Class 10',
+            medium='Bangla Medium', salary_offer=3000, days_per_week=2,
+            location='Uttara, Dhaka', status='OPEN',
+        )
+        self.client.login(username='guardian1', password='password123')
+        resp = self.client.get(reverse('job_board'))
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, 'Your post')
+        self.assertContains(resp, 'Guardian view')
+
+        no_role = User.objects.create_user(username='norole1', password='password123', email='n1@etuition.com')
+        self.client.login(username='norole1', password='password123')
+        resp_no_role = self.client.get(reverse('job_board'))
+        self.assertEqual(resp_no_role.status_code, 200)
+        self.assertContains(resp_no_role, 'Select role to apply')
+
+    def test_job_board_htmx_partial_and_pagination_preserves_filters(self):
+        for i in range(13):
+            TuitionJobPost.objects.create(
+                guardian=self.guardian_profile, subject=f'Physics Extra {i}', student_class='Class 11',
+                medium='English Medium', salary_offer=5000, days_per_week=2,
+                location='Mirpur, Dhaka', status='OPEN',
+            )
+        self.client.login(username='tutor1', password='password123')
+        resp = self.client.get(reverse('job_board'), {'q': 'Physics'}, HTTP_HX_REQUEST='true')
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, 'FMHT-')
+        self.assertNotContains(resp, '<aside')
+        # Pagination link (page 2) must preserve the active search filter.
+        resp2 = self.client.get(reverse('job_board'), {'q': 'Physics'})
+        self.assertIn(b'page=2&q=Physics', resp2.content)
+
     def test_banned_tutor_blocked_everywhere(self):
         app = Application.objects.create(tutor=self.tutor_profile, job_post=self.job, status='SCHEDULING')
         self.tutor_profile.is_banned = True
         self.tutor_profile.save()
 
         self.client.login(username='tutor1', password='password123')
-        self.assertEqual(self.client.get(reverse('job_board')).status_code, 403)
+        job_board_resp = self.client.get(reverse('job_board'))
+        self.assertEqual(job_board_resp.status_code, 200)
+        self.assertContains(job_board_resp, 'Account restricted')
         self.assertEqual(self.client.post(reverse('apply_to_job', args=[self.job.id])).status_code, 403)
         self.assertEqual(self.client.get(reverse('structured_chat', args=[app.id])).status_code, 403)
         self.assertEqual(

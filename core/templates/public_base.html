@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="bn" class="bg-slate-50 text-slate-900">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FindMyHomeTutor — বাংলাদেশের বিশ্বস্ত হোম টিউটর ও অভিভাবক ম্যাচমেকিং প্ল্যাটফর্ম। খোলা টিউশনগুলো খুঁজুন এবং আবেদন করুন।">
+    <title>{% block title %}Available Tuitions — FindMyHomeTutor{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Cpath d='M32 16L10 26l22 10 18-8.2V42h4V26L32 16zm-12 16.4V42c0 4.4 5.4 8 12 8s12-3.6 12-8v-9.6L32 38l-12-5.6z' fill='white'/%3E%3C/svg%3E">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Noto Sans Bengali', 'Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', 'Inter', sans-serif; }
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+            outline: 2px solid #059669;
+            outline-offset: 2px;
+            border-radius: 0.5rem;
+        }
+        .skip-link {
+            position: absolute; top: -100px; left: 0.75rem; z-index: 100;
+            padding: 0.75rem 1.5rem; background: #059669; color: #fff;
+            font-weight: 700; border-radius: 0.75rem;
+        }
+        .skip-link:focus { top: 0.75rem; }
+        .empty-state {
+            background: #ffffff; border: 1px solid #e2e8f0; border-radius: 1.25rem;
+            padding: 3rem 1.5rem; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; text-align: center;
+            gap: 0.75rem; max-width: 36rem; margin: 2rem auto; box-shadow: 0 1px 2px rgba(15,23,42,.04);
+        }
+        .empty-state-sm { padding: 1.75rem 1.25rem; }
+        .empty-illustration {
+            width: 3.75rem; height: 3.75rem; border-radius: 9999px; background: #ecfdf5;
+            border: 1px solid #d1fae5; color: #059669; display: flex; align-items: center;
+            justify-content: center; padding: 0.75rem;
+        }
+        .empty-illustration svg { width: 100%; height: 100%; }
+        .empty-title { font-size: 1.0625rem; font-weight: 800; color: #0f172a; }
+        .empty-description { font-size: .8125rem; color: #64748b; max-width: 26rem; }
+        .empty-action {
+            margin-top: .5rem; display: inline-flex; align-items: center; gap: .5rem;
+            min-height: 44px; padding: .625rem 1.25rem; border-radius: .75rem; text-decoration: none;
+            background: linear-gradient(to right, #059669, #0d9488); color: #fff;
+            font-size: .8125rem; font-weight: 700;
+        }
+        .empty-action:hover { filter: brightness(1.05); }
+        .skeleton { background: linear-gradient(90deg,#e5e7eb 25%,#f3f4f6 50%,#e5e7eb 75%); background-size:200% 100%; animation: skeleton-shimmer 1.5s ease-in-out infinite; border-radius:.375rem; }
+        .skeleton-image { height: 160px; width: 100%; }
+        .skeleton-text { height: .875rem; margin-bottom: .5rem; }
+        .skeleton-text-lg { height: 1rem; }
+        .skeleton-text-short { height: .75rem; width: 60%; }
+        .skeleton-button { height: 2.5rem; width: 40%; }
+        .skeleton-button-sm { height: 2rem; width: 30%; }
+        .skeleton-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(250px,1fr)); gap: 1.5rem; }
+        .skeleton-card { background: white; padding: 1.5rem; border-radius: 1rem; border: 1px solid #e2e8f0; }
+        @keyframes skeleton-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 font-sans text-slate-900 antialiased">
+    <a href="#public-content" class="skip-link">Skip to main content</a>
+
+    <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+        <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
+            <a href="{% url 'home' %}" class="flex items-center space-x-2.5" aria-label="FindMyHomeTutor home">
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 shadow-md shadow-emerald-600/20">
+                    <i class="fa-solid fa-graduation-cap text-sm text-white"></i>
+                </span>
+                <span>
+                    <span class="block text-base font-extrabold leading-tight tracking-tight">FindMyHomeTutor</span>
+                    <span class="block text-[10px] font-bold leading-none text-emerald-600">বাংলাদেশ</span>
+                </span>
+            </a>
+
+            <nav class="hidden items-center space-x-7 text-xs font-semibold text-slate-600 md:flex" aria-label="Public navigation">
+                <a href="{% url 'home' %}" class="transition-colors hover:text-emerald-700">Home</a>
+                <a href="{% url 'job_board' %}" class="border-b-2 border-emerald-600 pb-1 text-emerald-700" aria-current="page">Available Tuitions</a>
+                <a href="{% url 'home' %}#how-it-works" class="transition-colors hover:text-emerald-700">How it works</a>
+            </nav>
+
+            <div class="flex items-center space-x-2.5">
+                {% if request.user.is_authenticated %}
+                    <a href="{% url 'dashboard_dispatch' %}" class="inline-flex min-h-[40px] items-center rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-sm shadow-emerald-600/20 transition hover:bg-emerald-700">
+                        Dashboard
+                    </a>
+                    <form method="post" action="{% url 'account_logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="inline-flex min-h-[40px] items-center rounded-xl px-3 py-2 text-xs font-bold text-rose-600 transition hover:bg-rose-50">
+                            Sign Out
+                        </button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'account_login' %}" class="px-4 py-2 text-xs font-bold text-slate-700 transition hover:text-emerald-700">লগইন (Sign In)</a>
+                    <a href="{% url 'account_signup' %}" class="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-sm shadow-emerald-600/20 transition hover:bg-emerald-700">শুরু করুন</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <main id="public-content" class="mx-auto w-full max-w-6xl px-5 py-8 lg:py-10">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white">
+        <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-6 text-xs text-slate-500 sm:flex-row">
+            <p>FindMyHomeTutor — বাংলাদেশের বিশ্বস্ত হোম টিউটর প্ল্যাটফর্ম</p>
+            <p>© {% now "Y" %} FindMyHomeTutor. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

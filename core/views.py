@@ -1,10 +1,14 @@
+import re
+from datetime import timedelta
+
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db import DatabaseError, connection
-from django.db.models import Avg, Count, Prefetch, Q
+from django.db.models import Avg, Case, Count, IntegerField, Prefetch, Q, Value, When
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils import timezone
 from django.views.decorators.http import require_GET, require_POST
 
 from .forms import (
@@ -196,37 +200,158 @@ def dashboard_home_view(request):
     return render(request, 'core/dashboard_home.html', context)
 
 
-@login_required
 def job_board_view(request):
-    _, tutor_profile, err = _require_tutor(request)
-    if err:
-        return err
+    """Public tuition search board for guests, guardians, and tutors.
+
+    Browsing/searching an OPEN post never requires authentication or a role.
+    Applying remains restricted to eligible tutors in ``apply_to_job``; the
+    template uses the viewer context below to show the appropriate CTA.
+    """
+    viewer_profile = None
+    tutor_profile = None
+    if request.user.is_authenticated:
+        viewer_profile = Profile.objects.filter(user=request.user).first()
+        if viewer_profile and viewer_profile.role == 'TUTOR':
+            tutor_profile = TutorProfile.objects.filter(profile=viewer_profile).first()
+
+    is_tutor_viewer = bool(viewer_profile and viewer_profile.role == 'TUTOR')
+    is_guardian_viewer = bool(viewer_profile and viewer_profile.role == 'GUARDIAN')
+
+    open_jobs_qs = TuitionJobPost.objects.filter(status='OPEN')
+    class_options = list(
+        open_jobs_qs.exclude(student_class='')
+        .values_list('student_class', flat=True)
+        .distinct()
+        .order_by('student_class')[:100]
+    )
+    medium_options = list(
+        open_jobs_qs.exclude(medium='')
+        .values_list('medium', flat=True)
+        .distinct()
+        .order_by('medium')[:50]
+    )
+
+    location_suggestions = []
+    for values in (
+        open_jobs_qs.exclude(location='')
+        .values_list('location', flat=True)
+        .distinct()
+        .order_by('location')[:50],
+        open_jobs_qs.exclude(guardian__guardian_profile__area='')
+        .values_list('guardian__guardian_profile__area', flat=True)
+        .distinct()
+        .order_by('guardian__guardian_profile__area')[:50],
+        open_jobs_qs.exclude(guardian__guardian_profile__city='')
+        .values_list('guardian__guardian_profile__city', flat=True)
+        .distinct()
+        .order_by('guardian__guardian_profile__city')[:50],
+    ):
+        for value in values:
+            value = (value or '').strip()
+            if value and value not in location_suggestions:
+                location_suggestions.append(value)
 
     jobs_qs = (
-        TuitionJobPost.objects.filter(status='OPEN')
-        .select_related('guardian__user')
+        open_jobs_qs.select_related('guardian__user', 'guardian__guardian_profile')
         .order_by('-created_at')
     )
+
     search_query = request.GET.get('q', '').strip()
+    code_filter = request.GET.get('code', '').strip()
+    class_filter = request.GET.get('student_class', '').strip()
+    location_filter = request.GET.get('location', '').strip()
     medium_filter = request.GET.get('medium', '').strip()
     gender_filter = request.GET.get('gender', '').strip()
+    near_me = request.GET.get('near_me', '').strip().lower() in ('1', 'true', 'yes', 'on')
 
     if search_query:
         jobs_qs = jobs_qs.filter(
             Q(subject__icontains=search_query)
             | Q(student_class__icontains=search_query)
+            | Q(medium__icontains=search_query)
             | Q(location__icontains=search_query)
+            | Q(location_details__icontains=search_query)
             | Q(institute__icontains=search_query)
+        )
+
+    if code_filter:
+        code_match = re.fullmatch(r'(?:FMHT-?)?0*(\d+)', code_filter.replace(' ', '').upper())
+        if code_match:
+            jobs_qs = jobs_qs.filter(id=int(code_match.group(1)))
+        else:
+            jobs_qs = jobs_qs.none()
+
+    if class_filter:
+        jobs_qs = jobs_qs.filter(student_class__iexact=class_filter)
+    if location_filter:
+        jobs_qs = jobs_qs.filter(
+            Q(location__icontains=location_filter)
+            | Q(location_details__icontains=location_filter)
+            | Q(guardian__guardian_profile__area__icontains=location_filter)
+            | Q(guardian__guardian_profile__city__icontains=location_filter)
         )
     if medium_filter:
         jobs_qs = jobs_qs.filter(medium__icontains=medium_filter)
     if gender_filter in ('MALE', 'FEMALE', 'ANY'):
         jobs_qs = jobs_qs.filter(wanted_teacher_gender=gender_filter)
 
+    tutor_area_terms = []
+    if tutor_profile:
+        for term in (tutor_profile.current_area, tutor_profile.city):
+            term = (term or '').strip()
+            if term and term not in tutor_area_terms:
+                tutor_area_terms.append(term)
+
+    local_q = Q()
+    for term in tutor_area_terms:
+        local_q |= (
+            Q(location__icontains=term)
+            | Q(location_details__icontains=term)
+            | Q(guardian__guardian_profile__area__icontains=term)
+            | Q(guardian__guardian_profile__city__icontains=term)
+        )
+
+    near_me_active = bool(near_me and tutor_area_terms)
+    if near_me_active:
+        jobs_qs = jobs_qs.filter(local_q)
+    if tutor_area_terms:
+        jobs_qs = jobs_qs.annotate(
+            local_match=Case(
+                When(local_q, then=Value(1)),
+                default=Value(0),
+                output_field=IntegerField(),
+            )
+        ).order_by('-local_match', '-created_at')
+
     paginator = Paginator(jobs_qs, 12)
     page_obj = paginator.get_page(request.GET.get('page'))
-    applied_job_ids = set(
-        Application.objects.filter(tutor=tutor_profile).values_list('job_post_id', flat=True)
+
+    recent_cutoff = timezone.now() - timedelta(hours=48)
+    for job in page_obj:
+        job.is_recent = job.created_at >= recent_cutoff
+        job.display_code = f'FMHT-{job.id:05d}'
+
+    applied_job_ids = set()
+    if tutor_profile:
+        applied_job_ids = set(
+            Application.objects.filter(tutor=tutor_profile).values_list('job_post_id', flat=True)
+        )
+
+    own_job_ids = set()
+    if is_guardian_viewer:
+        own_job_ids = {
+            job.id for job in page_obj if job.guardian_id == viewer_profile.id
+        }
+
+    query_params = request.GET.copy()
+    query_params.pop('page', None)
+    querystring_without_page = query_params.urlencode()
+
+    tutor_profile_complete = (
+        is_tutor_profile_complete(tutor_profile) if tutor_profile else False
+    )
+    needs_preferred_area = bool(
+        tutor_profile and (not tutor_profile.city or not tutor_profile.current_area)
     )
 
     context = {
@@ -234,10 +359,25 @@ def job_board_view(request):
         'page_obj': page_obj,
         'total_jobs_count': paginator.count,
         'applied_job_ids': applied_job_ids,
+        'own_job_ids': own_job_ids,
+        'viewer_profile': viewer_profile,
+        'is_tutor_viewer': is_tutor_viewer,
+        'is_guardian_viewer': is_guardian_viewer,
         'tutor_profile': tutor_profile,
+        'tutor_profile_complete': tutor_profile_complete,
+        'needs_preferred_area': needs_preferred_area,
+        'tutor_area_terms': tutor_area_terms,
         'search_query': search_query,
+        'code_filter': code_filter,
+        'class_filter': class_filter,
+        'location_filter': location_filter,
         'medium_filter': medium_filter,
         'gender_filter': gender_filter,
+        'near_me_active': near_me_active,
+        'class_options': class_options,
+        'medium_options': medium_options,
+        'location_suggestions': location_suggestions,
+        'querystring_without_page': querystring_without_page,
     }
     return render(request, 'core/job_board.html', context)
 
