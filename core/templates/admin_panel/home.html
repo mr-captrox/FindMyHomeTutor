@@ -35,14 +35,14 @@
         <section class="bg-white border border-slate-200 rounded-2xl p-5">
             <div class="flex items-center justify-between mb-3">
                 <h2 class="font-extrabold text-slate-900">{% trans "Latest tickets" %}</h2>
-                <a class="text-xs font-bold text-emerald-600 hover:text-emerald-700" href="{% url 'admin_panel_tickets' %}">{% trans "View all" %}</a>
+                <a class="inline-flex min-h-[44px] items-center text-xs font-bold text-emerald-600 hover:text-emerald-700" href="{% url 'admin_panel_tickets' %}">{% trans "View all" %}</a>
             </div>
             {% if recent_tickets %}
                 <ul class="divide-y divide-slate-100">
                     {% for ticket in recent_tickets %}
                         <li class="py-3 flex items-start justify-between gap-3">
                             <div class="min-w-0">
-                                <a href="{% url 'admin_panel_ticket_detail' ticket.id %}" class="text-sm font-bold text-slate-800 hover:text-emerald-700">{{ ticket.code }} · {{ ticket.get_category_display }}</a>
+                                <a href="{% url 'admin_panel_ticket_detail' ticket.id %}" class="inline-flex min-h-[36px] items-center text-sm font-bold text-slate-800 hover:text-emerald-700">{{ ticket.code }} · {{ ticket.get_category_display }}</a>
                                 <p class="text-xs text-slate-500 truncate mt-0.5">
                                     {% trans "Reporter" %}: {{ ticket.reporter.user.username }} ·
                                     {% if ticket.target_type == 'USER' %}{% trans "Against" %}: {{ ticket.target_profile.user.username }}{% else %}{{ ticket.target_post.subject }}{% endif %}
@@ -60,7 +60,7 @@
         <section class="bg-white border border-slate-200 rounded-2xl p-5">
             <div class="flex items-center justify-between mb-3">
                 <h2 class="font-extrabold text-slate-900">{% trans "Recent admin activity" %}</h2>
-                <a class="text-xs font-bold text-emerald-600 hover:text-emerald-700" href="{% url 'admin_panel_activity' %}">{% trans "View all" %}</a>
+                <a class="inline-flex min-h-[44px] items-center text-xs font-bold text-emerald-600 hover:text-emerald-700" href="{% url 'admin_panel_activity' %}">{% trans "View all" %}</a>
             </div>
             {% if recent_activity %}
                 <ul class="divide-y divide-slate-100">

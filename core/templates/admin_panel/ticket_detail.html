@@ -5,7 +5,7 @@
 <div class="space-y-6">
     <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
-            <p class="text-xs font-bold text-emerald-600"><a href="{% url 'admin_panel_tickets' %}">← {% trans "All tickets" %}</a></p>
+            <p class="text-xs font-bold text-emerald-600"><a class="inline-flex min-h-[44px] items-center" href="{% url 'admin_panel_tickets' %}">← {% trans "All tickets" %}</a></p>
             <h1 class="text-2xl font-extrabold text-slate-900 mt-1">{{ ticket.code }} · {{ ticket.get_category_display }}</h1>
             <p class="text-sm text-slate-500 mt-1">
                 {% trans "Reporter" %}: <span class="font-semibold text-slate-700">{{ ticket.reporter.user.username }}</span> ({{ ticket.reporter.get_role_display }})

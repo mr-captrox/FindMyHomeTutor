@@ -312,33 +312,29 @@
     }
     
     // Enable focus trap when sidebar opens on mobile
-    const observer = new MutationObserver(function(mutations) {
-        mutations.forEach(function(mutation) {
-            if (mutation.attributeName === 'class' && sidebar.classList.contains('peer-checked:translate-x-0')) {
-                // Check if we're on mobile (sidebar is actually transformed)
-                const isMobile = window.innerWidth < 768;
-                const isOpen = sidebarToggle.checked;
-                
-                if (isMobile && isOpen) {
-                    lastFocusedElement = document.activeElement;
-                    sidebar.addEventListener('keydown', trapFocus);
-                    // Focus first focusable element
-                    const firstFocusable = sidebar.querySelector(focusableElementsSelector);
-                    if (firstFocusable) firstFocusable.focus();
-                    // Set inert on main content
-                    document.querySelector('main')?.setAttribute('inert', '');
-                    overlay?.setAttribute('aria-hidden', 'false');
-                } else {
-                    sidebar.removeEventListener('keydown', trapFocus);
-                    document.querySelector('main')?.removeAttribute('inert');
-                    overlay?.setAttribute('aria-hidden', 'true');
-                    if (lastFocusedElement) lastFocusedElement.focus();
-                }
-            }
-        });
-    });
-    
-    observer.observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+    function handleSidebarToggle() {
+        // Check if we're on mobile (sidebar is actually transformed)
+        const isMobile = window.innerWidth < 768;
+        const isOpen = sidebarToggle.checked;
+
+        if (isMobile && isOpen) {
+            lastFocusedElement = document.activeElement;
+            sidebar.addEventListener('keydown', trapFocus);
+            // Focus first focusable element
+            const firstFocusable = sidebar.querySelector(focusableElementsSelector);
+            if (firstFocusable) firstFocusable.focus();
+            // Set inert on main content
+            document.querySelector('main')?.setAttribute('inert', '');
+            overlay?.setAttribute('aria-hidden', 'false');
+        } else {
+            sidebar.removeEventListener('keydown', trapFocus);
+            document.querySelector('main')?.removeAttribute('inert');
+            overlay?.setAttribute('aria-hidden', 'true');
+            if (lastFocusedElement) lastFocusedElement.focus();
+        }
+    }
+
+    sidebarToggle.addEventListener('change', handleSidebarToggle);
     
     // Swipe to close on mobile
     let touchStartX = 0;

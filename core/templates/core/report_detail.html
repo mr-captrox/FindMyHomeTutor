@@ -16,7 +16,7 @@
 <div class="max-w-3xl mx-auto space-y-6">
     <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
-            <p class="text-xs font-bold text-emerald-600"><a href="{% url 'my_reports' %}">← {% trans "My Reports" %}</a></p>
+            <p class="text-xs font-bold text-emerald-600"><a class="inline-flex min-h-[44px] items-center" href="{% url 'my_reports' %}">← {% trans "My Reports" %}</a></p>
             <h1 class="text-2xl font-extrabold text-slate-900 mt-1">{{ ticket.code }} · {{ ticket.get_category_display }}</h1>
             <p class="text-sm text-slate-500 mt-1">
                 {% trans "Against" %}:

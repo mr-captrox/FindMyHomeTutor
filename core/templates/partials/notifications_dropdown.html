@@ -8,7 +8,7 @@
         {% if unread_count %}
             <form hx-post="{% url 'notifications_mark_read' %}" hx-target="#notifications-panel" hx-swap="innerHTML">
                 {% csrf_token %}
-                <button type="submit" class="text-[10px] font-semibold text-emerald-700 hover:text-emerald-800 cursor-pointer">
+                <button type="submit" class="inline-flex min-h-[44px] items-center px-2 text-[10px] font-semibold text-emerald-700 hover:text-emerald-800 cursor-pointer">
                     {% trans "Mark read" %}
                 </button>
             </form>

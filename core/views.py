@@ -166,7 +166,7 @@ def _get_participant_application(request, app_id, allow_banned=False):
         )
         return profile, app, None
     if profile.role == 'TUTOR':
-        _, tutor_profile, tutor_err = _require_tutor(request, allow_banned=allow_banned)
+        _profile, tutor_profile, tutor_err = _require_tutor(request, allow_banned=allow_banned)
         if tutor_err:
             return None, None, tutor_err
         app = get_object_or_404(
@@ -595,7 +595,7 @@ def profile_edit_view(request):
         guardian_profile = getattr(profile, 'guardian_profile', None)
         if guardian_profile is None:
             from .models import GuardianProfile
-            guardian_profile, _ = GuardianProfile.objects.get_or_create(profile=profile)
+            guardian_profile, _created = GuardianProfile.objects.get_or_create(profile=profile)
 
         saved_ok = False
         if request.method == 'POST':
@@ -943,7 +943,7 @@ def conversations_view(request):
             .order_by('-updated_at')
         )
     elif profile.role == 'TUTOR':
-        _, tutor_profile, tutor_err = _require_tutor(request)
+        _profile, tutor_profile, tutor_err = _require_tutor(request)
         if tutor_err:
             return tutor_err
         threads = (

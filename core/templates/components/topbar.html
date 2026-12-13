@@ -56,7 +56,7 @@
                  hx-get="{% url 'notifications_partial' %}"
                  hx-trigger="load, every 30s"
                  hx-swap="innerHTML"
-                 class="absolute right-0 top-full mt-2 w-80 bg-white border border-slate-200 rounded-2xl shadow-xl shadow-slate-900/10 overflow-hidden z-50 animate-fade-up"
+                 class="absolute right-0 top-full mt-2 w-80 max-sm:fixed max-sm:inset-x-3 max-sm:top-[4.5rem] max-sm:w-auto max-sm:mt-0 bg-white border border-slate-200 rounded-2xl shadow-xl shadow-slate-900/10 overflow-hidden z-50 animate-fade-up"
                  aria-label="{% trans "Notifications panel" %}">
                 <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
                     <h3 class="text-sm font-bold text-slate-900">{% trans "নোটিফিকেশন" %}</h3>

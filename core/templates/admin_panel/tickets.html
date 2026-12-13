@@ -9,12 +9,12 @@
     </div>
 
     <div class="flex flex-wrap gap-2">
-        <a href="{% url 'admin_panel_tickets' %}" class="rounded-full px-3 py-1.5 text-xs font-bold {% if not status_filter %}bg-slate-900 text-white{% else %}bg-white border border-slate-200 text-slate-600{% endif %}">{% trans "All" %}</a>
+        <a href="{% url 'admin_panel_tickets' %}" class="inline-flex min-h-[40px] items-center rounded-full px-3 py-1.5 text-xs font-bold {% if not status_filter %}bg-slate-900 text-white{% else %}bg-white border border-slate-200 text-slate-600{% endif %}">{% trans "All" %}</a>
         {% for value, label in status_choices %}
-            <a href="{% url 'admin_panel_tickets' %}?status={{ value }}" class="rounded-full px-3 py-1.5 text-xs font-bold {% if status_filter == value %}bg-emerald-600 text-white{% else %}bg-white border border-slate-200 text-slate-600{% endif %}">{{ label }}</a>
+            <a href="{% url 'admin_panel_tickets' %}?status={{ value }}" class="inline-flex min-h-[40px] items-center rounded-full px-3 py-1.5 text-xs font-bold {% if status_filter == value %}bg-emerald-600 text-white{% else %}bg-white border border-slate-200 text-slate-600{% endif %}">{{ label }}</a>
         {% endfor %}
-        <a href="{% url 'admin_panel_tickets' %}?mine=1" class="rounded-full px-3 py-1.5 text-xs font-bold bg-white border border-slate-200 text-slate-600">{% trans "Assigned to me" %}</a>
-        <a href="{% url 'admin_panel_tickets' %}?unassigned=1" class="rounded-full px-3 py-1.5 text-xs font-bold bg-white border border-slate-200 text-slate-600">{% trans "Unassigned" %}</a>
+        <a href="{% url 'admin_panel_tickets' %}?mine=1" class="inline-flex min-h-[40px] items-center rounded-full px-3 py-1.5 text-xs font-bold bg-white border border-slate-200 text-slate-600">{% trans "Assigned to me" %}</a>
+        <a href="{% url 'admin_panel_tickets' %}?unassigned=1" class="inline-flex min-h-[40px] items-center rounded-full px-3 py-1.5 text-xs font-bold bg-white border border-slate-200 text-slate-600">{% trans "Unassigned" %}</a>
     </div>
 
     <form method="get" class="panel-form bg-white border border-slate-200 rounded-2xl p-4 flex flex-wrap gap-3 items-end">
@@ -58,9 +58,9 @@
         </div>
         {% if page_obj.has_other_pages %}
             <div class="px-5 py-4 border-t border-slate-100 flex items-center justify-between text-sm">
-                {% if page_obj.has_previous %}<a class="font-bold text-emerald-600" href="?page={{ page_obj.previous_page_number }}">← {% trans "Previous" %}</a>{% else %}<span></span>{% endif %}
+                {% if page_obj.has_previous %}<a class="inline-flex min-h-[44px] items-center px-2 font-bold text-emerald-600" href="?page={{ page_obj.previous_page_number }}">← {% trans "Previous" %}</a>{% else %}<span></span>{% endif %}
                 <span class="text-slate-400">{% trans "Page" %} {{ page_obj.number|bengali_digits }} / {{ page_obj.paginator.num_pages|bengali_digits }}</span>
-                {% if page_obj.has_next %}<a class="font-bold text-emerald-600" href="?page={{ page_obj.next_page_number }}">{% trans "Next" %} →</a>{% endif %}
+                {% if page_obj.has_next %}<a class="inline-flex min-h-[44px] items-center px-2 font-bold text-emerald-600" href="?page={{ page_obj.next_page_number }}">{% trans "Next" %} →</a>{% endif %}
             </div>
         {% endif %}
     </section>

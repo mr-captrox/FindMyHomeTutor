@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body { font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', 'Inter', sans-serif; }
-    </style>
+    @media (pointer: coarse), (max-width: 767px) { input, select, textarea { font-size: 16px !important; } } </style>
 </head>
 <body class="min-h-screen flex items-center justify-center p-6 bg-gradient-to-br from-emerald-50 via-white to-teal-50/70 text-slate-900">
     {% include "components/language_toggle.html" with form_class="fixed top-4 right-4 z-50" %}
@@ -99,7 +99,7 @@
                 </button>
 
                 <div class="pt-2 text-center text-slate-600 text-xs">
-                    {% trans "আগে থেকেই অ্যাকাউন্ট আছে?" %} <a href="{% url 'account_login' %}" class="text-emerald-700 hover:text-emerald-800 font-bold">{% trans "লগইন করুন (Sign In)" %}</a>
+                    {% trans "আগে থেকেই অ্যাকাউন্ট আছে?" %} <a href="{% url 'account_login' %}" class="inline-flex min-h-[44px] items-center px-1 text-emerald-700 hover:text-emerald-800 font-bold">{% trans "লগইন করুন (Sign In)" %}</a>
                 </div>
             </form>
         </div>

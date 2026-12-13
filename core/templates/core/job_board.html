@@ -279,7 +279,7 @@
 
                         {% if viewer_profile and viewer_profile.role and job.id not in own_job_ids %}
                             <a href="{% url 'create_report' %}?target_type=POST&target_id={{ job.id }}"
-                               class="flex items-center justify-center space-x-1.5 text-[11px] font-bold text-slate-400 hover:text-rose-600 transition-colors pt-0.5">
+                               class="flex min-h-[44px] items-center justify-center space-x-1.5 text-[11px] font-bold text-slate-400 hover:text-rose-600 transition-colors">
                                 <i class="fa-solid fa-flag text-[10px]"></i><span>{% trans "Report this post" %}</span>
                             </a>
                         {% endif %}
@@ -295,12 +295,12 @@
                     {% if page_obj.has_previous %}
                         <a href="?page={{ page_obj.previous_page_number }}{% if querystring_without_page %}&{{ querystring_without_page }}{% endif %}"
                            {% if viewer_profile and viewer_profile.role %}hx-get="{% url 'job_board' %}?page={{ page_obj.previous_page_number }}{% if querystring_without_page %}&{{ querystring_without_page }}{% endif %}" hx-target="#dashboard-content" hx-push-url="true"{% endif %}
-                           class="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 font-semibold text-slate-700 transition hover:border-emerald-300 hover:text-emerald-700">{% trans "Previous" %}</a>
+                           class="inline-flex min-h-[40px] items-center rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 font-semibold text-slate-700 transition hover:border-emerald-300 hover:text-emerald-700">{% trans "Previous" %}</a>
                     {% endif %}
                     {% if page_obj.has_next %}
                         <a href="?page={{ page_obj.next_page_number }}{% if querystring_without_page %}&{{ querystring_without_page }}{% endif %}"
                            {% if viewer_profile and viewer_profile.role %}hx-get="{% url 'job_board' %}?page={{ page_obj.next_page_number }}{% if querystring_without_page %}&{{ querystring_without_page }}{% endif %}" hx-target="#dashboard-content" hx-push-url="true"{% endif %}
-                           class="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 font-semibold text-slate-700 transition hover:border-emerald-300 hover:text-emerald-700">{% trans "Next" %}</a>
+                           class="inline-flex min-h-[40px] items-center rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 font-semibold text-slate-700 transition hover:border-emerald-300 hover:text-emerald-700">{% trans "Next" %}</a>
                     {% endif %}
                 </div>
             </div>
