@@ -1,0 +1,185 @@
+{% extends 'admin_panel/panel_base.html' %}
+{% load i18n %}
+{% block panel_title %}{{ ticket.code }} · {% trans "Ticket - FindMyHomeTutor" %}{% endblock %}
+{% block panel_content %}
+<div class="space-y-6">
+    <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+            <p class="text-xs font-bold text-emerald-600"><a href="{% url 'admin_panel_tickets' %}">← {% trans "All tickets" %}</a></p>
+            <h1 class="text-2xl font-extrabold text-slate-900 mt-1">{{ ticket.code }} · {{ ticket.get_category_display }}</h1>
+            <p class="text-sm text-slate-500 mt-1">
+                {% trans "Reporter" %}: <span class="font-semibold text-slate-700">{{ ticket.reporter.user.username }}</span> ({{ ticket.reporter.get_role_display }})
+                · {% trans "Opened" %} {{ ticket.created_at|date:"d M Y, h:i A" }}
+                · {% trans "Assigned" %}: {{ ticket.assigned_admin.email|default:"—" }}
+            </p>
+        </div>
+        <span class="rounded-full px-3 py-1.5 text-xs font-bold {% if ticket.status == 'OPEN' %}bg-amber-100 text-amber-800{% elif ticket.status == 'IN_REVIEW' %}bg-sky-100 text-sky-800{% elif ticket.status == 'RESOLVED' %}bg-emerald-100 text-emerald-800{% else %}bg-slate-100 text-slate-500{% endif %}">{{ ticket.get_status_display }}</span>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-6 items-start">
+        <div class="lg:col-span-2 space-y-6">
+            <section class="bg-white border border-slate-200 rounded-2xl p-5">
+                <h2 class="font-extrabold text-slate-900 mb-2">{% trans "Report description" %}</h2>
+                <p class="text-sm text-slate-600 whitespace-pre-line">{{ ticket.description }}</p>
+                {% if ticket.target_type == 'POST' %}
+                    <div class="mt-4 rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm">
+                        <p class="font-bold text-slate-800">{{ ticket.target_post.subject }} <span class="text-slate-400 font-semibold">· FMHT-{{ ticket.target_post.id|stringformat:"05d" }} · {{ ticket.target_post.status }}</span></p>
+                        <p class="text-slate-500 mt-1">{{ ticket.target_post.student_class }} · {{ ticket.target_post.location }} · {{ ticket.target_post.salary_offer }}</p>
+                    </div>
+                {% else %}
+                    <div class="mt-4 rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm">
+                        <p class="font-bold text-slate-800">{{ ticket.target_profile.user.username }} <span class="text-slate-400 font-semibold">({{ ticket.target_profile.get_role_display }})</span></p>
+                        {% if target_sub %}
+                            <p class="text-slate-500 mt-1">
+                                {% if target_kind == 'TUTOR' %}{{ target_sub.institution }} · {{ target_sub.expertise }}{% else %}{{ target_sub.city }} · {{ target_sub.area }}{% endif %}
+                                · {% if target_sub.is_verified %}{% trans "Verified" %}{% else %}{% trans "Not verified" %}{% endif %}
+                                {% if target_is_banned %}· <span class="text-rose-600 font-bold">{% trans "BANNED" %}</span>{% endif %}
+                            </p>
+                        {% endif %}
+                    </div>
+                {% endif %}
+                {% if images %}
+                    <div class="mt-4">
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">{% trans "Evidence images" %}</p>
+                        <div class="flex flex-wrap gap-3">
+                            {% for image in images %}
+                                <a href="{% url 'ticket_image' ticket.id image.id %}" target="_blank" class="block rounded-xl overflow-hidden border border-slate-200 hover:border-emerald-400">
+                                    <img src="{% url 'ticket_image' ticket.id image.id %}" alt="{{ image.original_name }}" class="w-32 h-32 object-cover">
+                                </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+            </section>
+
+            <section class="bg-white border border-slate-200 rounded-2xl p-5">
+                <h2 class="font-extrabold text-slate-900 mb-4">{% trans "Timeline" %}</h2>
+                <ul class="space-y-4">
+                    {% for update in updates %}
+                        <li class="flex gap-3">
+                            <span class="mt-0.5 w-8 h-8 shrink-0 rounded-full flex items-center justify-center text-xs {% if update.author_kind == 'SYSTEM' %}bg-slate-100 text-slate-500{% elif update.author_kind == 'REPORTER' %}bg-sky-100 text-sky-700{% else %}bg-emerald-100 text-emerald-700{% endif %}">
+                                <i class="fa-solid {% if update.author_kind == 'SYSTEM' %}fa-gear{% elif update.author_kind == 'REPORTER' %}fa-user{% else %}fa-shield-halved{% endif %}"></i>
+                            </span>
+                            <div class="min-w-0 flex-1">
+                                <p class="text-sm whitespace-pre-line {% if update.is_internal %}text-amber-800{% else %}text-slate-700{% endif %}">
+                                    {% if update.is_internal %}<span class="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold">{% trans "Internal note" %}</span> {% endif %}{{ update.body }}
+                                </p>
+                                <p class="text-xs text-slate-400 mt-1">
+                                    {% if update.author %}{{ update.author.username }} · {% endif %}{{ update.get_author_kind_display }} · {{ update.created_at|date:"d M Y, h:i A" }}
+                                </p>
+                            </div>
+                        </li>
+                    {% empty %}
+                        <li class="text-sm text-slate-400 text-center py-6">{% trans "No updates yet." %}</li>
+                    {% endfor %}
+                </ul>
+            </section>
+
+            <section class="bg-white border border-slate-200 rounded-2xl p-5 panel-form">
+                <h2 class="font-extrabold text-slate-900 mb-4">{% trans "Reply / add note" %}</h2>
+                <form method="post" class="space-y-3">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="reply">
+                    <div>
+                        <label for="id_body">{% trans "Message" %}</label>
+                        <textarea name="body" id="id_body" rows="4" maxlength="2000" required placeholder="{% trans "Write an update visible to the reporter…" %}"></textarea>
+                    </div>
+                    <label class="flex items-center gap-2 text-sm font-semibold text-slate-600" style="display:flex">
+                        <input type="checkbox" name="is_internal" class="w-4 h-4 accent-emerald-600">
+                        {% trans "Internal note (only admins can see this)" %}
+                    </label>
+                    <button type="submit" class="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 text-sm font-bold transition-colors">{% trans "Send reply" %}</button>
+                </form>
+            </section>
+        </div>
+
+        <div class="space-y-6">
+            <section class="bg-white border border-slate-200 rounded-2xl p-5 panel-form space-y-4">
+                <h2 class="font-extrabold text-slate-900">{% trans "Ticket status" %}</h2>
+                <form method="post" class="flex gap-2">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="status">
+                    <select name="status" class="flex-1">
+                        {% for value, label in status_choices %}
+                            <option value="{{ value }}" {% if ticket.status == value %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit" class="rounded-xl bg-slate-900 text-white px-3 py-2 text-xs font-bold hover:bg-slate-700">{% trans "Update" %}</button>
+                </form>
+                <form method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="assign_self">
+                    <button type="submit" class="w-full rounded-xl bg-white border border-slate-300 text-slate-700 px-3 py-2 text-xs font-bold hover:bg-slate-50">{% trans "Assign to me" %}</button>
+                </form>
+            </section>
+
+            {% if ticket.target_type == 'USER' and target_sub %}
+                <section class="bg-white border border-slate-200 rounded-2xl p-5 panel-form space-y-4">
+                    <h2 class="font-extrabold text-slate-900">{% trans "Act on this user" %}</h2>
+                    {% if target_is_banned %}
+                        <div class="rounded-xl bg-rose-50 border border-rose-200 p-3 text-sm text-rose-700">
+                            <p class="font-bold">{% trans "Currently banned" %}</p>
+                            <p class="text-xs mt-0.5">{{ target_sub.ban_reason }}{% if target_sub.ban_until %} · {% trans "until" %} {{ target_sub.ban_until|date:"d M Y" }}{% else %} · {% trans "Permanent" %}{% endif %}</p>
+                        </div>
+                        <form method="post">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="unban_target">
+                            <button type="submit" class="w-full rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2.5 text-sm font-bold">{% trans "Unban user" %}</button>
+                        </form>
+                    {% else %}
+                        <form method="post" class="space-y-3">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="ban_target">
+                            <div>
+                                <label for="id_ban_reason">{% trans "Ban reason" %}</label>
+                                <input type="text" name="reason" id="id_ban_reason" maxlength="255" required>
+                            </div>
+                            <div>
+                                <label for="id_ban_duration">{% trans "Ban duration" %}</label>
+                                <select name="duration" id="id_ban_duration">
+                                    {% for value, label in ban_form.duration.field.choices %}
+                                        <option value="{{ value }}">{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div>
+                                <label for="id_custom_days">{% trans "Custom days" %}</label>
+                                <input type="number" name="custom_days" id="id_custom_days" min="1" max="3650">
+                            </div>
+                            <button type="submit" class="w-full rounded-xl bg-rose-600 hover:bg-rose-700 text-white px-3 py-2.5 text-sm font-bold">{% trans "Ban user" %}</button>
+                        </form>
+                    {% endif %}
+                    {% if not target_sub.is_verified %}
+                        <form method="post">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="verify_target">
+                            <button type="submit" class="w-full rounded-xl bg-sky-600 hover:bg-sky-700 text-white px-3 py-2.5 text-sm font-bold">{% trans "Verify this profile" %}</button>
+                        </form>
+                    {% endif %}
+                    {% if target_kind == 'TUTOR' %}
+                        <a href="{% url 'admin_panel_edit_tutor' target_sub.id %}" class="block text-center rounded-xl bg-white border border-slate-300 text-slate-700 px-3 py-2.5 text-sm font-bold hover:bg-slate-50">{% trans "Edit tutor profile" %}</a>
+                    {% else %}
+                        <a href="{% url 'admin_panel_edit_guardian' target_sub.id %}" class="block text-center rounded-xl bg-white border border-slate-300 text-slate-700 px-3 py-2.5 text-sm font-bold hover:bg-slate-50">{% trans "Edit guardian profile" %}</a>
+                    {% endif %}
+                </section>
+            {% endif %}
+
+            {% if ticket.target_type == 'POST' %}
+                <section class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
+                    <h2 class="font-extrabold text-slate-900">{% trans "Act on this post" %}</h2>
+                    {% if ticket.target_post.status != 'CLOSED' and ticket.target_post.status != 'FILLED' %}
+                        <form method="post">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="close_post">
+                            <button type="submit" class="w-full rounded-xl bg-rose-600 hover:bg-rose-700 text-white px-3 py-2.5 text-sm font-bold">{% trans "Close this tuition post" %}</button>
+                        </form>
+                    {% else %}
+                        <p class="text-sm text-slate-400">{% trans "This post is already" %} {{ ticket.target_post.status }}.</p>
+                    {% endif %}
+                    <a href="{% url 'admin_panel_edit_guardian' ticket.target_post.guardian.guardian_profile.id %}" class="block text-center rounded-xl bg-white border border-slate-300 text-slate-700 px-3 py-2.5 text-sm font-bold hover:bg-slate-50">{% trans "Edit guardian profile" %}</a>
+                </section>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

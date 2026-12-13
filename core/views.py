@@ -21,6 +21,7 @@ from .forms import (
 )
 from . import bd_locations
 from .models import Application, Message, Notification, Profile, TuitionJobPost, TutorProfile
+from .services.admin_panel import get_admin_profile
 from .services.daily import get_interview_embed_url
 from .services.matchmaking import (
     IncompleteProfileError,
@@ -139,9 +140,17 @@ def _require_tutor(request, allow_banned=False):
         tutor_profile = profile.tutor_profile
     except TutorProfile.DoesNotExist:
         return None, None, _forbidden(request, _("Access Denied: Please set up your Tutor Profile first."))
-    if not allow_banned and tutor_profile.is_banned:
+    if not allow_banned and tutor_profile.is_currently_banned:
         return None, None, _forbidden(request, _("Your account has been banned. Access is restricted."))
     return profile, tutor_profile, None
+
+
+def _guardian_ban_error(request, profile):
+    """Return a 403 response when the guardian side is currently banned, else None."""
+    guardian_profile = getattr(profile, 'guardian_profile', None)
+    if guardian_profile is not None and guardian_profile.is_currently_banned:
+        return _forbidden(request, _("Your guardian account has been banned. You cannot post or hire right now."))
+    return None
 
 
 def _get_participant_application(request, app_id, allow_banned=False):
@@ -234,6 +243,8 @@ def select_role_view(request):
 
 @login_required
 def dashboard_home_view(request):
+    if get_admin_profile(request.user) is not None:
+        return redirect('admin_panel_home')
     profile, err = _require_profile(request)
     if err:
         return err
@@ -291,7 +302,12 @@ def job_board_view(request):
     is_tutor_viewer = bool(viewer_profile and viewer_profile.role == 'TUTOR')
     is_guardian_viewer = bool(viewer_profile and viewer_profile.role == 'GUARDIAN')
 
-    open_jobs_qs = TuitionJobPost.objects.filter(status='OPEN')
+    # Posts by currently banned guardians are hidden from the public board.
+    _now = timezone.now()
+    open_jobs_qs = TuitionJobPost.objects.filter(status='OPEN').exclude(
+        Q(guardian__guardian_profile__is_banned=True, guardian__guardian_profile__ban_until__isnull=True)
+        | Q(guardian__guardian_profile__is_banned=True, guardian__guardian_profile__ban_until__gt=_now)
+    )
     class_options = list(
         open_jobs_qs.exclude(student_class='')
         .values_list('student_class', flat=True)
@@ -631,6 +647,9 @@ def create_job_view(request):
     profile, err = _require_profile(request, expected_role='GUARDIAN')
     if err:
         return err
+    ban_err = _guardian_ban_error(request, profile)
+    if ban_err:
+        return ban_err
 
     if request.method == 'POST':
         form = TuitionJobPostForm(request.POST)
@@ -652,6 +671,9 @@ def edit_job_view(request, job_id):
     profile, err = _require_profile(request, expected_role='GUARDIAN')
     if err:
         return err
+    ban_err = _guardian_ban_error(request, profile)
+    if ban_err:
+        return ban_err
 
     job = get_object_or_404(TuitionJobPost, id=job_id, guardian=profile)
     if job.status == 'FILLED':

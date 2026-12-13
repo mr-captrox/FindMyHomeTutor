@@ -1,11 +1,14 @@
 from django.contrib import admin
 from .models import (
+    AdminActivityLog,
+    AdminProfile,
     Application,
     GuardianProfile,
     Message,
     Notification,
     Profile,
     Review,
+    SupportTicket,
     TuitionJobPost,
     TutorProfile,
 )
@@ -89,10 +92,23 @@ class ApplicationAdmin(admin.ModelAdmin):
     tutor_banned.boolean = True
     tutor_banned.short_description = 'Banned'
 
+@admin.action(description="Ban selected guardians (backup)")
+def ban_guardians(modeladmin, request, queryset):
+    updated = queryset.update(is_banned=True)
+    modeladmin.message_user(request, f"Successfully banned {updated} guardian(s).")
+
+
+@admin.action(description="Unban selected guardians (backup)")
+def unban_guardians(modeladmin, request, queryset):
+    updated = queryset.update(is_banned=False, ban_reason='', ban_until=None, banned_by=None, banned_at=None)
+    modeladmin.message_user(request, f"Successfully unbanned {updated} guardian(s).")
+
+
 class GuardianProfileAdmin(admin.ModelAdmin):
-    list_display = ('get_username', 'city', 'area', 'phone_number', 'is_verified')
-    list_filter = ('is_verified', 'city')
+    list_display = ('get_username', 'city', 'area', 'phone_number', 'is_verified', 'is_banned')
+    list_filter = ('is_verified', 'is_banned', 'city')
     search_fields = ('profile__user__username', 'city', 'area', 'phone_number')
+    actions = [ban_guardians, unban_guardians]
 
     def get_username(self, obj):
         return obj.profile.user.username
@@ -117,6 +133,29 @@ class ReviewAdmin(admin.ModelAdmin):
     search_fields = ('tutor__profile__user__username', 'reviewer__username', 'comment')
 
 
+class AdminProfileAdmin(admin.ModelAdmin):
+    # Backup only: panel accounts are normally managed from /admin-panel/.
+    list_display = ('email', 'role', 'is_active', 'invited_by', 'last_login_at')
+    list_filter = ('role', 'is_active')
+    search_fields = ('email', 'display_name', 'user__username')
+
+
+class SupportTicketAdmin(admin.ModelAdmin):
+    list_display = ('id', 'category', 'status', 'reporter', 'target_type', 'assigned_admin', 'created_at')
+    list_filter = ('status', 'category', 'target_type')
+    search_fields = ('description', 'reporter__user__username')
+
+
+class AdminActivityLogAdmin(admin.ModelAdmin):
+    list_display = ('id', 'admin_email_snapshot', 'action', 'target_type', 'target_id', 'created_at')
+    list_filter = ('action', 'admin_role_snapshot')
+    search_fields = ('admin_email_snapshot', 'target_label', 'reason')
+    readonly_fields = tuple(f.name for f in AdminActivityLog._meta.fields)
+
+    def has_add_permission(self, request):
+        return False
+
+
 admin.site.register(Profile, ProfileAdmin)
 admin.site.register(GuardianProfile, GuardianProfileAdmin)
 admin.site.register(TutorProfile, TutorProfileAdmin)
@@ -125,3 +164,6 @@ admin.site.register(Application, ApplicationAdmin)
 admin.site.register(Message, MessageAdmin)
 admin.site.register(Notification, NotificationAdmin)
 admin.site.register(Review, ReviewAdmin)
+admin.site.register(AdminProfile, AdminProfileAdmin)
+admin.site.register(SupportTicket, SupportTicketAdmin)
+admin.site.register(AdminActivityLog, AdminActivityLogAdmin)

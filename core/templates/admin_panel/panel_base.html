@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% block panel_title %}{% trans "Admin Panel - FindMyHomeTutor" %}{% endblock %}{% endblock %}
+{% block content %}
+<style>
+    .panel-form input[type="text"], .panel-form input[type="email"], .panel-form input[type="number"],
+    .panel-form input[type="password"], .panel-form input[type="url"], .panel-form select,
+    .panel-form textarea {
+        width: 100%; background: #fff; border: 1px solid #e2e8f0; border-radius: 0.75rem;
+        padding: 0.625rem 0.875rem; font-size: 0.875rem; color: #0f172a;
+    }
+    .panel-form input:focus, .panel-form select:focus, .panel-form textarea:focus {
+        outline: none; border-color: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,.15);
+    }
+    .panel-form label { display: block; font-size: 0.75rem; font-weight: 700; color: #475569; margin-bottom: 0.375rem; }
+</style>
+
+{% include 'admin_panel/_nav.html' %}
+
+{% if messages %}
+    <div class="space-y-2 mb-5">
+        {% for message in messages %}
+            <div class="rounded-xl px-4 py-3 text-sm font-semibold {% if 'error' in message.tags %}bg-rose-50 border border-rose-200 text-rose-700{% else %}bg-emerald-50 border border-emerald-200 text-emerald-700{% endif %}">{{ message }}</div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+{% block panel_content %}{% endblock %}
+{% endblock %}

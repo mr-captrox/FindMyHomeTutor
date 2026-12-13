@@ -1,0 +1,54 @@
+{% extends base_template %}
+{% load i18n %}
+{% block title %}{% trans "Report - FindMyHomeTutor" %}{% endblock %}
+{% block content %}
+<style>
+    .report-form input[type="text"], .report-form select, .report-form textarea, .report-form input[type="file"] {
+        width: 100%; background: #fff; border: 1px solid #e2e8f0; border-radius: 0.75rem;
+        padding: 0.625rem 0.875rem; font-size: 0.875rem; color: #0f172a;
+    }
+    .report-form input:focus, .report-form select:focus, .report-form textarea:focus {
+        outline: none; border-color: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,.15);
+    }
+    .report-form label { display: block; font-size: 0.75rem; font-weight: 700; color: #475569; margin-bottom: 0.375rem; }
+</style>
+
+<div class="max-w-2xl mx-auto space-y-6">
+    <div>
+        <h1 class="text-2xl font-extrabold text-slate-900">{% trans "Report to Admin" %}</h1>
+        <p class="text-sm text-slate-500 mt-1">
+            {% trans "You are reporting" %}: <span class="font-bold text-slate-700">{{ target_label }}</span>
+        </p>
+        <p class="text-xs text-slate-400 mt-1">{% trans "Our admin team reviews every report. You can track progress and replies under My Reports." %}</p>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="report-form bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+            <div class="rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs px-4 py-3">{{ form.non_field_errors|join:", " }}</div>
+        {% endif %}
+        <div>
+            <label for="{{ form.category.id_for_label }}">{{ form.category.label }}</label>
+            {{ form.category }}
+            {% if form.category.errors %}<p class="text-xs text-rose-600 mt-1">{{ form.category.errors|join:", " }}</p>{% endif %}
+        </div>
+        <div>
+            <label for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>
+            {{ form.description }}
+            {% if form.description.errors %}<p class="text-xs text-rose-600 mt-1">{{ form.description.errors|join:", " }}</p>{% endif %}
+        </div>
+        <div>
+            <label for="{{ form.images.id_for_label }}">{{ form.images.label }}</label>
+            {{ form.images }}
+            <p class="text-xs text-slate-400 mt-1">{% trans "Screenshots or chat images help the admin act faster. Up to 5 images, 5 MB each." %}</p>
+            {% if form.images.errors %}<p class="text-xs text-rose-600 mt-1">{{ form.images.errors|join:", " }}</p>{% endif %}
+        </div>
+        <div class="flex flex-wrap gap-2 pt-1">
+            <button type="submit" class="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 text-sm font-bold transition-colors">
+                <i class="fa-solid fa-flag mr-1"></i>{% trans "Submit report" %}
+            </button>
+            <a href="{% url 'my_reports' %}" class="rounded-xl bg-white border border-slate-300 text-slate-700 px-5 py-2.5 text-sm font-bold hover:bg-slate-50">{% trans "My Reports" %}</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

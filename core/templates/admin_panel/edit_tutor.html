@@ -1,0 +1,27 @@
+{% extends 'admin_panel/panel_base.html' %}
+{% load i18n %}
+{% block panel_title %}{% trans "Edit Tutor Profile - FindMyHomeTutor" %}{% endblock %}
+{% block panel_content %}
+<div class="space-y-6 max-w-3xl">
+    <div>
+        <p class="text-xs font-bold text-emerald-600"><a href="{% url 'admin_panel_users' %}">← {% trans "All users" %}</a></p>
+        <h1 class="text-2xl font-extrabold text-slate-900 mt-1">{% trans "Edit Tutor Profile" %}: {{ tutor.profile.user.username }}</h1>
+        <p class="text-sm text-slate-500 mt-1">{{ tutor.profile.user.email|default:"" }}{% if tutor.is_currently_banned %} · <span class="text-rose-600 font-bold">{% trans "Currently banned" %}</span>{% endif %}</p>
+    </div>
+    <form method="post" class="panel-form bg-white border border-slate-200 rounded-2xl p-5 grid md:grid-cols-2 gap-4">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="{% if field.name == 'education_background' %}md:col-span-2{% endif %}">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}<p class="text-xs text-rose-600 mt-1">{{ field.errors|join:", " }}</p>{% endif %}
+                {% if field.help_text %}<p class="text-xs text-slate-400 mt-1">{{ field.help_text }}</p>{% endif %}
+            </div>
+        {% endfor %}
+        <div class="md:col-span-2 flex gap-2 pt-2">
+            <button type="submit" class="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 text-sm font-bold">{% trans "Save changes" %}</button>
+            <a href="{% url 'admin_panel_users' %}" class="rounded-xl bg-white border border-slate-300 text-slate-700 px-5 py-2.5 text-sm font-bold hover:bg-slate-50">{% trans "Cancel" %}</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

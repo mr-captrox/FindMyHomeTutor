@@ -98,9 +98,16 @@ def _get_locked_application_for_tutor(tutor_profile: TutorProfile, app_id: int) 
     return application
 
 
+def _ensure_guardian_not_banned(guardian_profile: Profile) -> None:
+    """Block guardian actions (shortlist, propose, hire, message, post status) while banned."""
+    guardian_sub = getattr(guardian_profile, 'guardian_profile', None)
+    if guardian_sub is not None and guardian_sub.is_currently_banned:
+        raise MatchmakingError(_("Your guardian account has been banned."), status_code=403)
+
+
 def apply_to_job_tx(tutor_profile: TutorProfile, job_id: int, proposed_time: str = 'Any time') -> tuple[Application, bool]:
     """Validate tutor eligibility and atomically create a PENDING application."""
-    if tutor_profile.is_banned:
+    if tutor_profile.is_currently_banned:
         raise MatchmakingError(_("Your account has been banned. You cannot apply for jobs."), status_code=403)
     if not is_tutor_profile_complete(tutor_profile):
         raise IncompleteProfileError()
@@ -144,6 +151,7 @@ def apply_to_job_tx(tutor_profile: TutorProfile, job_id: int, proposed_time: str
 
 def shortlist_application_tx(guardian_profile: Profile, app_id: int) -> Application:
     """Transition an application from PENDING to SCHEDULING."""
+    _ensure_guardian_not_banned(guardian_profile)
     with transaction.atomic():
         application = _get_locked_application_for_guardian(guardian_profile, app_id)
         if application.status == 'SCHEDULING':
@@ -171,6 +179,7 @@ def shortlist_application_tx(guardian_profile: Profile, app_id: int) -> Applicat
 
 def propose_schedule_tx(guardian_profile: Profile, app_id: int, cleaned_data: dict) -> Application:
     """Save Guardian's proposed interview slots and optional contact phone during SCHEDULING."""
+    _ensure_guardian_not_banned(guardian_profile)
     with transaction.atomic():
         application = _get_locked_application_for_guardian(guardian_profile, app_id)
         if application.status != 'SCHEDULING':
@@ -209,7 +218,7 @@ def propose_schedule_tx(guardian_profile: Profile, app_id: int, cleaned_data: di
 
 def accept_schedule_tx(tutor_profile: TutorProfile, app_id: int, selected_slot: str) -> Application:
     """Validate Tutor's selected slot against Guardian proposals and move to INTERVIEWING."""
-    if tutor_profile.is_banned:
+    if tutor_profile.is_currently_banned:
         raise MatchmakingError(_("Your account has been banned."), status_code=403)
 
     slot = (selected_slot or '').strip()
@@ -259,6 +268,7 @@ def accept_schedule_tx(tutor_profile: TutorProfile, app_id: int, selected_slot: 
 
 def finalize_hire_tx(guardian_profile: Profile, app_id: int) -> Application:
     """Atomically hire the selected tutor, mark job FILLED, and reject competing candidates."""
+    _ensure_guardian_not_banned(guardian_profile)
     with transaction.atomic():
         job_ref = (
             Application.objects.filter(id=app_id, job_post__guardian=guardian_profile)
@@ -383,6 +393,7 @@ def update_job_status_tx(guardian_profile: Profile, job_id: int, new_status: str
     """Allow a Guardian to pause, reopen, or close a job post (unless FILLED)."""
     if new_status not in ('OPEN', 'ON-HOLD', 'CLOSED'):
         raise MatchmakingError(_("Invalid job status."), status_code=400)
+    _ensure_guardian_not_banned(guardian_profile)
 
     with transaction.atomic():
         job = (
@@ -428,6 +439,7 @@ def send_chat_message_tx(user, role: str, app_id: int, body: str) -> Message:
         raise MatchmakingError(_("Message exceeds 2000 characters."), status_code=400)
 
     if role == 'GUARDIAN':
+        _ensure_guardian_not_banned(user.profile)
         application = (
             Application.objects.select_related('job_post__guardian__user', 'tutor__profile__user')
             .filter(id=app_id, job_post__guardian=user.profile)
@@ -435,7 +447,7 @@ def send_chat_message_tx(user, role: str, app_id: int, body: str) -> Message:
         )
     elif role == 'TUTOR':
         tutor_profile = user.profile.tutor_profile
-        if tutor_profile.is_banned:
+        if tutor_profile.is_currently_banned:
             raise MatchmakingError(_("Banned accounts cannot send messages."), status_code=403)
         application = (
             Application.objects.select_related('job_post__guardian__user', 'tutor__profile__user')

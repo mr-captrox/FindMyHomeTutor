@@ -1,0 +1,91 @@
+{% extends 'admin_panel/panel_base.html' %}
+{% load i18n %}
+{% block panel_title %}{% trans "Manage Admins - FindMyHomeTutor" %}{% endblock %}
+{% block panel_content %}
+<div class="space-y-6">
+    <div>
+        <h1 class="text-2xl font-extrabold text-slate-900">{% trans "Admins" %}</h1>
+        <p class="text-sm text-slate-500 mt-1">{% trans "Only people listed here can sign in to the admin panel, and only with the password they set from their invite link." %}</p>
+    </div>
+
+    {% if invite_path %}
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
+            <p class="text-sm font-bold text-emerald-800">
+                {% blocktrans with email=invite_email %}One-time invite link for {{ email }} (valid 7 days):{% endblocktrans %}
+            </p>
+            <p class="mt-2 flex flex-wrap items-center gap-2">
+                <code class="bg-white border border-emerald-200 rounded-lg px-3 py-2 text-xs text-emerald-900 break-all">{{ invite_path }}</code>
+                <button type="button" onclick="navigator.clipboard.writeText('{{ invite_path }}')" class="rounded-lg bg-emerald-600 text-white px-3 py-2 text-xs font-bold hover:bg-emerald-700">{% trans "Copy link" %}</button>
+            </p>
+            <p class="text-xs text-emerald-700 mt-2">{% trans "Share this link privately. It stops working after the password is set or 7 days pass." %}</p>
+        </div>
+    {% endif %}
+
+    <section class="bg-white border border-slate-200 rounded-2xl p-5">
+        <h2 class="font-extrabold text-slate-900 mb-4">{% trans "Add a new Admin" %}</h2>
+        <form method="post" class="panel-form grid md:grid-cols-3 gap-4 items-end">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="add">
+            <div>
+                <label for="id_email">{% trans "Admin email" %}</label>
+                <input type="email" name="email" id="id_email" required value="{{ form.email.value|default:'' }}" placeholder="name@example.com">
+                {% if form.email.errors %}<p class="text-xs text-rose-600 mt-1">{{ form.email.errors|join:", " }}</p>{% endif %}
+            </div>
+            <div>
+                <label for="id_display_name">{% trans "Display name (optional)" %}</label>
+                <input type="text" name="display_name" id="id_display_name" value="{{ form.display_name.value|default:'' }}">
+            </div>
+            <button type="submit" class="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 text-sm font-bold transition-colors">
+                <i class="fa-solid fa-user-plus mr-1"></i>{% trans "Add admin &amp; create invite" %}
+            </button>
+        </form>
+    </section>
+
+    <section class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-100">
+            <h2 class="font-extrabold text-slate-900">{% trans "All admin accounts" %}</h2>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="text-left text-[11px] uppercase tracking-wider text-slate-400 border-b border-slate-100">
+                        <th class="px-5 py-3">{% trans "Email" %}</th>
+                        <th class="px-5 py-3">{% trans "Role" %}</th>
+                        <th class="px-5 py-3">{% trans "Status" %}</th>
+                        <th class="px-5 py-3">{% trans "Invited by" %}</th>
+                        <th class="px-5 py-3">{% trans "Last login" %}</th>
+                        <th class="px-5 py-3 text-right">{% trans "Actions" %}</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    {% for admin in admins %}
+                        <tr>
+                            <td class="px-5 py-3 font-semibold text-slate-800">{{ admin.email }}{% if admin.display_name %} <span class="text-slate-400 font-normal">({{ admin.display_name }})</span>{% endif %}</td>
+                            <td class="px-5 py-3"><span class="rounded-full px-2.5 py-1 text-[10px] font-bold {% if admin.is_super_admin %}bg-slate-900 text-white{% else %}bg-emerald-100 text-emerald-800{% endif %}">{{ admin.get_role_display }}</span></td>
+                            <td class="px-5 py-3">{% if admin.is_active %}<span class="text-emerald-600 font-bold text-xs">{% trans "Active" %}</span>{% else %}<span class="text-rose-600 font-bold text-xs">{% trans "Deactivated" %}</span>{% endif %}</td>
+                            <td class="px-5 py-3 text-slate-500">{{ admin.invited_by.email|default:"—" }}</td>
+                            <td class="px-5 py-3 text-slate-500">{{ admin.last_login_at|date:"d M Y, h:i A"|default:"—" }}</td>
+                            <td class="px-5 py-3">
+                                {% if admin.id != admin_profile.id %}
+                                    <form method="post" class="flex justify-end gap-1.5">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="admin_id" value="{{ admin.id }}">
+                                        {% if admin.is_active %}
+                                            <button type="submit" name="action" value="resend" class="rounded-lg bg-sky-50 border border-sky-200 text-sky-700 px-2.5 py-1.5 text-xs font-bold hover:bg-sky-100">{% trans "New invite link" %}</button>
+                                            <button type="submit" name="action" value="deactivate" class="rounded-lg bg-rose-50 border border-rose-200 text-rose-700 px-2.5 py-1.5 text-xs font-bold hover:bg-rose-100">{% trans "Deactivate" %}</button>
+                                        {% else %}
+                                            <button type="submit" name="action" value="reactivate" class="rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 px-2.5 py-1.5 text-xs font-bold hover:bg-emerald-100">{% trans "Reactivate" %}</button>
+                                        {% endif %}
+                                    </form>
+                                {% else %}
+                                    <span class="text-xs text-slate-400">{% trans "You" %}</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+{% endblock %}

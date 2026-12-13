@@ -40,7 +40,7 @@
                 {% trans "এলাকা সেট করুন" %}
             </a>
         </div>
-    {% elif is_tutor_viewer and tutor_profile and not tutor_profile_complete and not tutor_profile.is_banned %}
+    {% elif is_tutor_viewer and tutor_profile and not tutor_profile_complete and not tutor_profile.is_currently_banned %}
         <div class="flex flex-col gap-4 rounded-2xl border border-amber-200 bg-amber-50 p-5 shadow-xs sm:flex-row sm:items-center sm:justify-between" role="status">
             <div class="flex items-start space-x-3.5">
                 <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
@@ -239,7 +239,7 @@
                                class="flex min-h-[44px] w-full items-center justify-center space-x-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm font-bold text-amber-800 transition hover:bg-amber-100">
                                 <i class="fa-solid fa-list-check"></i><span>{% trans "Your post • View applicants" %}</span>
                             </a>
-                        {% elif is_tutor_viewer and tutor_profile and tutor_profile.is_banned %}
+                        {% elif is_tutor_viewer and tutor_profile and tutor_profile.is_currently_banned %}
                                 <span class="flex min-h-[44px] w-full cursor-not-allowed items-center justify-center space-x-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm font-bold text-rose-600">
                                     <i class="fa-solid fa-ban"></i><span>{% trans "Account restricted" %}</span>
                                 </span>
@@ -274,6 +274,13 @@
                             <a href="{% url 'account_login' %}?next={{ request.path|urlencode }}"
                                class="flex min-h-[44px] w-full items-center justify-center space-x-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:from-emerald-500 hover:to-teal-500">
                                 <i class="fa-solid fa-right-to-bracket text-xs"></i><span>{% trans "Login to Apply" %}</span>
+                            </a>
+                        {% endif %}
+
+                        {% if viewer_profile and viewer_profile.role and job.id not in own_job_ids %}
+                            <a href="{% url 'create_report' %}?target_type=POST&target_id={{ job.id }}"
+                               class="flex items-center justify-center space-x-1.5 text-[11px] font-bold text-slate-400 hover:text-rose-600 transition-colors pt-0.5">
+                                <i class="fa-solid fa-flag text-[10px]"></i><span>{% trans "Report this post" %}</span>
                             </a>
                         {% endif %}
                     </div>

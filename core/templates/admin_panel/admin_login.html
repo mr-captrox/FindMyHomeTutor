@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+{% load i18n %}
+<html lang="{{ LANGUAGE_CODE }}" class="h-full bg-slate-50 text-slate-900">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% trans "Admin Login - FindMyHomeTutor" %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>body { font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', 'Inter', sans-serif; }</style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6 bg-gradient-to-br from-emerald-50 via-white to-teal-50/70 text-slate-900">
+    {% include "components/language_toggle.html" with form_class="fixed top-4 right-4 z-50" %}
+
+    <div class="w-full max-w-md bg-white border border-emerald-100 rounded-3xl p-8 shadow-xl shadow-emerald-900/5">
+        <div class="space-y-6">
+            <div class="flex flex-col items-center text-center space-y-2">
+                <span class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center shadow-lg shadow-emerald-600/20">
+                    <i class="fa-solid fa-shield-halved text-white text-xl"></i>
+                </span>
+                <h2 class="text-2xl font-extrabold text-slate-900">{% trans "Admin Panel" %}</h2>
+                <p class="text-xs text-slate-500">{% trans "Sign in with the email given by the Super Admin." %}</p>
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="bg-rose-50 border border-rose-200 text-rose-700 text-xs px-4 py-3 rounded-xl">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="post" class="space-y-4">
+                {% csrf_token %}
+                <div>
+                    <label for="id_email" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Email" %}</label>
+                    <input type="email" name="email" id="id_email" required value="{{ form.email.value|default:'' }}"
+                           class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-colors"
+                           placeholder="{% trans "you@example.com" %}">
+                </div>
+                <div>
+                    <label for="id_password" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Password" %}</label>
+                    <input type="password" name="password" id="id_password" required
+                           class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-colors">
+                </div>
+                <button type="submit"
+                        class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-4 py-3 text-sm font-bold text-white transition-colors">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>{% trans "Sign in to Admin Panel" %}</span>
+                </button>
+            </form>
+
+            <p class="text-center text-[11px] text-slate-400">
+                {% trans "Network access is restricted to authorized staff only." %}
+            </p>
+        </div>
+    </div>
+</body>
+</html>

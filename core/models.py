@@ -3,6 +3,7 @@ from django.db import models
 from django.contrib.auth.models import User
 from django.db.models.signals import post_save
 from django.dispatch import receiver
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 
@@ -32,6 +33,27 @@ class GuardianProfile(models.Model):
     ward_union = models.CharField(max_length=100, blank=True, default='')
     bio = models.TextField(blank=True, default='')
     is_verified = models.BooleanField(default=False)
+    # Moderation: mirror of TutorProfile ban fields (see is_currently_banned).
+    is_banned = models.BooleanField(default=False)
+    ban_reason = models.CharField(
+        max_length=255, blank=True, default='',
+        help_text=_("Reason recorded when this guardian was banned"),
+    )
+    ban_until = models.DateTimeField(
+        null=True, blank=True,
+        help_text=_("Temporary ban expiry; blank means permanent while is_banned is set"),
+    )
+    banned_by = models.ForeignKey(
+        'AdminProfile', null=True, blank=True, on_delete=models.SET_NULL,
+        related_name='banned_guardians',
+    )
+    banned_at = models.DateTimeField(null=True, blank=True)
+
+    @property
+    def is_currently_banned(self):
+        if not self.is_banned:
+            return False
+        return self.ban_until is None or self.ban_until > timezone.now()
 
     def __str__(self):
         return f"Guardian: {self.profile.user.username}"
@@ -82,6 +104,27 @@ class TutorProfile(models.Model):
     expected_salary = models.DecimalField(max_digits=10, decimal_places=2, help_text="Expected salary per month", default=0.00)
     is_verified = models.BooleanField(default=False)
     is_banned = models.BooleanField(default=False)
+    # Moderation details recorded by the admin panel when a ban is applied.
+    ban_reason = models.CharField(
+        max_length=255, blank=True, default='',
+        help_text=_("Reason recorded when this tutor was banned"),
+    )
+    ban_until = models.DateTimeField(
+        null=True, blank=True,
+        help_text=_("Temporary ban expiry; blank means permanent while is_banned is set"),
+    )
+    banned_by = models.ForeignKey(
+        'AdminProfile', null=True, blank=True, on_delete=models.SET_NULL,
+        related_name='banned_tutors',
+    )
+    banned_at = models.DateTimeField(null=True, blank=True)
+
+    @property
+    def is_currently_banned(self):
+        """True while a ban is in force (permanent, or not yet expired)."""
+        if not self.is_banned:
+            return False
+        return self.ban_until is None or self.ban_until > timezone.now()
 
     def __str__(self):
         return f"Tutor: {self.profile.user.username} - {self.institution or 'No Institution'}"
@@ -259,6 +302,207 @@ class Review(models.Model):
 
     def __str__(self):
         return f"Review {self.rating}/5 for {self.tutor.profile.user.username}"
+
+
+class AdminProfile(models.Model):
+    """Staff identity for the custom admin panel.
+
+    Only accounts with an active AdminProfile row may sign in to the panel.
+    Normal tutor/guardian signups (including social login) never create one;
+    rows are created solely by a Super Admin (or the bootstrap command).
+    """
+
+    ROLE_CHOICES = [
+        ('SUPER_ADMIN', _('Super Admin')),
+        ('ADMIN', _('Admin')),
+    ]
+
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='admin_profile')
+    email = models.EmailField(unique=True)
+    display_name = models.CharField(max_length=150, blank=True, default='')
+    role = models.CharField(max_length=20, choices=ROLE_CHOICES, default='ADMIN')
+    is_active = models.BooleanField(default=True)
+    invited_by = models.ForeignKey(
+        'self', null=True, blank=True, on_delete=models.SET_NULL, related_name='invited_admins',
+    )
+    # Invite tokens are stored hashed; the raw token only exists in the invite link.
+    invite_token_hash = models.CharField(max_length=64, blank=True, default='')
+    invite_expires_at = models.DateTimeField(null=True, blank=True)
+    last_login_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        indexes = [
+            models.Index(fields=['role', 'is_active'], name='admin_role_active_idx'),
+        ]
+
+    @property
+    def is_super_admin(self):
+        return self.role == 'SUPER_ADMIN'
+
+    def __str__(self):
+        return f"{self.email} ({self.get_role_display()})"
+
+
+class AdminActivityLog(models.Model):
+    """Immutable audit trail of every admin-panel action."""
+
+    ACTION_CHOICES = [
+        ('LOGIN', _('Login')),
+        ('ADD_ADMIN', _('Add admin')),
+        ('RESEND_INVITE', _('Resend invite')),
+        ('DEACTIVATE_ADMIN', _('Deactivate admin')),
+        ('REACTIVATE_ADMIN', _('Reactivate admin')),
+        ('BAN_TUTOR', _('Ban tutor')),
+        ('UNBAN_TUTOR', _('Unban tutor')),
+        ('BAN_GUARDIAN', _('Ban guardian')),
+        ('UNBAN_GUARDIAN', _('Unban guardian')),
+        ('VERIFY_TUTOR', _('Verify tutor')),
+        ('VERIFY_GUARDIAN', _('Verify guardian')),
+        ('EDIT_TUTOR_PROFILE', _('Edit tutor profile')),
+        ('EDIT_GUARDIAN_PROFILE', _('Edit guardian profile')),
+        ('CREATE_POST_ON_BEHALF', _('Create post on behalf')),
+        ('CLOSE_POST', _('Close post')),
+        ('TICKET_REPLY', _('Ticket reply')),
+        ('TICKET_INTERNAL_NOTE', _('Ticket internal note')),
+        ('TICKET_STATUS_CHANGE', _('Ticket status change')),
+        ('TICKET_ASSIGN', _('Ticket assignment')),
+        ('PASSWORD_CHANGE', _('Password change')),
+    ]
+
+    admin = models.ForeignKey(AdminProfile, on_delete=models.CASCADE, related_name='activity_logs')
+    admin_email_snapshot = models.EmailField()
+    admin_role_snapshot = models.CharField(max_length=20, blank=True, default='')
+    action = models.CharField(max_length=40, choices=ACTION_CHOICES)
+    target_type = models.CharField(max_length=50, blank=True, default='')
+    target_id = models.BigIntegerField(null=True, blank=True)
+    target_label = models.CharField(max_length=255, blank=True, default='')
+    reason = models.TextField(blank=True, default='')
+    metadata = models.JSONField(default=dict, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-id']
+        indexes = [
+            models.Index(fields=['admin', '-created_at'], name='actlog_admin_created_idx'),
+            models.Index(fields=['action', '-created_at'], name='actlog_action_created_idx'),
+            models.Index(fields=['target_type', 'target_id'], name='actlog_target_idx'),
+        ]
+
+    def __str__(self):
+        return f"{self.admin_email_snapshot} · {self.action} · {self.target_type}#{self.target_id}"
+
+
+class SupportTicket(models.Model):
+    """A report opened by a tutor or guardian against a user profile or a job post."""
+
+    CATEGORY_CHOICES = [
+        ('FAKE_PROFILE', _('Fake profile')),
+        ('SCAM_PAYMENT', _('Asking advance payment / scam')),
+        ('ABUSIVE_BEHAVIOR', _('Abusive behavior')),
+        ('WRONG_INFO', _('Wrong or fake information')),
+        ('FAKE_POST', _('Fake or duplicate post')),
+        ('OTHER', _('Other')),
+    ]
+    STATUS_CHOICES = [
+        ('OPEN', _('Open')),
+        ('IN_REVIEW', _('In review')),
+        ('RESOLVED', _('Resolved')),
+        ('DISMISSED', _('Dismissed')),
+    ]
+    TARGET_TYPE_CHOICES = [
+        ('USER', _('User profile')),
+        ('POST', _('Tuition post')),
+    ]
+
+    reporter = models.ForeignKey(Profile, on_delete=models.CASCADE, related_name='support_tickets')
+    reporter_role = models.CharField(max_length=10, choices=Profile.ROLE_CHOICES, blank=True, default='')
+    target_type = models.CharField(max_length=10, choices=TARGET_TYPE_CHOICES)
+    target_profile = models.ForeignKey(
+        Profile, null=True, blank=True, on_delete=models.CASCADE, related_name='tickets_against_profile',
+    )
+    target_post = models.ForeignKey(
+        TuitionJobPost, null=True, blank=True, on_delete=models.CASCADE, related_name='tickets',
+    )
+    category = models.CharField(max_length=30, choices=CATEGORY_CHOICES)
+    description = models.TextField(max_length=2000)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='OPEN', db_index=True)
+    assigned_admin = models.ForeignKey(
+        AdminProfile, null=True, blank=True, on_delete=models.SET_NULL, related_name='assigned_tickets',
+    )
+    resolved_by = models.ForeignKey(
+        AdminProfile, null=True, blank=True, on_delete=models.SET_NULL, related_name='resolved_tickets',
+    )
+    resolved_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-created_at']
+        indexes = [
+            models.Index(fields=['status', '-created_at'], name='ticket_status_created_idx'),
+            models.Index(fields=['reporter', '-created_at'], name='ticket_reporter_created_idx'),
+            models.Index(fields=['assigned_admin', 'status'], name='ticket_assigned_status_idx'),
+        ]
+        constraints = [
+            models.CheckConstraint(
+                condition=(
+                    models.Q(target_type='USER', target_profile__isnull=False, target_post__isnull=True)
+                    | models.Q(target_type='POST', target_post__isnull=False, target_profile__isnull=True)
+                ),
+                name='ticket_target_xor',
+            ),
+        ]
+
+    @property
+    def code(self):
+        return f"TKT-{self.id:05d}"
+
+    def __str__(self):
+        return f"{self.code} · {self.get_category_display()} · {self.status}"
+
+
+class TicketImage(models.Model):
+    """Evidence image attached to a support ticket (served only to reporter/admins)."""
+
+    ticket = models.ForeignKey(SupportTicket, on_delete=models.CASCADE, related_name='images')
+    image = models.ImageField(upload_to='ticket_images/%Y/%m/')
+    original_name = models.CharField(max_length=255, blank=True, default='')
+    uploaded_by = models.ForeignKey(Profile, on_delete=models.CASCADE, related_name='ticket_images')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['created_at', 'id']
+
+    def __str__(self):
+        return f"Image #{self.id} on ticket {self.ticket_id}"
+
+
+class TicketUpdate(models.Model):
+    """One timeline entry on a support ticket (reply, internal note, or system event)."""
+
+    AUTHOR_KIND_CHOICES = [
+        ('REPORTER', _('Reporter')),
+        ('ADMIN', _('Admin')),
+        ('SYSTEM', _('System')),
+    ]
+
+    ticket = models.ForeignKey(SupportTicket, on_delete=models.CASCADE, related_name='updates')
+    author = models.ForeignKey(User, null=True, blank=True, on_delete=models.SET_NULL, related_name='ticket_updates')
+    author_kind = models.CharField(max_length=20, choices=AUTHOR_KIND_CHOICES)
+    body = models.TextField(max_length=2000)
+    is_internal = models.BooleanField(default=False, help_text=_("Internal notes are visible only to admins"))
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['created_at', 'id']
+        indexes = [
+            models.Index(fields=['ticket', 'created_at'], name='ticketupd_ticket_created_idx'),
+        ]
+
+    def __str__(self):
+        return f"Update #{self.id} on ticket {self.ticket_id} ({self.author_kind})"
 
 
 # Signals to automatically manage Profile, GuardianProfile, and TutorProfile creation
