@@ -78,10 +78,8 @@
                             <div class="flex flex-wrap items-center gap-2 text-xs text-slate-600 bg-slate-50 py-1.5 px-3 rounded-lg border border-slate-100 w-fit">
                                 <span class="font-medium">{% trans "অভিভাবক:" %}</span>
                                 <span class="text-slate-900 font-bold">{{ app.job_post.guardian.user.username }}</span>
-                                {% if app.selected_time %}
-                                    <span class="text-emerald-700 font-bold">{% trans "&bull; Visit:" %} {{ app.selected_time }}</span>
-                                {% elif app.proposed_time_1 %}
-                                    <span class="text-teal-700 font-bold">{% trans "&bull; Proposed:" %} {{ app.proposed_time_1 }}</span>
+                                {% if app.guardian_in_video_room or app.tutor_in_video_room %}
+                                    <span class="text-rose-700 font-bold">{% trans "&bull; ভিডিও রুমে আছেন" %}</span>
                                 {% endif %}
                             </div>
                         </div>
@@ -105,7 +103,7 @@
                                        hx-push-url="true"
                                        class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition-all flex items-center space-x-2 shadow-xs cursor-pointer">
                                         <i class="fa-solid fa-comments"></i>
-                                        <span>{% trans "চ্যাট ও ভিজিট শিডিউল" %}</span>
+                                        <span>{% trans "চ্যাট ও ভিডিও ইন্টারভিউ" %}</span>
                                     </a>
                                 {% elif app.status == 'INTERVIEWING' %}
                                     <div class="flex items-center gap-2">
@@ -113,17 +111,23 @@
                                            hx-get="{% url 'structured_chat' app.id %}"
                                            hx-target="#dashboard-content"
                                            hx-push-url="true"
-                                           class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs px-3.5 py-2.5 border border-slate-200 rounded-xl transition-all cursor-pointer">
-                                            <span>{% trans "Schedules" %}</span>
+                                           class="inline-flex min-h-[44px] items-center bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs px-3.5 py-2.5 border border-slate-200 rounded-xl transition-all cursor-pointer">
+                                            <span>{% trans "Chat" %}</span>
                                         </a>
-                                        <a href="{% url 'interview_room' app.id %}"
-                                           hx-get="{% url 'interview_room' app.id %}"
-                                           hx-target="#dashboard-content"
-                                           hx-push-url="true"
-                                           class="bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition-all flex items-center space-x-2 shadow-xs cursor-pointer">
-                                            <i class="fa-solid fa-video text-[10px]"></i>
-                                            <span>{% trans "Enter Interview Room" %}</span>
-                                        </a>
+                                        {% if app.guardian_in_video_room or app.tutor_in_video_room %}
+                                            <a href="{% url 'interview_room' app.id %}"
+                                               hx-get="{% url 'interview_room' app.id %}"
+                                               hx-target="#dashboard-content"
+                                               hx-push-url="true"
+                                               class="inline-flex min-h-[44px] items-center bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition-all space-x-2 shadow-xs cursor-pointer">
+                                                <i class="fa-solid fa-video text-[10px]"></i>
+                                                <span>{% trans "এখনই যোগ দিন" %}</span>
+                                            </a>
+                                        {% else %}
+                                            <span class="inline-flex min-h-[44px] items-center text-slate-500 text-xs font-semibold bg-slate-50 border border-slate-200 px-3.5 py-2.5 rounded-xl">
+                                                <i class="fa-solid fa-hourglass-start mr-1.5"></i>{% trans "অভিভাবকের যোগ দেওয়ার অপেক্ষায়" %}
+                                            </span>
+                                        {% endif %}
                                     </div>
                                 {% elif app.status == 'HIRED' %}
                                     <a href="{% url 'interview_room' app.id %}"

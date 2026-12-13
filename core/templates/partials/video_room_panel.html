@@ -1,0 +1,134 @@
+{% load i18n %}
+{% if application.status == 'SCHEDULING' or application.status == 'INTERVIEWING' or application.status == 'WAITING_CONFIRMATION' or application.status == 'ACCEPTED' %}
+
+    {% if application.status == 'SCHEDULING' and application.tutor_propose_time %}
+        <div class="bg-white border border-emerald-100 rounded-xl p-3.5 flex items-start space-x-3 mb-5">
+            <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-comment-dots text-sm"></i>
+            </div>
+            <div>
+                <p class="text-[10px] text-emerald-700 font-bold uppercase tracking-wider">{% trans "টিউটরের নোট" %}</p>
+                <p class="text-xs text-slate-700 mt-0.5">"{% trans "I'm generally available:" %} <strong class="text-slate-900">{{ application.tutor_propose_time }}</strong>"</p>
+            </div>
+        </div>
+    {% endif %}
+
+    {% if role == 'GUARDIAN' %}
+        <div class="flex flex-col items-center justify-center py-4 text-center space-y-4">
+            <div class="w-12 h-12 rounded-2xl {% if guardian_in_room %}bg-rose-600 text-white{% else %}bg-rose-50 border border-rose-200 text-rose-600{% endif %} flex items-center justify-center relative">
+                <i class="fa-solid fa-video text-lg"></i>
+                {% if guardian_in_room %}<span class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white animate-pulse"></span>{% endif %}
+            </div>
+            <div class="space-y-1">
+                <h4 class="text-sm font-extrabold text-slate-900">
+                    {% if guardian_in_room %}{% trans "আপনি ভিডিও রুমে আছেন" %}{% else %}{% trans "ভিডিও ইন্টারভিউ শুরু করুন" %}{% endif %}
+                </h4>
+                <p class="text-xs text-slate-600 max-w-xs mx-auto">
+                    {% if tutor_in_room %}
+                        {% trans "টিউটর ভিডিও রুমে আছেন।" %}
+                    {% else %}
+                        {% trans "আপনি যোগ দিলেই টিউটরের Join Now বাটন চালু হবে।" %}
+                    {% endif %}
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2 w-full">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full border {% if guardian_in_room %}bg-emerald-50 text-emerald-700 border-emerald-200{% else %}bg-slate-50 text-slate-500 border-slate-200{% endif %}">
+                    <span class="w-1.5 h-1.5 rounded-full {% if guardian_in_room %}bg-emerald-500{% else %}bg-slate-300{% endif %}"></span>
+                    {% trans "আপনি (অভিভাবক):" %} {% if guardian_in_room %}{% trans "রুমে আছেন" %}{% else %}{% trans "এখনো আসেননি" %}{% endif %}
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full border {% if tutor_in_room %}bg-emerald-50 text-emerald-700 border-emerald-200{% else %}bg-slate-50 text-slate-500 border-slate-200{% endif %}">
+                    <span class="w-1.5 h-1.5 rounded-full {% if tutor_in_room %}bg-emerald-500{% else %}bg-slate-300{% endif %}"></span>
+                    {% trans "টিউটর:" %} {% if tutor_in_room %}{% trans "রুমে আছেন" %}{% else %}{% trans "এখনো আসেননি" %}{% endif %}
+                </span>
+            </div>
+
+            <form method="post" action="{% url 'join_video_room' application.id %}" hx-post="{% url 'join_video_room' application.id %}" class="w-full max-w-xs">
+                {% csrf_token %}
+                <button type="submit"
+                        class="w-full min-h-[44px] px-5 py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-xl transition-all flex items-center justify-center space-x-2 cursor-pointer shadow-sm">
+                    <i class="fa-solid fa-video text-[11px]"></i>
+                    <span>{% trans "এখনই যোগ দিন" %}</span>
+                </button>
+            </form>
+        </div>
+
+    {% else %}
+        {% if own_in_room %}
+            <div class="flex flex-col items-center justify-center py-4 text-center space-y-4">
+                <div class="w-12 h-12 rounded-2xl bg-rose-600 text-white flex items-center justify-center relative">
+                    <i class="fa-solid fa-video text-lg"></i>
+                    <span class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white animate-pulse"></span>
+                </div>
+                <div class="space-y-1">
+                    <h4 class="text-sm font-extrabold text-slate-900">{% trans "আপনি ভিডিও রুমে আছেন" %}</h4>
+                    <p class="text-xs text-slate-600 max-w-xs mx-auto">
+                        {% if guardian_in_room %}{% trans "অভিভাবকও রুমে আছেন।" %}{% else %}{% trans "অভিভাবকের যোগ দেওয়ার অপেক্ষায় আছেন।" %}{% endif %}
+                    </p>
+                </div>
+                <form method="post" action="{% url 'join_video_room' application.id %}" hx-post="{% url 'join_video_room' application.id %}" class="w-full max-w-xs">
+                    {% csrf_token %}
+                    <button type="submit"
+                            class="w-full min-h-[44px] px-5 py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-xl transition-all flex items-center justify-center space-x-2 cursor-pointer shadow-sm">
+                        <i class="fa-solid fa-video text-[11px]"></i>
+                        <span>{% trans "এখনই যোগ দিন" %}</span>
+                    </button>
+                </form>
+            </div>
+        {% elif guardian_in_room %}
+            <div class="flex flex-col items-center justify-center py-4 text-center space-y-4">
+                <div class="w-12 h-12 rounded-2xl bg-rose-600 text-white flex items-center justify-center relative">
+                    <i class="fa-solid fa-video text-lg"></i>
+                    <span class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white animate-pulse"></span>
+                </div>
+                <div class="space-y-1">
+                    <h4 class="text-sm font-extrabold text-slate-900">{% trans "অভিভাবক ভিডিও রুমে আছেন!" %}</h4>
+                    <p class="text-xs text-slate-600 max-w-xs mx-auto">{% trans "এখনই যোগ দিয়ে ভিডিও ইন্টারভিউ শুরু করুন।" %}</p>
+                </div>
+                <form method="post" action="{% url 'join_video_room' application.id %}" hx-post="{% url 'join_video_room' application.id %}" class="w-full max-w-xs">
+                    {% csrf_token %}
+                    <button type="submit"
+                            class="w-full min-h-[44px] px-5 py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-xl transition-all flex items-center justify-center space-x-2 cursor-pointer shadow-sm animate-pulse">
+                        <i class="fa-solid fa-video text-[11px]"></i>
+                        <span>{% trans "এখনই যোগ দিন" %}</span>
+                    </button>
+                </form>
+            </div>
+        {% else %}
+            <div class="flex flex-col items-center justify-center py-6 text-center space-y-3">
+                <div class="w-11 h-11 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-emerald-600">
+                    <i class="fa-solid fa-hourglass-start text-base"></i>
+                </div>
+                <div>
+                    <h4 class="text-sm font-bold text-slate-900">{% trans "অভিভাবকের যোগ দেওয়ার অপেক্ষায়" %}</h4>
+                    <p class="text-xs text-slate-600 mt-1 max-w-xs mx-auto">{% trans "অভিভাবক ভিডিও রুমে যোগ দিলেই এখানে Join Now বাটন দেখতে পাবেন। প্রয়োজনে চ্যাটে কথা বলে সময় ঠিক করে নিন।" %}</p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full border bg-slate-50 text-slate-500 border-slate-200">
+                    <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+                    {% trans "অভিভাবক:" %} {% trans "এখনো আসেননি" %}
+                </span>
+            </div>
+        {% endif %}
+    {% endif %}
+
+{% elif application.status == 'HIRED' %}
+    <div class="flex flex-col items-center justify-center py-4 text-center space-y-3">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+            <i class="fa-solid fa-circle-check text-xl"></i>
+        </div>
+        <h4 class="text-base font-extrabold text-slate-900">{% trans "নিয়োগ সফলভাবে সম্পন্ন!" %}</h4>
+        <p class="text-xs text-slate-600">{% trans "নির্ধারিত মাসিক বেতন: ৳" %}{{ job.salary_offer|floatformat:0 }}{% trans "/মাস" %}</p>
+        <a href="{% url 'interview_room' application.id %}"
+           hx-get="{% url 'interview_room' application.id %}"
+           hx-target="#dashboard-content"
+           hx-push-url="true"
+           class="inline-flex min-h-[44px] items-center px-4 py-2 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold rounded-xl">
+            {% trans "চুক্তি ও রিভিউ দেখুন" %}
+        </a>
+    </div>
+{% else %}
+    <div class="flex flex-col items-center justify-center py-4 text-center space-y-2">
+        <h4 class="text-sm font-bold text-slate-900">{% trans "Application Status:" %} {{ application.get_status_display }}</h4>
+        <p class="text-xs text-slate-500">{% trans "This matchmaking flow has concluded." %}</p>
+    </div>
+{% endif %}

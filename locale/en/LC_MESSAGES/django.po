@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 16:44+0000\n"
+"POT-Creation-Date: 2026-12-13 19:23+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,12 +19,10 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: core/admin_views.py:54
-#| msgid "Access Denied: Role not configured."
 msgid "Access Denied: Admin sign-in required."
 msgstr "Access Denied: Admin sign-in required."
 
 #: core/admin_views.py:64
-#| msgid "Access Denied: User profile not found."
 msgid "Access Denied: Super admin only."
 msgstr "Access Denied: Super admin only."
 
@@ -41,7 +39,6 @@ msgid "Welcome! Your admin password has been set."
 msgstr "Welcome! Your admin password has been set."
 
 #: core/admin_views.py:134
-#| msgid "Your account has been banned."
 msgid "Your password has been changed."
 msgstr "Your password has been changed."
 
@@ -100,7 +97,6 @@ msgid "%(name)s has been banned by an admin."
 msgstr "%(name)s has been banned by an admin."
 
 #: core/admin_views.py:366
-#| msgid "Username"
 msgid "User banned."
 msgstr "User banned."
 
@@ -114,17 +110,14 @@ msgid "%(name)s has been unbanned by an admin."
 msgstr "%(name)s has been unbanned by an admin."
 
 #: core/admin_views.py:377
-#| msgid "Username"
 msgid "User unbanned."
 msgstr "User unbanned."
 
 #: core/admin_views.py:386
-#| msgid "This tuition position has been filled by another candidate."
 msgid "The reported tuition post has been closed by an admin."
 msgstr "The reported tuition post has been closed by an admin."
 
 #: core/admin_views.py:387
-#| msgid "Tuition Code"
 msgid "Tuition post closed."
 msgstr "Tuition post closed."
 
@@ -142,17 +135,14 @@ msgid "Tutor unbanned."
 msgstr "Tutor unbanned."
 
 #: core/admin_views.py:429
-#| msgid "Guardian view"
 msgid "Guardian unbanned."
 msgstr "Guardian unbanned."
 
 #: core/admin_views.py:480
-#| msgid "Tutor Profile"
 msgid "Tutor profile updated."
 msgstr "Tutor profile updated."
 
 #: core/admin_views.py:497
-#| msgid "Guardian Profile"
 msgid "Guardian profile updated."
 msgstr "Guardian profile updated."
 
@@ -166,17 +156,15 @@ msgid "An admin created the post “%(subject)s” on your behalf."
 msgstr "An admin created the post “%(subject)s” on your behalf."
 
 #: core/admin_views.py:523
-#| msgid "This tuition job post was closed by the guardian."
 msgid "Tuition post created for the guardian."
 msgstr "Tuition post created for the guardian."
 
 #: core/admin_views.py:537 core/views.py:178 core/views.py:618
-#: core/views.py:959
+#: core/views.py:1002
 msgid "Access Denied: Role not configured."
 msgstr "Access Denied: Role not configured."
 
 #: core/admin_views.py:560
-#| msgid "Job post not found."
 msgid "Report target not found."
 msgstr "Report target not found."
 
@@ -217,7 +205,7 @@ msgstr "Upazila/Thana"
 msgid "Ward/Union"
 msgstr "Ward/Union"
 
-#: core/bd_locations.py:634 core/templates/core/structured_chat.html:502
+#: core/bd_locations.py:634 core/templates/core/structured_chat.html:244
 msgid "Area"
 msgstr "Area"
 
@@ -335,122 +323,114 @@ msgstr "Salary offer must be 0 or greater."
 msgid "Joining date cannot exceed 100 characters."
 msgstr "Joining date cannot exceed 100 characters."
 
-#: core/forms.py:381
-msgid ""
-"Please provide at least one interview time slot or a contact phone number."
-msgstr ""
-"Please provide at least one interview time slot or a contact phone number."
-
-#: core/forms.py:396
+#: core/forms.py:371
 msgid "Rating must be between 1 and 5 stars."
 msgstr "Rating must be between 1 and 5 stars."
 
-#: core/forms.py:403 core/templates/account/signup.html:54
+#: core/forms.py:378 core/templates/account/signup.html:54
 #: core/templates/admin_panel/admin_login.html:35
 #: core/templates/admin_panel/admins.html:52
 #: core/templates/admin_panel/users.html:23
 msgid "Email"
 msgstr "Email"
 
-#: core/forms.py:404 core/templates/account/login.html:66
+#: core/forms.py:379 core/templates/account/login.html:66
 #: core/templates/account/signup.html:74
 #: core/templates/admin_panel/admin_login.html:41
 #: core/templates/core/login.html:42
 msgid "Password"
 msgstr "Password"
 
-#: core/forms.py:408 core/templates/admin_panel/admins.html:30
+#: core/forms.py:383 core/templates/admin_panel/admins.html:30
 msgid "Admin email"
 msgstr "Admin email"
 
-#: core/forms.py:409 core/templates/admin_panel/admins.html:35
+#: core/forms.py:384 core/templates/admin_panel/admins.html:35
 msgid "Display name (optional)"
 msgstr "Display name (optional)"
 
-#: core/forms.py:414 core/services/admin_panel.py:128
+#: core/forms.py:389 core/services/admin_panel.py:128
 msgid "This email already belongs to an admin account."
 msgstr "This email already belongs to an admin account."
 
-#: core/forms.py:420 core/templates/admin_panel/banned.html:23
+#: core/forms.py:395 core/templates/admin_panel/banned.html:23
 #: core/templates/admin_panel/banned.html:54
 #: core/templates/admin_panel/ticket_detail.html:122
 msgid "Permanent"
 msgstr "Permanent"
 
-#: core/forms.py:421
-#| msgid "days/wk"
+#: core/forms.py:396
 msgid "7 days"
 msgstr "7 days"
 
-#: core/forms.py:422
+#: core/forms.py:397
 msgid "30 days"
 msgstr "30 days"
 
-#: core/forms.py:423
+#: core/forms.py:398
 msgid "90 days"
 msgstr "90 days"
 
-#: core/forms.py:424 core/forms.py:428
+#: core/forms.py:399 core/forms.py:403
 #: core/templates/admin_panel/ticket_detail.html:146
 msgid "Custom days"
 msgstr "Custom days"
 
-#: core/forms.py:426 core/templates/admin_panel/ticket_detail.html:134
+#: core/forms.py:401 core/templates/admin_panel/ticket_detail.html:134
 msgid "Ban reason"
 msgstr "Ban reason"
 
-#: core/forms.py:427 core/templates/admin_panel/ticket_detail.html:138
+#: core/forms.py:402 core/templates/admin_panel/ticket_detail.html:138
 msgid "Ban duration"
 msgstr "Ban duration"
 
-#: core/forms.py:433
+#: core/forms.py:408
 msgid "Please enter the number of days for a custom ban."
 msgstr "Please enter the number of days for a custom ban."
 
-#: core/forms.py:475 core/templates/admin_panel/tickets.html:36
+#: core/forms.py:450 core/templates/admin_panel/tickets.html:36
 #: core/templates/core/my_reports.html:15
 msgid "Category"
 msgstr "Category"
 
-#: core/forms.py:477
+#: core/forms.py:452
 msgid "Description"
 msgstr "Description"
 
-#: core/forms.py:481
+#: core/forms.py:456
 msgid "Evidence images (optional)"
 msgstr "Evidence images (optional)"
 
-#: core/forms.py:488
+#: core/forms.py:463
 msgid "Please describe the problem in a little more detail."
 msgstr "Please describe the problem in a little more detail."
 
-#: core/forms.py:506
+#: core/forms.py:481
 msgid "Evidence files must be images."
 msgstr "Evidence files must be images."
 
-#: core/forms.py:508
+#: core/forms.py:483
 msgid "Each evidence image must be at most 5 MB."
 msgstr "Each evidence image must be at most 5 MB."
 
-#: core/forms.py:511
+#: core/forms.py:486
 msgid "You can attach at most 5 evidence images."
 msgstr "You can attach at most 5 evidence images."
 
-#: core/forms.py:517 core/templates/admin_panel/ticket_detail.html:84
+#: core/forms.py:492 core/templates/admin_panel/ticket_detail.html:84
 #: core/templates/core/report_detail.html:69
-#| msgid "Send message"
 msgid "Message"
 msgstr "Message"
 
-#: core/forms.py:521 core/templates/admin_panel/ticket_detail.html:89
+#: core/forms.py:496 core/templates/admin_panel/ticket_detail.html:89
 msgid "Internal note (only admins can see this)"
 msgstr "Internal note (only admins can see this)"
 
-#: core/forms.py:524 core/templates/core/report_detail.html:74
+#: core/forms.py:499 core/templates/core/report_detail.html:74
 msgid "More evidence images (optional)"
 msgstr "More evidence images (optional)"
 
-#: core/forms.py:563 core/models.py:12
+#: core/forms.py:538 core/models.py:14
 #: core/templates/admin_panel/banned.html:47
 #: core/templates/core/job_board.html:224
 #: core/templates/core/structured_chat.html:84
@@ -459,250 +439,236 @@ msgstr "More evidence images (optional)"
 msgid "Guardian"
 msgstr "Guardian"
 
-#: core/models.py:13 core/templates/admin_panel/banned.html:16
+#: core/models.py:15 core/templates/admin_panel/banned.html:16
 #: core/templates/core/structured_chat.html:70
 #: core/templates/partials/chat_messages.html:13
 #: core/templates/partials/chat_messages.html:32
 msgid "Tutor"
 msgstr "Tutor"
 
-#: core/models.py:40
+#: core/models.py:42
 msgid "Reason recorded when this guardian was banned"
 msgstr "Reason recorded when this guardian was banned"
 
-#: core/models.py:44 core/models.py:114
+#: core/models.py:46 core/models.py:116
 msgid "Temporary ban expiry; blank means permanent while is_banned is set"
 msgstr "Temporary ban expiry; blank means permanent while is_banned is set"
 
-#: core/models.py:64 core/models.py:141 core/templates/core/create_job.html:86
+#: core/models.py:66 core/models.py:143 core/templates/core/create_job.html:86
 #: core/templates/core/job_board.html:141
 #: core/templates/core/profile_edit.html:63
 msgid "Male"
 msgstr "Male"
 
-#: core/models.py:65 core/models.py:142 core/templates/core/create_job.html:87
+#: core/models.py:67 core/models.py:144 core/templates/core/create_job.html:87
 #: core/templates/core/job_board.html:142
 #: core/templates/core/profile_edit.html:64
 msgid "Female"
 msgstr "Female"
 
-#: core/models.py:66 core/models.py:406
+#: core/models.py:68 core/models.py:435
 #: core/templates/core/profile_edit.html:65
 msgid "Other"
 msgstr "Other"
 
-#: core/models.py:110
+#: core/models.py:112
 msgid "Reason recorded when this tutor was banned"
 msgstr "Reason recorded when this tutor was banned"
 
-#: core/models.py:135 core/models.py:409
+#: core/models.py:137 core/models.py:438
 msgid "Open"
 msgstr "Open"
 
-#: core/models.py:136
+#: core/models.py:138
 msgid "On Hold"
 msgstr "On Hold"
 
-#: core/models.py:137
+#: core/models.py:139
 msgid "Filled"
 msgstr "Filled"
 
-#: core/models.py:138
+#: core/models.py:140
 msgid "Closed"
 msgstr "Closed"
 
-#: core/models.py:143 core/templates/core/job_board.html:140
+#: core/models.py:145 core/templates/core/job_board.html:140
 msgid "Any"
 msgstr "Any"
 
-#: core/models.py:203
+#: core/models.py:205
 msgid "Pending"
 msgstr "Pending"
 
-#: core/models.py:204 core/templates/core/tutor_applications.html:59
-msgid "Shortlisted/Scheduling"
-msgstr "Shortlisted/Scheduling"
+#: core/models.py:206
+#| msgid "Interview"
+msgid "Video Interview"
+msgstr "Video Interview"
 
-#: core/models.py:205
+#: core/models.py:207
 msgid "Interviewing"
 msgstr "Interviewing"
 
-#: core/models.py:207
+#: core/models.py:209
 msgid "Accepted"
 msgstr "Accepted"
 
-#: core/models.py:208
+#: core/models.py:210
 msgid "Hired"
 msgstr "Hired"
 
-#: core/models.py:209
+#: core/models.py:211
 msgid "Rejected"
 msgstr "Rejected"
 
-#: core/models.py:210
+#: core/models.py:212
 msgid "Withdrawn"
 msgstr "Withdrawn"
 
-#: core/models.py:316
+#: core/models.py:345
 msgid "Super Admin"
 msgstr "Super Admin"
 
-#: core/models.py:317 core/models.py:487
+#: core/models.py:346 core/models.py:516
 #: core/templates/admin_panel/activity.html:34
 msgid "Admin"
 msgstr "Admin"
 
-#: core/models.py:352
+#: core/models.py:381
 msgid "Login"
 msgstr "Login"
 
-#: core/models.py:353
+#: core/models.py:382
 msgid "Add admin"
 msgstr "Add admin"
 
-#: core/models.py:354
+#: core/models.py:383
 msgid "Resend invite"
 msgstr "Resend invite"
 
-#: core/models.py:355
+#: core/models.py:384
 msgid "Deactivate admin"
 msgstr "Deactivate admin"
 
-#: core/models.py:356
+#: core/models.py:385
 msgid "Reactivate admin"
 msgstr "Reactivate admin"
 
-#: core/models.py:357
-#| msgid "Pass on tutor"
+#: core/models.py:386
 msgid "Ban tutor"
 msgstr "Ban tutor"
 
-#: core/models.py:358
-#| msgid "Pass on tutor"
+#: core/models.py:387
 msgid "Unban tutor"
 msgstr "Unban tutor"
 
-#: core/models.py:359
-#| msgid "Guardian"
+#: core/models.py:388
 msgid "Ban guardian"
 msgstr "Ban guardian"
 
-#: core/models.py:360
-#| msgid "Guardian"
+#: core/models.py:389
 msgid "Unban guardian"
 msgstr "Unban guardian"
 
-#: core/models.py:361
-#| msgid "Verified Tutor"
+#: core/models.py:390
 msgid "Verify tutor"
 msgstr "Verify tutor"
 
-#: core/models.py:362
-#| msgid "Guardian"
+#: core/models.py:391
 msgid "Verify guardian"
 msgstr "Verify guardian"
 
-#: core/models.py:363 core/templates/admin_panel/ticket_detail.html:160
-#| msgid "Tutor Profile"
+#: core/models.py:392 core/templates/admin_panel/ticket_detail.html:160
 msgid "Edit tutor profile"
 msgstr "Edit tutor profile"
 
-#: core/models.py:364 core/templates/admin_panel/ticket_detail.html:162
+#: core/models.py:393 core/templates/admin_panel/ticket_detail.html:162
 #: core/templates/admin_panel/ticket_detail.html:179
-#| msgid "Guardian Profile"
 msgid "Edit guardian profile"
 msgstr "Edit guardian profile"
 
-#: core/models.py:365
+#: core/models.py:394
 msgid "Create post on behalf"
 msgstr "Create post on behalf"
 
-#: core/models.py:366
-#| msgid "Close job post"
+#: core/models.py:395
 msgid "Close post"
 msgstr "Close post"
 
-#: core/models.py:367
+#: core/models.py:396
 msgid "Ticket reply"
 msgstr "Ticket reply"
 
-#: core/models.py:368
+#: core/models.py:397
 msgid "Ticket internal note"
 msgstr "Ticket internal note"
 
-#: core/models.py:369
+#: core/models.py:398
 msgid "Ticket status change"
 msgstr "Ticket status change"
 
-#: core/models.py:370
+#: core/models.py:399
 msgid "Ticket assignment"
 msgstr "Ticket assignment"
 
-#: core/models.py:371
-#| msgid "Password"
+#: core/models.py:400
 msgid "Password change"
 msgstr "Password change"
 
-#: core/models.py:401
-#| msgid "Profile"
+#: core/models.py:430
 msgid "Fake profile"
 msgstr "Fake profile"
 
-#: core/models.py:402
+#: core/models.py:431
 msgid "Asking advance payment / scam"
 msgstr "Asking advance payment / scam"
 
-#: core/models.py:403
+#: core/models.py:432
 msgid "Abusive behavior"
 msgstr "Abusive behavior"
 
-#: core/models.py:404
+#: core/models.py:433
 msgid "Wrong or fake information"
 msgstr "Wrong or fake information"
 
-#: core/models.py:405
+#: core/models.py:434
 msgid "Fake or duplicate post"
 msgstr "Fake or duplicate post"
 
-#: core/models.py:410 core/templates/admin_panel/home.html:17
-#| msgid "review"
+#: core/models.py:439 core/templates/admin_panel/home.html:17
 msgid "In review"
 msgstr "In review"
 
-#: core/models.py:411
+#: core/models.py:440
 msgid "Resolved"
 msgstr "Resolved"
 
-#: core/models.py:412
+#: core/models.py:441
 msgid "Dismissed"
 msgstr "Dismissed"
 
-#: core/models.py:415
-#| msgid "Tutor Profile"
+#: core/models.py:444
 msgid "User profile"
 msgstr "User profile"
 
-#: core/models.py:416
-#| msgid "Tuition Code"
+#: core/models.py:445
 msgid "Tuition post"
 msgstr "Tuition post"
 
-#: core/models.py:486 core/templates/admin_panel/home.html:47
+#: core/models.py:515 core/templates/admin_panel/home.html:47
 #: core/templates/admin_panel/ticket_detail.html:11
 #: core/templates/admin_panel/tickets.html:34
 msgid "Reporter"
 msgstr "Reporter"
 
-#: core/models.py:488
+#: core/models.py:517
 msgid "System"
 msgstr "System"
 
-#: core/models.py:495
+#: core/models.py:524
 msgid "Internal notes are visible only to admins"
 msgstr "Internal notes are visible only to admins"
 
 #: core/services/admin_panel.py:103
-#| msgid "Complete Signup - FindMyHomeTutor"
 msgid "You're invited as an admin on FindMyHomeTutor"
 msgstr "You're invited as an admin on FindMyHomeTutor"
 
@@ -724,7 +690,6 @@ msgstr ""
 "%(url)s\n"
 
 #: core/services/admin_panel.py:250
-#| msgid "Your account has been banned."
 msgid "Your tutor account has been banned"
 msgstr "Your tutor account has been banned"
 
@@ -733,7 +698,6 @@ msgid "Contact support for details."
 msgstr "Contact support for details."
 
 #: core/services/admin_panel.py:271
-#| msgid "Your account has been banned."
 msgid "Your tutor account ban has been lifted"
 msgstr "Your tutor account ban has been lifted"
 
@@ -742,12 +706,10 @@ msgid "You can apply for tuition jobs again."
 msgstr "You can apply for tuition jobs again."
 
 #: core/services/admin_panel.py:292
-#| msgid "Your account has been banned."
 msgid "Your guardian account has been banned"
 msgstr "Your guardian account has been banned"
 
 #: core/services/admin_panel.py:313
-#| msgid "Your account has been banned."
 msgid "Your guardian account ban has been lifted"
 msgstr "Your guardian account ban has been lifted"
 
@@ -779,252 +741,240 @@ msgstr "New reply on report %(code)s"
 msgid "Status changed to %(status)s."
 msgstr "Status changed to %(status)s."
 
-#: core/services/matchmaking.py:34
+#: core/services/matchmaking.py:35
 msgid "Please complete your tutor profile before applying to jobs."
 msgstr "Please complete your tutor profile before applying to jobs."
 
-#: core/services/matchmaking.py:84 core/services/matchmaking.py:97
-#: core/services/matchmaking.py:279 core/services/matchmaking.py:294
+#: core/services/matchmaking.py:85 core/services/matchmaking.py:98
+#: core/services/matchmaking.py:305 core/services/matchmaking.py:320
 msgid "Application not found."
 msgstr "Application not found."
 
-#: core/services/matchmaking.py:105
-#| msgid "Your account has been banned."
+#: core/services/matchmaking.py:106
 msgid "Your guardian account has been banned."
 msgstr "Your guardian account has been banned."
 
-#: core/services/matchmaking.py:111
+#: core/services/matchmaking.py:112
 msgid "Your account has been banned. You cannot apply for jobs."
 msgstr "Your account has been banned. You cannot apply for jobs."
 
-#: core/services/matchmaking.py:125
+#: core/services/matchmaking.py:126
 msgid "Open tuition job not found."
 msgstr "Open tuition job not found."
 
-#: core/services/matchmaking.py:138
+#: core/services/matchmaking.py:139
 #, python-format
 msgid "%(username)s applied with availability note: %(note)s."
 msgstr "%(username)s applied with availability note: %(note)s."
 
-#: core/services/matchmaking.py:144
+#: core/services/matchmaking.py:145
 #, python-format
 msgid "New application for %(subject)s"
 msgstr "New application for %(subject)s"
 
-#: core/services/matchmaking.py:145
+#: core/services/matchmaking.py:146
 #, python-format
 msgid "%(username)s applied to your class %(student_class)s post."
 msgstr "%(username)s applied to your class %(student_class)s post."
 
-#: core/services/matchmaking.py:160
+#: core/services/matchmaking.py:161
 msgid "Only pending applications can be shortlisted."
 msgstr "Only pending applications can be shortlisted."
 
-#: core/services/matchmaking.py:167
+#: core/services/matchmaking.py:168
 #, python-format
 msgid "%(guardian)s shortlisted %(tutor)s for interview scheduling."
 msgstr "%(guardian)s shortlisted %(tutor)s for interview scheduling."
 
-#: core/services/matchmaking.py:173
+#: core/services/matchmaking.py:174
 #, python-format
 msgid "Shortlisted for %(subject)s"
 msgstr "Shortlisted for %(subject)s"
 
-#: core/services/matchmaking.py:174
+#: core/services/matchmaking.py:175
 msgid "The guardian shortlisted your application. Check the scheduling board."
 msgstr ""
 "The guardian shortlisted your application. Check the scheduling board."
 
-#: core/services/matchmaking.py:186
-msgid "Interview slots can only be proposed while scheduling."
-msgstr "Interview slots can only be proposed while scheduling."
+#: core/services/matchmaking.py:190 core/views.py:142
+msgid "Access Denied: Please set up your Tutor Profile first."
+msgstr "Access Denied: Please set up your Tutor Profile first."
 
-#: core/services/matchmaking.py:206
-#, python-format
-msgid "%(guardian)s proposed interview options: %(summary)s."
-msgstr "%(guardian)s proposed interview options: %(summary)s."
-
-#: core/services/matchmaking.py:212
-#, python-format
-msgid "Interview slots proposed for %(subject)s"
-msgstr "Interview slots proposed for %(subject)s"
-
-#: core/services/matchmaking.py:213
-msgid "Select a time slot to confirm your video interview."
-msgstr "Select a time slot to confirm your video interview."
-
-#: core/services/matchmaking.py:222
+#: core/services/matchmaking.py:192
 msgid "Your account has been banned."
 msgstr "Your account has been banned."
 
-#: core/services/matchmaking.py:226
-msgid "Please select an interview time slot."
-msgstr "Please select an interview time slot."
+#: core/services/matchmaking.py:194 core/services/matchmaking.py:484
+msgid "Role not configured."
+msgstr "Role not configured."
 
-#: core/services/matchmaking.py:231
-msgid "Scheduling is not active for this application."
-msgstr "Scheduling is not active for this application."
+#: core/services/matchmaking.py:208
+#| msgid "Scheduling is not active for this application."
+msgid "The video room is not available for this application yet."
+msgstr "The video room is not available for this application yet."
+
+#: core/services/matchmaking.py:211
+msgid ""
+"The guardian hasn't joined the video room yet. The Join Now button will "
+"appear here once they join."
+msgstr ""
+"The guardian hasn't joined the video room yet. The Join Now button will "
+"appear here once they join."
+
+#: core/services/matchmaking.py:232
+#, python-format
+#| msgid "%(username)s confirmed interview slot: %(slot)s."
+msgid "%(username)s joined the video room."
+msgstr "%(username)s joined the video room."
+
+#: core/services/matchmaking.py:242
+#, python-format
+#| msgid "Shortlisted for %(subject)s"
+msgid "Video room live for %(subject)s"
+msgstr "Video room live for %(subject)s"
 
 #: core/services/matchmaking.py:243
-msgid "Selected slot does not match the guardian's proposed options."
-msgstr "Selected slot does not match the guardian's proposed options."
-
-#: core/services/matchmaking.py:253
 #, python-format
-msgid "%(username)s confirmed interview slot: %(slot)s."
-msgstr "%(username)s confirmed interview slot: %(slot)s."
+msgid "%(username)s is in the video room. Join now."
+msgstr "%(username)s is in the video room. Join now."
 
-#: core/services/matchmaking.py:259
-#, python-format
-msgid "Interview confirmed for %(subject)s"
-msgstr "Interview confirmed for %(subject)s"
-
-#: core/services/matchmaking.py:260
-#, python-format
-msgid "%(username)s confirmed %(slot)s."
-msgstr "%(username)s confirmed %(slot)s."
-
-#: core/services/matchmaking.py:284
+#: core/services/matchmaking.py:310
 msgid "This job post is no longer open for hiring."
 msgstr "This job post is no longer open for hiring."
 
-#: core/services/matchmaking.py:298
+#: core/services/matchmaking.py:324
 msgid "Candidate must reach the interview stage before hiring."
 msgstr "Candidate must reach the interview stage before hiring."
 
-#: core/services/matchmaking.py:308
+#: core/services/matchmaking.py:334
 #, python-format
 msgid "%(guardian)s hired %(tutor)s. Job marked as Filled."
 msgstr "%(guardian)s hired %(tutor)s. Job marked as Filled."
 
-#: core/services/matchmaking.py:314
+#: core/services/matchmaking.py:340
 #, python-format
 msgid "You were hired for %(subject)s!"
 msgstr "You were hired for %(subject)s!"
 
-#: core/services/matchmaking.py:315
+#: core/services/matchmaking.py:341
 #, python-format
 msgid "%(username)s finalized your contract."
 msgstr "%(username)s finalized your contract."
 
-#: core/services/matchmaking.py:329
+#: core/services/matchmaking.py:355
 msgid "This tuition position has been filled by another candidate."
 msgstr "This tuition position has been filled by another candidate."
 
-#: core/services/matchmaking.py:334
+#: core/services/matchmaking.py:360
 #, python-format
 msgid "Position filled: %(subject)s"
 msgstr "Position filled: %(subject)s"
 
-#: core/services/matchmaking.py:335
+#: core/services/matchmaking.py:361
 msgid "The guardian hired another tutor for this tuition request."
 msgstr "The guardian hired another tutor for this tuition request."
 
-#: core/services/matchmaking.py:347
+#: core/services/matchmaking.py:373
 msgid "This application has already concluded."
 msgstr "This application has already concluded."
 
-#: core/services/matchmaking.py:354
+#: core/services/matchmaking.py:380
 #, python-format
 msgid "%(guardian)s passed on this application."
 msgstr "%(guardian)s passed on this application."
 
-#: core/services/matchmaking.py:360
+#: core/services/matchmaking.py:386
 #, python-format
 msgid "Application update: %(subject)s"
 msgstr "Application update: %(subject)s"
 
-#: core/services/matchmaking.py:361
+#: core/services/matchmaking.py:387
 msgid "The guardian decided to pass on this application."
 msgstr "The guardian decided to pass on this application."
 
-#: core/services/matchmaking.py:372
+#: core/services/matchmaking.py:398
 msgid "This application can no longer be withdrawn."
 msgstr "This application can no longer be withdrawn."
 
-#: core/services/matchmaking.py:379 core/services/matchmaking.py:386
+#: core/services/matchmaking.py:405 core/services/matchmaking.py:412
 #, python-format
 msgid "%(username)s withdrew their application."
 msgstr "%(username)s withdrew their application."
 
-#: core/services/matchmaking.py:385
+#: core/services/matchmaking.py:411
 #, python-format
 msgid "Application withdrawn: %(subject)s"
 msgstr "Application withdrawn: %(subject)s"
 
-#: core/services/matchmaking.py:395
+#: core/services/matchmaking.py:421
 msgid "Invalid job status."
 msgstr "Invalid job status."
 
-#: core/services/matchmaking.py:405
+#: core/services/matchmaking.py:431
 msgid "Job post not found."
 msgstr "Job post not found."
 
-#: core/services/matchmaking.py:407
+#: core/services/matchmaking.py:433
 msgid "Filled job posts cannot change status."
 msgstr "Filled job posts cannot change status."
 
-#: core/services/matchmaking.py:422
+#: core/services/matchmaking.py:448
 msgid "This tuition job post was closed by the guardian."
 msgstr "This tuition job post was closed by the guardian."
 
-#: core/services/matchmaking.py:426
+#: core/services/matchmaking.py:452
 #, python-format
 msgid "Job closed: %(subject)s"
 msgstr "Job closed: %(subject)s"
 
-#: core/services/matchmaking.py:427
+#: core/services/matchmaking.py:453
 msgid "The guardian closed this tuition job post."
 msgstr "The guardian closed this tuition job post."
 
-#: core/services/matchmaking.py:437
+#: core/services/matchmaking.py:463
 msgid "Message cannot be empty."
 msgstr "Message cannot be empty."
 
-#: core/services/matchmaking.py:439
+#: core/services/matchmaking.py:465
 msgid "Message exceeds 2000 characters."
 msgstr "Message exceeds 2000 characters."
 
-#: core/services/matchmaking.py:451
+#: core/services/matchmaking.py:477
 msgid "Banned accounts cannot send messages."
 msgstr "Banned accounts cannot send messages."
 
-#: core/services/matchmaking.py:458
-msgid "Role not configured."
-msgstr "Role not configured."
-
-#: core/services/matchmaking.py:461
+#: core/services/matchmaking.py:487
 msgid "Conversation not found."
 msgstr "Conversation not found."
 
-#: core/services/matchmaking.py:463
+#: core/services/matchmaking.py:489
 msgid "Messaging is only available for shortlisted or active conversations."
 msgstr "Messaging is only available for shortlisted or active conversations."
 
-#: core/services/matchmaking.py:479
+#: core/services/matchmaking.py:505
 #, python-format
 msgid "New message on %(subject)s"
 msgstr "New message on %(subject)s"
 
-#: core/services/matchmaking.py:480
+#: core/services/matchmaking.py:506
 #, python-format
 msgid "%(username)s: %(message)s"
 msgstr "%(username)s: %(message)s"
 
-#: core/services/matchmaking.py:491
+#: core/services/matchmaking.py:517
 msgid "You can only review a hired tutor."
 msgstr "You can only review a hired tutor."
 
-#: core/services/matchmaking.py:493
+#: core/services/matchmaking.py:519
 msgid "You have already submitted a review for this hire."
 msgstr "You have already submitted a review for this hire."
 
-#: core/services/matchmaking.py:505
+#: core/services/matchmaking.py:531
 #, python-format
 msgid "New %(rating)s-star review received"
 msgstr "New %(rating)s-star review received"
 
-#: core/services/matchmaking.py:506
+#: core/services/matchmaking.py:532
 #, python-format
 msgid "%(username)s reviewed your tutoring on %(subject)s."
 msgstr "%(username)s reviewed your tutoring on %(subject)s."
@@ -1265,7 +1215,6 @@ msgid "লগইন করুন (Sign In)"
 msgstr "Log in"
 
 #: core/templates/admin_panel/_nav.html:9
-#| msgid "Main navigation"
 msgid "Admin panel navigation"
 msgstr "Admin panel navigation"
 
@@ -1285,7 +1234,6 @@ msgstr "Banned Users"
 
 #: core/templates/admin_panel/_nav.html:13
 #: core/templates/admin_panel/users.html:7
-#| msgid "Username"
 msgid "Users"
 msgstr "Users"
 
@@ -1304,17 +1252,14 @@ msgid "Admins"
 msgstr "Admins"
 
 #: core/templates/admin_panel/_nav.html:19
-#| msgid "Password"
 msgid "My Password"
 msgstr "My Password"
 
 #: core/templates/admin_panel/_nav.html:24
-#| msgid "Sign Out"
 msgid "Sign out"
 msgstr "Sign out"
 
 #: core/templates/admin_panel/activity.html:3
-#| msgid "Login - FindMyHomeTutor"
 msgid "Activity Log - FindMyHomeTutor"
 msgstr "Activity Log - FindMyHomeTutor"
 
@@ -1331,12 +1276,10 @@ msgstr "Your own admin actions."
 #: core/templates/admin_panel/banned.html:16
 #: core/templates/admin_panel/banned.html:47
 #: core/templates/admin_panel/users.html:23
-#| msgid "Location"
 msgid "Action"
 msgstr "Action"
 
 #: core/templates/admin_panel/activity.html:15
-#| msgid "All Divisions"
 msgid "All actions"
 msgstr "All actions"
 
@@ -1344,7 +1287,6 @@ msgstr "All actions"
 #: core/templates/admin_panel/tickets.html:22
 #: core/templates/admin_panel/tickets.html:25
 #: core/templates/admin_panel/users.html:16
-#| msgid "Search jobs"
 msgid "Search"
 msgstr "Search"
 
@@ -1400,7 +1342,6 @@ msgid "Next"
 msgstr "Next"
 
 #: core/templates/admin_panel/admin_login.html:7
-#| msgid "Login - FindMyHomeTutor"
 msgid "Admin Login - FindMyHomeTutor"
 msgstr "Admin Login - FindMyHomeTutor"
 
@@ -1422,7 +1363,6 @@ msgid "Network access is restricted to authorized staff only."
 msgstr "Network access is restricted to authorized staff only."
 
 #: core/templates/admin_panel/admins.html:3
-#| msgid "Login - FindMyHomeTutor"
 msgid "Manage Admins - FindMyHomeTutor"
 msgstr "Manage Admins - FindMyHomeTutor"
 
@@ -1483,7 +1423,6 @@ msgid "Last login"
 msgstr "Last login"
 
 #: core/templates/admin_panel/admins.html:57
-#| msgid "Location"
 msgid "Actions"
 msgstr "Actions"
 
@@ -1512,7 +1451,6 @@ msgid "You"
 msgstr "You"
 
 #: core/templates/admin_panel/banned.html:3
-#| msgid "Sign Up - FindMyHomeTutor"
 msgid "Banned Users - FindMyHomeTutor"
 msgstr "Banned Users - FindMyHomeTutor"
 
@@ -1549,7 +1487,6 @@ msgid "No tutors are currently banned."
 msgstr "No tutors are currently banned."
 
 #: core/templates/admin_panel/banned.html:43
-#| msgid "Guardian"
 msgid "Banned Guardians"
 msgstr "Banned Guardians"
 
@@ -1558,7 +1495,6 @@ msgid "No guardians are currently banned."
 msgstr "No guardians are currently banned."
 
 #: core/templates/admin_panel/create_post.html:3
-#| msgid "Reset Password - FindMyHomeTutor"
 msgid "New Post for Guardian - FindMyHomeTutor"
 msgstr "New Post for Guardian - FindMyHomeTutor"
 
@@ -1588,18 +1524,15 @@ msgid "Cancel"
 msgstr "Cancel"
 
 #: core/templates/admin_panel/edit_guardian.html:3
-#| msgid "Sign Up - FindMyHomeTutor"
 msgid "Edit Guardian Profile - FindMyHomeTutor"
 msgstr "Edit Guardian Profile - FindMyHomeTutor"
 
 #: core/templates/admin_panel/edit_guardian.html:7
 #: core/templates/admin_panel/edit_tutor.html:7
-#| msgid "All Classes"
 msgid "All users"
 msgstr "All users"
 
 #: core/templates/admin_panel/edit_guardian.html:8
-#| msgid "Guardian Profile"
 msgid "Edit Guardian Profile"
 msgstr "Edit Guardian Profile"
 
@@ -1615,22 +1548,18 @@ msgid "Save changes"
 msgstr "Save changes"
 
 #: core/templates/admin_panel/edit_tutor.html:3
-#| msgid "Sign Out - FindMyHomeTutor"
 msgid "Edit Tutor Profile - FindMyHomeTutor"
 msgstr "Edit Tutor Profile - FindMyHomeTutor"
 
 #: core/templates/admin_panel/edit_tutor.html:8
-#| msgid "Tutor Profile"
 msgid "Edit Tutor Profile"
 msgstr "Edit Tutor Profile"
 
 #: core/templates/admin_panel/home.html:3
-#| msgid "Reset Password - FindMyHomeTutor"
 msgid "Admin Dashboard - FindMyHomeTutor"
 msgstr "Admin Dashboard - FindMyHomeTutor"
 
 #: core/templates/admin_panel/home.html:7
-#| msgid "Dashboard"
 msgid "Admin Dashboard"
 msgstr "Admin Dashboard"
 
@@ -1647,7 +1576,6 @@ msgid "Resolved today"
 msgstr "Resolved today"
 
 #: core/templates/admin_panel/home.html:25
-#| msgid "Pass on tutor"
 msgid "Banned tutors"
 msgstr "Banned tutors"
 
@@ -1684,12 +1612,10 @@ msgid "No admin activity yet."
 msgstr "No admin activity yet."
 
 #: core/templates/admin_panel/invite_accept.html:7
-#| msgid "Reset Password - FindMyHomeTutor"
 msgid "Set Admin Password - FindMyHomeTutor"
 msgstr "Set Admin Password - FindMyHomeTutor"
 
 #: core/templates/admin_panel/invite_accept.html:22
-#| msgid "Re-enter your password"
 msgid "Set Your Admin Password"
 msgstr "Set Your Admin Password"
 
@@ -1706,12 +1632,10 @@ msgstr ""
 "link."
 
 #: core/templates/admin_panel/invite_accept.html:39
-#| msgid "Password"
 msgid "New password"
 msgstr "New password"
 
 #: core/templates/admin_panel/invite_accept.html:44
-#| msgid "Confirm Password"
 msgid "Confirm new password"
 msgstr "Confirm new password"
 
@@ -1720,39 +1644,32 @@ msgid "Set password and enter panel"
 msgstr "Set password and enter panel"
 
 #: core/templates/admin_panel/panel_base.html:3
-#| msgid "Sign Up - FindMyHomeTutor"
 msgid "Admin Panel - FindMyHomeTutor"
 msgstr "Admin Panel - FindMyHomeTutor"
 
 #: core/templates/admin_panel/password_change.html:3
-#| msgid "Reset Password - FindMyHomeTutor"
 msgid "Change Password - FindMyHomeTutor"
 msgstr "Change Password - FindMyHomeTutor"
 
 #: core/templates/admin_panel/password_change.html:7
-#| msgid "Confirm Password"
 msgid "Change My Password"
 msgstr "Change My Password"
 
 #: core/templates/admin_panel/password_change.html:23
-#| msgid "Forgot password?"
 msgid "Change password"
 msgstr "Change password"
 
 #: core/templates/admin_panel/ticket_detail.html:3
-#| msgid "- FindMyHomeTutor"
 msgid "Ticket - FindMyHomeTutor"
 msgstr "Ticket - FindMyHomeTutor"
 
 #: core/templates/admin_panel/ticket_detail.html:8
-#| msgid "All Districts"
 msgid "All tickets"
 msgstr "All tickets"
 
 #: core/templates/admin_panel/ticket_detail.html:12
 #: core/templates/admin_panel/tickets.html:39
 #: core/templates/core/report_detail.html:24
-#| msgid "Open"
 msgid "Opened"
 msgstr "Opened"
 
@@ -1766,12 +1683,10 @@ msgid "Report description"
 msgstr "Report description"
 
 #: core/templates/admin_panel/ticket_detail.html:35
-#| msgid "Verified Tutor"
 msgid "Verified"
 msgstr "Verified"
 
 #: core/templates/admin_panel/ticket_detail.html:35
-#| msgid "Not specified"
 msgid "Not verified"
 msgstr "Not verified"
 
@@ -1846,7 +1761,6 @@ msgid "Act on this post"
 msgstr "Act on this post"
 
 #: core/templates/admin_panel/ticket_detail.html:174
-#| msgid "The guardian closed this tuition job post."
 msgid "Close this tuition post"
 msgstr "Close this tuition post"
 
@@ -1855,7 +1769,6 @@ msgid "This post is already"
 msgstr "This post is already"
 
 #: core/templates/admin_panel/tickets.html:3
-#| msgid "Login - FindMyHomeTutor"
 msgid "Report Tickets - FindMyHomeTutor"
 msgstr "Report Tickets - FindMyHomeTutor"
 
@@ -1886,12 +1799,10 @@ msgid "Ticket"
 msgstr "Ticket"
 
 #: core/templates/admin_panel/tickets.html:54
-#| msgid "Job post not found."
 msgid "No tickets found."
 msgstr "No tickets found."
 
 #: core/templates/admin_panel/users.html:3
-#| msgid "- FindMyHomeTutor"
 msgid "Users - FindMyHomeTutor"
 msgstr "Users - FindMyHomeTutor"
 
@@ -1900,7 +1811,6 @@ msgid "Search tutors and guardians, then open a profile to correct details."
 msgstr "Search tutors and guardians, then open a profile to correct details."
 
 #: core/templates/admin_panel/users.html:13
-#| msgid "Username or email"
 msgid "Search by username or email"
 msgstr "Search by username or email"
 
@@ -1916,7 +1826,6 @@ msgstr "Banned"
 
 #: core/templates/admin_panel/users.html:40
 #: core/templates/admin_panel/users.html:42
-#| msgid "Guardian Profile"
 msgid "Edit profile"
 msgstr "Edit profile"
 
@@ -1932,7 +1841,7 @@ msgstr "No users found."
 msgid "FindMyHomeTutor — হোম টিউটর মার্কেটপ্লেস"
 msgstr "FindMyHomeTutor — Home Tutor Marketplace"
 
-#: core/templates/base.html:262
+#: core/templates/base.html:263
 msgid "Dashboard content"
 msgstr "Dashboard content"
 
@@ -2146,12 +2055,12 @@ msgid "সক্রিয় কথোপকথন (Active Conversations)"
 msgstr "Active Conversations"
 
 #: core/templates/core/conversations.html:11
+#| msgid ""
+#| "শর্টলিস্ট করা প্রার্থীদের সাথে মেসেজ করুন, বাসায় ভিজিটের তারিখ ঠিক করুন ও "
+#| "ভিডিও ইন্টারভিউতে যুক্ত হোন।"
 msgid ""
-"শর্টলিস্ট করা প্রার্থীদের সাথে মেসেজ করুন, বাসায় ভিজিটের তারিখ ঠিক করুন ও "
-"ভিডিও ইন্টারভিউতে যুক্ত হোন।"
-msgstr ""
-"Message shortlisted candidates, fix home-visit dates, and join video "
-"interviews."
+"শর্টলিস্ট করা প্রার্থীদের সাথে মেসেজ করুন ও ভিডিও ইন্টারভিউতে যুক্ত হোন।"
+msgstr "Message shortlisted candidates and join video interviews with them."
 
 #: core/templates/core/conversations.html:21
 #: core/templates/core/structured_chat.html:41
@@ -2159,11 +2068,13 @@ msgid "&bull; Class"
 msgstr "&bull; Class"
 
 #: core/templates/core/conversations.html:31
+#: core/templates/partials/video_room_panel.html:42
 msgid "টিউটর:"
 msgstr "Tutor:"
 
 #: core/templates/core/conversations.html:33
 #: core/templates/core/tutor_applications.html:79
+#: core/templates/partials/video_room_panel.html:108
 msgid "অভিভাবক:"
 msgstr "Guardian:"
 
@@ -2171,20 +2082,32 @@ msgstr "Guardian:"
 msgid "চ্যাট খুলুন (Open Chat)"
 msgstr "Open Chat"
 
-#: core/templates/core/conversations.html:60
+#: core/templates/core/conversations.html:61
 msgid "Interview Room"
 msgstr "Interview Room"
 
-#: core/templates/core/conversations.html:68
+#: core/templates/core/conversations.html:69
+#: core/templates/core/tutor_applications.html:124
+#: core/templates/partials/video_room_panel.html:51
+#: core/templates/partials/video_room_panel.html:74
+#: core/templates/partials/video_room_panel.html:93
+#| msgid "রিভিউ জমা দিন"
+msgid "এখনই যোগ দিন"
+msgstr "Join Now"
+
+#: core/templates/core/conversations.html:78
 msgid "এখনো কোনো কথোপকথন শুরু হয়নি"
 msgstr "No conversations yet"
 
-#: core/templates/core/conversations.html:68
+#: core/templates/core/conversations.html:78
+#| msgid ""
+#| "শর্টলিস্ট করা প্রার্থীদের সাথে এখানে সরাসরি চ্যাট ও ভিজিট শিডিউল করতে "
+#| "পারবেন।"
 msgid ""
-"শর্টলিস্ট করা প্রার্থীদের সাথে এখানে সরাসরি চ্যাট ও ভিজিট শিডিউল করতে "
+"শর্টলিস্ট করা প্রার্থীদের সাথে এখানে সরাসরি চ্যাট ও ভিডিও ইন্টারভিউ করতে "
 "পারবেন।"
 msgstr ""
-"Chat directly with shortlisted candidates and schedule home visits here."
+"Chat directly with shortlisted candidates here and join video interviews."
 
 #: core/templates/core/create_job.html:4
 msgid "টিউশন পোস্ট সম্পাদনা"
@@ -2445,7 +2368,7 @@ msgid "Available Tuitions খুঁজুন"
 msgstr "Find Available Tuitions"
 
 #: core/templates/core/dashboard_home.html:175
-#: core/templates/core/tutor_applications.html:161
+#: core/templates/core/tutor_applications.html:165
 msgid "টিউশন বোর্ড দেখুন"
 msgstr "View tuition board"
 
@@ -2513,7 +2436,6 @@ msgid "&bull; Days:"
 msgstr "&bull; Days:"
 
 #: core/templates/core/guardian_dashboard.html:130
-#: core/templates/core/structured_chat.html:248
 msgid "days/wk"
 msgstr "days/wk"
 
@@ -2527,14 +2449,14 @@ msgstr "Fixed salary"
 
 #: core/templates/core/guardian_dashboard.html:136
 #: core/templates/core/guardian_dashboard.html:242
-#: core/templates/core/interview_room.html:110
-#: core/templates/core/interview_room.html:173
+#: core/templates/core/interview_room.html:117
+#: core/templates/core/interview_room.html:180
 #: core/templates/core/job_board.html:233
 #: core/templates/core/structured_chat.html:48
-#: core/templates/core/structured_chat.html:446
-#: core/templates/core/structured_chat.html:499
-#: core/templates/core/tutor_applications.html:92
+#: core/templates/core/structured_chat.html:241
+#: core/templates/core/tutor_applications.html:90
 #: core/templates/core/tutor_detail.html:47
+#: core/templates/partials/video_room_panel.html:120
 msgid "/মাস"
 msgstr "/month"
 
@@ -2575,39 +2497,46 @@ msgid "আবেদনকারী টিউটর ("
 msgstr "Applying tutors ("
 
 #: core/templates/core/guardian_dashboard.html:210
-#: core/templates/core/structured_chat.html:475
+#: core/templates/core/structured_chat.html:217
 msgid "Verified Tutor"
 msgstr "Verified Tutor"
 
 #: core/templates/core/guardian_dashboard.html:224
-#: core/templates/core/structured_chat.html:171
-msgid "Scheduling"
-msgstr "Scheduling"
+#: core/templates/core/structured_chat.html:144
+#| msgid "ভিডিও ইন্টারভিউ রুম - FindMyHomeTutor"
+msgid "ভিডিও ইন্টারভিউ"
+msgstr "Video Interview"
 
 #: core/templates/core/guardian_dashboard.html:229
 msgid "Degree:"
 msgstr "Degree:"
 
 #: core/templates/core/guardian_dashboard.html:230
-#: core/templates/core/structured_chat.html:507
+#: core/templates/core/structured_chat.html:249
 #: core/templates/core/tutor_detail.html:63
 msgid "Expertise:"
 msgstr "Expertise:"
 
 #: core/templates/core/guardian_dashboard.html:232
-msgid "Confirmed Visit:"
-msgstr "Confirmed Visit:"
+#: core/templates/core/guardian_dashboard.html:234
+msgid "ভিডিও রুম:"
+msgstr "Video room:"
+
+#: core/templates/core/guardian_dashboard.html:232
+#| msgid "টিউটর আবেদন"
+msgid "টিউটর রুমে আছেন"
+msgstr "Tutor is in the room"
 
 #: core/templates/core/guardian_dashboard.html:234
-msgid "Proposed:"
-msgstr "Proposed:"
+#| msgid "অভিভাবকের রিভিউয়ের অপেক্ষায়"
+msgid "টিউটরের যোগ দেওয়ার অপেক্ষায়"
+msgstr "Waiting for the tutor to join"
 
 #: core/templates/core/guardian_dashboard.html:242
 msgid "Expected:"
 msgstr "Expected:"
 
 #: core/templates/core/guardian_dashboard.html:255
-#| msgid "এখনো কোনো রিভিউ দেওয়া হয়নি।"
 msgid "আবেদনটি বাদ দেওয়া হয়েছে"
 msgstr "Application has been passed on"
 
@@ -2620,7 +2549,6 @@ msgid "Pass"
 msgstr "Pass"
 
 #: core/templates/core/guardian_dashboard.html:264
-#| msgid "টিউটরের রেজাল্ট ও রিভিউ দেখার সুবিধা"
 msgid "টিউটরকে শর্টলিস্ট ও চ্যাট শুরু করা হয়েছে"
 msgstr "Tutor shortlisted and chat started"
 
@@ -2637,8 +2565,9 @@ msgid "Schedule and chat with tutor"
 msgstr "Schedule and chat with tutor"
 
 #: core/templates/core/guardian_dashboard.html:280
-msgid "Schedule &amp; Chat"
-msgstr "Schedule &amp; Chat"
+#| msgid "চ্যাট ও ভিজিট শিডিউল"
+msgid "চ্যাট ও ভিডিও"
+msgstr "Chat & Video"
 
 #: core/templates/core/guardian_dashboard.html:288
 msgid "Open chat with tutor"
@@ -2646,6 +2575,7 @@ msgstr "Open chat with tutor"
 
 #: core/templates/core/guardian_dashboard.html:290
 #: core/templates/core/guardian_dashboard.html:309
+#: core/templates/core/tutor_applications.html:115
 msgid "Chat"
 msgstr "Chat"
 
@@ -2741,252 +2671,252 @@ msgid "ভিডিও ইন্টারভিউ রুম - FindMyHomeTutor"
 msgstr "Video Interview Room - FindMyHomeTutor"
 
 #: core/templates/core/interview_room.html:16
-msgid "চ্যাট ও শিডিউলে ফিরুন"
-msgstr "Back to chat & schedule"
+#| msgid "হোম পেজে ফিরুন"
+msgid "চ্যাটে ফিরুন"
+msgstr "Back to chat"
 
 #: core/templates/core/interview_room.html:26
 msgid "Live Room"
 msgstr "Live Room"
 
-#: core/templates/core/interview_room.html:45
+#: core/templates/core/interview_room.html:52
 msgid "Open in Tab"
 msgstr "Open in Tab"
 
-#: core/templates/core/interview_room.html:55
+#: core/templates/core/interview_room.html:62
 msgid "Local Camera Preview"
 msgstr "Local Camera Preview"
 
-#: core/templates/core/interview_room.html:56
+#: core/templates/core/interview_room.html:63
 msgid "ক্যামেরা অনুমতি দিন অথবা মাল্টি-পার্টি লাইভ ভিডিও কলের জন্য"
 msgstr "Allow camera access for multi-party live video calls, or"
 
-#: core/templates/core/interview_room.html:56
+#: core/templates/core/interview_room.html:63
 msgid "DAILY_API_KEY"
 msgstr "DAILY_API_KEY"
 
-#: core/templates/core/interview_room.html:56
+#: core/templates/core/interview_room.html:63
 msgid "সেট করুন।"
 msgstr "set it up."
 
-#: core/templates/core/interview_room.html:62
+#: core/templates/core/interview_room.html:69
 msgid "PREVIEW"
 msgstr "PREVIEW"
 
-#: core/templates/core/interview_room.html:69
+#: core/templates/core/interview_room.html:76
 msgid "READY"
 msgstr "READY"
 
-#: core/templates/core/interview_room.html:82
+#: core/templates/core/interview_room.html:89
 msgid "Screen sharing is available inside live Daily.co rooms."
 msgstr "Screen sharing is available inside live Daily.co rooms."
 
-#: core/templates/core/interview_room.html:82
+#: core/templates/core/interview_room.html:89
 msgid "Share Screen"
 msgstr "Share Screen"
 
-#: core/templates/core/interview_room.html:92
+#: core/templates/core/interview_room.html:98
 msgid "Leave Room"
 msgstr "Leave Room"
 
-#: core/templates/core/interview_room.html:102
+#: core/templates/core/interview_room.html:109
 msgid "প্রার্থী মূল্যায়ন"
 msgstr "Candidate evaluation"
 
-#: core/templates/core/interview_room.html:103
+#: core/templates/core/interview_room.html:110
 msgid "Tutor Profile Specifications"
 msgstr "Tutor Profile Specifications"
 
-#: core/templates/core/interview_room.html:104
+#: core/templates/core/interview_room.html:111
 msgid "ইন্টারভিউ চলাকালীন টিউটরের একাডেমিক যোগ্যতা ও বেতন দেখে সিদ্ধান্ত নিন।"
 msgstr ""
 "During the interview, review the tutor's academic qualifications and salary "
 "to decide."
 
-#: core/templates/core/interview_room.html:109
+#: core/templates/core/interview_room.html:116
 msgid "প্রত্যাশিত বেতন:"
 msgstr "Expected salary:"
 
-#: core/templates/core/interview_room.html:115
+#: core/templates/core/interview_room.html:122
 msgid "Degree Background"
 msgstr "Degree Background"
 
-#: core/templates/core/interview_room.html:123
+#: core/templates/core/interview_room.html:130
 msgid "Honours Univ"
 msgstr "Honours Univ"
 
-#: core/templates/core/interview_room.html:127
+#: core/templates/core/interview_room.html:134
 msgid "Honours Dept"
 msgstr "Honours Dept"
 
-#: core/templates/core/interview_room.html:135
+#: core/templates/core/interview_room.html:142
 msgid "HSC Result"
 msgstr "HSC Result"
 
-#: core/templates/core/interview_room.html:136
-#: core/templates/core/interview_room.html:141
+#: core/templates/core/interview_room.html:143
+#: core/templates/core/interview_room.html:148
 #: core/templates/core/profile_edit.html:217
 #: core/templates/core/profile_edit.html:236
 msgid "GPA"
 msgstr "GPA"
 
-#: core/templates/core/interview_room.html:140
+#: core/templates/core/interview_room.html:147
 msgid "SSC Result"
 msgstr "SSC Result"
 
-#: core/templates/core/interview_room.html:147
+#: core/templates/core/interview_room.html:154
 msgid "Expertise Subjects"
 msgstr "Expertise Subjects"
 
-#: core/templates/core/interview_room.html:156
+#: core/templates/core/interview_room.html:163
 msgid "Download CV Document"
 msgstr "Download CV Document"
 
-#: core/templates/core/interview_room.html:165
+#: core/templates/core/interview_room.html:172
 #: core/templates/core/structured_chat.html:40
 msgid "টিউশন বিস্তারিত"
 msgstr "Tuition details"
 
-#: core/templates/core/interview_room.html:166
+#: core/templates/core/interview_room.html:173
 msgid "Tuition Request Details"
 msgstr "Tuition Request Details"
 
-#: core/templates/core/interview_room.html:167
-msgid "অভিভাবকের দেওয়া সময়সূচি, বাসার ঠিকানা ও বেতনের তথ্য দেখুন।"
-msgstr "See the schedule, home address and salary given by the guardian."
+#: core/templates/core/interview_room.html:174
+#| msgid "অভিভাবকের দেওয়া সময়সূচি, বাসার ঠিকানা ও বেতনের তথ্য দেখুন।"
+msgid "বাসার ঠিকানা ও বেতনের তথ্য দেখুন।"
+msgstr "See the home address and salary details."
 
-#: core/templates/core/interview_room.html:172
+#: core/templates/core/interview_room.html:179
 msgid "নির্ধারিত বেতন:"
 msgstr "Fixed salary:"
 
-#: core/templates/core/interview_room.html:179
+#: core/templates/core/interview_room.html:186
 msgid "Student Class"
 msgstr "Student Class"
 
-#: core/templates/core/interview_room.html:183
+#: core/templates/core/interview_room.html:190
 #: core/templates/core/job_board.html:207
 #: core/templates/core/profile_edit.html:248
 msgid "Medium"
 msgstr "Medium"
 
-#: core/templates/core/interview_room.html:184
+#: core/templates/core/interview_room.html:191
 msgid "Not specified"
 msgstr "Not specified"
 
-#: core/templates/core/interview_room.html:190
+#: core/templates/core/interview_room.html:197
 msgid "Days per week"
 msgstr "Days per week"
 
-#: core/templates/core/interview_room.html:191
+#: core/templates/core/interview_room.html:198
 msgid "Days"
 msgstr "Days"
 
-#: core/templates/core/interview_room.html:194
+#: core/templates/core/interview_room.html:201
 msgid "Time Slot"
 msgstr "Time Slot"
 
-#: core/templates/core/interview_room.html:195
+#: core/templates/core/interview_room.html:202
 msgid "Flexible"
 msgstr "Flexible"
 
-#: core/templates/core/interview_room.html:200
+#: core/templates/core/interview_room.html:207
 msgid "Student Details &amp; School"
 msgstr "Student Details &amp; School"
 
-#: core/templates/core/interview_room.html:201
-#| msgid "Students"
+#: core/templates/core/interview_room.html:208
 msgid "1 Student"
 msgstr "1 Student"
 
-#: core/templates/core/interview_room.html:201
+#: core/templates/core/interview_room.html:208
 #: core/templates/core/structured_chat.html:248
-#: core/templates/core/structured_chat.html:506
 #: core/templates/core/tutor_detail.html:40
 #: core/templates/partials/chat_messages.html:5
 msgid "&bull;"
 msgstr "&bull;"
 
-#: core/templates/core/interview_room.html:205
+#: core/templates/core/interview_room.html:212
 msgid "Tuition Address &amp; Location"
 msgstr "Tuition Address &amp; Location"
 
-#: core/templates/core/interview_room.html:218
+#: core/templates/core/interview_room.html:225
 msgid "চূড়ান্ত সিদ্ধান্ত (Final Decision)"
 msgstr "Final Decision"
 
-#: core/templates/core/interview_room.html:224
+#: core/templates/core/interview_room.html:231
 msgid "Pass / Reject"
 msgstr "Pass / Reject"
 
-#: core/templates/core/interview_room.html:231
+#: core/templates/core/interview_room.html:238
 msgid "নিয়োগ দিন (Hire)"
 msgstr "Hire"
 
-#: core/templates/core/interview_room.html:240
+#: core/templates/core/interview_room.html:247
 msgid "ইন্টারভিউ চলছে (In Progress)"
 msgstr "Interview in Progress"
 
-#: core/templates/core/interview_room.html:242
+#: core/templates/core/interview_room.html:249
 msgid "অভিভাবক শীঘ্রই চূড়ান্ত নিয়োগের সিদ্ধান্ত নেবেন।"
 msgstr "The guardian will make the final hiring decision soon."
 
-#: core/templates/core/interview_room.html:249
+#: core/templates/core/interview_room.html:256
 msgid "নিয়োগ নিশ্চিত ও সম্পন্ন!"
 msgstr "Hiring confirmed and complete!"
 
-#: core/templates/core/interview_room.html:251
+#: core/templates/core/interview_room.html:258
 msgid "অভিভাবক সফলভাবে"
 msgstr "The guardian has successfully"
 
-#: core/templates/core/interview_room.html:251
+#: core/templates/core/interview_room.html:258
 msgid "-কে এই টিউশনের জন্য নিয়োগ দিয়েছেন।"
 msgstr "hired for this tuition."
 
-#: core/templates/core/interview_room.html:257
+#: core/templates/core/interview_room.html:264
 msgid "আপনার রিভিউ"
 msgstr "Your review"
 
-#: core/templates/core/interview_room.html:260
+#: core/templates/core/interview_room.html:267
 #: core/templates/core/tutor_detail.html:101
 msgid "No written comment."
 msgstr "No written comment."
 
-#: core/templates/core/interview_room.html:265
+#: core/templates/core/interview_room.html:272
 msgid "-কে রেটিং দিন"
 msgstr "Rate"
 
-#: core/templates/core/interview_room.html:267
+#: core/templates/core/interview_room.html:274
 msgid "5 ★ — অসাধারণ (Excellent)"
 msgstr "5 ★ — Excellent"
 
-#: core/templates/core/interview_room.html:268
+#: core/templates/core/interview_room.html:275
 msgid "4 ★ — খুব ভালো (Very Good)"
 msgstr "4 ★ — Very Good"
 
-#: core/templates/core/interview_room.html:269
+#: core/templates/core/interview_room.html:276
 msgid "3 ★ — ভালো (Good)"
 msgstr "3 ★ — Good"
 
-#: core/templates/core/interview_room.html:270
+#: core/templates/core/interview_room.html:277
 msgid "2 ★ — মোটামুটি (Fair)"
 msgstr "2 ★ — Fair"
 
-#: core/templates/core/interview_room.html:271
+#: core/templates/core/interview_room.html:278
 msgid "1 ★ — দুর্বল (Poor)"
 msgstr "1 ★ — Poor"
 
-#: core/templates/core/interview_room.html:273
+#: core/templates/core/interview_room.html:280
 msgid "আপনার অভিজ্ঞতা লিখুন..."
 msgstr "Write about your experience..."
 
-#: core/templates/core/interview_room.html:276
+#: core/templates/core/interview_room.html:283
 msgid "রিভিউ জমা দিন"
 msgstr "Submit review"
 
-#: core/templates/core/interview_room.html:282
+#: core/templates/core/interview_room.html:289
 msgid "Candidate Passed"
 msgstr "Candidate Passed"
 
-#: core/templates/core/interview_room.html:283
+#: core/templates/core/interview_room.html:290
 msgid "The matchmaking pipeline for this candidate has concluded."
 msgstr "The matchmaking pipeline for this candidate has concluded."
 
@@ -3163,7 +3093,7 @@ msgid "days/week"
 msgstr "days/week"
 
 #: core/templates/core/job_board.html:232
-#: core/templates/core/tutor_applications.html:91
+#: core/templates/core/tutor_applications.html:89
 msgid "মাসিক সম্মানী"
 msgstr "Monthly honorarium"
 
@@ -3176,7 +3106,6 @@ msgid "Account restricted"
 msgstr "Account restricted"
 
 #: core/templates/core/job_board.html:253
-#| msgid "নিয়োগ সফলভাবে সম্পন্ন!"
 msgid "আবেদন সফলভাবে জমা হয়েছে!"
 msgstr "Application submitted successfully!"
 
@@ -3196,7 +3125,7 @@ msgstr "Guardian view"
 msgid "Select role to apply"
 msgstr "Select role to apply"
 
-#: core/templates/core/job_board.html:276 core/tests.py:888
+#: core/templates/core/job_board.html:276 core/tests.py:948
 msgid "Login to Apply"
 msgstr "Login to Apply"
 
@@ -3518,7 +3447,6 @@ msgid "Sign In"
 msgstr "Sign In"
 
 #: core/templates/core/my_reports.html:3
-#| msgid "- FindMyHomeTutor"
 msgid "My Reports - FindMyHomeTutor"
 msgstr "My Reports - FindMyHomeTutor"
 
@@ -3734,7 +3662,6 @@ msgid "প্রোফাইল সেভ করুন"
 msgstr "Save profile"
 
 #: core/templates/core/report_detail.html:3
-#| msgid "- FindMyHomeTutor"
 msgid "My Report - FindMyHomeTutor"
 msgstr "My Report - FindMyHomeTutor"
 
@@ -3751,7 +3678,6 @@ msgid "Add information"
 msgstr "Add information"
 
 #: core/templates/core/report_form.html:3
-#| msgid "- FindMyHomeTutor"
 msgid "Report - FindMyHomeTutor"
 msgstr "Report - FindMyHomeTutor"
 
@@ -3829,8 +3755,9 @@ msgid "নিশ্চিত করুন (Confirm Selection)"
 msgstr "Confirm Selection"
 
 #: core/templates/core/structured_chat.html:4
-msgid "চ্যাট ও বাসায় ভিজিট শিডিউল - FindMyHomeTutor"
-msgstr "Chat & Home Visit Schedule - FindMyHomeTutor"
+#| msgid "চ্যাট ও বাসায় ভিজিট শিডিউল - FindMyHomeTutor"
+msgid "চ্যাট ও ভিডিও ইন্টারভিউ - FindMyHomeTutor"
+msgstr "Chat & Video Interview - FindMyHomeTutor"
 
 #: core/templates/core/structured_chat.html:17
 msgid "ড্যাশবোর্ডে ফিরুন"
@@ -3879,10 +3806,6 @@ msgstr "Send"
 msgid "This conversation is closed because the application is"
 msgstr "This conversation is closed because the application is"
 
-#: core/templates/core/structured_chat.html:144
-msgid "বাসায় ভিজিট ও শিডিউল (Scheduled Dates)"
-msgstr "Home Visit & Schedule"
-
 #: core/templates/core/structured_chat.html:146
 msgid "Step Flow"
 msgstr "Step Flow"
@@ -3890,6 +3813,10 @@ msgstr "Step Flow"
 #: core/templates/core/structured_chat.html:158
 msgid "Shortlisted"
 msgstr "Shortlisted"
+
+#: core/templates/core/structured_chat.html:171
+msgid "ভিডিও কল"
+msgstr "Video Call"
 
 #: core/templates/core/structured_chat.html:185
 msgid "Interview"
@@ -3899,192 +3826,19 @@ msgstr "Interview"
 msgid "Match"
 msgstr "Match"
 
-#: core/templates/core/structured_chat.html:205
-msgid "Confirmed Home Visit / Interview"
-msgstr "Confirmed Home Visit / Interview"
-
-#: core/templates/core/structured_chat.html:205
-msgid "Proposed Dates for Student House Visit"
-msgstr "Proposed Dates for Student House Visit"
-
-#: core/templates/core/structured_chat.html:209
-msgid "Confirmed"
-msgstr "Confirmed"
-
-#: core/templates/core/structured_chat.html:209
-msgid "Awaiting Tutor"
-msgstr "Awaiting Tutor"
-
-#: core/templates/core/structured_chat.html:215
-msgid "নির্ধারিত তারিখ ও সময়"
-msgstr "Scheduled date & time"
-
-#: core/templates/core/structured_chat.html:222
-msgid "Option 1"
-msgstr "Option 1"
-
-#: core/templates/core/structured_chat.html:228
-msgid "Option 2"
-msgstr "Option 2"
-
-#: core/templates/core/structured_chat.html:234
-msgid "Option 3"
-msgstr "Option 3"
-
-#: core/templates/core/structured_chat.html:243
-msgid "শিক্ষার্থীর বাসা:"
-msgstr "Student's home:"
-
-#: core/templates/core/structured_chat.html:247
-msgid "পড়ানোর সময়:"
-msgstr "Teaching time:"
-
-#: core/templates/core/structured_chat.html:252
-msgid "অভিভাবকের ফোন:"
-msgstr "Guardian's phone:"
-
-#: core/templates/core/structured_chat.html:270
-msgid "টিউটরের নোট"
-msgstr "Tutor's note"
-
-#: core/templates/core/structured_chat.html:271
-msgid "I'm generally available:"
-msgstr "I'm generally available:"
-
-#: core/templates/core/structured_chat.html:281
-msgid "ভিজিটের তারিখ ও ফোন পরিবর্তন করুন"
-msgstr "Change visit date & phone"
-
-#: core/templates/core/structured_chat.html:283
-msgid "বাসায় ভিজিট / ইন্টারভিউয়ের তারিখ দিন"
-msgstr "Give home-visit / interview dates"
-
-#: core/templates/core/structured_chat.html:300
-msgid ""
-"বাসায় ভিজিট বা ইন্টারভিউয়ের জন্য ৩টি সম্ভাব্য তারিখ/সময় দিন। টিউটর যেকোনো "
-"একটি নির্বাচন করবেন।"
-msgstr ""
-"Give 3 possible dates/times for the home visit or interview. The tutor will "
-"pick one."
-
-#: core/templates/core/structured_chat.html:304
-msgid "তারিখ ও সময় ১ (Option 1)"
-msgstr "Date & Time 1 (Option 1)"
-
-#: core/templates/core/structured_chat.html:305
-msgid "e.g. রবিবার বিকাল ৪টা"
-msgstr "e.g. Sunday 4 PM"
-
-#: core/templates/core/structured_chat.html:313
-msgid "তারিখ ও সময় ২ (Option 2)"
-msgstr "Date & Time 2 (Option 2)"
-
-#: core/templates/core/structured_chat.html:314
-msgid "e.g. সোমবার সন্ধ্যা ৬টা"
-msgstr "e.g. Monday 6 PM"
-
-#: core/templates/core/structured_chat.html:322
-msgid "তারিখ ও সময় ৩ (Option 3)"
-msgstr "Date & Time 3 (Option 3)"
-
-#: core/templates/core/structured_chat.html:323
-msgid "e.g. মঙ্গলবার বিকাল ৫টা"
-msgstr "e.g. Tuesday 5 PM"
-
-#: core/templates/core/structured_chat.html:331
-msgid "অভিভাবকের ফোন নম্বর (ঐচ্ছিক)"
-msgstr "Guardian's phone number (optional)"
-
-#: core/templates/core/structured_chat.html:332
-msgid "e.g. +880 1712-345678"
-msgstr "e.g. +880 1712-345678"
-
-#: core/templates/core/structured_chat.html:342
-#| msgid "চ্যাট ও শিডিউলে ফিরুন"
-msgid "ভিজিট ও শিডিউল সেভ করা হচ্ছে..."
-msgstr "Saving visit & schedule..."
-
-#: core/templates/core/structured_chat.html:345
-msgid "তারিখ সেভ ও পাঠান"
-msgstr "Save & send dates"
-
-#: core/templates/core/structured_chat.html:357
-msgid "অভিভাবকের তারিখের অপেক্ষায়"
-msgstr "Waiting for the guardian's dates"
-
-#: core/templates/core/structured_chat.html:358
-msgid ""
-"অভিভাবক আপনাকে শর্টলিস্ট করেছেন এবং শীঘ্রই ভিজিটের সম্ভাব্য তারিখ দেবেন।"
-msgstr ""
-"The guardian has shortlisted you and will soon send possible visit dates."
-
-#: core/templates/core/structured_chat.html:364
-msgid "যেকোনো একটি তারিখ নিশ্চিত করুন"
-msgstr "Confirm any one date"
-
-#: core/templates/core/structured_chat.html:365
-msgid "আপনার সুবিধামতো সময়ে ক্লিক করে ভিজিট নিশ্চিত করুন।"
-msgstr "Click at a time convenient for you to confirm the visit."
-
-#: core/templates/core/structured_chat.html:375
-#: core/templates/core/structured_chat.html:385
-#: core/templates/core/structured_chat.html:395
-msgid "Confirm &rarr;"
-msgstr "Confirm &rarr;"
-
-#: core/templates/core/structured_chat.html:406
-msgid "WhatsApp"
-msgstr "WhatsApp"
-
-#: core/templates/core/structured_chat.html:412
-msgid "Confirm Phone Call"
-msgstr "Confirm Phone Call"
-
-#: core/templates/core/structured_chat.html:427
-msgid "ভিজিট ও ইন্টারভিউ নিশ্চিত হয়েছে!"
-msgstr "Visit & interview confirmed!"
-
-#: core/templates/core/structured_chat.html:428
-msgid "ভিডিও রুমে প্রবেশ করে ইন্টারভিউ ও নিয়োগ চূড়ান্ত করুন।"
-msgstr "Enter the video room to finish the interview and hiring."
-
-#: core/templates/core/structured_chat.html:436
-msgid "Enter Video Interview Room"
-msgstr "Enter Video Interview Room"
-
-#: core/templates/core/structured_chat.html:445
-msgid "নিয়োগ সফলভাবে সম্পন্ন!"
-msgstr "Hiring completed successfully!"
-
-#: core/templates/core/structured_chat.html:446
-msgid "নির্ধারিত মাসিক বেতন: ৳"
-msgstr "Fixed monthly salary: ৳"
-
-#: core/templates/core/structured_chat.html:452
-msgid "চুক্তি ও রিভিউ দেখুন"
-msgstr "View contract & review"
-
-#: core/templates/core/structured_chat.html:458
-msgid "Application Status:"
-msgstr "Application Status:"
-
-#: core/templates/core/structured_chat.html:459
-msgid "This matchmaking flow has concluded."
-msgstr "This matchmaking flow has concluded."
-
-#: core/templates/core/structured_chat.html:488
+#: core/templates/core/structured_chat.html:230
 msgid "সম্পূর্ণ প্রোফাইল &rarr;"
 msgstr "Complete profile →"
 
-#: core/templates/core/structured_chat.html:498
+#: core/templates/core/structured_chat.html:240
 msgid "Expected Salary"
 msgstr "Expected Salary"
 
-#: core/templates/core/structured_chat.html:506
+#: core/templates/core/structured_chat.html:248
 msgid "Background:"
 msgstr "Background:"
 
-#: core/templates/core/structured_chat.html:511
+#: core/templates/core/structured_chat.html:253
 #: core/templates/core/tutor_detail.html:81
 msgid "View CV / Resume"
 msgstr "View CV / Resume"
@@ -4109,6 +3863,10 @@ msgstr "Find new tuitions"
 msgid "আবেদনের তালিকা ("
 msgstr "Applications list ("
 
+#: core/templates/core/tutor_applications.html:59
+msgid "Shortlisted/Scheduling"
+msgstr "Shortlisted/Scheduling"
+
 #: core/templates/core/tutor_applications.html:70
 msgid "Days:"
 msgstr "Days:"
@@ -4122,47 +3880,41 @@ msgid "Location:"
 msgstr "Location:"
 
 #: core/templates/core/tutor_applications.html:82
-msgid "&bull; Visit:"
-msgstr "&bull; Visit:"
+msgid "&bull; ভিডিও রুমে আছেন"
+msgstr "&bull; In the video room"
 
-#: core/templates/core/tutor_applications.html:84
-msgid "&bull; Proposed:"
-msgstr "&bull; Proposed:"
-
-#: core/templates/core/tutor_applications.html:99
+#: core/templates/core/tutor_applications.html:97
 msgid "অভিভাবকের রিভিউয়ের অপেক্ষায়"
 msgstr "Waiting for guardian's review"
 
-#: core/templates/core/tutor_applications.html:108
-msgid "চ্যাট ও ভিজিট শিডিউল"
-msgstr "Chat & visit schedule"
+#: core/templates/core/tutor_applications.html:106
+#| msgid "চ্যাট, তারিখ ও ভিডিও ইন্টারভিউ"
+msgid "চ্যাট ও ভিডিও ইন্টারভিউ"
+msgstr "Chat & Video Interview"
 
-#: core/templates/core/tutor_applications.html:117
-msgid "Schedules"
-msgstr "Schedules"
+#: core/templates/core/tutor_applications.html:128
+#: core/templates/partials/video_room_panel.html:103
+#| msgid "অভিভাবকের রিভিউয়ের অপেক্ষায়"
+msgid "অভিভাবকের যোগ দেওয়ার অপেক্ষায়"
+msgstr "Waiting for the guardian to join"
 
-#: core/templates/core/tutor_applications.html:125
-msgid "Enter Interview Room"
-msgstr "Enter Interview Room"
-
-#: core/templates/core/tutor_applications.html:135
+#: core/templates/core/tutor_applications.html:139
 msgid "নিয়োগ সম্পন্ন (Hired)"
 msgstr "Hired"
 
-#: core/templates/core/tutor_applications.html:145
-#| msgid "কেন ব্যবহার করবেন?"
+#: core/templates/core/tutor_applications.html:149
 msgid "আবেদন প্রত্যাহার করা হয়েছে"
 msgstr "Application withdrawn"
 
-#: core/templates/core/tutor_applications.html:149
+#: core/templates/core/tutor_applications.html:153
 msgid "Withdraw"
 msgstr "Withdraw"
 
-#: core/templates/core/tutor_applications.html:161
+#: core/templates/core/tutor_applications.html:165
 msgid "কোনো আবেদন করা হয়নি"
 msgstr "No applications yet"
 
-#: core/templates/core/tutor_applications.html:161
+#: core/templates/core/tutor_applications.html:165
 msgid "টিউশন বোর্ড থেকে আপনার পছন্দের টিউশনে আবেদন শুরু করুন।"
 msgstr "Start applying to your preferred tuitions from the tuition board."
 
@@ -4252,7 +4004,6 @@ msgid "আপনি (You)"
 msgstr "You"
 
 #: core/templates/partials/chat_messages.html:30
-#| msgid "Username"
 msgid "User"
 msgstr "User"
 
@@ -4267,6 +4018,124 @@ msgstr "No new notifications yet."
 #: core/templates/partials/toast.html:8
 msgid "Action completed successfully!"
 msgstr "Action completed successfully!"
+
+#: core/templates/partials/video_presence_banner.html:9
+#| msgid "টিউটর হিসেবে যোগ দিন &rarr;"
+msgid "টিউটর ভিডিও রুমে যোগ দিয়েছেন"
+msgstr "The tutor has joined the video room"
+
+#: core/templates/partials/video_presence_banner.html:9
+#| msgid "অভিভাবক প্রোফাইল ও যোগাযোগ"
+msgid "অভিভাবক ভিডিও রুমে যোগ দিয়েছেন"
+msgstr "The guardian has joined the video room"
+
+#: core/templates/partials/video_presence_banner.html:17
+#| msgid ""
+#| "টিউটরদের সাথে দ্রুত যোগাযোগের জন্য আপনার ফোন ও এলাকা আপডেট রাখুন।"
+msgid "টিউটরের যোগ দেওয়ার অপেক্ষায় — তিনি চ্যাটে Join Now বাটন দেখতে পাবেন।"
+msgstr "Waiting for the tutor — they'll see a Join Now button in the chat."
+
+#: core/templates/partials/video_presence_banner.html:19
+#| msgid "অভিভাবকের রিভিউয়ের অপেক্ষায়"
+msgid "অভিভাবক এই রুমে যোগ দেওয়ার অপেক্ষায়।"
+msgstr "Waiting for the guardian to join this room."
+
+#: core/templates/partials/video_room_panel.html:10
+msgid "টিউটরের নোট"
+msgstr "Tutor's note"
+
+#: core/templates/partials/video_room_panel.html:11
+msgid "I'm generally available:"
+msgstr "I'm generally available:"
+
+#: core/templates/partials/video_room_panel.html:24
+#: core/templates/partials/video_room_panel.html:64
+#| msgid "আপনি কি সাইন আউট করতে চান?"
+msgid "আপনি ভিডিও রুমে আছেন"
+msgstr "You are in the video room"
+
+#: core/templates/partials/video_room_panel.html:24
+#| msgid "ভিজিট ও ইন্টারভিউ নিশ্চিত হয়েছে!"
+msgid "ভিডিও ইন্টারভিউ শুরু করুন"
+msgstr "Start the video interview"
+
+#: core/templates/partials/video_room_panel.html:28
+#| msgid "টিউটর ও শিক্ষার্থীর তথ্য"
+msgid "টিউটর ভিডিও রুমে আছেন।"
+msgstr "The tutor is in the video room."
+
+#: core/templates/partials/video_room_panel.html:30
+#| msgid "সঠিক তথ্য দিলে অভিভাবকদের আস্থা দ্রুত বাড়ে।"
+msgid "আপনি যোগ দিলেই টিউটরের Join Now বাটন চালু হবে।"
+msgstr "Once you join, the tutor's Join Now button will appear."
+
+#: core/templates/partials/video_room_panel.html:38
+#| msgid "অভিভাবক:"
+msgid "আপনি (অভিভাবক):"
+msgstr "You (Guardian):"
+
+#: core/templates/partials/video_room_panel.html:38
+#: core/templates/partials/video_room_panel.html:42
+msgid "রুমে আছেন"
+msgstr "in the room"
+
+#: core/templates/partials/video_room_panel.html:38
+#: core/templates/partials/video_room_panel.html:42
+#: core/templates/partials/video_room_panel.html:108
+#| msgid "কোনো আবেদন করা হয়নি"
+msgid "এখনো আসেননি"
+msgstr "not here yet"
+
+#: core/templates/partials/video_room_panel.html:66
+#| msgid "অভিভাবক প্রোফাইল"
+msgid "অভিভাবকও রুমে আছেন।"
+msgstr "The guardian is in the room too."
+
+#: core/templates/partials/video_room_panel.html:66
+#| msgid "অভিভাবকের রিভিউয়ের অপেক্ষায়"
+msgid "অভিভাবকের যোগ দেওয়ার অপেক্ষায় আছেন।"
+msgstr "Waiting for the guardian to join."
+
+#: core/templates/partials/video_room_panel.html:85
+#| msgid "অভিভাবক প্রোফাইল"
+msgid "অভিভাবক ভিডিও রুমে আছেন!"
+msgstr "The guardian is in the video room!"
+
+#: core/templates/partials/video_room_panel.html:86
+#| msgid "টিউশন বোর্ড থেকে আপনার পছন্দের টিউশনে আবেদন শুরু করুন।"
+msgid "এখনই যোগ দিয়ে ভিডিও ইন্টারভিউ শুরু করুন।"
+msgstr "Join now to start the video interview."
+
+#: core/templates/partials/video_room_panel.html:104
+#| msgid ""
+#| "অভিভাবক শ্রেণি, বিষয়, এলাকা ও বেতন উল্লেখ করে টিউশন পোস্ট করবেন; টিউটররা "
+#| "প্রোফাইল সাজিয়ে আবেদন করবেন।"
+msgid ""
+"অভিভাবক ভিডিও রুমে যোগ দিলেই এখানে Join Now বাটন দেখতে পাবেন। প্রয়োজনে "
+"চ্যাটে কথা বলে সময় ঠিক করে নিন।"
+msgstr ""
+"You'll see a Join Now button here as soon as the guardian joins the video "
+"room. Use the chat to agree on a time if needed."
+
+#: core/templates/partials/video_room_panel.html:119
+msgid "নিয়োগ সফলভাবে সম্পন্ন!"
+msgstr "Hiring completed successfully!"
+
+#: core/templates/partials/video_room_panel.html:120
+msgid "নির্ধারিত মাসিক বেতন: ৳"
+msgstr "Fixed monthly salary: ৳"
+
+#: core/templates/partials/video_room_panel.html:126
+msgid "চুক্তি ও রিভিউ দেখুন"
+msgstr "View contract & review"
+
+#: core/templates/partials/video_room_panel.html:131
+msgid "Application Status:"
+msgstr "Application Status:"
+
+#: core/templates/partials/video_room_panel.html:132
+msgid "This matchmaking flow has concluded."
+msgstr "This matchmaking flow has concluded."
 
 #: core/templates/public_base.html:8
 msgid "Available Tuitions — FindMyHomeTutor"
@@ -4335,16 +4204,11 @@ msgstr "Access Denied: User profile not found."
 msgid "Access Denied: Only %(role)s can access this page."
 msgstr "Access Denied: Only %(role)s can access this page."
 
-#: core/views.py:142
-msgid "Access Denied: Please set up your Tutor Profile first."
-msgstr "Access Denied: Please set up your Tutor Profile first."
-
 #: core/views.py:144
 msgid "Your account has been banned. Access is restricted."
 msgstr "Your account has been banned. Access is restricted."
 
 #: core/views.py:152
-#| msgid "Your account has been banned. You cannot apply for jobs."
 msgid ""
 "Your guardian account has been banned. You cannot post or hire right now."
 msgstr ""
@@ -4358,10 +4222,178 @@ msgstr "Access Denied: Tutor Profile not found."
 msgid "Filled job posts cannot be edited."
 msgstr "Filled job posts cannot be edited."
 
-#: core/views.py:836
+#: core/views.py:863
 msgid "Access Denied: The interview has not been scheduled yet."
 msgstr "Access Denied: The interview has not been scheduled yet."
 
-#: core/views.py:1048
+#: core/views.py:1093
 msgid "Please enter a valid rating between 1 and 5."
 msgstr "Please enter a valid rating between 1 and 5."
+
+#~ msgid ""
+#~ "Please provide at least one interview time slot or a contact phone number."
+#~ msgstr ""
+#~ "Please provide at least one interview time slot or a contact phone number."
+
+#~ msgid "Interview slots can only be proposed while scheduling."
+#~ msgstr "Interview slots can only be proposed while scheduling."
+
+#, python-format
+#~ msgid "%(guardian)s proposed interview options: %(summary)s."
+#~ msgstr "%(guardian)s proposed interview options: %(summary)s."
+
+#, python-format
+#~ msgid "Interview slots proposed for %(subject)s"
+#~ msgstr "Interview slots proposed for %(subject)s"
+
+#~ msgid "Select a time slot to confirm your video interview."
+#~ msgstr "Select a time slot to confirm your video interview."
+
+#~ msgid "Please select an interview time slot."
+#~ msgstr "Please select an interview time slot."
+
+#~ msgid "Selected slot does not match the guardian's proposed options."
+#~ msgstr "Selected slot does not match the guardian's proposed options."
+
+#, python-format
+#~ msgid "Interview confirmed for %(subject)s"
+#~ msgstr "Interview confirmed for %(subject)s"
+
+#, python-format
+#~ msgid "%(username)s confirmed %(slot)s."
+#~ msgstr "%(username)s confirmed %(slot)s."
+
+#~ msgid "Scheduling"
+#~ msgstr "Scheduling"
+
+#~ msgid "Confirmed Visit:"
+#~ msgstr "Confirmed Visit:"
+
+#~ msgid "Proposed:"
+#~ msgstr "Proposed:"
+
+#~ msgid "Schedule &amp; Chat"
+#~ msgstr "Schedule &amp; Chat"
+
+#~ msgid "চ্যাট ও শিডিউলে ফিরুন"
+#~ msgstr "Back to chat & schedule"
+
+#~ msgid "বাসায় ভিজিট ও শিডিউল (Scheduled Dates)"
+#~ msgstr "Home Visit & Schedule"
+
+#~ msgid "Confirmed Home Visit / Interview"
+#~ msgstr "Confirmed Home Visit / Interview"
+
+#~ msgid "Proposed Dates for Student House Visit"
+#~ msgstr "Proposed Dates for Student House Visit"
+
+#~ msgid "Confirmed"
+#~ msgstr "Confirmed"
+
+#~ msgid "Awaiting Tutor"
+#~ msgstr "Awaiting Tutor"
+
+#~ msgid "নির্ধারিত তারিখ ও সময়"
+#~ msgstr "Scheduled date & time"
+
+#~ msgid "Option 1"
+#~ msgstr "Option 1"
+
+#~ msgid "Option 2"
+#~ msgstr "Option 2"
+
+#~ msgid "Option 3"
+#~ msgstr "Option 3"
+
+#~ msgid "শিক্ষার্থীর বাসা:"
+#~ msgstr "Student's home:"
+
+#~ msgid "পড়ানোর সময়:"
+#~ msgstr "Teaching time:"
+
+#~ msgid "অভিভাবকের ফোন:"
+#~ msgstr "Guardian's phone:"
+
+#~ msgid "ভিজিটের তারিখ ও ফোন পরিবর্তন করুন"
+#~ msgstr "Change visit date & phone"
+
+#~ msgid "বাসায় ভিজিট / ইন্টারভিউয়ের তারিখ দিন"
+#~ msgstr "Give home-visit / interview dates"
+
+#~ msgid ""
+#~ "বাসায় ভিজিট বা ইন্টারভিউয়ের জন্য ৩টি সম্ভাব্য তারিখ/সময় দিন। টিউটর যেকোনো "
+#~ "একটি নির্বাচন করবেন।"
+#~ msgstr ""
+#~ "Give 3 possible dates/times for the home visit or interview. The tutor will "
+#~ "pick one."
+
+#~ msgid "তারিখ ও সময় ১ (Option 1)"
+#~ msgstr "Date & Time 1 (Option 1)"
+
+#~ msgid "e.g. রবিবার বিকাল ৪টা"
+#~ msgstr "e.g. Sunday 4 PM"
+
+#~ msgid "তারিখ ও সময় ২ (Option 2)"
+#~ msgstr "Date & Time 2 (Option 2)"
+
+#~ msgid "e.g. সোমবার সন্ধ্যা ৬টা"
+#~ msgstr "e.g. Monday 6 PM"
+
+#~ msgid "তারিখ ও সময় ৩ (Option 3)"
+#~ msgstr "Date & Time 3 (Option 3)"
+
+#~ msgid "e.g. মঙ্গলবার বিকাল ৫টা"
+#~ msgstr "e.g. Tuesday 5 PM"
+
+#~ msgid "অভিভাবকের ফোন নম্বর (ঐচ্ছিক)"
+#~ msgstr "Guardian's phone number (optional)"
+
+#~ msgid "e.g. +880 1712-345678"
+#~ msgstr "e.g. +880 1712-345678"
+
+#~ msgid "ভিজিট ও শিডিউল সেভ করা হচ্ছে..."
+#~ msgstr "Saving visit & schedule..."
+
+#~ msgid "তারিখ সেভ ও পাঠান"
+#~ msgstr "Save & send dates"
+
+#~ msgid "অভিভাবকের তারিখের অপেক্ষায়"
+#~ msgstr "Waiting for the guardian's dates"
+
+#~ msgid ""
+#~ "অভিভাবক আপনাকে শর্টলিস্ট করেছেন এবং শীঘ্রই ভিজিটের সম্ভাব্য তারিখ দেবেন।"
+#~ msgstr ""
+#~ "The guardian has shortlisted you and will soon send possible visit dates."
+
+#~ msgid "যেকোনো একটি তারিখ নিশ্চিত করুন"
+#~ msgstr "Confirm any one date"
+
+#~ msgid "আপনার সুবিধামতো সময়ে ক্লিক করে ভিজিট নিশ্চিত করুন।"
+#~ msgstr "Click at a time convenient for you to confirm the visit."
+
+#~ msgid "Confirm &rarr;"
+#~ msgstr "Confirm &rarr;"
+
+#~ msgid "WhatsApp"
+#~ msgstr "WhatsApp"
+
+#~ msgid "Confirm Phone Call"
+#~ msgstr "Confirm Phone Call"
+
+#~ msgid "ভিডিও রুমে প্রবেশ করে ইন্টারভিউ ও নিয়োগ চূড়ান্ত করুন।"
+#~ msgstr "Enter the video room to finish the interview and hiring."
+
+#~ msgid "Enter Video Interview Room"
+#~ msgstr "Enter Video Interview Room"
+
+#~ msgid "&bull; Visit:"
+#~ msgstr "&bull; Visit:"
+
+#~ msgid "&bull; Proposed:"
+#~ msgstr "&bull; Proposed:"
+
+#~ msgid "Schedules"
+#~ msgstr "Schedules"
+
+#~ msgid "Enter Interview Room"
+#~ msgstr "Enter Interview Room"

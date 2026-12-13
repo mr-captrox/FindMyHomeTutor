@@ -221,17 +221,17 @@
                                                         {% elif app.status == 'INTERVIEWING' %}bg-rose-50 text-rose-700 border border-rose-200
                                                         {% elif app.status == 'HIRED' %}bg-emerald-50 text-emerald-700 border border-emerald-200
                                                         {% else %}bg-slate-100 text-slate-600 border border-slate-200{% endif %}">
-                                                        {% if app.status == 'SCHEDULING' %}{% trans "Scheduling" %}{% else %}{{ app.get_status_display }}{% endif %}
+                                                        {% if app.status == 'SCHEDULING' %}{% trans "ভিডিও ইন্টারভিউ" %}{% else %}{{ app.get_status_display }}{% endif %}
                                                     </span>
                                                 </div>
 
                                                 <div class="text-xs space-y-1 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
                                                     <p class="text-slate-600"><strong class="text-slate-800">{% trans "Degree:" %}</strong> {{ app.tutor.education_background }}</p>
                                                     <p class="text-slate-600"><strong class="text-slate-800">{% trans "Expertise:" %}</strong> {{ app.tutor.expertise }}</p>
-                                                    {% if app.selected_time %}
-                                                        <p class="text-emerald-700 pt-1"><i class="fa-solid fa-calendar-check mr-1"></i><strong>{% trans "Confirmed Visit:" %}</strong> {{ app.selected_time }}</p>
-                                                    {% elif app.proposed_time_1 %}
-                                                        <p class="text-teal-700 pt-1"><i class="fa-solid fa-calendar-days mr-1"></i><strong>{% trans "Proposed:" %}</strong> {{ app.proposed_time_1 }}{% if app.proposed_time_2 %}, {{ app.proposed_time_2 }}{% endif %}</p>
+                                                    {% if app.tutor_in_video_room %}
+                                                        <p class="text-rose-700 pt-1"><i class="fa-solid fa-video mr-1"></i><strong>{% trans "ভিডিও রুম:" %}</strong> {% trans "টিউটর রুমে আছেন" %}</p>
+                                                    {% elif app.status == 'INTERVIEWING' %}
+                                                        <p class="text-slate-500 pt-1"><i class="fa-solid fa-video mr-1"></i><strong>{% trans "ভিডিও রুম:" %}</strong> {% trans "টিউটরের যোগ দেওয়ার অপেক্ষায়" %}</p>
                                                     {% endif %}
                                                 </div>
                                             </div>
@@ -277,7 +277,7 @@
                                                            class="min-h-[44px] bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold px-3.5 py-2 rounded-lg flex items-center space-x-1.5 cursor-pointer"
                                                            aria-label="{% trans "Schedule and chat with tutor" %}">
                                                             <i class="fa-solid fa-comments text-[11px]"></i>
-                                                            <span>{% trans "Schedule &amp; Chat" %}</span>
+                                                            <span>{% trans "চ্যাট ও ভিডিও" %}</span>
                                                         </a>
                                                     {% elif app.status == 'INTERVIEWING' %}
                                                         <a href="{% url 'structured_chat' app.id %}"

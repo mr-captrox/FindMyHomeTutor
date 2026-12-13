@@ -358,31 +358,6 @@ class TuitionJobPostForm(forms.ModelForm):
         return joining_date
 
 
-class SchedulingProposalForm(forms.ModelForm):
-    """Validates Guardian interview time slots and/or direct phone contact."""
-
-    class Meta:
-        model = Application
-        fields = [
-            'proposed_time_1',
-            'proposed_time_2',
-            'proposed_time_3',
-            'guardian_phone_provided',
-        ]
-
-    def clean(self):
-        cleaned = super().clean()
-        for key in self.Meta.fields:
-            if key in cleaned and isinstance(cleaned[key], str):
-                cleaned[key] = cleaned[key].strip()
-
-        if not cleaned.get('proposed_time_1') and not cleaned.get('guardian_phone_provided'):
-            raise forms.ValidationError(
-                _("Please provide at least one interview time slot or a contact phone number.")
-            )
-        return cleaned
-
-
 class ReviewForm(forms.ModelForm):
     """Validates a Guardian's post-hire rating and review comment."""
 

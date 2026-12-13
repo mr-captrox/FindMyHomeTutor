@@ -4,6 +4,7 @@ from __future__ import annotations
 from django.db import transaction
 from django.http import Http404
 from django.urls import reverse
+from django.utils import timezone
 from django.utils.translation import gettext as _
 
 from core.models import (
@@ -99,7 +100,7 @@ def _get_locked_application_for_tutor(tutor_profile: TutorProfile, app_id: int) 
 
 
 def _ensure_guardian_not_banned(guardian_profile: Profile) -> None:
-    """Block guardian actions (shortlist, propose, hire, message, post status) while banned."""
+    """Block guardian actions (shortlist, join video, hire, message, post status) while banned."""
     guardian_sub = getattr(guardian_profile, 'guardian_profile', None)
     if guardian_sub is not None and guardian_sub.is_currently_banned:
         raise MatchmakingError(_("Your guardian account has been banned."), status_code=403)
@@ -177,93 +178,118 @@ def shortlist_application_tx(guardian_profile: Profile, app_id: int) -> Applicat
     return application
 
 
-def propose_schedule_tx(guardian_profile: Profile, app_id: int, cleaned_data: dict) -> Application:
-    """Save Guardian's proposed interview slots and optional contact phone during SCHEDULING."""
-    _ensure_guardian_not_banned(guardian_profile)
+def _lock_application_for_role(profile: Profile, app_id: int) -> Application:
+    """Lock and return the application for the caller's role, enforcing bans."""
+    if profile.role == 'GUARDIAN':
+        _ensure_guardian_not_banned(profile)
+        return _get_locked_application_for_guardian(profile, app_id)
+    if profile.role == 'TUTOR':
+        try:
+            tutor_profile = profile.tutor_profile
+        except TutorProfile.DoesNotExist:
+            raise MatchmakingError(_("Access Denied: Please set up your Tutor Profile first."), status_code=403)
+        if tutor_profile.is_currently_banned:
+            raise MatchmakingError(_("Your account has been banned."), status_code=403)
+        return _get_locked_application_for_tutor(tutor_profile, app_id)
+    raise MatchmakingError(_("Role not configured."), status_code=403)
+
+
+def join_video_room_tx(profile: Profile, app_id: int) -> Application:
+    """Mark the caller as present in the video room and move to INTERVIEWING.
+
+    The guardian can start the room at any time. The tutor may join only
+    once the guardian is in the room (or when already present); the UI
+    shows the tutor's Join Now button under exactly the same condition.
+    """
+    role = profile.role
     with transaction.atomic():
-        application = _get_locked_application_for_guardian(guardian_profile, app_id)
-        if application.status != 'SCHEDULING':
-            raise MatchmakingError(_("Interview slots can only be proposed while scheduling."), status_code=409)
+        application = _lock_application_for_role(profile, app_id)
+        if application.status not in Application.VIDEO_JOINABLE_STATUSES:
+            raise MatchmakingError(_("The video room is not available for this application yet."), status_code=409)
+        if role == 'TUTOR' and not (application.guardian_in_video_room or application.tutor_in_video_room):
+            raise MatchmakingError(
+                _("The guardian hasn't joined the video room yet. The Join Now button will appear here once they join."),
+                status_code=409,
+            )
 
-        application.proposed_time_1 = cleaned_data.get('proposed_time_1', '')
-        application.proposed_time_2 = cleaned_data.get('proposed_time_2', '')
-        application.proposed_time_3 = cleaned_data.get('proposed_time_3', '')
-        application.guardian_phone_provided = cleaned_data.get('guardian_phone_provided', '')
-        application.save(
-            update_fields=[
-                'proposed_time_1',
-                'proposed_time_2',
-                'proposed_time_3',
-                'guardian_phone_provided',
-                'updated_at',
-            ]
-        )
+        own_field = 'guardian_joined_at' if role == 'GUARDIAN' else 'tutor_joined_at'
+        already_in = application.guardian_in_video_room if role == 'GUARDIAN' else application.tutor_in_video_room
+        setattr(application, own_field, timezone.now())
 
-        slots = [s for s in (application.proposed_time_1, application.proposed_time_2, application.proposed_time_3) if s]
-        summary = ', '.join(slots) if slots else f"Direct phone contact ({application.guardian_phone_provided})"
-        add_system_message(
-            application,
-            _("%(guardian)s proposed interview options: %(summary)s.") % {"guardian": guardian_profile.user.username, "summary": summary},
-            actor=guardian_profile.user,
-        )
-        create_notification(
-            recipient=application.tutor.profile.user,
-            kind='SCHEDULE',
-            title=_("Interview slots proposed for %(subject)s") % {"subject": application.job_post.subject},
-            body=_("Select a time slot to confirm your video interview."),
-            target_url=reverse('structured_chat', args=[application.id]),
-        )
-    return application
-
-
-def accept_schedule_tx(tutor_profile: TutorProfile, app_id: int, selected_slot: str) -> Application:
-    """Validate Tutor's selected slot against Guardian proposals and move to INTERVIEWING."""
-    if tutor_profile.is_currently_banned:
-        raise MatchmakingError(_("Your account has been banned."), status_code=403)
-
-    slot = (selected_slot or '').strip()
-    if not slot:
-        raise MatchmakingError(_("Please select an interview time slot."), status_code=400)
-
-    with transaction.atomic():
-        application = _get_locked_application_for_tutor(tutor_profile, app_id)
-        if application.status != 'SCHEDULING':
-            raise MatchmakingError(_("Scheduling is not active for this application."), status_code=409)
-
-        valid_slots = {
-            s.strip()
-            for s in (application.proposed_time_1, application.proposed_time_2, application.proposed_time_3)
-            if s and s.strip()
-        }
-        if application.guardian_phone_provided:
-            valid_slots.add(application.guardian_phone_provided.strip())
-            valid_slots.add('Direct Phone Contact')
-
-        if slot not in valid_slots:
-            raise MatchmakingError(_("Selected slot does not match the guardian's proposed options."), status_code=400)
-
-        application.selected_time = slot
-        application.status = 'INTERVIEWING'
+        update_fields = [own_field, 'updated_at']
+        if application.status == 'SCHEDULING':
+            application.status = 'INTERVIEWING'
+            update_fields.append('status')
         if not application.interview_room_name:
             application.interview_room_name = f"interview-room-{application.id}"
-        application.save(update_fields=['selected_time', 'status', 'interview_room_name', 'updated_at'])
+            update_fields.append('interview_room_name')
+        application.save(update_fields=update_fields)
 
-        add_system_message(
-            application,
-            _("%(username)s confirmed interview slot: %(slot)s.") % {"username": tutor_profile.profile.user.username, "slot": slot},
-            actor=tutor_profile.profile.user,
-        )
-        create_notification(
-            recipient=application.job_post.guardian.user,
-            kind='INTERVIEW',
-            title=_("Interview confirmed for %(subject)s") % {"subject": application.job_post.subject},
-            body=_("%(username)s confirmed %(slot)s.") % {"username": tutor_profile.profile.user.username, "slot": slot},
-            target_url=reverse('interview_room', args=[application.id]),
-        )
+        if not already_in:
+            username = profile.user.username
+            add_system_message(
+                application,
+                _("%(username)s joined the video room.") % {"username": username},
+                actor=profile.user,
+            )
+            if role == 'GUARDIAN':
+                recipient, target = application.tutor.profile.user, reverse('structured_chat', args=[application.id])
+            else:
+                recipient, target = application.job_post.guardian.user, reverse('interview_room', args=[application.id])
+            create_notification(
+                recipient=recipient,
+                kind='INTERVIEW',
+                title=_("Video room live for %(subject)s") % {"subject": application.job_post.subject},
+                body=_("%(username)s is in the video room. Join now.") % {"username": username},
+                target_url=target,
+            )
 
     # Provision Daily.co room outside the database lock window
     create_or_get_daily_room(application)
     return application
+
+
+def leave_video_room_tx(profile: Profile, app_id: int) -> Application:
+    """Clear the caller's video-room presence (status is kept, so the
+    other side can rejoin the same room later)."""
+    with transaction.atomic():
+        application = _lock_application_for_role(profile, app_id)
+        own_field = 'guardian_joined_at' if profile.role == 'GUARDIAN' else 'tutor_joined_at'
+        if getattr(application, own_field) is not None:
+            setattr(application, own_field, None)
+            application.save(update_fields=[own_field, 'updated_at'])
+    return application
+
+
+def heartbeat_video_room_tx(profile: Profile, app_id: int) -> bool:
+    """Refresh the caller's video-room presence while their room page is open.
+
+    Only refreshes an existing presence (never auto-joins). Returns True
+    when a presence row was updated.
+    """
+    now = timezone.now()
+    if profile.role == 'GUARDIAN':
+        _ensure_guardian_not_banned(profile)
+        updated = (
+            Application.objects.filter(id=app_id, job_post__guardian=profile)
+            .exclude(guardian_joined_at__isnull=True)
+            .update(guardian_joined_at=now, updated_at=now)
+        )
+    elif profile.role == 'TUTOR':
+        try:
+            tutor_profile = profile.tutor_profile
+        except TutorProfile.DoesNotExist:
+            return False
+        if tutor_profile.is_currently_banned:
+            return False
+        updated = (
+            Application.objects.filter(id=app_id, tutor=tutor_profile)
+            .exclude(tutor_joined_at__isnull=True)
+            .update(tutor_joined_at=now, updated_at=now)
+        )
+    else:
+        return False
+    return bool(updated)
 
 
 def finalize_hire_tx(guardian_profile: Profile, app_id: int) -> Application:

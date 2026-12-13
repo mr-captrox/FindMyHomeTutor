@@ -15,7 +15,6 @@ from django.views.decorators.http import require_GET, require_POST
 from .forms import (
     GuardianProfileForm,
     ReviewForm,
-    SchedulingProposalForm,
     TuitionJobPostForm,
     TutorProfileForm,
 )
@@ -26,11 +25,12 @@ from .services.daily import get_interview_embed_url
 from .services.matchmaking import (
     IncompleteProfileError,
     MatchmakingError,
-    accept_schedule_tx,
     apply_to_job_tx,
     finalize_hire_tx,
+    heartbeat_video_room_tx,
     is_tutor_profile_complete,
-    propose_schedule_tx,
+    join_video_room_tx,
+    leave_video_room_tx,
     reject_application_tx,
     send_chat_message_tx,
     shortlist_application_tx,
@@ -752,6 +752,19 @@ def shortlist_tutor(request, app_id):
     return _redirect_response(request, reverse('structured_chat', args=[app_id]))
 
 
+def _video_presence_context(application, role):
+    """Presence flags shared by the chat video panel and the room banner."""
+    guardian_in = application.guardian_in_video_room
+    tutor_in = application.tutor_in_video_room
+    return {
+        'guardian_in_room': guardian_in,
+        'tutor_in_room': tutor_in,
+        'other_in_room': tutor_in if role == 'GUARDIAN' else guardian_in,
+        'own_in_room': guardian_in if role == 'GUARDIAN' else tutor_in,
+        'can_join_video': application.can_role_join_video(role),
+    }
+
+
 @login_required
 def structured_chat_view(request, app_id):
     """Render the scheduling board and 1-on-1 message thread."""
@@ -770,58 +783,72 @@ def structured_chat_view(request, app_id):
         'chat_messages': messages_list,
         'last_message_id': last_message_id,
         'guardian_user_id': application.job_post.guardian.user_id,
+        **_video_presence_context(application, profile.role),
     }
     return render(request, 'core/structured_chat.html', context)
 
 
 @login_required
 @require_POST
-def propose_scheduling_view(request, app_id):
-    profile, err = _require_profile(request, expected_role='GUARDIAN')
+def join_video_room_view(request, app_id):
+    """Join the video room. Guardian can start it; tutor only after guardian joined."""
+    profile, err = _require_profile(request)
     if err:
         return err
-
-    application = get_object_or_404(Application, id=app_id, job_post__guardian=profile)
-    form = SchedulingProposalForm(request.POST, instance=application)
-    if not form.is_valid():
-        messages_list = application.messages.select_related('sender').all()
-        return render(
-            request,
-            'core/structured_chat.html',
-            {
-                'application': application,
-                'job': application.job_post,
-                'tutor': application.tutor,
-                'role': profile.role,
-                'form': form,
-                'chat_messages': messages_list,
-                'last_message_id': messages_list.last().id if messages_list else 0,
-                'guardian_user_id': application.job_post.guardian.user_id,
-            },
-        )
-
     try:
-        propose_schedule_tx(profile, app_id, form.cleaned_data)
+        join_video_room_tx(profile, app_id)
     except MatchmakingError as exc:
         return HttpResponse(exc.message, status=exc.status_code)
+    return _redirect_response(request, reverse('interview_room', args=[app_id]))
 
+
+@login_required
+@require_POST
+def leave_video_room_view(request, app_id):
+    """Leave the video room: clears the caller's presence, back to chat."""
+    profile, err = _require_profile(request)
+    if err:
+        return err
+    try:
+        leave_video_room_tx(profile, app_id)
+    except MatchmakingError as exc:
+        return HttpResponse(exc.message, status=exc.status_code)
     return _redirect_response(request, reverse('structured_chat', args=[app_id]))
 
 
 @login_required
 @require_POST
-def accept_scheduling_view(request, app_id):
-    _, tutor_profile, err = _require_tutor(request)
+def video_heartbeat_view(request, app_id):
+    """Refresh the caller's video-room presence while the room page stays open."""
+    profile, err = _require_profile(request)
     if err:
         return err
-
-    selected_slot = request.POST.get('selected_slot', '').strip()
     try:
-        accept_schedule_tx(tutor_profile, app_id, selected_slot)
+        heartbeat_video_room_tx(profile, app_id)
     except MatchmakingError as exc:
         return HttpResponse(exc.message, status=exc.status_code)
+    return HttpResponse(status=204)
 
-    return _redirect_response(request, reverse('structured_chat', args=[app_id]))
+
+@login_required
+def video_room_panel_view(request, app_id):
+    """Polled fragments: the chat video panel, or ?fragment=banner for the room."""
+    profile, application, err = _get_participant_application(request, app_id)
+    if err:
+        return err
+    context = {
+        'application': application,
+        'job': application.job_post,
+        'tutor': application.tutor,
+        'role': profile.role,
+        **_video_presence_context(application, profile.role),
+    }
+    template = (
+        'partials/video_presence_banner.html'
+        if request.GET.get('fragment') == 'banner'
+        else 'partials/video_room_panel.html'
+    )
+    return render(request, template, context)
 
 
 @login_required
@@ -834,6 +861,21 @@ def interview_room_view(request, app_id):
     allowed_states = ('INTERVIEWING', 'WAITING_CONFIRMATION', 'ACCEPTED', 'HIRED', 'REJECTED')
     if application.status not in allowed_states:
         return _forbidden(request, _("Access Denied: The interview has not been scheduled yet."))
+
+    # The tutor enters only through the Join Now button, which appears
+    # after the guardian has joined (hired/rejected rooms stay viewable).
+    if (
+        profile.role == 'TUTOR'
+        and application.status not in ('HIRED', 'REJECTED')
+        and not (application.guardian_in_video_room or application.tutor_in_video_room)
+    ):
+        return _redirect_response(request, reverse('structured_chat', args=[app_id]))
+
+    # Entering the room counts as presence; the room page heartbeats to keep it fresh.
+    presence_field = 'guardian_joined_at' if profile.role == 'GUARDIAN' else 'tutor_joined_at'
+    now = timezone.now()
+    Application.objects.filter(id=application.id).update(**{presence_field: now})
+    setattr(application, presence_field, now)
 
     embed_url = get_interview_embed_url(
         application,
@@ -850,6 +892,7 @@ def interview_room_view(request, app_id):
         'embed_url': embed_url,
         'existing_review': existing_review,
         'review_form': ReviewForm() if (profile.role == 'GUARDIAN' and application.status == 'HIRED' and not existing_review) else None,
+        **_video_presence_context(application, profile.role),
     }
     return render(request, 'core/interview_room.html', context)
 
@@ -1020,10 +1063,12 @@ def application_status_panel_view(request, app_id):
 
     expected_status = request.GET.get('expected', '').strip()
     changed = bool(expected_status and application.status != expected_status)
-    if changed and request.headers.get('HX-Request') == 'true':
-        target_name = 'interview_room' if application.status in ('INTERVIEWING', 'HIRED', 'REJECTED') else 'structured_chat'
+    if changed and request.headers.get('HX-Request') == 'true' and application.status in ('HIRED', 'REJECTED'):
+        # Only terminal-ish transitions bounce the page. SCHEDULING ->
+        # INTERVIEWING deliberately does not: the tutor stays in chat and
+        # clicks the Join Now button the video panel now shows.
         resp = HttpResponse()
-        resp['HX-Redirect'] = reverse(target_name, args=[app_id])
+        resp['HX-Redirect'] = reverse('interview_room', args=[app_id])
         return resp
 
     resp = render(

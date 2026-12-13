@@ -2,6 +2,7 @@ from unittest.mock import MagicMock, patch
 from django.contrib.auth.models import User
 from django.test import Client, TestCase, override_settings
 from django.urls import reverse
+from django.utils import timezone
 from core.models import Application, GuardianProfile, Message, Notification, Profile, Review, TuitionJobPost, TutorProfile
 from core.services.daily import create_or_get_daily_room, get_interview_embed_url
 
@@ -111,34 +112,35 @@ class MatchmakingStateMachineTests(TestCase):
         app.refresh_from_db()
         self.assertEqual(app.status, 'SCHEDULING')
 
-        # 3. Guardian proposes 3 interview times
-        propose_url = reverse('propose_scheduling', args=[app.id])
-        response = self.client.post(propose_url, {
-            'proposed_time_1': 'Monday 4PM',
-            'proposed_time_2': 'Tuesday 5PM',
-            'proposed_time_3': 'Wednesday 6PM',
-            'guardian_phone_provided': '+8801999999999'
-        })
-        self.assertRedirects(response, reverse('structured_chat', args=[app.id]))
-        
-        app.refresh_from_db()
-        self.assertEqual(app.proposed_time_1, 'Monday 4PM')
-        self.assertEqual(app.proposed_time_2, 'Tuesday 5PM')
-        self.assertEqual(app.proposed_time_3, 'Wednesday 6PM')
-        self.assertEqual(app.guardian_phone_provided, '+8801999999999')
-
-        # 4. Tutor selects and confirms a slot
+        # 3. Tutor cannot join the video room before the guardian does
         self.client.login(username='tutor', password='password123')
-        accept_url = reverse('accept_scheduling', args=[app.id])
-        response = self.client.post(accept_url, {
-            'selected_slot': 'Tuesday 5PM'
-        })
-        self.assertRedirects(response, reverse('structured_chat', args=[app.id]))
-        
+        early_join = self.client.post(reverse('join_video_room', args=[app.id]))
+        self.assertEqual(early_join.status_code, 409)
+        app.refresh_from_db()
+        self.assertEqual(app.status, 'SCHEDULING')
+        self.assertIsNone(app.tutor_joined_at)
+
+        # 4. Guardian joins first -> INTERVIEWING; tutor now sees Join Now
+        self.client.login(username='guardian', password='password123')
+        response = self.client.post(reverse('join_video_room', args=[app.id]))
+        self.assertRedirects(response, reverse('interview_room', args=[app.id]))
+
         app.refresh_from_db()
         self.assertEqual(app.status, 'INTERVIEWING')
-        self.assertEqual(app.selected_time, 'Tuesday 5PM')
+        self.assertIsNotNone(app.guardian_joined_at)
+        self.assertIsNone(app.tutor_joined_at)
         self.assertIsNotNone(app.interview_room_name)
+
+        self.client.login(username='tutor', password='password123')
+        panel_resp = self.client.get(reverse('video_room_panel', args=[app.id]))
+        self.assertEqual(panel_resp.status_code, 200)
+        self.assertContains(panel_resp, '>Join Now<')
+
+        # 4b. Tutor joins the room the guardian started
+        response = self.client.post(reverse('join_video_room', args=[app.id]))
+        self.assertRedirects(response, reverse('interview_room', args=[app.id]))
+        app.refresh_from_db()
+        self.assertIsNotNone(app.tutor_joined_at)
 
         # 5. Guardian hires candidate (Decisive Matchmaking)
         self.client.login(username='guardian', password='password123')
@@ -639,13 +641,13 @@ class ExtendedSystemAndAuthTests(TestCase):
             self.client.post(reverse('application_messages', args=[app.id]), {'body': 'hello'}).status_code,
             403,
         )
+        self.assertEqual(self.client.post(reverse('join_video_room', args=[app.id])).status_code, 403)
 
-    def test_slot_tampering_and_invalid_transitions_rejected(self):
+    def test_tutor_cannot_join_video_before_guardian_and_invalid_transitions_rejected(self):
         app = Application.objects.create(
             tutor=self.tutor_profile,
             job_post=self.job,
             status='SCHEDULING',
-            proposed_time_1='Mon 4PM',
         )
         # Cannot hire directly from SCHEDULING
         self.client.login(username='guardian1', password='password123')
@@ -654,12 +656,70 @@ class ExtendedSystemAndAuthTests(TestCase):
         app.refresh_from_db()
         self.assertEqual(app.status, 'SCHEDULING')
 
-        # Tutor cannot forge an unproposed slot
+        # Tutor cannot join (POST) before the guardian has joined
         self.client.login(username='tutor1', password='password123')
-        forged = self.client.post(reverse('accept_scheduling', args=[app.id]), {'selected_slot': 'Arbitrary 3AM'})
-        self.assertEqual(forged.status_code, 400)
+        early_join = self.client.post(reverse('join_video_room', args=[app.id]))
+        self.assertEqual(early_join.status_code, 409)
         app.refresh_from_db()
         self.assertEqual(app.status, 'SCHEDULING')
+        self.assertIsNone(app.tutor_joined_at)
+
+        # Even with the room open (INTERVIEWING), the tutor is bounced to
+        # chat until the guardian's presence is live
+        app.status = 'INTERVIEWING'
+        app.save()
+        room_resp = self.client.get(reverse('interview_room', args=[app.id]))
+        self.assertRedirects(room_resp, reverse('structured_chat', args=[app.id]))
+
+    def test_video_room_presence_heartbeat_and_leave(self):
+        app = Application.objects.create(tutor=self.tutor_profile, job_post=self.job, status='SCHEDULING')
+
+        # Tutor's panel has no Join Now button before the guardian joins
+        self.client.login(username='tutor1', password='password123')
+        panel_resp = self.client.get(reverse('video_room_panel', args=[app.id]))
+        self.assertEqual(panel_resp.status_code, 200)
+        self.assertNotContains(panel_resp, '>Join Now<')
+
+        # Guardian joins; heartbeat refreshes presence without re-joining
+        self.client.login(username='guardian1', password='password123')
+        self.assertRedirects(
+            self.client.post(reverse('join_video_room', args=[app.id])),
+            reverse('interview_room', args=[app.id]),
+        )
+        app.refresh_from_db()
+        first_seen = app.guardian_joined_at
+        self.assertIsNotNone(first_seen)
+        self.assertEqual(self.client.post(reverse('video_heartbeat', args=[app.id])).status_code, 204)
+        app.refresh_from_db()
+        self.assertGreaterEqual(app.guardian_joined_at, first_seen)
+
+        # Tutor joins, then leaves -> tutor presence cleared
+        self.client.login(username='tutor1', password='password123')
+        self.assertRedirects(
+            self.client.post(reverse('join_video_room', args=[app.id])),
+            reverse('interview_room', args=[app.id]),
+        )
+        app.refresh_from_db()
+        self.assertIsNotNone(app.tutor_joined_at)
+        self.assertRedirects(
+            self.client.post(reverse('leave_video_room', args=[app.id])),
+            reverse('structured_chat', args=[app.id]),
+        )
+        app.refresh_from_db()
+        self.assertIsNone(app.tutor_joined_at)
+
+        # Guardian leaves -> tutor's Join Now disappears again
+        self.client.login(username='guardian1', password='password123')
+        self.assertRedirects(
+            self.client.post(reverse('leave_video_room', args=[app.id])),
+            reverse('structured_chat', args=[app.id]),
+        )
+        app.refresh_from_db()
+        self.assertIsNone(app.guardian_joined_at)
+
+        self.client.login(username='tutor1', password='password123')
+        panel_resp = self.client.get(reverse('video_room_panel', args=[app.id]))
+        self.assertNotContains(panel_resp, '>Join Now<')
 
     def test_withdraw_application_workflow(self):
         app = Application.objects.create(tutor=self.tutor_profile, job_post=self.job, status='PENDING')
@@ -788,9 +848,9 @@ class ExtendedSystemAndAuthTests(TestCase):
             reverse('guardian_dashboard'),
         )
 
-        # Tutor full & HTMX views
+        # Tutor full & HTMX views (guardian presence unlocks tutor's Join Now)
         app.status = 'INTERVIEWING'
-        app.selected_time = 'Mon 5PM'
+        app.guardian_joined_at = timezone.now()
         app.save()
         self.client.login(username='tutor1', password='password123')
         for url in (

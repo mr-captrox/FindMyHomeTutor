@@ -1,3 +1,5 @@
+from datetime import timedelta
+
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.contrib.auth.models import User
@@ -201,7 +203,7 @@ class TuitionJobPost(models.Model):
 class Application(models.Model):
     STATUS_CHOICES = [
         ('PENDING', _('Pending')),
-        ('SCHEDULING', _('Shortlisted/Scheduling')),
+        ('SCHEDULING', _('Video Interview')),
         ('INTERVIEWING', _('Interviewing')),
         ('WAITING_CONFIRMATION', 'Waiting Confirmation'),
         ('ACCEPTED', _('Accepted')),
@@ -221,13 +223,12 @@ class Application(models.Model):
     # Initial Application proposed time
     tutor_propose_time = models.CharField(max_length=255, blank=True, default='', help_text="Tutor proposed approximate interview time")
 
-    # Structured scheduling details
-    proposed_time_1 = models.CharField(max_length=255, blank=True, default='', help_text="Guardian proposed time slot 1")
-    proposed_time_2 = models.CharField(max_length=255, blank=True, default='', help_text="Guardian proposed time slot 2")
-    proposed_time_3 = models.CharField(max_length=255, blank=True, default='', help_text="Guardian proposed time slot 3")
-    guardian_phone_provided = models.CharField(max_length=50, blank=True, default='', help_text="Guardian contact phone")
-    
-    selected_time = models.CharField(max_length=255, blank=True, default='', help_text="Confirmed interview slot")
+    # Video-room presence: last join/heartbeat time per side. The tutor's
+    # "Join Now" button appears only while the guardian's presence is fresh
+    # (see VIDEO_PRESENCE_TIMEOUT) or the tutor is already in the room.
+    guardian_joined_at = models.DateTimeField(null=True, blank=True, help_text="Last time the guardian joined the video room")
+    tutor_joined_at = models.DateTimeField(null=True, blank=True, help_text="Last time the tutor joined the video room")
+
     interview_room_name = models.CharField(max_length=100, blank=True, default='', help_text="Daily.co WebRTC room name")
     interview_room_url = models.URLField(max_length=500, blank=True, default='', help_text="Daily.co WebRTC room URL")
 
@@ -238,9 +239,37 @@ class Application(models.Model):
             models.Index(fields=['tutor', 'status', '-created_at'], name='app_tutor_status_idx'),
         ]
 
+    # A participant counts as "in the video room" while their last
+    # join/heartbeat is fresher than this window (room page heartbeats
+    # every 20s; closing the tab stops the heartbeat and presence expires).
+    VIDEO_PRESENCE_TIMEOUT = timedelta(seconds=90)
+    VIDEO_JOINABLE_STATUSES = ('SCHEDULING', 'INTERVIEWING', 'WAITING_CONFIRMATION', 'ACCEPTED')
+
     @property
     def is_terminal(self):
         return self.status in self.TERMINAL_STATUSES
+
+    def _presence_is_fresh(self, joined_at) -> bool:
+        return bool(joined_at and joined_at >= timezone.now() - self.VIDEO_PRESENCE_TIMEOUT)
+
+    @property
+    def guardian_in_video_room(self) -> bool:
+        return self._presence_is_fresh(self.guardian_joined_at)
+
+    @property
+    def tutor_in_video_room(self) -> bool:
+        return self._presence_is_fresh(self.tutor_joined_at)
+
+    def can_role_join_video(self, role: str) -> bool:
+        """Guardian may start the room anytime; the tutor may join only
+        after the guardian is in the room (or if already in it)."""
+        if self.status not in self.VIDEO_JOINABLE_STATUSES:
+            return False
+        if role == 'GUARDIAN':
+            return True
+        if role == 'TUTOR':
+            return self.guardian_in_video_room or self.tutor_in_video_room
+        return False
 
     def __str__(self):
         return f"Application by {self.tutor.profile.user.username} to {self.job_post.subject} (Status: {self.status})"

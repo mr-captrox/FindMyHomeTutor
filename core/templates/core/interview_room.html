@@ -13,7 +13,7 @@
            hx-push-url="true"
            class="flex items-center space-x-2 text-xs font-bold text-slate-600 hover:text-emerald-700 transition-colors cursor-pointer bg-white border border-slate-200 px-3.5 py-2 rounded-xl shadow-2xs">
             <i class="fa-solid fa-arrow-left"></i>
-            <span>{% trans "চ্যাট ও শিডিউলে ফিরুন" %}</span>
+            <span>{% trans "চ্যাটে ফিরুন" %}</span>
         </a>
         <div class="flex items-center space-x-3">
             <div hx-get="{% url 'application_status_panel' application.id %}?expected={{ application.status }}"
@@ -26,6 +26,13 @@
                 <span class="text-xs font-bold text-rose-700 uppercase tracking-widest">{% trans "Live Room" %}</span>
             </div>
         </div>
+    </div>
+
+    <!-- Presence banner: who else is in the room right now (polled) -->
+    <div hx-get="{% url 'video_room_panel' application.id %}?fragment=banner"
+         hx-trigger="every 4s"
+         hx-swap="innerHTML">
+        {% include "partials/video_presence_banner.html" %}
     </div>
 
     <!-- Main Grid Layout -->
@@ -83,14 +90,14 @@
                         <i class="fa-solid fa-desktop text-xs"></i>
                     </button>
                 {% endif %}
-                <a href="{% url 'structured_chat' application.id %}"
-                   hx-get="{% url 'structured_chat' application.id %}"
-                   hx-target="#dashboard-content"
-                   hx-push-url="true"
-                   class="px-5 py-2.5 bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center space-x-2">
-                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                    <span>{% trans "Leave Room" %}</span>
-                </a>
+                <form method="post" action="{% url 'leave_video_room' application.id %}" hx-post="{% url 'leave_video_room' application.id %}">
+                    {% csrf_token %}
+                    <button type="submit"
+                            class="min-h-[44px] px-5 py-2.5 bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center space-x-2">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        <span>{% trans "Leave Room" %}</span>
+                    </button>
+                </form>
             </div>
         </div>
 
@@ -164,7 +171,7 @@
                     <div>
                         <span class="text-[10px] font-bold text-amber-800 uppercase tracking-widest bg-amber-50 px-2.5 py-1 border border-amber-200 rounded-lg">{% trans "টিউশন বিস্তারিত" %}</span>
                         <h3 class="text-lg font-extrabold text-slate-900 mt-2">{% trans "Tuition Request Details" %}</h3>
-                        <p class="text-xs text-slate-500 mt-1">{% trans "অভিভাবকের দেওয়া সময়সূচি, বাসার ঠিকানা ও বেতনের তথ্য দেখুন।" %}</p>
+                        <p class="text-xs text-slate-500 mt-1">{% trans "বাসার ঠিকানা ও বেতনের তথ্য দেখুন।" %}</p>
                     </div>
 
                     <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 space-y-4">
@@ -287,6 +294,12 @@
         </div>
     </div>
 </div>
+
+<!-- Presence heartbeat: keeps "I'm in the room" fresh while this page stays open -->
+<div hx-post="{% url 'video_heartbeat' application.id %}"
+     hx-trigger="every 20s"
+     hx-swap="none"
+     class="hidden" aria-hidden="true"></div>
 
 <script>
     (function() {
