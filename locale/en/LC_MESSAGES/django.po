@@ -1,0 +1,3123 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 17:31+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: core/bd_locations.py:630
+msgid "Division"
+msgstr "Division"
+
+#: core/bd_locations.py:631
+msgid "District"
+msgstr "District"
+
+#: core/bd_locations.py:632
+msgid "Upazila/Thana"
+msgstr "Upazila/Thana"
+
+#: core/bd_locations.py:633
+msgid "Ward/Union"
+msgstr "Ward/Union"
+
+#: core/bd_locations.py:634 core/templates/core/structured_chat.html:502
+msgid "Area"
+msgstr "Area"
+
+#: core/bd_locations.py:648
+#, python-format
+msgid "Select %(parent)s before %(label)s."
+msgstr "Select %(parent)s before %(label)s."
+
+#: core/bd_locations.py:653
+msgid "Select Upazila/Thana before Area."
+msgstr "Select Upazila/Thana before Area."
+
+#: core/bd_locations.py:656
+#, python-format
+msgid "%(label)s \"%(value)s\" is not valid for the selected parent location."
+msgstr "%(label)s \"%(value)s\" is not valid for the selected parent location."
+
+#: core/forms.py:49
+msgid "Phone number must contain only digits."
+msgstr "Phone number must contain only digits."
+
+#: core/forms.py:51
+msgid "Phone number must be exactly 11 digits (Bangladeshi format)."
+msgstr "Phone number must be exactly 11 digits (Bangladeshi format)."
+
+#: core/forms.py:53
+msgid "Phone number must start with 01 (Bangladeshi mobile prefix)."
+msgstr "Phone number must start with 01 (Bangladeshi mobile prefix)."
+
+#: core/forms.py:122
+msgid "Expected salary cannot be negative."
+msgstr "Expected salary cannot be negative."
+
+#: core/forms.py:130
+msgid "Institution name cannot exceed 200 characters."
+msgstr "Institution name cannot exceed 200 characters."
+
+#: core/forms.py:138
+msgid "Expertise description cannot exceed 500 characters."
+msgstr "Expertise description cannot exceed 500 characters."
+
+#: core/forms.py:146
+msgid "Academic year cannot exceed 20 characters."
+msgstr "Academic year cannot exceed 20 characters."
+
+#: core/forms.py:154
+msgid "Masters department cannot exceed 100 characters."
+msgstr "Masters department cannot exceed 100 characters."
+
+#: core/forms.py:162
+msgid "Masters university cannot exceed 200 characters."
+msgstr "Masters university cannot exceed 200 characters."
+
+#: core/forms.py:170
+msgid "Honours department cannot exceed 100 characters."
+msgstr "Honours department cannot exceed 100 characters."
+
+#: core/forms.py:178
+msgid "Honours university cannot exceed 200 characters."
+msgstr "Honours university cannot exceed 200 characters."
+
+#: core/forms.py:186
+msgid "HSC group cannot exceed 50 characters."
+msgstr "HSC group cannot exceed 50 characters."
+
+#: core/forms.py:194
+msgid "HSC result cannot exceed 20 characters."
+msgstr "HSC result cannot exceed 20 characters."
+
+#: core/forms.py:202
+msgid "HSC college cannot exceed 200 characters."
+msgstr "HSC college cannot exceed 200 characters."
+
+#: core/forms.py:210
+msgid "SSC group cannot exceed 50 characters."
+msgstr "SSC group cannot exceed 50 characters."
+
+#: core/forms.py:218
+msgid "SSC result cannot exceed 20 characters."
+msgstr "SSC result cannot exceed 20 characters."
+
+#: core/forms.py:226
+msgid "SSC school cannot exceed 200 characters."
+msgstr "SSC school cannot exceed 200 characters."
+
+#: core/forms.py:234
+msgid "Medium cannot exceed 50 characters."
+msgstr "Medium cannot exceed 50 characters."
+
+#: core/forms.py:265
+msgid "City name cannot exceed 100 characters."
+msgstr "City name cannot exceed 100 characters."
+
+#: core/forms.py:273
+msgid "Area name cannot exceed 100 characters."
+msgstr "Area name cannot exceed 100 characters."
+
+#: core/forms.py:281
+msgid "Bio cannot exceed 500 characters."
+msgstr "Bio cannot exceed 500 characters."
+
+#: core/forms.py:328
+msgid "Please select a location from the cascade or type an area/city."
+msgstr "Please select a location from the cascade or type an area/city."
+
+#: core/forms.py:334
+msgid "Days per week must be between 1 and 7."
+msgstr "Days per week must be between 1 and 7."
+
+#: core/forms.py:340
+msgid "Salary offer must be 0 or greater."
+msgstr "Salary offer must be 0 or greater."
+
+#: core/forms.py:348
+msgid "Joining date cannot exceed 100 characters."
+msgstr "Joining date cannot exceed 100 characters."
+
+#: core/forms.py:372
+msgid ""
+"Please provide at least one interview time slot or a contact phone number."
+msgstr ""
+"Please provide at least one interview time slot or a contact phone number."
+
+#: core/forms.py:387
+msgid "Rating must be between 1 and 5 stars."
+msgstr "Rating must be between 1 and 5 stars."
+
+#: core/models.py:11 core/templates/core/job_board.html:224
+#: core/templates/core/structured_chat.html:84
+#: core/templates/partials/chat_messages.html:13
+#: core/templates/partials/chat_messages.html:32
+msgid "Guardian"
+msgstr "Guardian"
+
+#: core/models.py:12 core/templates/core/structured_chat.html:70
+#: core/templates/partials/chat_messages.html:13
+#: core/templates/partials/chat_messages.html:32
+msgid "Tutor"
+msgstr "Tutor"
+
+#: core/models.py:42 core/models.py:98 core/templates/core/create_job.html:86
+#: core/templates/core/job_board.html:141
+#: core/templates/core/profile_edit.html:63
+msgid "Male"
+msgstr "Male"
+
+#: core/models.py:43 core/models.py:99 core/templates/core/create_job.html:87
+#: core/templates/core/job_board.html:142
+#: core/templates/core/profile_edit.html:64
+msgid "Female"
+msgstr "Female"
+
+#: core/models.py:44 core/templates/core/profile_edit.html:65
+msgid "Other"
+msgstr "Other"
+
+#: core/models.py:92
+msgid "Open"
+msgstr "Open"
+
+#: core/models.py:93
+msgid "On Hold"
+msgstr "On Hold"
+
+#: core/models.py:94
+msgid "Filled"
+msgstr "Filled"
+
+#: core/models.py:95
+msgid "Closed"
+msgstr "Closed"
+
+#: core/models.py:100 core/templates/core/job_board.html:140
+msgid "Any"
+msgstr "Any"
+
+#: core/models.py:160
+msgid "Pending"
+msgstr "Pending"
+
+#: core/models.py:161 core/templates/core/tutor_applications.html:59
+msgid "Shortlisted/Scheduling"
+msgstr "Shortlisted/Scheduling"
+
+#: core/models.py:162
+msgid "Interviewing"
+msgstr "Interviewing"
+
+#: core/models.py:164
+msgid "Accepted"
+msgstr "Accepted"
+
+#: core/models.py:165
+msgid "Hired"
+msgstr "Hired"
+
+#: core/models.py:166
+msgid "Rejected"
+msgstr "Rejected"
+
+#: core/models.py:167
+msgid "Withdrawn"
+msgstr "Withdrawn"
+
+#: core/services/matchmaking.py:34
+msgid "Please complete your tutor profile before applying to jobs."
+msgstr "Please complete your tutor profile before applying to jobs."
+
+#: core/services/matchmaking.py:84 core/services/matchmaking.py:97
+#: core/services/matchmaking.py:269 core/services/matchmaking.py:284
+msgid "Application not found."
+msgstr "Application not found."
+
+#: core/services/matchmaking.py:104
+msgid "Your account has been banned. You cannot apply for jobs."
+msgstr "Your account has been banned. You cannot apply for jobs."
+
+#: core/services/matchmaking.py:118
+msgid "Open tuition job not found."
+msgstr "Open tuition job not found."
+
+#: core/services/matchmaking.py:131
+#, python-format
+msgid "%(username)s applied with availability note: %(note)s."
+msgstr "%(username)s applied with availability note: %(note)s."
+
+#: core/services/matchmaking.py:137
+#, python-format
+msgid "New application for %(subject)s"
+msgstr "New application for %(subject)s"
+
+#: core/services/matchmaking.py:138
+#, python-format
+msgid "%(username)s applied to your class %(student_class)s post."
+msgstr "%(username)s applied to your class %(student_class)s post."
+
+#: core/services/matchmaking.py:152
+msgid "Only pending applications can be shortlisted."
+msgstr "Only pending applications can be shortlisted."
+
+#: core/services/matchmaking.py:159
+#, python-format
+msgid "%(guardian)s shortlisted %(tutor)s for interview scheduling."
+msgstr "%(guardian)s shortlisted %(tutor)s for interview scheduling."
+
+#: core/services/matchmaking.py:165
+#, python-format
+msgid "Shortlisted for %(subject)s"
+msgstr "Shortlisted for %(subject)s"
+
+#: core/services/matchmaking.py:166
+msgid "The guardian shortlisted your application. Check the scheduling board."
+msgstr ""
+"The guardian shortlisted your application. Check the scheduling board."
+
+#: core/services/matchmaking.py:177
+msgid "Interview slots can only be proposed while scheduling."
+msgstr "Interview slots can only be proposed while scheduling."
+
+#: core/services/matchmaking.py:197
+#, python-format
+msgid "%(guardian)s proposed interview options: %(summary)s."
+msgstr "%(guardian)s proposed interview options: %(summary)s."
+
+#: core/services/matchmaking.py:203
+#, python-format
+msgid "Interview slots proposed for %(subject)s"
+msgstr "Interview slots proposed for %(subject)s"
+
+#: core/services/matchmaking.py:204
+msgid "Select a time slot to confirm your video interview."
+msgstr "Select a time slot to confirm your video interview."
+
+#: core/services/matchmaking.py:213
+msgid "Your account has been banned."
+msgstr "Your account has been banned."
+
+#: core/services/matchmaking.py:217
+msgid "Please select an interview time slot."
+msgstr "Please select an interview time slot."
+
+#: core/services/matchmaking.py:222
+msgid "Scheduling is not active for this application."
+msgstr "Scheduling is not active for this application."
+
+#: core/services/matchmaking.py:234
+msgid "Selected slot does not match the guardian's proposed options."
+msgstr "Selected slot does not match the guardian's proposed options."
+
+#: core/services/matchmaking.py:244
+#, python-format
+msgid "%(username)s confirmed interview slot: %(slot)s."
+msgstr "%(username)s confirmed interview slot: %(slot)s."
+
+#: core/services/matchmaking.py:250
+#, python-format
+msgid "Interview confirmed for %(subject)s"
+msgstr "Interview confirmed for %(subject)s"
+
+#: core/services/matchmaking.py:251
+#, python-format
+msgid "%(username)s confirmed %(slot)s."
+msgstr "%(username)s confirmed %(slot)s."
+
+#: core/services/matchmaking.py:274
+msgid "This job post is no longer open for hiring."
+msgstr "This job post is no longer open for hiring."
+
+#: core/services/matchmaking.py:288
+msgid "Candidate must reach the interview stage before hiring."
+msgstr "Candidate must reach the interview stage before hiring."
+
+#: core/services/matchmaking.py:298
+#, python-format
+msgid "%(guardian)s hired %(tutor)s. Job marked as Filled."
+msgstr "%(guardian)s hired %(tutor)s. Job marked as Filled."
+
+#: core/services/matchmaking.py:304
+#, python-format
+msgid "You were hired for %(subject)s!"
+msgstr "You were hired for %(subject)s!"
+
+#: core/services/matchmaking.py:305
+#, python-format
+msgid "%(username)s finalized your contract."
+msgstr "%(username)s finalized your contract."
+
+#: core/services/matchmaking.py:319
+msgid "This tuition position has been filled by another candidate."
+msgstr "This tuition position has been filled by another candidate."
+
+#: core/services/matchmaking.py:324
+#, python-format
+msgid "Position filled: %(subject)s"
+msgstr "Position filled: %(subject)s"
+
+#: core/services/matchmaking.py:325
+msgid "The guardian hired another tutor for this tuition request."
+msgstr "The guardian hired another tutor for this tuition request."
+
+#: core/services/matchmaking.py:337
+msgid "This application has already concluded."
+msgstr "This application has already concluded."
+
+#: core/services/matchmaking.py:344
+#, python-format
+msgid "%(guardian)s passed on this application."
+msgstr "%(guardian)s passed on this application."
+
+#: core/services/matchmaking.py:350
+#, python-format
+msgid "Application update: %(subject)s"
+msgstr "Application update: %(subject)s"
+
+#: core/services/matchmaking.py:351
+msgid "The guardian decided to pass on this application."
+msgstr "The guardian decided to pass on this application."
+
+#: core/services/matchmaking.py:362
+msgid "This application can no longer be withdrawn."
+msgstr "This application can no longer be withdrawn."
+
+#: core/services/matchmaking.py:369 core/services/matchmaking.py:376
+#, python-format
+msgid "%(username)s withdrew their application."
+msgstr "%(username)s withdrew their application."
+
+#: core/services/matchmaking.py:375
+#, python-format
+msgid "Application withdrawn: %(subject)s"
+msgstr "Application withdrawn: %(subject)s"
+
+#: core/services/matchmaking.py:385
+msgid "Invalid job status."
+msgstr "Invalid job status."
+
+#: core/services/matchmaking.py:394
+msgid "Job post not found."
+msgstr "Job post not found."
+
+#: core/services/matchmaking.py:396
+msgid "Filled job posts cannot change status."
+msgstr "Filled job posts cannot change status."
+
+#: core/services/matchmaking.py:411
+msgid "This tuition job post was closed by the guardian."
+msgstr "This tuition job post was closed by the guardian."
+
+#: core/services/matchmaking.py:415
+#, python-format
+msgid "Job closed: %(subject)s"
+msgstr "Job closed: %(subject)s"
+
+#: core/services/matchmaking.py:416
+msgid "The guardian closed this tuition job post."
+msgstr "The guardian closed this tuition job post."
+
+#: core/services/matchmaking.py:426
+msgid "Message cannot be empty."
+msgstr "Message cannot be empty."
+
+#: core/services/matchmaking.py:428
+msgid "Message exceeds 2000 characters."
+msgstr "Message exceeds 2000 characters."
+
+#: core/services/matchmaking.py:439
+msgid "Banned accounts cannot send messages."
+msgstr "Banned accounts cannot send messages."
+
+#: core/services/matchmaking.py:446
+msgid "Role not configured."
+msgstr "Role not configured."
+
+#: core/services/matchmaking.py:449
+msgid "Conversation not found."
+msgstr "Conversation not found."
+
+#: core/services/matchmaking.py:451
+msgid "Messaging is only available for shortlisted or active conversations."
+msgstr "Messaging is only available for shortlisted or active conversations."
+
+#: core/services/matchmaking.py:467
+#, python-format
+msgid "New message on %(subject)s"
+msgstr "New message on %(subject)s"
+
+#: core/services/matchmaking.py:468
+#, python-format
+msgid "%(username)s: %(message)s"
+msgstr "%(username)s: %(message)s"
+
+#: core/services/matchmaking.py:479
+msgid "You can only review a hired tutor."
+msgstr "You can only review a hired tutor."
+
+#: core/services/matchmaking.py:481
+msgid "You have already submitted a review for this hire."
+msgstr "You have already submitted a review for this hire."
+
+#: core/services/matchmaking.py:493
+#, python-format
+msgid "New %(rating)s-star review received"
+msgstr "New %(rating)s-star review received"
+
+#: core/services/matchmaking.py:494
+#, python-format
+msgid "%(username)s reviewed your tutoring on %(subject)s."
+msgstr "%(username)s reviewed your tutoring on %(subject)s."
+
+#: core/templates/403.html:7
+msgid "403 - Forbidden | FindMyHomeTutor"
+msgstr "403 - Forbidden | FindMyHomeTutor"
+
+#: core/templates/403.html:21
+msgid "অনুমতি না দেওয়া"
+msgstr "Access denied"
+
+#: core/templates/403.html:22
+msgid "দুঃখিত, এই পৃষ্ঠায় প্রবেশ করার অনুমতি নেই।"
+msgstr "Sorry, you don't have permission to access this page."
+
+#: core/templates/403.html:25 core/templates/404.html:28
+#: core/templates/500.html:28
+msgid "হোম পেজে ফিরুন"
+msgstr "Go back to the home page"
+
+#: core/templates/403.html:28 core/templates/404.html:31
+msgid "লগইন করুন"
+msgstr "Log in"
+
+#: core/templates/404.html:7
+msgid "404 - Page Not Found | FindMyHomeTutor"
+msgstr "404 - Page Not Found | FindMyHomeTutor"
+
+#: core/templates/404.html:19 core/templates/base.html:225
+#: core/templates/public_base.html:74
+msgid "Skip to main content"
+msgstr "Skip to main content"
+
+#: core/templates/404.html:24
+msgid "পাতা খুঁজে পাওয়া যায় নি"
+msgstr "Page not found"
+
+#: core/templates/404.html:25
+msgid "দুঃখিত, আপনার অনুরোধ করা পাতা উপস্থিত নেই বা হটায় already হয়েছে।"
+msgstr "Sorry, the page you're looking for doesn't exist or has been removed."
+
+#: core/templates/500.html:7
+msgid "500 - Server Error | FindMyHomeTutor"
+msgstr "500 - Server Error | FindMyHomeTutor"
+
+#: core/templates/500.html:21
+msgid "সার্ভার ত্রুটি"
+msgstr "Server error"
+
+#: core/templates/500.html:22
+msgid ""
+"দুঃখিত, সার্ভারে অস্থায়ী সমস্যা হয়েছে। আমাদের টিম ইতিমধ্যে এটি ঠিক করার "
+"চেষ্টা করছে।"
+msgstr ""
+"Sorry, there was a temporary problem with the server. Our team is already "
+"working to fix it."
+
+#: core/templates/500.html:25
+msgid "আবার চেষ্টা করুন"
+msgstr "Try again"
+
+#: core/templates/account/login.html:7 core/templates/core/login.html:7
+msgid "Login - FindMyHomeTutor"
+msgstr "Login - FindMyHomeTutor"
+
+#: core/templates/account/login.html:23
+#: core/templates/core/select_role.html:14
+msgid "FindMyHomeTutor-এ স্বাগতম"
+msgstr "Welcome to FindMyHomeTutor"
+
+#: core/templates/account/login.html:24
+msgid "আপনার ড্যাশবোর্ডে প্রবেশ করতে লগইন করুন"
+msgstr "Log in to access your dashboard"
+
+#: core/templates/account/login.html:31 core/templates/account/signup.html:32
+#: core/templates/core/landing.html:1
+msgid "Continue with Google"
+msgstr "Continue with Google"
+
+#: core/templates/account/login.html:33
+msgid "এক ক্লিকেই Google দিয়ে সাইন ইন করুন।"
+msgstr "Sign in with Google in one click."
+
+#: core/templates/account/login.html:38 core/templates/account/signup.html:38
+msgid "অথবা ইমেইল"
+msgstr "or by email"
+
+#: core/templates/account/login.html:48 core/templates/core/login.html:30
+msgid "Invalid username or password. Please try again."
+msgstr "Invalid username or password. Please try again."
+
+#: core/templates/account/login.html:53
+msgid "Username or Email"
+msgstr "Username or Email"
+
+#: core/templates/account/login.html:60
+msgid "Username or email"
+msgstr "Username or email"
+
+#: core/templates/account/login.html:66 core/templates/account/signup.html:74
+#: core/templates/core/login.html:42
+msgid "Password"
+msgstr "Password"
+
+#: core/templates/account/login.html:67
+msgid "Forgot password?"
+msgstr "Forgot password?"
+
+#: core/templates/account/login.html:82
+msgid "Remember Me"
+msgstr "Remember Me"
+
+#: core/templates/account/login.html:88 core/templates/core/landing.html:1
+#: core/templates/public_base.html:107
+msgid "লগইন (Sign In)"
+msgstr "Sign In"
+
+#: core/templates/account/login.html:93
+msgid "অ্যাকাউন্ট নেই?"
+msgstr "No account yet?"
+
+#: core/templates/account/login.html:93
+msgid "নতুন অ্যাকাউন্ট খুলুন (Sign Up)"
+msgstr "Create a new account"
+
+#: core/templates/account/logout.html:7
+msgid "Sign Out - FindMyHomeTutor"
+msgstr "Sign Out - FindMyHomeTutor"
+
+#: core/templates/account/logout.html:16
+msgid "আপনি কি সাইন আউট করতে চান?"
+msgstr "Do you want to sign out?"
+
+#: core/templates/account/logout.html:17
+msgid "Confirm below to sign out of FindMyHomeTutor."
+msgstr "Confirm below to sign out of FindMyHomeTutor."
+
+#: core/templates/account/logout.html:20
+msgid "বাতিল (Cancel)"
+msgstr "Cancel"
+
+#: core/templates/account/logout.html:21
+#: core/templates/components/topbar.html:119
+#: core/templates/public_base.html:103
+msgid "Sign Out"
+msgstr "Sign Out"
+
+#: core/templates/account/password_reset.html:7
+msgid "Reset Password - FindMyHomeTutor"
+msgstr "Reset Password - FindMyHomeTutor"
+
+#: core/templates/account/password_reset.html:21
+msgid "পাসওয়ার্ড রিসেট করুন"
+msgstr "Reset your password"
+
+#: core/templates/account/password_reset.html:22
+msgid "আপনার ইমেইল ঠিকানা লিখুন, আমরা পাসওয়ার্ড রিসেট লিংক পাঠিয়ে দেব।"
+msgstr "Enter your email address and we'll send you a password reset link."
+
+#: core/templates/account/password_reset.html:32
+msgid "Email Address"
+msgstr "Email Address"
+
+#: core/templates/account/password_reset.html:36
+msgid "Send Reset Link"
+msgstr "Send Reset Link"
+
+#: core/templates/account/password_reset.html:40
+msgid "লগইন পেজে ফিরে যান"
+msgstr "Back to the login page"
+
+#: core/templates/account/password_reset_done.html:7
+msgid "Password Reset Sent - FindMyHomeTutor"
+msgstr "Password Reset Sent - FindMyHomeTutor"
+
+#: core/templates/account/password_reset_done.html:16
+msgid "আপনার ইনবক্স চেক করুন"
+msgstr "Check your inbox"
+
+#: core/templates/account/password_reset_done.html:17
+msgid "If an account matches that email, we sent password reset instructions."
+msgstr ""
+"If an account matches that email, we sent password reset instructions."
+
+#: core/templates/account/password_reset_done.html:18
+#: core/templates/socialaccount/login.html:31
+msgid "Back to Sign In"
+msgstr "Back to Sign In"
+
+#: core/templates/account/signup.html:7
+msgid "Sign Up - FindMyHomeTutor"
+msgstr "Sign Up - FindMyHomeTutor"
+
+#: core/templates/account/signup.html:24
+msgid "নতুন অ্যাকাউন্ট তৈরি করুন"
+msgstr "Create a new account"
+
+#: core/templates/account/signup.html:25
+msgid "Google অথবা ইমেইল দিয়ে FindMyHomeTutor-এ যুক্ত হোন।"
+msgstr "Join FindMyHomeTutor with Google or email."
+
+#: core/templates/account/signup.html:54
+msgid "Email"
+msgstr "Email"
+
+#: core/templates/account/signup.html:56
+msgid "you@example.com"
+msgstr "you@example.com"
+
+#: core/templates/account/signup.html:64 core/templates/core/login.html:35
+msgid "Username"
+msgstr "Username"
+
+#: core/templates/account/signup.html:66
+msgid "Choose a username"
+msgstr "Choose a username"
+
+#: core/templates/account/signup.html:76
+msgid "At least 8 characters"
+msgstr "At least 8 characters"
+
+#: core/templates/account/signup.html:79
+msgid "কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড ব্যবহার করুন।"
+msgstr "Use a password of at least 8 characters."
+
+#: core/templates/account/signup.html:87
+msgid "Confirm Password"
+msgstr "Confirm Password"
+
+#: core/templates/account/signup.html:89
+msgid "Re-enter your password"
+msgstr "Re-enter your password"
+
+#: core/templates/account/signup.html:98
+msgid "অ্যাকাউন্ট খুলুন (Sign Up)"
+msgstr "Create account"
+
+#: core/templates/account/signup.html:102
+msgid "আগে থেকেই অ্যাকাউন্ট আছে?"
+msgstr "Already have an account?"
+
+#: core/templates/account/signup.html:102
+msgid "লগইন করুন (Sign In)"
+msgstr "Log in"
+
+#: core/templates/base.html:7
+msgid "FindMyHomeTutor — হোম টিউটর মার্কেটপ্লেস"
+msgstr "FindMyHomeTutor — Home Tutor Marketplace"
+
+#: core/templates/base.html:262
+msgid "Dashboard content"
+msgstr "Dashboard content"
+
+#: core/templates/components/language_toggle.html:7
+msgid "বাংলায় দেখুন"
+msgstr "View in Bangla"
+
+#: core/templates/components/language_toggle.html:8
+msgid "বাংলা"
+msgstr "Bangla"
+
+#: core/templates/components/language_toggle.html:12
+msgid "View in English"
+msgstr "View in English"
+
+#: core/templates/components/language_toggle.html:13
+msgid "English"
+msgstr "English"
+
+#: core/templates/components/location_cascade.html:15
+msgid "বিভাগ (Division)"
+msgstr "Division"
+
+#: core/templates/components/location_cascade.html:25
+msgid "জেলা (District)"
+msgstr "District"
+
+#: core/templates/components/location_cascade.html:35
+msgid "থানা / উপজেলা (Thana/Upazila)"
+msgstr "Thana / Upazila"
+
+#: core/templates/components/location_cascade.html:45
+msgid "ওয়ার্ড / ইউনিয়ন (Ward/Union)"
+msgstr "Ward / Union"
+
+#: core/templates/components/location_cascade.html:55
+msgid "এলাকা (Area)"
+msgstr "Area"
+
+#: core/templates/components/sidebar.html:5
+msgid "Main navigation"
+msgstr "Main navigation"
+
+#: core/templates/components/sidebar.html:20
+#: core/templates/core/landing.html:1 core/templates/public_base.html:84
+msgid "বাংলাদেশ"
+msgstr "Bangladesh"
+
+#: core/templates/components/sidebar.html:39
+msgid "অভিভাবক &bull; Guardian"
+msgstr "Guardian"
+
+#: core/templates/components/sidebar.html:39
+msgid "টিউটর &bull; Tutor"
+msgstr "Tutor"
+
+#: core/templates/components/sidebar.html:39
+msgid "Select Role"
+msgstr "Select Role"
+
+#: core/templates/components/sidebar.html:46
+msgid "Dashboard navigation"
+msgstr "Dashboard navigation"
+
+#: core/templates/components/sidebar.html:49
+msgid "প্রধান মেনু &bull; Main"
+msgstr "Main menu"
+
+#: core/templates/components/sidebar.html:62
+msgid "ড্যাশবোর্ড (Dashboard)"
+msgstr "Dashboard"
+
+#: core/templates/components/sidebar.html:76
+#: core/templates/core/job_board.html:5 core/templates/core/landing.html:1
+#: core/templates/public_base.html:90
+msgid "Available Tuitions"
+msgstr "Available Tuitions"
+
+#: core/templates/components/sidebar.html:79
+msgid "ম্যানেজমেন্ট"
+msgstr "Management"
+
+#: core/templates/components/sidebar.html:92
+#: core/templates/core/create_job.html:180
+msgid "টিউশন পোস্ট করুন"
+msgstr "Post a tuition"
+
+#: core/templates/components/sidebar.html:106
+msgid "আমার পোস্টসমূহ"
+msgstr "My posts"
+
+#: core/templates/components/sidebar.html:120
+#: core/templates/components/sidebar.html:209
+msgid "কথোপকথন (Messages)"
+msgstr "Conversations"
+
+#: core/templates/components/sidebar.html:134
+msgid "অভিভাবক প্রোফাইল"
+msgstr "Guardian profile"
+
+#: core/templates/components/sidebar.html:138
+msgid "খুঁজুন &bull; Discover"
+msgstr "Discover"
+
+#: core/templates/components/sidebar.html:151
+msgid "ড্যাশবোর্ড"
+msgstr "Dashboard"
+
+#: core/templates/components/sidebar.html:165
+msgid "টিউশন বোর্ড (Jobs)"
+msgstr "Tuition Board"
+
+#: core/templates/components/sidebar.html:168
+msgid "আমার কার্যক্রম"
+msgstr "My activity"
+
+#: core/templates/components/sidebar.html:181
+msgid "আমার আবেদনসমূহ"
+msgstr "My applications"
+
+#: core/templates/components/sidebar.html:195
+msgid "প্রোফাইল সম্পাদনা"
+msgstr "Edit profile"
+
+#: core/templates/components/sidebar.html:221
+msgid "Admin Backoffice"
+msgstr "Admin Backoffice"
+
+#: core/templates/components/sidebar.html:237
+msgid "সাইন আউট (Sign Out)"
+msgstr "Sign Out"
+
+#: core/templates/components/skeleton.html:22
+msgid "Loading table rows"
+msgstr "Loading table rows"
+
+#: core/templates/components/skeleton.html:36
+msgid "Loading list items"
+msgstr "Loading list items"
+
+#: core/templates/components/topbar.html:11
+msgid "Toggle sidebar"
+msgstr "Toggle sidebar"
+
+#: core/templates/components/topbar.html:32
+msgid "বিষয় বা এলাকা খুঁজুন (e.g. Math, Dhanmondi)…"
+msgstr "Search by subject or area (e.g. Math, Dhanmondi)…"
+
+#: core/templates/components/topbar.html:32
+msgid "আপনার পোস্ট খুঁজুন…"
+msgstr "Search your posts…"
+
+#: core/templates/components/topbar.html:33
+#: core/templates/core/guardian_dashboard.html:52
+#: core/templates/core/guardian_dashboard.html:75
+msgid "Search jobs"
+msgstr "Search jobs"
+
+#: core/templates/components/topbar.html:33
+msgid "Search your posts"
+msgstr "Search your posts"
+
+#: core/templates/components/topbar.html:50
+msgid "Notifications"
+msgstr "Notifications"
+
+#: core/templates/components/topbar.html:60
+msgid "Notifications panel"
+msgstr "Notifications panel"
+
+#: core/templates/components/topbar.html:62
+#: core/templates/partials/notifications_dropdown.html:3
+msgid "নোটিফিকেশন"
+msgstr "Notifications"
+
+#: core/templates/components/topbar.html:63
+msgid "Loading"
+msgstr "Loading"
+
+#: core/templates/components/topbar.html:76
+#: core/templates/components/topbar.html:92
+msgid "No email set"
+msgstr "No email set"
+
+#: core/templates/components/topbar.html:102
+msgid "প্রোফাইল ও সেটিংস"
+msgstr "Profile & settings"
+
+#: core/templates/components/topbar.html:110
+msgid "কথোপকথন (Conversations)"
+msgstr "Conversations"
+
+#: core/templates/core/conversations.html:4
+msgid "কথোপকথন - FindMyHomeTutor"
+msgstr "Conversations - FindMyHomeTutor"
+
+#: core/templates/core/conversations.html:5
+msgid "Conversations"
+msgstr "Conversations"
+
+#: core/templates/core/conversations.html:10
+msgid "সক্রিয় কথোপকথন (Active Conversations)"
+msgstr "Active Conversations"
+
+#: core/templates/core/conversations.html:11
+msgid ""
+"শর্টলিস্ট করা প্রার্থীদের সাথে মেসেজ করুন, বাসায় ভিজিটের তারিখ ঠিক করুন ও "
+"ভিডিও ইন্টারভিউতে যুক্ত হোন।"
+msgstr ""
+"Message shortlisted candidates, fix home-visit dates, and join video "
+"interviews."
+
+#: core/templates/core/conversations.html:21
+#: core/templates/core/structured_chat.html:41
+msgid "&bull; Class"
+msgstr "&bull; Class"
+
+#: core/templates/core/conversations.html:31
+msgid "টিউটর:"
+msgstr "Tutor:"
+
+#: core/templates/core/conversations.html:33
+#: core/templates/core/tutor_applications.html:79
+msgid "অভিভাবক:"
+msgstr "Guardian:"
+
+#: core/templates/core/conversations.html:52
+msgid "চ্যাট খুলুন (Open Chat)"
+msgstr "Open Chat"
+
+#: core/templates/core/conversations.html:60
+msgid "Interview Room"
+msgstr "Interview Room"
+
+#: core/templates/core/conversations.html:68
+msgid "এখনো কোনো কথোপকথন শুরু হয়নি"
+msgstr "No conversations yet"
+
+#: core/templates/core/conversations.html:68
+msgid ""
+"শর্টলিস্ট করা প্রার্থীদের সাথে এখানে সরাসরি চ্যাট ও ভিজিট শিডিউল করতে "
+"পারবেন।"
+msgstr ""
+"Chat directly with shortlisted candidates and schedule home visits here."
+
+#: core/templates/core/create_job.html:4
+msgid "টিউশন পোস্ট সম্পাদনা"
+msgstr "Edit tuition post"
+
+#: core/templates/core/create_job.html:4
+#: core/templates/core/guardian_dashboard.html:23
+msgid "নতুন টিউশন পোস্ট"
+msgstr "New tuition post"
+
+#: core/templates/core/create_job.html:4
+msgid "- FindMyHomeTutor"
+msgstr "- FindMyHomeTutor"
+
+#: core/templates/core/create_job.html:12
+msgid "টিউশন পোস্ট সম্পাদনা করুন"
+msgstr "Edit your tuition post"
+
+#: core/templates/core/create_job.html:12
+msgid "নতুন টিউশন রিকোয়েস্ট পোস্ট করুন"
+msgstr "Post a new tuition request"
+
+#: core/templates/core/create_job.html:15
+msgid "টিউশনের তথ্য আপডেট করুন।"
+msgstr "Update the tuition details."
+
+#: core/templates/core/create_job.html:15
+msgid ""
+"বিষয়, শ্রেণি, এলাকা ও বেতন উল্লেখ করুন — যোগ্য টিউটররা সরাসরি আবেদন করবেন।"
+msgstr ""
+"Mention the subject, class, area and salary — qualified tutors will apply "
+"directly."
+
+#: core/templates/core/create_job.html:24
+#: core/templates/core/profile_edit.html:32
+msgid "অনুগ্রহ করে নিচের ত্রুটিগুলো ঠিক করুন:"
+msgstr "Please fix the following errors:"
+
+#: core/templates/core/create_job.html:36
+msgid "একাডেমিক ও বিষয় তথ্য"
+msgstr "Academic & subject information"
+
+#: core/templates/core/create_job.html:41
+msgid "Subject(s) / বিষয়"
+msgstr "Subject(s)"
+
+#: core/templates/core/create_job.html:45
+msgid "e.g. Mathematics, Physics"
+msgstr "e.g. Mathematics, Physics"
+
+#: core/templates/core/create_job.html:50
+msgid "Class / Grade (শ্রেণি)"
+msgstr "Class / Grade"
+
+#: core/templates/core/create_job.html:54
+msgid "e.g. Class 8, HSC 1st Year"
+msgstr "e.g. Class 8, HSC 1st Year"
+
+#: core/templates/core/create_job.html:59
+msgid "Medium (মাধ্যম)"
+msgstr "Medium"
+
+#: core/templates/core/create_job.html:62
+msgid "e.g. Bangla Medium, English Version"
+msgstr "e.g. Bangla Medium, English Version"
+
+#: core/templates/core/create_job.html:66
+msgid "Student's School/College"
+msgstr "Student's School/College"
+
+#: core/templates/core/create_job.html:69
+msgid "e.g. Viqarunnisa Noon School (optional)"
+msgstr "e.g. Viqarunnisa Noon School (optional)"
+
+#: core/templates/core/create_job.html:77
+msgid "টিউটর ও শিক্ষার্থীর তথ্য"
+msgstr "Tutor & student information"
+
+#: core/templates/core/create_job.html:82
+msgid "Preferred Tutor Gender"
+msgstr "Preferred Tutor Gender"
+
+#: core/templates/core/create_job.html:85
+msgid "Any Gender"
+msgstr "Any Gender"
+
+#: core/templates/core/create_job.html:92
+msgid "Student Count and Gender"
+msgstr "Student Count and Gender"
+
+#: core/templates/core/create_job.html:95
+msgid "e.g. 1 Male Student, 2 Female Students"
+msgstr "e.g. 1 Male Student, 2 Female Students"
+
+#: core/templates/core/create_job.html:103
+msgid "সময়সূচি ও মাসিক বেতন"
+msgstr "Schedule & monthly salary"
+
+#: core/templates/core/create_job.html:108
+msgid "Days Per Week (সপ্তাহে কত দিন)"
+msgstr "Days Per Week"
+
+#: core/templates/core/create_job.html:116
+msgid "Preferred Timing"
+msgstr "Preferred Timing"
+
+#: core/templates/core/create_job.html:119
+msgid "e.g. বিকাল ৪:০০ - ৫:৩০"
+msgstr "e.g. 4:00 PM - 5:30 PM"
+
+#: core/templates/core/create_job.html:123
+msgid "Offered Monthly Salary (৳ BDT)"
+msgstr "Offered Monthly Salary (৳ BDT)"
+
+#: core/templates/core/create_job.html:127
+msgid "e.g. 6000"
+msgstr "e.g. 6000"
+
+#: core/templates/core/create_job.html:132
+msgid "Starting Date / Month"
+msgstr "Starting Date / Month"
+
+#: core/templates/core/create_job.html:136
+msgid "e.g. Immediate, 1st January"
+msgstr "e.g. Immediate, 1st January"
+
+#: core/templates/core/create_job.html:145
+msgid "বাসার এলাকা ও ঠিকানা"
+msgstr "Home area & address"
+
+#: core/templates/core/create_job.html:150
+msgid ""
+"আপনার এলাকা তালিকায় না থাকলে ক্যাসকেড ফাঁকা রেখে নিচে সরাসরি ঠিকানা লিখুন।"
+msgstr ""
+"If your area isn't listed, leave the cascade blank and type the address "
+"directly below."
+
+#: core/templates/core/create_job.html:152
+msgid "Full Address / ঠিকানা (ক্যাসকেড থেকে অটো-ফিল হবে)"
+msgstr "Full Address (auto-filled from the cascade)"
+
+#: core/templates/core/create_job.html:156
+msgid "e.g. Dhanmondi, Dhaka"
+msgstr "e.g. Dhanmondi, Dhaka"
+
+#: core/templates/core/create_job.html:160
+msgid "Detailed Address / Landmark"
+msgstr "Detailed Address / Landmark"
+
+#: core/templates/core/create_job.html:163
+msgid "e.g. House 42, Road 11, near LabAid Hospital"
+msgstr "e.g. House 42, Road 11, near LabAid Hospital"
+
+#: core/templates/core/create_job.html:170
+msgid "পরিবর্তনগুলো সাথে সাথেই আপডেট হবে।"
+msgstr "Changes will be updated immediately."
+
+#: core/templates/core/create_job.html:170
+msgid "পোস্ট করার সাথে সাথে টিউশন বোর্ডে প্রকাশিত হবে।"
+msgstr "It will be published to the tuition board as soon as you post it."
+
+#: core/templates/core/create_job.html:176
+#: core/templates/core/guardian_profile_edit.html:70
+#: core/templates/core/profile_edit.html:268
+msgid "Cancel"
+msgstr "Cancel"
+
+#: core/templates/core/create_job.html:180
+msgid "পরিবর্তন সেভ করুন"
+msgstr "Save changes"
+
+#: core/templates/core/dashboard_home.html:4
+msgid "ড্যাশবোর্ড — FindMyHomeTutor"
+msgstr "Dashboard — FindMyHomeTutor"
+
+#: core/templates/core/dashboard_home.html:17
+msgid "আপনার টিউটর প্রোফাইল সম্পূর্ণ করুন"
+msgstr "Complete your tutor profile"
+
+#: core/templates/core/dashboard_home.html:19
+msgid ""
+"টিউশনে আবেদন করার আগে আপনার ফোন নম্বর, বিশ্ববিদ্যালয়, বিষয় ও প্রত্যাশিত বেতন"
+" যোগ করুন।"
+msgstr ""
+"Add your phone number, university, subjects and expected salary before "
+"applying to tuitions."
+
+#: core/templates/core/dashboard_home.html:27
+#: core/templates/core/dashboard_home.html:183
+msgid "প্রোফাইল আপডেট করুন"
+msgstr "Update profile"
+
+#: core/templates/core/dashboard_home.html:40
+msgid "অভিভাবক ড্যাশবোর্ড &bull; Guardian"
+msgstr "Guardian Dashboard"
+
+#: core/templates/core/dashboard_home.html:40
+msgid "টিউটর ড্যাশবোর্ড &bull; Tutor"
+msgstr "Tutor Dashboard"
+
+#: core/templates/core/dashboard_home.html:43
+#: core/templates/core/guardian_dashboard.html:14
+msgid "স্বাগতম,"
+msgstr "Welcome,"
+
+#: core/templates/core/dashboard_home.html:47
+msgid ""
+"আপনার টিউশন পোস্ট পরিচালনা করুন, আবেদনকারীদের প্রোফাইল দেখুন, বাসায় ভিজিটের "
+"তারিখ ঠিক করুন এবং সেরা শিক্ষক নির্বাচন করুন।"
+msgstr ""
+"Manage your tuition posts, view applicant profiles, fix home-visit dates and"
+" choose the best teacher."
+
+#: core/templates/core/dashboard_home.html:49
+msgid ""
+"আপনার এলাকার নতুন টিউশনগুলো দেখুন, আবেদন করুন এবং অভিভাবকদের সাথে সরাসরি "
+"যোগাযোগ করুন।"
+msgstr "See new tuitions in your area, apply, and contact guardians directly."
+
+#: core/templates/core/dashboard_home.html:63
+msgid "অ্যাকাউন্ট স্ট্যাটাস"
+msgstr "Account status"
+
+#: core/templates/core/dashboard_home.html:66
+msgid "সক্রিয় (Active)"
+msgstr "Active"
+
+#: core/templates/core/dashboard_home.html:82
+msgid "মোট টিউশন পোস্ট"
+msgstr "Total tuition posts"
+
+#: core/templates/core/dashboard_home.html:91
+msgid "টিউটর আবেদন"
+msgstr "Tutor applications"
+
+#: core/templates/core/dashboard_home.html:100
+#: core/templates/core/dashboard_home.html:128
+msgid "চলমান কথোপকথন"
+msgstr "Ongoing conversations"
+
+#: core/templates/core/dashboard_home.html:110
+msgid "মোট আবেদন"
+msgstr "Total applications"
+
+#: core/templates/core/dashboard_home.html:119
+msgid "উপলব্ধ টিউশন"
+msgstr "Available tuitions"
+
+#: core/templates/core/dashboard_home.html:138
+msgid "দ্রুত কার্যক্রম (Quick Actions)"
+msgstr "Quick Actions"
+
+#: core/templates/core/dashboard_home.html:149
+#: core/templates/core/guardian_dashboard.html:367
+msgid "নতুন টিউশন পোস্ট করুন"
+msgstr "Post a new tuition"
+
+#: core/templates/core/dashboard_home.html:157
+msgid "পোস্ট ও আবেদন দেখুন"
+msgstr "View posts & applications"
+
+#: core/templates/core/dashboard_home.html:165
+msgid "Available Tuitions খুঁজুন"
+msgstr "Find Available Tuitions"
+
+#: core/templates/core/dashboard_home.html:175
+#: core/templates/core/tutor_applications.html:161
+msgid "টিউশন বোর্ড দেখুন"
+msgstr "View tuition board"
+
+#: core/templates/core/dashboard_home.html:194
+msgid "সাম্প্রতিক কার্যক্রম (Recent Activity)"
+msgstr "Recent Activity"
+
+#: core/templates/core/dashboard_home.html:201
+msgid "কথোপকথন দেখুন &rarr;"
+msgstr "View conversations →"
+
+#: core/templates/core/dashboard_home.html:215
+#: core/templates/core/job_board.html:185
+#: core/templates/partials/notifications_dropdown.html:32
+msgid "ago"
+msgstr "ago"
+
+#: core/templates/core/dashboard_home.html:224
+msgid "কোনো সাম্প্রতিক কার্যক্রম নেই"
+msgstr "No recent activity"
+
+#: core/templates/core/dashboard_home.html:225
+msgid "আপনার আবেদন, ভিজিট শিডিউল ও চ্যাট আপডেট এখানে দেখা যাবে।"
+msgstr "Your applications, visit schedules and chat updates will appear here."
+
+#: core/templates/core/guardian_dashboard.html:4
+msgid "আমার টিউশন পোস্টসমূহ - FindMyHomeTutor"
+msgstr "My Tuition Posts - FindMyHomeTutor"
+
+#: core/templates/core/guardian_dashboard.html:5
+msgid "My Tuition Job Posts"
+msgstr "My Tuition Job Posts"
+
+#: core/templates/core/guardian_dashboard.html:15
+msgid "আপনার টিউশন পোস্ট পরিচালনা করুন এবং টিউটরদের আবেদন পর্যালোচনা করুন।"
+msgstr "Manage your tuition posts and review tutor applications."
+
+#: core/templates/core/guardian_dashboard.html:45
+msgid "আপনার পোস্ট খুঁজুন..."
+msgstr "Search your posts..."
+
+#: core/templates/core/guardian_dashboard.html:68
+msgid "বিষয় বা এলাকা খুঁজুন (e.g. Math, Dhanmondi)"
+msgstr "Search by subject or area (e.g. Math, Dhanmondi)"
+
+#: core/templates/core/guardian_dashboard.html:85
+msgid "Clear search"
+msgstr "Clear search"
+
+#: core/templates/core/guardian_dashboard.html:100
+msgid "আপনার পোস্টকৃত টিউশনসমূহ"
+msgstr "Your posted tuitions"
+
+#: core/templates/core/guardian_dashboard.html:108
+msgid "Clear Search"
+msgstr "Clear Search"
+
+#: core/templates/core/guardian_dashboard.html:130
+#: core/templates/core/tutor_applications.html:66
+msgid "Class:"
+msgstr "Class:"
+
+#: core/templates/core/guardian_dashboard.html:130
+msgid "&bull; Days:"
+msgstr "&bull; Days:"
+
+#: core/templates/core/guardian_dashboard.html:130
+#: core/templates/core/structured_chat.html:248
+msgid "days/wk"
+msgstr "days/wk"
+
+#: core/templates/core/guardian_dashboard.html:130
+msgid "&bull; Location:"
+msgstr "&bull; Location:"
+
+#: core/templates/core/guardian_dashboard.html:135
+msgid "নির্ধারিত বেতন"
+msgstr "Fixed salary"
+
+#: core/templates/core/guardian_dashboard.html:136
+#: core/templates/core/guardian_dashboard.html:242
+#: core/templates/core/interview_room.html:110
+#: core/templates/core/interview_room.html:173
+#: core/templates/core/job_board.html:233
+#: core/templates/core/structured_chat.html:48
+#: core/templates/core/structured_chat.html:446
+#: core/templates/core/structured_chat.html:499
+#: core/templates/core/tutor_applications.html:92
+#: core/templates/core/tutor_detail.html:38
+msgid "/মাস"
+msgstr "/month"
+
+#: core/templates/core/guardian_dashboard.html:145
+msgid "Edit job post"
+msgstr "Edit job post"
+
+#: core/templates/core/guardian_dashboard.html:146
+msgid "Edit"
+msgstr "Edit"
+
+#: core/templates/core/guardian_dashboard.html:155
+msgid "Pause job post"
+msgstr "Pause job post"
+
+#: core/templates/core/guardian_dashboard.html:156
+msgid "Pause"
+msgstr "Pause"
+
+#: core/templates/core/guardian_dashboard.html:164
+msgid "Reopen job post"
+msgstr "Reopen job post"
+
+#: core/templates/core/guardian_dashboard.html:165
+msgid "Reopen"
+msgstr "Reopen"
+
+#: core/templates/core/guardian_dashboard.html:175
+msgid "Close job post"
+msgstr "Close job post"
+
+#: core/templates/core/guardian_dashboard.html:176
+msgid "Close"
+msgstr "Close"
+
+#: core/templates/core/guardian_dashboard.html:187
+msgid "আবেদনকারী টিউটর ("
+msgstr "Applying tutors ("
+
+#: core/templates/core/guardian_dashboard.html:210
+#: core/templates/core/structured_chat.html:475
+msgid "Verified Tutor"
+msgstr "Verified Tutor"
+
+#: core/templates/core/guardian_dashboard.html:224
+#: core/templates/core/structured_chat.html:171
+msgid "Scheduling"
+msgstr "Scheduling"
+
+#: core/templates/core/guardian_dashboard.html:229
+msgid "Degree:"
+msgstr "Degree:"
+
+#: core/templates/core/guardian_dashboard.html:230
+#: core/templates/core/structured_chat.html:507
+#: core/templates/core/tutor_detail.html:54
+msgid "Expertise:"
+msgstr "Expertise:"
+
+#: core/templates/core/guardian_dashboard.html:232
+msgid "Confirmed Visit:"
+msgstr "Confirmed Visit:"
+
+#: core/templates/core/guardian_dashboard.html:234
+msgid "Proposed:"
+msgstr "Proposed:"
+
+#: core/templates/core/guardian_dashboard.html:242
+msgid "Expected:"
+msgstr "Expected:"
+
+#: core/templates/core/guardian_dashboard.html:249
+msgid "Profile"
+msgstr "Profile"
+
+#: core/templates/core/guardian_dashboard.html:255
+#, fuzzy
+#| msgid "এখনো কোনো রিভিউ দেওয়া হয়নি।"
+msgid "আবেদনটি বাদ দেওয়া হয়েছে"
+msgstr "Application has been passed on"
+
+#: core/templates/core/guardian_dashboard.html:259
+msgid "Pass on tutor"
+msgstr "Pass on tutor"
+
+#: core/templates/core/guardian_dashboard.html:260
+msgid "Pass"
+msgstr "Pass"
+
+#: core/templates/core/guardian_dashboard.html:264
+#, fuzzy
+#| msgid "টিউটরের রেজাল্ট ও রিভিউ দেখার সুবিধা"
+msgid "টিউটরকে শর্টলিস্ট ও চ্যাট শুরু করা হয়েছে"
+msgstr "Tutor shortlisted and chat started"
+
+#: core/templates/core/guardian_dashboard.html:267
+msgid "Shortlist and schedule tutor"
+msgstr "Shortlist and schedule tutor"
+
+#: core/templates/core/guardian_dashboard.html:269
+msgid "Shortlist &amp; Chat"
+msgstr "Shortlist &amp; Chat"
+
+#: core/templates/core/guardian_dashboard.html:278
+msgid "Schedule and chat with tutor"
+msgstr "Schedule and chat with tutor"
+
+#: core/templates/core/guardian_dashboard.html:280
+msgid "Schedule &amp; Chat"
+msgstr "Schedule &amp; Chat"
+
+#: core/templates/core/guardian_dashboard.html:288
+msgid "Open chat with tutor"
+msgstr "Open chat with tutor"
+
+#: core/templates/core/guardian_dashboard.html:290
+#: core/templates/core/guardian_dashboard.html:309
+msgid "Chat"
+msgstr "Chat"
+
+#: core/templates/core/guardian_dashboard.html:297
+msgid "Enter video interview room"
+msgstr "Enter video interview room"
+
+#: core/templates/core/guardian_dashboard.html:299
+msgid "Enter Interview"
+msgstr "Enter Interview"
+
+#: core/templates/core/guardian_dashboard.html:307
+msgid "Open chat with hired tutor"
+msgstr "Open chat with hired tutor"
+
+#: core/templates/core/guardian_dashboard.html:316
+msgid "View hired interview room and review"
+msgstr "View hired interview room and review"
+
+#: core/templates/core/guardian_dashboard.html:318
+msgid "Hired!"
+msgstr "Hired!"
+
+#: core/templates/core/guardian_dashboard.html:332
+msgid "এখনো কোনো টিউটর আবেদন করেননি।"
+msgstr "No tutor has applied yet."
+
+#: core/templates/core/guardian_dashboard.html:342
+#: core/templates/core/job_board.html:286
+msgid "Page"
+msgstr "Page"
+
+#: core/templates/core/guardian_dashboard.html:342
+#: core/templates/core/job_board.html:286
+msgid "of"
+msgstr "of"
+
+#: core/templates/core/guardian_dashboard.html:350
+#: core/templates/core/job_board.html:291
+msgid "Previous"
+msgstr "Previous"
+
+#: core/templates/core/guardian_dashboard.html:359
+#: core/templates/core/job_board.html:296
+msgid "Next"
+msgstr "Next"
+
+#: core/templates/core/guardian_dashboard.html:367
+msgid "কোনো টিউশন পোস্ট নেই"
+msgstr "No tuition posts yet"
+
+#: core/templates/core/guardian_dashboard.html:367
+msgid "যোগ্য টিউটর পেতে আপনার প্রথম টিউশন রিকোয়েস্ট পোস্ট করুন।"
+msgstr "Post your first tuition request to get qualified tutors."
+
+#: core/templates/core/guardian_profile_edit.html:4
+msgid "অভিভাবক প্রোফাইল ও সেটিংস - FindMyHomeTutor"
+msgstr "Guardian Profile & Settings - FindMyHomeTutor"
+
+#: core/templates/core/guardian_profile_edit.html:5
+msgid "Guardian Profile"
+msgstr "Guardian Profile"
+
+#: core/templates/core/guardian_profile_edit.html:10
+msgid "অভিভাবক প্রোফাইল ও যোগাযোগ"
+msgstr "Guardian profile & contact"
+
+#: core/templates/core/guardian_profile_edit.html:11
+msgid "টিউটরদের সাথে দ্রুত যোগাযোগের জন্য আপনার ফোন ও এলাকা আপডেট রাখুন।"
+msgstr "Keep your phone and area updated so tutors can reach you quickly."
+
+#: core/templates/core/guardian_profile_edit.html:28
+msgid "Phone Number"
+msgstr "Phone Number"
+
+#: core/templates/core/guardian_profile_edit.html:38
+#: core/templates/core/profile_edit.html:101
+msgid "City (শহর)"
+msgstr "City"
+
+#: core/templates/core/guardian_profile_edit.html:40
+#: core/templates/core/profile_edit.html:105
+msgid "Dhaka"
+msgstr "Dhaka"
+
+#: core/templates/core/guardian_profile_edit.html:48
+msgid "Neighborhood / Area (এলাকা)"
+msgstr "Neighborhood / Area"
+
+#: core/templates/core/guardian_profile_edit.html:50
+msgid "Dhanmondi, Gulshan, Uttara..."
+msgstr "Dhanmondi, Gulshan, Uttara..."
+
+#: core/templates/core/guardian_profile_edit.html:58
+msgid "Family / Tuition Preferences"
+msgstr "Family / Tuition Preferences"
+
+#: core/templates/core/guardian_profile_edit.html:60
+msgid "শিক্ষার্থীর পড়াশোনা সম্পর্কিত বিশেষ কোনো নির্দেশনা লিখুন..."
+msgstr "Write any special instructions about the student's studies..."
+
+#: core/templates/core/guardian_profile_edit.html:72
+msgid "সেভ করুন (Save Profile)"
+msgstr "Save Profile"
+
+#: core/templates/core/interview_room.html:4
+msgid "ভিডিও ইন্টারভিউ রুম - FindMyHomeTutor"
+msgstr "Video Interview Room - FindMyHomeTutor"
+
+#: core/templates/core/interview_room.html:16
+msgid "চ্যাট ও শিডিউলে ফিরুন"
+msgstr "Back to chat & schedule"
+
+#: core/templates/core/interview_room.html:26
+msgid "Live Room"
+msgstr "Live Room"
+
+#: core/templates/core/interview_room.html:45
+msgid "Open in Tab"
+msgstr "Open in Tab"
+
+#: core/templates/core/interview_room.html:55
+msgid "Local Camera Preview"
+msgstr "Local Camera Preview"
+
+#: core/templates/core/interview_room.html:56
+msgid "ক্যামেরা অনুমতি দিন অথবা মাল্টি-পার্টি লাইভ ভিডিও কলের জন্য"
+msgstr "Allow camera access for multi-party live video calls, or"
+
+#: core/templates/core/interview_room.html:56
+msgid "DAILY_API_KEY"
+msgstr "DAILY_API_KEY"
+
+#: core/templates/core/interview_room.html:56
+msgid "সেট করুন।"
+msgstr "set it up."
+
+#: core/templates/core/interview_room.html:62
+msgid "PREVIEW"
+msgstr "PREVIEW"
+
+#: core/templates/core/interview_room.html:69
+msgid "READY"
+msgstr "READY"
+
+#: core/templates/core/interview_room.html:82
+msgid "Screen sharing is available inside live Daily.co rooms."
+msgstr "Screen sharing is available inside live Daily.co rooms."
+
+#: core/templates/core/interview_room.html:82
+msgid "Share Screen"
+msgstr "Share Screen"
+
+#: core/templates/core/interview_room.html:92
+msgid "Leave Room"
+msgstr "Leave Room"
+
+#: core/templates/core/interview_room.html:102
+msgid "প্রার্থী মূল্যায়ন"
+msgstr "Candidate evaluation"
+
+#: core/templates/core/interview_room.html:103
+msgid "Tutor Profile Specifications"
+msgstr "Tutor Profile Specifications"
+
+#: core/templates/core/interview_room.html:104
+msgid "ইন্টারভিউ চলাকালীন টিউটরের একাডেমিক যোগ্যতা ও বেতন দেখে সিদ্ধান্ত নিন।"
+msgstr ""
+"During the interview, review the tutor's academic qualifications and salary "
+"to decide."
+
+#: core/templates/core/interview_room.html:109
+msgid "প্রত্যাশিত বেতন:"
+msgstr "Expected salary:"
+
+#: core/templates/core/interview_room.html:115
+msgid "Degree Background"
+msgstr "Degree Background"
+
+#: core/templates/core/interview_room.html:123
+msgid "Honours Univ"
+msgstr "Honours Univ"
+
+#: core/templates/core/interview_room.html:127
+msgid "Honours Dept"
+msgstr "Honours Dept"
+
+#: core/templates/core/interview_room.html:135
+msgid "HSC Result"
+msgstr "HSC Result"
+
+#: core/templates/core/interview_room.html:136
+#: core/templates/core/interview_room.html:141
+#: core/templates/core/profile_edit.html:217
+#: core/templates/core/profile_edit.html:236
+msgid "GPA"
+msgstr "GPA"
+
+#: core/templates/core/interview_room.html:140
+msgid "SSC Result"
+msgstr "SSC Result"
+
+#: core/templates/core/interview_room.html:147
+msgid "Expertise Subjects"
+msgstr "Expertise Subjects"
+
+#: core/templates/core/interview_room.html:156
+msgid "Download CV Document"
+msgstr "Download CV Document"
+
+#: core/templates/core/interview_room.html:165
+#: core/templates/core/structured_chat.html:40
+msgid "টিউশন বিস্তারিত"
+msgstr "Tuition details"
+
+#: core/templates/core/interview_room.html:166
+msgid "Tuition Request Details"
+msgstr "Tuition Request Details"
+
+#: core/templates/core/interview_room.html:167
+msgid "অভিভাবকের দেওয়া সময়সূচি, বাসার ঠিকানা ও বেতনের তথ্য দেখুন।"
+msgstr "See the schedule, home address and salary given by the guardian."
+
+#: core/templates/core/interview_room.html:172
+msgid "নির্ধারিত বেতন:"
+msgstr "Fixed salary:"
+
+#: core/templates/core/interview_room.html:179
+msgid "Student Class"
+msgstr "Student Class"
+
+#: core/templates/core/interview_room.html:183
+#: core/templates/core/job_board.html:207
+#: core/templates/core/profile_edit.html:248
+msgid "Medium"
+msgstr "Medium"
+
+#: core/templates/core/interview_room.html:184
+msgid "Not specified"
+msgstr "Not specified"
+
+#: core/templates/core/interview_room.html:190
+msgid "Days per week"
+msgstr "Days per week"
+
+#: core/templates/core/interview_room.html:191
+msgid "Days"
+msgstr "Days"
+
+#: core/templates/core/interview_room.html:194
+msgid "Time Slot"
+msgstr "Time Slot"
+
+#: core/templates/core/interview_room.html:195
+msgid "Flexible"
+msgstr "Flexible"
+
+#: core/templates/core/interview_room.html:200
+msgid "Student Details &amp; School"
+msgstr "Student Details &amp; School"
+
+#: core/templates/core/interview_room.html:201
+#, fuzzy
+#| msgid "Students"
+msgid "1 Student"
+msgstr "1 Student"
+
+#: core/templates/core/interview_room.html:201
+#: core/templates/core/structured_chat.html:248
+#: core/templates/core/structured_chat.html:506
+#: core/templates/core/tutor_detail.html:31
+#: core/templates/partials/chat_messages.html:5
+msgid "&bull;"
+msgstr "&bull;"
+
+#: core/templates/core/interview_room.html:205
+msgid "Tuition Address &amp; Location"
+msgstr "Tuition Address &amp; Location"
+
+#: core/templates/core/interview_room.html:218
+msgid "চূড়ান্ত সিদ্ধান্ত (Final Decision)"
+msgstr "Final Decision"
+
+#: core/templates/core/interview_room.html:224
+msgid "Pass / Reject"
+msgstr "Pass / Reject"
+
+#: core/templates/core/interview_room.html:231
+msgid "নিয়োগ দিন (Hire)"
+msgstr "Hire"
+
+#: core/templates/core/interview_room.html:240
+msgid "ইন্টারভিউ চলছে (In Progress)"
+msgstr "Interview in Progress"
+
+#: core/templates/core/interview_room.html:242
+msgid "অভিভাবক শীঘ্রই চূড়ান্ত নিয়োগের সিদ্ধান্ত নেবেন।"
+msgstr "The guardian will make the final hiring decision soon."
+
+#: core/templates/core/interview_room.html:249
+msgid "নিয়োগ নিশ্চিত ও সম্পন্ন!"
+msgstr "Hiring confirmed and complete!"
+
+#: core/templates/core/interview_room.html:251
+msgid "অভিভাবক সফলভাবে"
+msgstr "The guardian has successfully"
+
+#: core/templates/core/interview_room.html:251
+msgid "-কে এই টিউশনের জন্য নিয়োগ দিয়েছেন।"
+msgstr "hired for this tuition."
+
+#: core/templates/core/interview_room.html:257
+msgid "আপনার রিভিউ"
+msgstr "Your review"
+
+#: core/templates/core/interview_room.html:260
+#: core/templates/core/tutor_detail.html:92
+msgid "No written comment."
+msgstr "No written comment."
+
+#: core/templates/core/interview_room.html:265
+msgid "-কে রেটিং দিন"
+msgstr "Rate"
+
+#: core/templates/core/interview_room.html:267
+msgid "5 ★ — অসাধারণ (Excellent)"
+msgstr "5 ★ — Excellent"
+
+#: core/templates/core/interview_room.html:268
+msgid "4 ★ — খুব ভালো (Very Good)"
+msgstr "4 ★ — Very Good"
+
+#: core/templates/core/interview_room.html:269
+msgid "3 ★ — ভালো (Good)"
+msgstr "3 ★ — Good"
+
+#: core/templates/core/interview_room.html:270
+msgid "2 ★ — মোটামুটি (Fair)"
+msgstr "2 ★ — Fair"
+
+#: core/templates/core/interview_room.html:271
+msgid "1 ★ — দুর্বল (Poor)"
+msgstr "1 ★ — Poor"
+
+#: core/templates/core/interview_room.html:273
+msgid "আপনার অভিজ্ঞতা লিখুন..."
+msgstr "Write about your experience..."
+
+#: core/templates/core/interview_room.html:276
+msgid "রিভিউ জমা দিন"
+msgstr "Submit review"
+
+#: core/templates/core/interview_room.html:282
+msgid "Candidate Passed"
+msgstr "Candidate Passed"
+
+#: core/templates/core/interview_room.html:283
+msgid "The matchmaking pipeline for this candidate has concluded."
+msgstr "The matchmaking pipeline for this candidate has concluded."
+
+#: core/templates/core/job_board.html:4
+msgid "Available Tuitions - FindMyHomeTutor"
+msgstr "Available Tuitions - FindMyHomeTutor"
+
+#: core/templates/core/job_board.html:14
+msgid "পাওয়া যাওয়া টিউশন খুঁজে নিন"
+msgstr "Find available tuitions"
+
+#: core/templates/core/job_board.html:15
+msgid ""
+"Available Tuitions — অভিভাবকদের পোস্ট করা চলমান টিউশনগুলো দেখুন, ফিল্টার "
+"করুন এবং যোগ্য হলে আবেদন করুন।"
+msgstr ""
+"Available Tuitions — Browse ongoing tuitions posted by guardians, filter "
+"them, and apply if you're eligible."
+
+#: core/templates/core/job_board.html:20
+msgid "টি টিউশন পাওয়া গেছে"
+msgstr "tuitions found"
+
+#: core/templates/core/job_board.html:33
+msgid "আপনার এলাকা সিলেক্ট করুন"
+msgstr "Select your area"
+
+#: core/templates/core/job_board.html:34
+msgid ""
+"নিজের এলাকার টিউশনগুলো সবার আগে দেখতে প্রোফাইলে আপনার শহর ও এলাকা সেট করুন।"
+msgstr ""
+"Set your city and area in your profile to see tuitions near you first."
+
+#: core/templates/core/job_board.html:40
+msgid "এলাকা সেট করুন"
+msgstr "Set area"
+
+#: core/templates/core/job_board.html:50
+msgid "আবেদনের আগে প্রোফাইল সম্পূর্ণ করুন"
+msgstr "Complete your profile before applying"
+
+#: core/templates/core/job_board.html:51
+msgid ""
+"ফোন নম্বর, বিশ্ববিদ্যালয়, একাডেমিক তথ্য ও প্রত্যাশিত বেতন যোগ করলেই আপনি "
+"টিউশনে আবেদন করতে পারবেন।"
+msgstr ""
+"Add your phone number, university, academic details and expected salary to "
+"apply for tuitions."
+
+#: core/templates/core/job_board.html:57
+msgid "প্রোফাইল সম্পূর্ণ করুন"
+msgstr "Complete profile"
+
+#: core/templates/core/job_board.html:65
+msgid "আপনার এলাকার কাছাকাছি টিউশন দেখানো হচ্ছে"
+msgstr "Showing tuitions near your area"
+
+#: core/templates/core/job_board.html:75
+msgid "All Divisions"
+msgstr "All Divisions"
+
+#: core/templates/core/job_board.html:75
+msgid "All Districts"
+msgstr "All Districts"
+
+#: core/templates/core/job_board.html:75
+msgid "All Thana/Upazila"
+msgstr "All Thana/Upazila"
+
+#: core/templates/core/job_board.html:75
+msgid "All Ward/Union"
+msgstr "All Ward/Union"
+
+#: core/templates/core/job_board.html:75
+msgid "All Areas"
+msgstr "All Areas"
+
+#: core/templates/core/job_board.html:78
+msgid "রোড / ল্যান্ডমার্ক (Road/Landmark)"
+msgstr "Road / Landmark"
+
+#: core/templates/core/job_board.html:80
+msgid "Select or type area…"
+msgstr "Select or type area…"
+
+#: core/templates/core/job_board.html:89
+msgid "সাধারণ খোঁজ (Subject / Class / Medium)"
+msgstr "General Search (Subject / Class / Medium)"
+
+#: core/templates/core/job_board.html:91
+msgid "e.g. Math, Class 10, English Medium"
+msgstr "e.g. Math, Class 10, English Medium"
+
+#: core/templates/core/job_board.html:97
+msgid "টিউশন কোড (Code)"
+msgstr "Tuition Code"
+
+#: core/templates/core/job_board.html:99
+msgid "FMHT-00002"
+msgstr "FMHT-00002"
+
+#: core/templates/core/job_board.html:105
+msgid "শ্রেণি (Class)"
+msgstr "Class"
+
+#: core/templates/core/job_board.html:109
+msgid "All Classes"
+msgstr "All Classes"
+
+#: core/templates/core/job_board.html:120
+msgid "মাধ্যম (Medium)"
+msgstr "Medium"
+
+#: core/templates/core/job_board.html:124
+msgid "All Mediums"
+msgstr "All Mediums"
+
+#: core/templates/core/job_board.html:135
+msgid "টিউটর (Gender)"
+msgstr "Tutor (Gender)"
+
+#: core/templates/core/job_board.html:139
+msgid "All"
+msgstr "All"
+
+#: core/templates/core/job_board.html:152
+msgid "Near me"
+msgstr "Near me"
+
+#: core/templates/core/job_board.html:159
+msgid "খুঁজুন"
+msgstr "Search"
+
+#: core/templates/core/job_board.html:164
+msgid "Reset"
+msgstr "Reset"
+
+#: core/templates/core/job_board.html:180
+#: core/templates/core/tutor_detail.html:43
+#: core/templates/partials/notifications_dropdown.html:6
+msgid "New"
+msgstr "New"
+
+#: core/templates/core/job_board.html:182
+msgid "Tuition Code"
+msgstr "Tuition Code"
+
+#: core/templates/core/job_board.html:185
+msgid "Published"
+msgstr "Published"
+
+#: core/templates/core/job_board.html:191
+msgid "Wanted Teacher"
+msgstr "Wanted Teacher"
+
+#: core/templates/core/job_board.html:195
+msgid "Students"
+msgstr "Students"
+
+#: core/templates/core/job_board.html:199
+msgid "Institute"
+msgstr "Institute"
+
+#: core/templates/core/job_board.html:203
+msgid "Class"
+msgstr "Class"
+
+#: core/templates/core/job_board.html:211
+msgid "Location"
+msgstr "Location"
+
+#: core/templates/core/job_board.html:219
+msgid "Schedule"
+msgstr "Schedule"
+
+#: core/templates/core/job_board.html:220
+msgid "days/week"
+msgstr "days/week"
+
+#: core/templates/core/job_board.html:232
+#: core/templates/core/tutor_applications.html:91
+msgid "মাসিক সম্মানী"
+msgstr "Monthly honorarium"
+
+#: core/templates/core/job_board.html:240
+msgid "Your post • View applicants"
+msgstr "Your post • View applicants"
+
+#: core/templates/core/job_board.html:244
+msgid "Account restricted"
+msgstr "Account restricted"
+
+#: core/templates/core/job_board.html:253
+#, fuzzy
+#| msgid "নিয়োগ সফলভাবে সম্পন্ন!"
+msgid "আবেদন সফলভাবে জমা হয়েছে!"
+msgstr "Application submitted successfully!"
+
+#: core/templates/core/job_board.html:255
+msgid "আবেদন করুন (Apply Now)"
+msgstr "Apply Now"
+
+#: core/templates/core/job_board.html:261
+msgid "Complete profile to apply"
+msgstr "Complete profile to apply"
+
+#: core/templates/core/job_board.html:266
+msgid "Guardian view"
+msgstr "Guardian view"
+
+#: core/templates/core/job_board.html:271
+msgid "Select role to apply"
+msgstr "Select role to apply"
+
+#: core/templates/core/job_board.html:276
+msgid "Login to Apply"
+msgstr "Login to Apply"
+
+#: core/templates/core/job_board.html:302
+msgid "এই মুহূর্তে কোনো টিউশন পাওয়া যায়নি"
+msgstr "No tuitions found right now"
+
+#: core/templates/core/job_board.html:302
+msgid "ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন অথবা কিছুক্ষণ পর দেখুন।"
+msgstr "Try changing the filters or check back shortly."
+
+#: core/templates/core/landing.html:1 core/templates/public_base.html:120
+msgid "FindMyHomeTutor — বাংলাদেশের বিশ্বস্ত হোম টিউটর প্ল্যাটফর্ম"
+msgstr "FindMyHomeTutor — Bangladesh's trusted home tutor platform"
+
+#: core/templates/core/landing.html:1
+msgid "কেন ব্যবহার করবেন?"
+msgstr "Why use us?"
+
+#: core/templates/core/landing.html:1
+msgid "অভিভাবকদের ভরসা"
+msgstr "Trusted by guardians"
+
+#: core/templates/core/landing.html:1
+msgid "কিভাবে কাজ করে"
+msgstr "How it works"
+
+#: core/templates/core/landing.html:1 core/templates/public_base.html:108
+msgid "শুরু করুন"
+msgstr "Get started"
+
+#: core/templates/core/landing.html:1
+msgid "বাংলাদেশের বিশ্বস্ত হোম টিউটর প্ল্যাটফর্ম"
+msgstr "Bangladesh's trusted home tutor platform"
+
+#: core/templates/core/landing.html:1
+msgid "ঘরে বসেই খুঁজে নিন আপনার সন্তানের জন্য"
+msgstr "Find, from home, for your child"
+
+#: core/templates/core/landing.html:1
+msgid "সেরা ও যাচাইকৃত হোম টিউটর"
+msgstr "the best, verified home tutors"
+
+#: core/templates/core/landing.html:1
+msgid ""
+"Find verified tutors from BUET, DU, Medical &amp; top universities across "
+"Bangladesh. কোনো মিডিয়া ফি বা দালালি ছাড়াই সরাসরি টিউটরের প্রোফাইল দেখুন, "
+"বাসায় ভিজিটের তারিখ ঠিক করুন এবং লাইভ ভিডিও ইন্টারভিউ নিন।"
+msgstr ""
+"Find verified tutors from BUET, DU, Medical & top universities across "
+"Bangladesh. View tutor profiles directly with no media fees or brokers, fix "
+"home-visit dates, and take live video interviews."
+
+#: core/templates/core/landing.html:1
+msgid "ইমেইল দিয়ে সাইন আপ"
+msgstr "Sign up with email"
+
+#: core/templates/core/landing.html:1
+msgid "অভিভাবক হিসেবে টিউটর খুঁজুন &rarr;"
+msgstr "Find a tutor as a guardian →"
+
+#: core/templates/core/landing.html:1
+msgid "টিউটর হিসেবে যোগ দিন &rarr;"
+msgstr "Join as a tutor →"
+
+#: core/templates/core/landing.html:1
+msgid "সব টিউশন দেখুন &rarr;"
+msgstr "See all tuitions →"
+
+#: core/templates/core/landing.html:1
+#, python-format
+msgid "০%% ফি"
+msgstr "0% fee"
+
+#: core/templates/core/landing.html:1
+msgid "কোনো মিডিয়া কমিশন নেই"
+msgstr "No media commission"
+
+#: core/templates/core/landing.html:1
+msgid "যাচাইকৃত"
+msgstr "Verified"
+
+#: core/templates/core/landing.html:1
+msgid "সঠিক একাডেমিক তথ্য"
+msgstr "Accurate academic information"
+
+#: core/templates/core/landing.html:1
+msgid "সারা দেশ"
+msgstr "Nationwide"
+
+#: core/templates/core/landing.html:1
+msgid "ঢাকা, চট্টগ্রাম, সিলেট ও সব শহর"
+msgstr "Dhaka, Chattogram, Sylhet and every city"
+
+#: core/templates/core/landing.html:1
+msgid "Bangladeshi home tutor teaching student at home"
+msgstr "Bangladeshi home tutor teaching student at home"
+
+#: core/templates/core/landing.html:1
+msgid "১-অন-১ হোম টিউশন"
+msgstr "1-on-1 home tuition"
+
+#: core/templates/core/landing.html:1
+msgid "যত্নসহকারে পাঠদান ও গাইডলাইন"
+msgstr "Careful teaching and guidance"
+
+#: core/templates/core/landing.html:1
+msgid "লাইভ ইন্টারভিউ ও ভিজিট"
+msgstr "Live interview & home visit"
+
+#: core/templates/core/landing.html:1
+msgid "বাসায় আসার আগে সরাসরি কথা"
+msgstr "Talk directly before they come home"
+
+#: core/templates/core/landing.html:1
+msgid "কেন আমাদের ওয়েবসাইট ব্যবহার করবেন?"
+msgstr "Why use our website?"
+
+#: core/templates/core/landing.html:1
+msgid "বাংলাদেশে টিউশন খোঁজার সবচেয়ে সহজ ও নিরাপদ মাধ্যম"
+msgstr "The easiest and safest way to find tuition in Bangladesh"
+
+#: core/templates/core/landing.html:1
+msgid ""
+"অভিভাবক ও টিউটর—উভয়ের সময়, নিরাপত্তা এবং সঠিক ম্যাচিং নিশ্চিত করতে "
+"FindMyHomeTutor-এ রয়েছে আধুনিক সব সুবিধা।"
+msgstr ""
+"FindMyHomeTutor has modern features to ensure both guardians' and tutors' "
+"time, safety and the right matching."
+
+#: core/templates/core/landing.html:1
+msgid "যাচাইকৃত ও যোগ্য টিউটর"
+msgstr "Verified, qualified tutors"
+
+#: core/templates/core/landing.html:1
+msgid ""
+"টিউটরের বিশ্ববিদ্যালয়, বিভাগ, SSC/HSC রেজাল্ট, অভিজ্ঞতা ও সিভি দেখে "
+"নিশ্চিন্তে পছন্দ করুন।"
+msgstr ""
+"Choose with confidence after seeing the tutor's university, department, "
+"SSC/HSC results, experience and CV."
+
+#: core/templates/core/landing.html:1
+msgid "কোনো মিডিয়া ঝামেলা নেই"
+msgstr "No media hassles"
+
+#: core/templates/core/landing.html:1
+msgid ""
+"অতিরিক্ত দালালি বা মিডিয়া ফি ছাড়াই সরাসরি অভিভাবক ও টিউটরের মাঝে স্বচ্ছ "
+"যোগাযোগ ও নিয়োগ।"
+msgstr ""
+"Transparent communication and hiring directly between guardian and tutor, "
+"with no brokers or media fees."
+
+#: core/templates/core/landing.html:1
+msgid "ভিজিট তারিখ ও ভিডিও কল"
+msgstr "Visit dates & video calls"
+
+#: core/templates/core/landing.html:1
+msgid ""
+"অ্যাপেই মেসেঞ্জার চ্যাট করুন, বাসায় আসার সম্ভাব্য তারিখ ঠিক করুন এবং ভিডিও "
+"কলে কথা বলে নিশ্চিত হোন।"
+msgstr ""
+"Chat in the messenger, fix a possible home-visit date, and confirm over a "
+"video call — all in the app."
+
+#: core/templates/core/landing.html:1
+msgid "সব medium ও এলাকায় সুবিধা"
+msgstr "Available in all mediums and areas"
+
+#: core/templates/core/landing.html:1
+msgid ""
+"বাংলা মিডিয়াম, ইংলিশ ভার্সন, ও/এ-লেভেল এবং ভর্তি পরীক্ষার জন্য আপনার নিজের "
+"এলাকায় টিউশন খুঁজুন।"
+msgstr ""
+"Find tuition in your own area for Bangla medium, English version, O/A-level "
+"and admission tests."
+
+#: core/templates/core/landing.html:1
+msgid "Satisfied Bangladeshi guardian checking tutor progress"
+msgstr "Satisfied Bangladeshi guardian checking tutor progress"
+
+#: core/templates/core/landing.html:1
+msgid "সন্তুষ্ট অভিভাবকদের আস্থা"
+msgstr "The trust of satisfied guardians"
+
+#: core/templates/core/landing.html:1
+msgid "নিরাপদ ম্যাচমেকিং ও রিভিউ সিস্টেম"
+msgstr "Safe matchmaking and review system"
+
+#: core/templates/core/landing.html:1
+msgid "অভিভাবকদের জন্য নিশ্চিন্ত সমাধান"
+msgstr "A worry-free solution for guardians"
+
+#: core/templates/core/landing.html:1
+msgid "সন্তানের পড়াশোনা নিয়ে আর দুশ্চিন্তা নয়"
+msgstr "No more worrying about your child's studies"
+
+#: core/templates/core/landing.html:1
+msgid ""
+"“আগে ভালো টিউটর খুঁজতে গেলে পরিচিতদের ওপর ভরসা করতে হতো বা টিউশন মিডিয়াকে "
+"টাকা দিতে হতো। FindMyHomeTutor-এ আমার ছেলের ক্লাস ও বিষয় লিখে পোস্ট দেওয়ার "
+"পরপরই কয়েকজন দক্ষ বিশ্ববিদ্যালয় শিক্ষার্থীর আবেদন পাই। চ্যাটে কথা বলে ও "
+"বাসায় আসার তারিখ ঠিক করে সহজেই সেরা টিউটর পেয়ে গেছি।”"
+msgstr ""
+"“Before, finding a good tutor meant relying on acquaintances or paying a "
+"tuition media. On FindMyHomeTutor, right after I posted my son's class and "
+"subjects, I got applications from several skilled university students. After"
+" chatting and fixing a home-visit date, I easily found the best tutor.”"
+
+#: core/templates/core/landing.html:1
+msgid "— ফারজানা আক্তার, অভিভাবক (ধানমন্ডি, ঢাকা)"
+msgstr "— Farzana Akter, Guardian (Dhanmondi, Dhaka)"
+
+#: core/templates/core/landing.html:1
+msgid "টিউটরের রেজাল্ট ও রিভিউ দেখার সুবিধা"
+msgstr "See tutor results and reviews"
+
+#: core/templates/core/landing.html:1
+msgid "বাসায় ভিজিট ও সময় নির্ধারণ কার্ড"
+msgstr "Home-visit and time scheduling cards"
+
+#: core/templates/core/landing.html:1
+msgid "টিউশন বেতন ৳ (BDT)-তে স্পষ্ট উল্লেখ"
+msgstr "Tuition salary clearly stated in ৳ (BDT)"
+
+#: core/templates/core/landing.html:1
+msgid "এক ক্লিকে হায়ার ও বাকিদের আপডেট"
+msgstr "Hire in one click and update everyone else"
+
+#: core/templates/core/landing.html:1
+msgid "সহজ ৩টি ধাপ"
+msgstr "Easy 3 steps"
+
+#: core/templates/core/landing.html:1
+msgid "কিভাবে কাজ করে?"
+msgstr "How does it work?"
+
+#: core/templates/core/landing.html:1
+msgid "পোস্ট করুন বা আবেদন করুন"
+msgstr "Post or apply"
+
+#: core/templates/core/landing.html:1
+msgid ""
+"অভিভাবক শ্রেণি, বিষয়, এলাকা ও বেতন উল্লেখ করে টিউশন পোস্ট করবেন; টিউটররা "
+"প্রোফাইল সাজিয়ে আবেদন করবেন।"
+msgstr ""
+"Guardians post a tuition with class, subject, area and salary; tutors build "
+"a profile and apply."
+
+#: core/templates/core/landing.html:1
+msgid "চ্যাট, তারিখ ও ভিডিও ইন্টারভিউ"
+msgstr "Chat, dates & video interview"
+
+#: core/templates/core/landing.html:1
+msgid ""
+"পছন্দের টিউটরকে শর্টলিস্ট করে মেসেঞ্জারে কথা বলুন, বাসায় ভিজিটের তারিখ ঠিক "
+"করুন এবং ভিডিও ইন্টারভিউ নিন।"
+msgstr ""
+"Shortlist your preferred tutor, talk on messenger, fix a home-visit date and"
+" take a video interview."
+
+#: core/templates/core/landing.html:1
+msgid "নিয়োগ সম্পন্ন ও রিভিউ"
+msgstr "Hiring complete & review"
+
+#: core/templates/core/landing.html:1
+msgid ""
+"ইন্টারভিউ শেষে এক ক্লিকেই টিউটর হায়ার করুন, পোস্ট স্বয়ংক্রিয়ভাবে সম্পন্ন হবে"
+" এবং পরবর্তীতে রিভিউ দিতে পারবেন।"
+msgstr ""
+"After the interview, hire the tutor in one click, the post completes "
+"automatically, and you can leave a review later."
+
+#: core/templates/core/landing.html:1
+msgid "আজই খুঁজে নিন আপনার সেরা টিউটর বা পছন্দের টিউশন"
+msgstr "Find your best tutor or preferred tuition today"
+
+#: core/templates/core/landing.html:1
+msgid ""
+"মাত্র ১ মিনিটে Google বা ইমেইল দিয়ে অ্যাকাউন্ট খুলুন এবং বাংলাদেশের আধুনিক "
+"হোম টিউশন নেটওয়ার্কে যুক্ত হোন।"
+msgstr ""
+"Create your account with Google or email in just 1 minute and join "
+"Bangladesh's modern home tuition network."
+
+#: core/templates/core/landing.html:1
+msgid "Google দিয়ে শুরু করুন"
+msgstr "Get started with Google"
+
+#: core/templates/core/landing.html:1
+msgid "ফ্রি অ্যাকাউন্ট তৈরি করুন"
+msgstr "Create a free account"
+
+#: core/templates/core/landing.html:1
+msgid ""
+"FindMyHomeTutor &bull; বাংলাদেশের বিশ্বস্ত হোম টিউটর ও অভিভাবক প্ল্যাটফর্ম"
+msgstr ""
+"FindMyHomeTutor • Bangladesh's trusted home tutor and guardian platform"
+
+#: core/templates/core/landing.html:1
+msgid "&copy; 2026 FindMyHomeTutor. All rights reserved."
+msgstr "&copy; 2026 FindMyHomeTutor. All rights reserved."
+
+#: core/templates/core/login.html:22
+msgid "আপনার অ্যাকাউন্টে লগইন করুন"
+msgstr "Log in to your account"
+
+#: core/templates/core/login.html:39
+msgid "Enter your username"
+msgstr "Enter your username"
+
+#: core/templates/core/login.html:49
+msgid "Sign In"
+msgstr "Sign In"
+
+#: core/templates/core/profile_edit.html:4
+msgid "টিউটর প্রোফাইল সম্পাদনা - FindMyHomeTutor"
+msgstr "Edit Tutor Profile - FindMyHomeTutor"
+
+#: core/templates/core/profile_edit.html:13
+msgid "টিউটর প্রোফাইল সাজান"
+msgstr "Build your tutor profile"
+
+#: core/templates/core/profile_edit.html:14
+msgid ""
+"আপনার সঠিক একাডেমিক ও ব্যক্তিগত তথ্য দিন। অভিভাবকরা আবেদন দেখার সময় এই তথ্য "
+"দেখবেন।"
+msgstr ""
+"Give your accurate academic and personal details. Guardians will see this "
+"when reviewing applications."
+
+#: core/templates/core/profile_edit.html:43
+msgid "ব্যক্তিগত তথ্য (Personal)"
+msgstr "Personal Information"
+
+#: core/templates/core/profile_edit.html:47
+msgid "একাডেমিক তথ্য (Academic)"
+msgstr "Academic Information"
+
+#: core/templates/core/profile_edit.html:55
+msgid "যোগাযোগ ও এলাকা"
+msgstr "Contact & area"
+
+#: core/templates/core/profile_edit.html:59
+msgid "Gender"
+msgstr "Gender"
+
+#: core/templates/core/profile_edit.html:62
+msgid "Select Gender"
+msgstr "Select Gender"
+
+#: core/templates/core/profile_edit.html:70
+msgid "Phone (WhatsApp Preferred)"
+msgstr "Phone (WhatsApp Preferred)"
+
+#: core/templates/core/profile_edit.html:79
+msgid "Contact Email"
+msgstr "Contact Email"
+
+#: core/templates/core/profile_edit.html:83
+msgid "tutor@gmail.com"
+msgstr "tutor@gmail.com"
+
+#: core/templates/core/profile_edit.html:88
+msgid "Expected Monthly Salary (৳ BDT)"
+msgstr "Expected Monthly Salary (৳ BDT)"
+
+#: core/templates/core/profile_edit.html:110
+msgid "Current Area (বর্তমান এলাকা)"
+msgstr "Current Area"
+
+#: core/templates/core/profile_edit.html:114
+msgid "Banani, Mirpur, Uttara..."
+msgstr "Banani, Mirpur, Uttara..."
+
+#: core/templates/core/profile_edit.html:121
+msgid "Profile Avatar URL"
+msgstr "Profile Avatar URL"
+
+#: core/templates/core/profile_edit.html:124
+msgid "https://... (optional)"
+msgstr "https://... (optional)"
+
+#: core/templates/core/profile_edit.html:128
+msgid "CV / Resume Link"
+msgstr "CV / Resume Link"
+
+#: core/templates/core/profile_edit.html:131
+msgid "https://drive.google.com/file/... (optional)"
+msgstr "https://drive.google.com/file/... (optional)"
+
+#: core/templates/core/profile_edit.html:139
+msgid "শিক্ষাগত যোগ্যতা ও অভিজ্ঞতা"
+msgstr "Qualifications & experience"
+
+#: core/templates/core/profile_edit.html:142
+msgid "University / Institution"
+msgstr "University / Institution"
+
+#: core/templates/core/profile_edit.html:146
+msgid "e.g. Dhaka University, BUET"
+msgstr "e.g. Dhaka University, BUET"
+
+#: core/templates/core/profile_edit.html:150
+msgid "Academic Year / Status"
+msgstr "Academic Year / Status"
+
+#: core/templates/core/profile_edit.html:154
+msgid "e.g. 4th Year, Graduate"
+msgstr "e.g. 4th Year, Graduate"
+
+#: core/templates/core/profile_edit.html:158
+msgid "Expertise / Core Subjects"
+msgstr "Expertise / Core Subjects"
+
+#: core/templates/core/profile_edit.html:162
+msgid "e.g. Mathematics, Physics, Chemistry"
+msgstr "e.g. Mathematics, Physics, Chemistry"
+
+#: core/templates/core/profile_edit.html:166
+msgid "Brief Summary of Education Background"
+msgstr "Brief Summary of Education Background"
+
+#: core/templates/core/profile_edit.html:170
+msgid "Summarize your qualifications and tutoring experience..."
+msgstr "Summarize your qualifications and tutoring experience..."
+
+#: core/templates/core/profile_edit.html:177
+msgid "বিশ্ববিদ্যালয় তথ্য"
+msgstr "University information"
+
+#: core/templates/core/profile_edit.html:180
+msgid "Masters Department"
+msgstr "Masters Department"
+
+#: core/templates/core/profile_edit.html:183
+#: core/templates/core/profile_edit.html:189
+msgid "optional"
+msgstr "optional"
+
+#: core/templates/core/profile_edit.html:186
+msgid "Masters University"
+msgstr "Masters University"
+
+#: core/templates/core/profile_edit.html:192
+msgid "Honours Department"
+msgstr "Honours Department"
+
+#: core/templates/core/profile_edit.html:195
+msgid "e.g. CSE"
+msgstr "e.g. CSE"
+
+#: core/templates/core/profile_edit.html:198
+msgid "Honours University"
+msgstr "Honours University"
+
+#: core/templates/core/profile_edit.html:201
+msgid "e.g. BUET"
+msgstr "e.g. BUET"
+
+#: core/templates/core/profile_edit.html:207
+msgid "স্কুল ও কলেজ (SSC / HSC)"
+msgstr "School & College (SSC / HSC)"
+
+#: core/templates/core/profile_edit.html:210
+msgid "HSC"
+msgstr "HSC"
+
+#: core/templates/core/profile_edit.html:212
+#: core/templates/core/profile_edit.html:231
+msgid "Group"
+msgstr "Group"
+
+#: core/templates/core/profile_edit.html:214
+#: core/templates/core/profile_edit.html:233
+msgid "Science"
+msgstr "Science"
+
+#: core/templates/core/profile_edit.html:222
+msgid "College"
+msgstr "College"
+
+#: core/templates/core/profile_edit.html:224
+msgid "Notre Dame College"
+msgstr "Notre Dame College"
+
+#: core/templates/core/profile_edit.html:229
+msgid "SSC"
+msgstr "SSC"
+
+#: core/templates/core/profile_edit.html:241
+msgid "School"
+msgstr "School"
+
+#: core/templates/core/profile_edit.html:243
+msgid "School name"
+msgstr "School name"
+
+#: core/templates/core/profile_edit.html:250
+msgid "Language Medium"
+msgstr "Language Medium"
+
+#: core/templates/core/profile_edit.html:254
+msgid "Bangla Medium, English Version"
+msgstr "Bangla Medium, English Version"
+
+#: core/templates/core/profile_edit.html:264
+msgid "সঠিক তথ্য দিলে অভিভাবকদের আস্থা দ্রুত বাড়ে।"
+msgstr "Accurate information quickly builds guardians' trust."
+
+#: core/templates/core/profile_edit.html:272
+msgid "প্রোফাইল সেভ করুন"
+msgstr "Save profile"
+
+#: core/templates/core/select_role.html:4
+msgid "ভূমিকা নির্বাচন করুন - FindMyHomeTutor"
+msgstr "Select Your Role - FindMyHomeTutor"
+
+#: core/templates/core/select_role.html:17
+msgid ""
+"আপনি কি টিউটর খুঁজছেন (অভিভাবক), নাকি টিউশন পড়াতে চান (টিউটর)? শুরু করতে "
+"নিচের একটি বেছে নিন।"
+msgstr ""
+"Are you looking for a tutor (guardian), or do you want to tutor (tutor)? "
+"Choose one below to get started."
+
+#: core/templates/core/select_role.html:32
+msgid "আমি একজন অভিভাবক (Guardian)"
+msgstr "I am a Guardian"
+
+#: core/templates/core/select_role.html:34
+msgid ""
+"টিউশন পোস্ট করুন, যাচাইকৃত টিউটরদের প্রোফাইল দেখুন, বাসায় ভিজিটের তারিখ ঠিক "
+"করুন এবং ভিডিও ইন্টারভিউ নিন।"
+msgstr ""
+"Post a tuition, view verified tutor profiles, fix home-visit dates and take "
+"video interviews."
+
+#: core/templates/core/select_role.html:39
+#: core/templates/core/select_role.html:59
+msgid "নির্বাচিত"
+msgstr "Selected"
+
+#: core/templates/core/select_role.html:52
+msgid "আমি একজন টিউটর (Tutor)"
+msgstr "I am a Tutor"
+
+#: core/templates/core/select_role.html:54
+msgid ""
+"আপনার একাডেমিক প্রোফাইল সাজান, এলাকার টিউশনগুলোতে আবেদন করুন এবং সরাসরি "
+"অভিভাবকদের সাথে যুক্ত হোন।"
+msgstr ""
+"Build your academic profile, apply to tuitions in your area, and connect "
+"directly with guardians."
+
+#: core/templates/core/select_role.html:67
+msgid "নিশ্চিত করুন (Confirm Selection)"
+msgstr "Confirm Selection"
+
+#: core/templates/core/structured_chat.html:4
+msgid "চ্যাট ও বাসায় ভিজিট শিডিউল - FindMyHomeTutor"
+msgstr "Chat & Home Visit Schedule - FindMyHomeTutor"
+
+#: core/templates/core/structured_chat.html:17
+msgid "ড্যাশবোর্ডে ফিরুন"
+msgstr "Back to dashboard"
+
+#: core/templates/core/structured_chat.html:26
+msgid "আবেদন তালিকায় ফিরুন"
+msgstr "Back to applications list"
+
+#: core/templates/core/structured_chat.html:43
+msgid "days/week &bull;"
+msgstr "days/week &bull;"
+
+#: core/templates/core/structured_chat.html:43
+msgid "&bull; অভিভাবক:"
+msgstr "• Guardian:"
+
+#: core/templates/core/structured_chat.html:47
+msgid "মাসিক বেতন"
+msgstr "Monthly salary"
+
+#: core/templates/core/structured_chat.html:92
+msgid "Live Chat"
+msgstr "Live Chat"
+
+#: core/templates/core/structured_chat.html:108
+msgid ""
+"অভিভাবক আবেদনটি শর্টলিস্ট/গ্রহণ করলে মেসেজ পাঠানো যাবে। (Messaging unlocks "
+"after the guardian accepts your request.)"
+msgstr ""
+"You can message once the guardian shortlists/accepts your application."
+
+#: core/templates/core/structured_chat.html:120
+msgid "এখানে মেসেজ লিখুন..."
+msgstr "Write your message here..."
+
+#: core/templates/core/structured_chat.html:124
+msgid "Send message"
+msgstr "Send message"
+
+#: core/templates/core/structured_chat.html:126
+msgid "পাঠান"
+msgstr "Send"
+
+#: core/templates/core/structured_chat.html:131
+msgid "This conversation is closed because the application is"
+msgstr "This conversation is closed because the application is"
+
+#: core/templates/core/structured_chat.html:144
+msgid "বাসায় ভিজিট ও শিডিউল (Scheduled Dates)"
+msgstr "Home Visit & Schedule"
+
+#: core/templates/core/structured_chat.html:146
+msgid "Step Flow"
+msgstr "Step Flow"
+
+#: core/templates/core/structured_chat.html:158
+msgid "Shortlisted"
+msgstr "Shortlisted"
+
+#: core/templates/core/structured_chat.html:185
+msgid "Interview"
+msgstr "Interview"
+
+#: core/templates/core/structured_chat.html:194
+msgid "Match"
+msgstr "Match"
+
+#: core/templates/core/structured_chat.html:205
+msgid "Confirmed Home Visit / Interview"
+msgstr "Confirmed Home Visit / Interview"
+
+#: core/templates/core/structured_chat.html:205
+msgid "Proposed Dates for Student House Visit"
+msgstr "Proposed Dates for Student House Visit"
+
+#: core/templates/core/structured_chat.html:209
+msgid "Confirmed"
+msgstr "Confirmed"
+
+#: core/templates/core/structured_chat.html:209
+msgid "Awaiting Tutor"
+msgstr "Awaiting Tutor"
+
+#: core/templates/core/structured_chat.html:215
+msgid "নির্ধারিত তারিখ ও সময়"
+msgstr "Scheduled date & time"
+
+#: core/templates/core/structured_chat.html:222
+msgid "Option 1"
+msgstr "Option 1"
+
+#: core/templates/core/structured_chat.html:228
+msgid "Option 2"
+msgstr "Option 2"
+
+#: core/templates/core/structured_chat.html:234
+msgid "Option 3"
+msgstr "Option 3"
+
+#: core/templates/core/structured_chat.html:243
+msgid "শিক্ষার্থীর বাসা:"
+msgstr "Student's home:"
+
+#: core/templates/core/structured_chat.html:247
+msgid "পড়ানোর সময়:"
+msgstr "Teaching time:"
+
+#: core/templates/core/structured_chat.html:252
+msgid "অভিভাবকের ফোন:"
+msgstr "Guardian's phone:"
+
+#: core/templates/core/structured_chat.html:270
+msgid "টিউটরের নোট"
+msgstr "Tutor's note"
+
+#: core/templates/core/structured_chat.html:271
+msgid "I'm generally available:"
+msgstr "I'm generally available:"
+
+#: core/templates/core/structured_chat.html:281
+msgid "ভিজিটের তারিখ ও ফোন পরিবর্তন করুন"
+msgstr "Change visit date & phone"
+
+#: core/templates/core/structured_chat.html:283
+msgid "বাসায় ভিজিট / ইন্টারভিউয়ের তারিখ দিন"
+msgstr "Give home-visit / interview dates"
+
+#: core/templates/core/structured_chat.html:300
+msgid ""
+"বাসায় ভিজিট বা ইন্টারভিউয়ের জন্য ৩টি সম্ভাব্য তারিখ/সময় দিন। টিউটর যেকোনো "
+"একটি নির্বাচন করবেন।"
+msgstr ""
+"Give 3 possible dates/times for the home visit or interview. The tutor will "
+"pick one."
+
+#: core/templates/core/structured_chat.html:304
+msgid "তারিখ ও সময় ১ (Option 1)"
+msgstr "Date & Time 1 (Option 1)"
+
+#: core/templates/core/structured_chat.html:305
+msgid "e.g. রবিবার বিকাল ৪টা"
+msgstr "e.g. Sunday 4 PM"
+
+#: core/templates/core/structured_chat.html:313
+msgid "তারিখ ও সময় ২ (Option 2)"
+msgstr "Date & Time 2 (Option 2)"
+
+#: core/templates/core/structured_chat.html:314
+msgid "e.g. সোমবার সন্ধ্যা ৬টা"
+msgstr "e.g. Monday 6 PM"
+
+#: core/templates/core/structured_chat.html:322
+msgid "তারিখ ও সময় ৩ (Option 3)"
+msgstr "Date & Time 3 (Option 3)"
+
+#: core/templates/core/structured_chat.html:323
+msgid "e.g. মঙ্গলবার বিকাল ৫টা"
+msgstr "e.g. Tuesday 5 PM"
+
+#: core/templates/core/structured_chat.html:331
+msgid "অভিভাবকের ফোন নম্বর (ঐচ্ছিক)"
+msgstr "Guardian's phone number (optional)"
+
+#: core/templates/core/structured_chat.html:332
+msgid "e.g. +880 1712-345678"
+msgstr "e.g. +880 1712-345678"
+
+#: core/templates/core/structured_chat.html:342
+#, fuzzy
+#| msgid "চ্যাট ও শিডিউলে ফিরুন"
+msgid "ভিজিট ও শিডিউল সেভ করা হচ্ছে..."
+msgstr "Saving visit & schedule..."
+
+#: core/templates/core/structured_chat.html:345
+msgid "তারিখ সেভ ও পাঠান"
+msgstr "Save & send dates"
+
+#: core/templates/core/structured_chat.html:357
+msgid "অভিভাবকের তারিখের অপেক্ষায়"
+msgstr "Waiting for the guardian's dates"
+
+#: core/templates/core/structured_chat.html:358
+msgid ""
+"অভিভাবক আপনাকে শর্টলিস্ট করেছেন এবং শীঘ্রই ভিজিটের সম্ভাব্য তারিখ দেবেন।"
+msgstr ""
+"The guardian has shortlisted you and will soon send possible visit dates."
+
+#: core/templates/core/structured_chat.html:364
+msgid "যেকোনো একটি তারিখ নিশ্চিত করুন"
+msgstr "Confirm any one date"
+
+#: core/templates/core/structured_chat.html:365
+msgid "আপনার সুবিধামতো সময়ে ক্লিক করে ভিজিট নিশ্চিত করুন।"
+msgstr "Click at a time convenient for you to confirm the visit."
+
+#: core/templates/core/structured_chat.html:375
+#: core/templates/core/structured_chat.html:385
+#: core/templates/core/structured_chat.html:395
+msgid "Confirm &rarr;"
+msgstr "Confirm &rarr;"
+
+#: core/templates/core/structured_chat.html:406
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#: core/templates/core/structured_chat.html:412
+msgid "Confirm Phone Call"
+msgstr "Confirm Phone Call"
+
+#: core/templates/core/structured_chat.html:427
+msgid "ভিজিট ও ইন্টারভিউ নিশ্চিত হয়েছে!"
+msgstr "Visit & interview confirmed!"
+
+#: core/templates/core/structured_chat.html:428
+msgid "ভিডিও রুমে প্রবেশ করে ইন্টারভিউ ও নিয়োগ চূড়ান্ত করুন।"
+msgstr "Enter the video room to finish the interview and hiring."
+
+#: core/templates/core/structured_chat.html:436
+msgid "Enter Video Interview Room"
+msgstr "Enter Video Interview Room"
+
+#: core/templates/core/structured_chat.html:445
+msgid "নিয়োগ সফলভাবে সম্পন্ন!"
+msgstr "Hiring completed successfully!"
+
+#: core/templates/core/structured_chat.html:446
+msgid "নির্ধারিত মাসিক বেতন: ৳"
+msgstr "Fixed monthly salary: ৳"
+
+#: core/templates/core/structured_chat.html:452
+msgid "চুক্তি ও রিভিউ দেখুন"
+msgstr "View contract & review"
+
+#: core/templates/core/structured_chat.html:458
+msgid "Application Status:"
+msgstr "Application Status:"
+
+#: core/templates/core/structured_chat.html:459
+msgid "This matchmaking flow has concluded."
+msgstr "This matchmaking flow has concluded."
+
+#: core/templates/core/structured_chat.html:488
+msgid "সম্পূর্ণ প্রোফাইল &rarr;"
+msgstr "Complete profile →"
+
+#: core/templates/core/structured_chat.html:498
+msgid "Expected Salary"
+msgstr "Expected Salary"
+
+#: core/templates/core/structured_chat.html:506
+msgid "Background:"
+msgstr "Background:"
+
+#: core/templates/core/structured_chat.html:511
+#: core/templates/core/tutor_detail.html:72
+msgid "View CV / Resume"
+msgstr "View CV / Resume"
+
+#: core/templates/core/tutor_applications.html:4
+msgid "আমার আবেদনসমূহ - FindMyHomeTutor"
+msgstr "My Applications - FindMyHomeTutor"
+
+#: core/templates/core/tutor_applications.html:13
+msgid "আমার টিউশন আবেদনসমূহ"
+msgstr "My tuition applications"
+
+#: core/templates/core/tutor_applications.html:14
+msgid "আবেদনের অবস্থা, বাসায় ভিজিটের তারিখ ও ইন্টারভিউ রুম দেখুন।"
+msgstr "See application status, home-visit dates and interview room."
+
+#: core/templates/core/tutor_applications.html:21
+msgid "নতুন টিউশন খুঁজুন"
+msgstr "Find new tuitions"
+
+#: core/templates/core/tutor_applications.html:30
+msgid "আবেদনের তালিকা ("
+msgstr "Applications list ("
+
+#: core/templates/core/tutor_applications.html:70
+msgid "Days:"
+msgstr "Days:"
+
+#: core/templates/core/tutor_applications.html:70
+msgid "/week"
+msgstr "/week"
+
+#: core/templates/core/tutor_applications.html:74
+msgid "Location:"
+msgstr "Location:"
+
+#: core/templates/core/tutor_applications.html:82
+msgid "&bull; Visit:"
+msgstr "&bull; Visit:"
+
+#: core/templates/core/tutor_applications.html:84
+msgid "&bull; Proposed:"
+msgstr "&bull; Proposed:"
+
+#: core/templates/core/tutor_applications.html:99
+msgid "অভিভাবকের রিভিউয়ের অপেক্ষায়"
+msgstr "Waiting for guardian's review"
+
+#: core/templates/core/tutor_applications.html:108
+msgid "চ্যাট ও ভিজিট শিডিউল"
+msgstr "Chat & visit schedule"
+
+#: core/templates/core/tutor_applications.html:117
+msgid "Schedules"
+msgstr "Schedules"
+
+#: core/templates/core/tutor_applications.html:125
+msgid "Enter Interview Room"
+msgstr "Enter Interview Room"
+
+#: core/templates/core/tutor_applications.html:135
+msgid "নিয়োগ সম্পন্ন (Hired)"
+msgstr "Hired"
+
+#: core/templates/core/tutor_applications.html:145
+#, fuzzy
+#| msgid "কেন ব্যবহার করবেন?"
+msgid "আবেদন প্রত্যাহার করা হয়েছে"
+msgstr "Application withdrawn"
+
+#: core/templates/core/tutor_applications.html:149
+msgid "Withdraw"
+msgstr "Withdraw"
+
+#: core/templates/core/tutor_applications.html:161
+msgid "কোনো আবেদন করা হয়নি"
+msgstr "No applications yet"
+
+#: core/templates/core/tutor_applications.html:161
+msgid "টিউশন বোর্ড থেকে আপনার পছন্দের টিউশনে আবেদন শুরু করুন।"
+msgstr "Start applying to your preferred tuitions from the tuition board."
+
+#: core/templates/core/tutor_detail.html:4
+msgid "- টিউটর প্রোফাইল - FindMyHomeTutor"
+msgstr "- Tutor Profile - FindMyHomeTutor"
+
+#: core/templates/core/tutor_detail.html:5
+msgid "Tutor Profile"
+msgstr "Tutor Profile"
+
+#: core/templates/core/tutor_detail.html:13
+msgid "ফিরে যান (Back)"
+msgstr "Go back"
+
+#: core/templates/core/tutor_detail.html:18
+msgid "যাচাইকৃত টিউটর (Verified)"
+msgstr "Verified Tutor"
+
+#: core/templates/core/tutor_detail.html:37
+msgid "প্রত্যাশিত বেতন"
+msgstr "Expected salary"
+
+#: core/templates/core/tutor_detail.html:41
+msgid "রেটিং"
+msgstr "Rating"
+
+#: core/templates/core/tutor_detail.html:45
+msgid "review"
+msgstr "review"
+
+#: core/templates/core/tutor_detail.html:52
+msgid "একাডেমিক তথ্য"
+msgstr "Academic information"
+
+#: core/templates/core/tutor_detail.html:55
+msgid "Medium:"
+msgstr "Medium:"
+
+#: core/templates/core/tutor_detail.html:57
+msgid "Honours:"
+msgstr "Honours:"
+
+#: core/templates/core/tutor_detail.html:60
+msgid "Masters:"
+msgstr "Masters:"
+
+#: core/templates/core/tutor_detail.html:65
+msgid "স্কুল ও কলেজ রেজাল্ট"
+msgstr "School & college results"
+
+#: core/templates/core/tutor_detail.html:66
+msgid "HSC:"
+msgstr "HSC:"
+
+#: core/templates/core/tutor_detail.html:66
+#: core/templates/core/tutor_detail.html:67
+msgid "&bull; GPA"
+msgstr "&bull; GPA"
+
+#: core/templates/core/tutor_detail.html:67
+msgid "SSC:"
+msgstr "SSC:"
+
+#: core/templates/core/tutor_detail.html:82
+msgid "অভিভাবকদের রিভিউ ("
+msgstr "Guardian reviews ("
+
+#: core/templates/core/tutor_detail.html:97
+msgid "এখনো কোনো রিভিউ দেওয়া হয়নি।"
+msgstr "No reviews given yet."
+
+#: core/templates/partials/application_status_pill.html:7
+msgid "অবস্থা:"
+msgstr "Status:"
+
+#: core/templates/partials/applied_button.html:4
+msgid "✓ আবেদন সম্পন্ন (Applied)"
+msgstr "✓ Applied"
+
+#: core/templates/partials/chat_messages.html:11
+msgid "আপনি (You)"
+msgstr "You"
+
+#: core/templates/partials/chat_messages.html:30
+#, fuzzy
+#| msgid "Username"
+msgid "User"
+msgstr "User"
+
+#: core/templates/partials/notifications_dropdown.html:12
+msgid "Mark read"
+msgstr "Mark read"
+
+#: core/templates/partials/notifications_dropdown.html:39
+msgid "এখনো কোনো নতুন নোটিফিকেশন নেই।"
+msgstr "No new notifications yet."
+
+#: core/templates/partials/toast.html:8
+msgid "Action completed successfully!"
+msgstr "Action completed successfully!"
+
+#: core/templates/public_base.html:8
+msgid "Available Tuitions — FindMyHomeTutor"
+msgstr "Available Tuitions — FindMyHomeTutor"
+
+#: core/templates/public_base.html:78
+msgid "FindMyHomeTutor home"
+msgstr "FindMyHomeTutor home"
+
+#: core/templates/public_base.html:88
+msgid "Public navigation"
+msgstr "Public navigation"
+
+#: core/templates/public_base.html:89
+msgid "Home"
+msgstr "Home"
+
+#: core/templates/public_base.html:91
+msgid "How it works"
+msgstr "How it works"
+
+#: core/templates/public_base.html:98
+msgid "Dashboard"
+msgstr "Dashboard"
+
+#: core/templates/public_base.html:121
+msgid "FindMyHomeTutor. All rights reserved."
+msgstr "FindMyHomeTutor. All rights reserved."
+
+#: core/templates/socialaccount/login.html:7
+msgid "Continue with Google - FindMyHomeTutor"
+msgstr "Continue with Google - FindMyHomeTutor"
+
+#: core/templates/socialaccount/login.html:21
+msgid "Google দিয়ে সাইন ইন"
+msgstr "Sign in with Google"
+
+#: core/templates/socialaccount/login.html:22
+msgid "You are about to sign in to FindMyHomeTutor using your Google account."
+msgstr ""
+"You are about to sign in to FindMyHomeTutor using your Google account."
+
+#: core/templates/socialaccount/login.html:28
+msgid "Continue to Google"
+msgstr "Continue to Google"
+
+#: core/templates/socialaccount/signup.html:7
+msgid "Complete Signup - FindMyHomeTutor"
+msgstr "Complete Signup - FindMyHomeTutor"
+
+#: core/templates/socialaccount/signup.html:22
+msgid "অ্যাকাউন্ট সম্পন্ন করুন"
+msgstr "Complete your account"
+
+#: core/templates/socialaccount/signup.html:23
+msgid "Google অ্যাকাউন্ট দিয়ে সাইন আপ সম্পূর্ণ করতে নিচের তথ্য দিন।"
+msgstr ""
+"Provide the information below to complete sign-up with your Google account."
+
+#: core/templates/socialaccount/signup.html:42
+msgid "এগিয়ে যান (Continue)"
+msgstr "Continue"
+
+#: core/views.py:127
+msgid "Access Denied: User profile not found."
+msgstr "Access Denied: User profile not found."
+
+#: core/views.py:129
+#, python-format
+msgid "Access Denied: Only %(role)s can access this page."
+msgstr "Access Denied: Only %(role)s can access this page."
+
+#: core/views.py:141
+msgid "Access Denied: Please set up your Tutor Profile first."
+msgstr "Access Denied: Please set up your Tutor Profile first."
+
+#: core/views.py:143
+msgid "Your account has been banned. Access is restricted."
+msgstr "Your account has been banned. Access is restricted."
+
+#: core/views.py:169 core/views.py:602 core/views.py:937
+msgid "Access Denied: Role not configured."
+msgstr "Access Denied: Role not configured."
+
+#: core/views.py:607
+msgid "Access Denied: Tutor Profile not found."
+msgstr "Access Denied: Tutor Profile not found."
+
+#: core/views.py:658
+msgid "Filled job posts cannot be edited."
+msgstr "Filled job posts cannot be edited."
+
+#: core/views.py:695 core/views.py:702
+msgid "Access Denied."
+msgstr "Access Denied."
+
+#: core/views.py:814
+msgid "Access Denied: The interview has not been scheduled yet."
+msgstr "Access Denied: The interview has not been scheduled yet."
+
+#: core/views.py:1026
+msgid "Please enter a valid rating between 1 and 5."
+msgstr "Please enter a valid rating between 1 and 5."

@@ -1,8 +1,8 @@
 <!-- Sidebar Navigation -->
-{% load static %}
+{% load static i18n %}
 <aside class="w-64 bg-white border-r border-slate-200/80 flex flex-col h-full shrink-0 shadow-xs"
        role="navigation"
-       aria-label="Main navigation"
+       aria-label="{% trans "Main navigation" %}"
        id="sidebar">
 
     <!-- ─── Logo Header ─── -->
@@ -17,7 +17,7 @@
             </div>
             <div>
                 <span class="text-base font-extrabold tracking-tight text-slate-900 block leading-tight">FindMyHomeTutor</span>
-                <span class="text-[10px] font-semibold text-emerald-600 block leading-none">বাংলাদেশ</span>
+                <span class="text-[10px] font-semibold text-emerald-600 block leading-none">{% trans "বাংলাদেশ" %}</span>
             </div>
         </a>
     </div>
@@ -36,17 +36,17 @@
                 {% if request.user.profile.role == 'GUARDIAN' %}bg-amber-100 text-amber-800
                 {% elif request.user.profile.role == 'TUTOR' %}bg-emerald-100 text-emerald-800
                 {% else %}bg-slate-100 text-slate-600{% endif %}">
-                {% if request.user.profile.role == 'GUARDIAN' %}অভিভাবক &bull; Guardian{% elif request.user.profile.role == 'TUTOR' %}টিউটর &bull; Tutor{% else %}Select Role{% endif %}
+                {% if request.user.profile.role == 'GUARDIAN' %}{% trans "অভিভাবক &bull; Guardian" %}{% elif request.user.profile.role == 'TUTOR' %}{% trans "টিউটর &bull; Tutor" %}{% else %}{% trans "Select Role" %}{% endif %}
             </span>
         </div>
     </div>
 
     <!-- ─── Navigation Links ─── -->
     <nav class="flex-1 px-3 py-5 space-y-1 overflow-y-auto"
-         aria-label="Dashboard navigation">
+         aria-label="{% trans "Dashboard navigation" %}">
 
         {% if request.user.profile.role == 'GUARDIAN' %}
-            <p class="px-3 pb-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">প্রধান মেনু &bull; Main</p>
+            <p class="px-3 pb-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">{% trans "প্রধান মেনু &bull; Main" %}</p>
 
             <a href="{% url 'dashboard_dispatch' %}"
                hx-get="{% url 'dashboard_dispatch' %}"
@@ -59,7 +59,7 @@
                 <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                     <i class="fa-solid fa-house text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                 </span>
-                <span>ড্যাশবোর্ড (Dashboard)</span>
+                <span>{% trans "ড্যাশবোর্ড (Dashboard)" %}</span>
             </a>
 
             <a href="{% url 'job_board' %}"
@@ -73,10 +73,10 @@
                 <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                     <i class="fa-solid fa-magnifying-glass text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                 </span>
-                <span>Available Tuitions</span>
+                <span>{% trans "Available Tuitions" %}</span>
             </a>
 
-            <p class="px-3 pt-5 pb-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">ম্যানেজমেন্ট</p>
+            <p class="px-3 pt-5 pb-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">{% trans "ম্যানেজমেন্ট" %}</p>
 
             <a href="{% url 'create_job' %}"
                hx-get="{% url 'create_job' %}"
@@ -89,7 +89,7 @@
                 <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                     <i class="fa-solid fa-circle-plus text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                 </span>
-                <span>টিউশন পোস্ট করুন</span>
+                <span>{% trans "টিউশন পোস্ট করুন" %}</span>
             </a>
 
             <a href="{% url 'guardian_dashboard' %}"
@@ -103,7 +103,7 @@
                 <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                     <i class="fa-solid fa-list-check text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                 </span>
-                <span>আমার পোস্টসমূহ</span>
+                <span>{% trans "আমার পোস্টসমূহ" %}</span>
             </a>
 
             <a href="{% url 'conversations' %}"
@@ -117,7 +117,7 @@
                 <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                     <i class="fa-solid fa-comments text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                 </span>
-                <span>কথোপকথন (Messages)</span>
+                <span>{% trans "কথোপকথন (Messages)" %}</span>
             </a>
 
             <a href="{% url 'profile_edit' %}"
@@ -131,11 +131,11 @@
                 <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                     <i class="fa-solid fa-user-gear text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                 </span>
-                <span>অভিভাবক প্রোফাইল</span>
+                <span>{% trans "অভিভাবক প্রোফাইল" %}</span>
             </a>
 
         {% elif request.user.profile.role == 'TUTOR' %}
-            <p class="px-3 pb-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">খুঁজুন &bull; Discover</p>
+            <p class="px-3 pb-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">{% trans "খুঁজুন &bull; Discover" %}</p>
 
             <a href="{% url 'dashboard_dispatch' %}"
                hx-get="{% url 'dashboard_dispatch' %}"
@@ -148,7 +148,7 @@
                 <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                     <i class="fa-solid fa-house text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                 </span>
-                <span>ড্যাশবোর্ড</span>
+                <span>{% trans "ড্যাশবোর্ড" %}</span>
             </a>
 
             <a href="{% url 'job_board' %}"
@@ -162,10 +162,10 @@
                 <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                     <i class="fa-solid fa-briefcase text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                 </span>
-                <span>টিউশন বোর্ড (Jobs)</span>
+                <span>{% trans "টিউশন বোর্ড (Jobs)" %}</span>
             </a>
 
-            <p class="px-3 pt-5 pb-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">আমার কার্যক্রম</p>
+            <p class="px-3 pt-5 pb-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">{% trans "আমার কার্যক্রম" %}</p>
 
             <a href="{% url 'tutor_applications' %}"
                hx-get="{% url 'tutor_applications' %}"
@@ -178,7 +178,7 @@
                 <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                     <i class="fa-solid fa-paper-plane text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                 </span>
-                <span>আমার আবেদনসমূহ</span>
+                <span>{% trans "আমার আবেদনসমূহ" %}</span>
             </a>
 
             <a href="{% url 'profile_edit' %}"
@@ -192,7 +192,7 @@
                 <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                     <i class="fa-solid fa-user-pen text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                 </span>
-                <span>প্রোফাইল সম্পাদনা</span>
+                <span>{% trans "প্রোফাইল সম্পাদনা" %}</span>
             </a>
 
             <a href="{% url 'conversations' %}"
@@ -206,7 +206,7 @@
                 <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                     <i class="fa-solid fa-comments text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                 </span>
-                <span>কথোপকথন (Messages)</span>
+                <span>{% trans "কথোপকথন (Messages)" %}</span>
             </a>
         {% endif %}
 
@@ -218,7 +218,7 @@
                     <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-rose-100 flex items-center justify-center transition-colors flex-shrink-0">
                         <i class="fa-solid fa-shield-halved text-sm text-slate-500 group-hover:text-rose-600 transition-colors"></i>
                     </span>
-                    <span>Admin Backoffice</span>
+                    <span>{% trans "Admin Backoffice" %}</span>
                 </a>
             </div>
         {% endif %}
@@ -234,7 +234,7 @@
                            text-slate-600 hover:text-rose-600
                            text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer min-h-[44px]">
                 <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                <span>সাইন আউট (Sign Out)</span>
+                <span>{% trans "সাইন আউট (Sign Out)" %}</span>
             </button>
         </form>
     </div>

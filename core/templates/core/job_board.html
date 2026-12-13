@@ -1,7 +1,8 @@
 {% extends base_template %}
+{% load i18n l10n  i18n_extras %}
 
-{% block title %}Available Tuitions - FindMyHomeTutor{% endblock %}
-{% block page_title %}Available Tuitions{% endblock %}
+{% block title %}{% trans "Available Tuitions - FindMyHomeTutor" %}{% endblock %}
+{% block page_title %}{% trans "Available Tuitions" %}{% endblock %}
 
 {% block content %}
 <div class="mx-auto max-w-6xl space-y-6">
@@ -10,13 +11,13 @@
         <div class="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-emerald-100/70 blur-3xl"></div>
         <div class="relative flex flex-col justify-between gap-4 md:flex-row md:items-center">
             <div>
-                <h2 class="text-2xl font-extrabold text-slate-900">পাওয়া যাওয়া টিউশন খুঁজে নিন</h2>
-                <p class="mt-1 text-sm text-slate-600">Available Tuitions — অভিভাবকদের পোস্ট করা চলমান টিউশনগুলো দেখুন, ফিল্টার করুন এবং যোগ্য হলে আবেদন করুন।</p>
+                <h2 class="text-2xl font-extrabold text-slate-900">{% trans "পাওয়া যাওয়া টিউশন খুঁজে নিন" %}</h2>
+                <p class="mt-1 text-sm text-slate-600">{% trans "Available Tuitions — অভিভাবকদের পোস্ট করা চলমান টিউশনগুলো দেখুন, ফিল্টার করুন এবং যোগ্য হলে আবেদন করুন।" %}</p>
             </div>
             <div class="flex shrink-0 items-center space-x-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5">
                 <i class="fa-solid fa-circle-info text-emerald-600"></i>
                 <div class="text-xs text-emerald-800">
-                    <span class="font-extrabold">{{ total_jobs_count }}</span> টি টিউশন পাওয়া গেছে
+                    <span class="font-extrabold">{{ total_jobs_count|bengali_digits }}</span> {% trans "টি টিউশন পাওয়া গেছে" %}
                 </div>
             </div>
         </div>
@@ -29,14 +30,14 @@
                     <i class="fa-solid fa-location-dot"></i>
                 </div>
                 <div class="space-y-1">
-                    <h3 class="text-sm font-extrabold text-amber-900">আপনার এলাকা সিলেক্ট করুন</h3>
-                    <p class="text-xs leading-relaxed text-amber-800/80">নিজের এলাকার টিউশনগুলো সবার আগে দেখতে প্রোফাইলে আপনার শহর ও এলাকা সেট করুন।</p>
+                    <h3 class="text-sm font-extrabold text-amber-900">{% trans "আপনার এলাকা সিলেক্ট করুন" %}</h3>
+                    <p class="text-xs leading-relaxed text-amber-800/80">{% trans "নিজের এলাকার টিউশনগুলো সবার আগে দেখতে প্রোফাইলে আপনার শহর ও এলাকা সেট করুন।" %}</p>
                 </div>
             </div>
             <a href="{% url 'profile_edit' %}"
                {% if viewer_profile and viewer_profile.role %}hx-get="{% url 'profile_edit' %}" hx-target="#dashboard-content" hx-push-url="true"{% endif %}
                class="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl bg-amber-500 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-amber-600">
-                এলাকা সেট করুন
+                {% trans "এলাকা সেট করুন" %}
             </a>
         </div>
     {% elif is_tutor_viewer and tutor_profile and not tutor_profile_complete and not tutor_profile.is_banned %}
@@ -46,14 +47,14 @@
                     <i class="fa-solid fa-triangle-exclamation"></i>
                 </div>
                 <div class="space-y-1">
-                    <h3 class="text-sm font-extrabold text-amber-900">আবেদনের আগে প্রোফাইল সম্পূর্ণ করুন</h3>
-                    <p class="text-xs leading-relaxed text-amber-800/80">ফোন নম্বর, বিশ্ববিদ্যালয়, একাডেমিক তথ্য ও প্রত্যাশিত বেতন যোগ করলেই আপনি টিউশনে আবেদন করতে পারবেন।</p>
+                    <h3 class="text-sm font-extrabold text-amber-900">{% trans "আবেদনের আগে প্রোফাইল সম্পূর্ণ করুন" %}</h3>
+                    <p class="text-xs leading-relaxed text-amber-800/80">{% trans "ফোন নম্বর, বিশ্ববিদ্যালয়, একাডেমিক তথ্য ও প্রত্যাশিত বেতন যোগ করলেই আপনি টিউশনে আবেদন করতে পারবেন।" %}</p>
                 </div>
             </div>
             <a href="{% url 'profile_edit' %}?warning=complete_profile"
                {% if viewer_profile and viewer_profile.role %}hx-get="{% url 'profile_edit' %}?warning=complete_profile" hx-target="#dashboard-content" hx-push-url="true"{% endif %}
                class="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl bg-amber-500 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-amber-600">
-                প্রোফাইল সম্পূর্ণ করুন
+                {% trans "প্রোফাইল সম্পূর্ণ করুন" %}
             </a>
         </div>
     {% endif %}
@@ -61,7 +62,7 @@
     {% if near_me_active %}
         <div class="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-800" role="status">
             <i class="fa-solid fa-location-crosshairs"></i>
-            <span>আপনার এলাকার কাছাকাছি টিউশন দেখানো হচ্ছে{% if tutor_area_terms %} — {{ tutor_area_terms|join:" · " }}{% endif %}</span>
+            <span>{% trans "আপনার এলাকার কাছাকাছি টিউশন দেখানো হচ্ছে" %}{% if tutor_area_terms %} — {{ tutor_area_terms|join:" · " }}{% endif %}</span>
         </div>
     {% endif %}
 
@@ -71,12 +72,12 @@
           {% if viewer_profile and viewer_profile.role %}hx-get="{% url 'job_board' %}" hx-target="#dashboard-content" hx-push-url="true" hx-indicator="#job-board-skeleton"{% endif %}
           class="grid grid-cols-1 gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
         <div class="sm:col-span-2 lg:col-span-12">
-            {% include "components/location_cascade.html" with id_prefix="filter-geo" geo_hx=viewer_profile.role columns="5" division_placeholder="All Divisions" district_placeholder="All Districts" upazila_placeholder="All Thana/Upazila" ward_placeholder="All Ward/Union" area_placeholder="All Areas" %}
+            {% trans "All Divisions" as ph_division %}{% trans "All Districts" as ph_district %}{% trans "All Thana/Upazila" as ph_upazila %}{% trans "All Ward/Union" as ph_ward %}{% trans "All Areas" as ph_area %}{% include "components/location_cascade.html" with id_prefix="filter-geo" geo_hx=viewer_profile.role columns="5" division_placeholder=ph_division district_placeholder=ph_district upazila_placeholder=ph_upazila ward_placeholder=ph_ward area_placeholder=ph_area %}
         </div>
         <div class="lg:col-span-3">
-            <label for="filter-location" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">রোড / ল্যান্ডমার্ক (Road/Landmark)</label>
+            <label for="filter-location" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">{% trans "রোড / ল্যান্ডমার্ক (Road/Landmark)" %}</label>
             <input id="filter-location" type="text" name="location" value="{{ location_filter }}" list="location-suggestions"
-                   placeholder="Select or type area…"
+                   placeholder="{% trans "Select or type area…" %}"
                    {% if viewer_profile and viewer_profile.role %}hx-trigger="keyup changed delay:300ms, change"{% endif %}
                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/15">
             <datalist id="location-suggestions">
@@ -85,27 +86,27 @@
         </div>
 
         <div class="lg:col-span-4">
-            <label for="filter-q" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">সাধারণ খোঁজ (Subject / Class / Medium)</label>
+            <label for="filter-q" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">{% trans "সাধারণ খোঁজ (Subject / Class / Medium)" %}</label>
             <input id="filter-q" type="text" name="q" value="{{ search_query }}"
-                   placeholder="e.g. Math, Class 10, English Medium"
+                   placeholder="{% trans "e.g. Math, Class 10, English Medium" %}"
                    {% if viewer_profile and viewer_profile.role %}hx-trigger="keyup changed delay:300ms"{% endif %}
                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/15">
         </div>
 
         <div class="lg:col-span-2">
-            <label for="filter-code" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">টিউশন কোড (Code)</label>
+            <label for="filter-code" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">{% trans "টিউশন কোড (Code)" %}</label>
             <input id="filter-code" type="text" name="code" value="{{ code_filter }}" inputmode="text"
-                   placeholder="FMHT-00002"
+                   placeholder="{% trans "FMHT-00002" %}"
                    {% if viewer_profile and viewer_profile.role %}hx-trigger="keyup changed delay:300ms, change"{% endif %}
                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/15">
         </div>
 
         <div class="lg:col-span-3">
-            <label for="filter-class" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">শ্রেণি (Class)</label>
+            <label for="filter-class" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">{% trans "শ্রেণি (Class)" %}</label>
             <select id="filter-class" name="student_class"
                     {% if viewer_profile and viewer_profile.role %}hx-trigger="change"{% endif %}
                     class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/15">
-                <option value="">All Classes</option>
+                <option value="">{% trans "All Classes" %}</option>
                 {% for option in class_options %}
                     <option value="{{ option }}" {% if class_filter == option %}selected{% endif %}>{{ option }}</option>
                 {% endfor %}
@@ -116,11 +117,11 @@
         </div>
 
         <div class="lg:col-span-3">
-            <label for="filter-medium" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">মাধ্যম (Medium)</label>
+            <label for="filter-medium" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">{% trans "মাধ্যম (Medium)" %}</label>
             <select id="filter-medium" name="medium"
                     {% if viewer_profile and viewer_profile.role %}hx-trigger="change"{% endif %}
                     class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/15">
-                <option value="">All Mediums</option>
+                <option value="">{% trans "All Mediums" %}</option>
                 {% for option in medium_options %}
                     <option value="{{ option }}" {% if medium_filter == option %}selected{% endif %}>{{ option }}</option>
                 {% endfor %}
@@ -131,14 +132,14 @@
         </div>
 
         <div class="lg:col-span-2">
-            <label for="filter-gender" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">টিউটর (Gender)</label>
+            <label for="filter-gender" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">{% trans "টিউটর (Gender)" %}</label>
             <select id="filter-gender" name="gender"
                     {% if viewer_profile and viewer_profile.role %}hx-trigger="change"{% endif %}
                     class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/15">
-                <option value="">All</option>
-                <option value="ANY" {% if gender_filter == 'ANY' %}selected{% endif %}>Any</option>
-                <option value="MALE" {% if gender_filter == 'MALE' %}selected{% endif %}>Male</option>
-                <option value="FEMALE" {% if gender_filter == 'FEMALE' %}selected{% endif %}>Female</option>
+                <option value="">{% trans "All" %}</option>
+                <option value="ANY" {% if gender_filter == 'ANY' %}selected{% endif %}>{% trans "Any" %}</option>
+                <option value="MALE" {% if gender_filter == 'MALE' %}selected{% endif %}>{% trans "Male" %}</option>
+                <option value="FEMALE" {% if gender_filter == 'FEMALE' %}selected{% endif %}>{% trans "Female" %}</option>
             </select>
         </div>
 
@@ -148,19 +149,19 @@
                     <input type="checkbox" name="near_me" value="1" {% if near_me_active %}checked{% endif %}
                            {% if viewer_profile and viewer_profile.role %}hx-trigger="change"{% endif %}
                            class="h-4 w-4 accent-emerald-600">
-                    <span><i class="fa-solid fa-location-crosshairs mr-1"></i>Near me</span>
+                    <span><i class="fa-solid fa-location-crosshairs mr-1"></i>{% trans "Near me" %}</span>
                 </label>
             </div>
         {% endif %}
 
         <div class="flex gap-2 lg:col-span-3">
             <button type="submit" class="inline-flex min-h-[44px] flex-1 cursor-pointer items-center justify-center rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-emerald-700">
-                <i class="fa-solid fa-magnifying-glass mr-2"></i>খুঁজুন
+                <i class="fa-solid fa-magnifying-glass mr-2"></i>{% trans "খুঁজুন" %}
             </button>
             <a href="{% url 'job_board' %}"
                {% if viewer_profile and viewer_profile.role %}hx-get="{% url 'job_board' %}" hx-target="#dashboard-content" hx-push-url="true"{% endif %}
                class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-rose-200 bg-white px-4 py-2.5 text-xs font-bold text-rose-600 transition hover:bg-rose-50">
-                <i class="fa-solid fa-rotate-left mr-2"></i>Reset
+                <i class="fa-solid fa-rotate-left mr-2"></i>{% trans "Reset" %}
             </a>
         </div>
     </form>
@@ -176,38 +177,38 @@
                 <article class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:border-emerald-300 hover:shadow-lg hover:shadow-emerald-900/5">
                     <div class="relative bg-gradient-to-r from-emerald-700 to-teal-600 px-5 py-4 text-center text-white">
                         {% if job.is_recent %}
-                            <span class="absolute left-4 top-4 rounded-md bg-rose-500 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide shadow-sm">New</span>
+                            <span class="absolute left-4 top-4 rounded-md bg-rose-500 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide shadow-sm">{% trans "New" %}</span>
                         {% endif %}
-                        <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-100">Tuition Code</p>
+                        <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-100">{% trans "Tuition Code" %}</p>
                         <h3 class="mt-0.5 text-lg font-extrabold leading-tight">{{ job.display_code }}</h3>
                         <p class="mt-1 text-[11px] text-emerald-50/90">
-                            <i class="fa-regular fa-calendar mr-1"></i>Published {{ job.created_at|date:"d M Y, h:i A" }} • {{ job.created_at|timesince }} ago
+                            <i class="fa-regular fa-calendar mr-1"></i>{% trans "Published" %} {{ job.created_at|date:"d M Y, h:i A"|bengali_digits }} • {{ job.created_at|timesince|bengali_digits }} {% trans "ago" %}
                         </p>
                     </div>
 
                     <div class="flex-1 space-y-2.5 px-5 py-4 text-sm">
                         <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-2">
-                            <span class="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-emerald-700"><i class="fa-solid fa-chalkboard-user"></i>Wanted Teacher</span>
+                            <span class="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-emerald-700"><i class="fa-solid fa-chalkboard-user"></i>{% trans "Wanted Teacher" %}</span>
                             <span class="text-right text-xs font-semibold text-slate-800">{{ job.get_wanted_teacher_gender_display }}</span>
                         </div>
                         <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-2">
-                            <span class="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-emerald-700"><i class="fa-solid fa-users"></i>Students</span>
+                            <span class="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-emerald-700"><i class="fa-solid fa-users"></i>{% trans "Students" %}</span>
                             <span class="text-right text-xs font-semibold text-slate-800">{{ job.student_count_and_gender|default:"—" }}</span>
                         </div>
                         <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-2">
-                            <span class="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-emerald-700"><i class="fa-solid fa-landmark"></i>Institute</span>
+                            <span class="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-emerald-700"><i class="fa-solid fa-landmark"></i>{% trans "Institute" %}</span>
                             <span class="break-words text-right text-xs font-semibold text-slate-800">{{ job.institute|default:"—" }}</span>
                         </div>
                         <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-2">
-                            <span class="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-emerald-700"><i class="fa-solid fa-book-open"></i>Class</span>
+                            <span class="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-emerald-700"><i class="fa-solid fa-book-open"></i>{% trans "Class" %}</span>
                             <span class="text-right text-xs font-semibold text-slate-800">{{ job.subject }} • {{ job.student_class }}</span>
                         </div>
                         <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-2">
-                            <span class="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-emerald-700"><i class="fa-solid fa-language"></i>Medium</span>
+                            <span class="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-emerald-700"><i class="fa-solid fa-language"></i>{% trans "Medium" %}</span>
                             <span class="text-right text-xs font-semibold text-slate-800">{{ job.medium|default:"—" }}</span>
                         </div>
                         <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-2">
-                            <span class="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-emerald-700"><i class="fa-solid fa-location-dot"></i>Location</span>
+                            <span class="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-emerald-700"><i class="fa-solid fa-location-dot"></i>{% trans "Location" %}</span>
                             <span class="break-words text-right text-xs font-semibold leading-relaxed text-slate-800">
                                 {{ job.structured_location|default:job.location }}
                                 {% if job.structured_location and job.location and job.location != job.structured_location %}<span class="block font-normal text-slate-500">{{ job.location }}</span>{% endif %}
@@ -215,12 +216,12 @@
                             </span>
                         </div>
                         <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-2">
-                            <span class="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-emerald-700"><i class="fa-solid fa-calendar-days"></i>Schedule</span>
-                            <span class="text-right text-xs font-semibold text-slate-800">{{ job.days_per_week }} days/week{% if job.time_slot %} • {{ job.time_slot }}{% endif %}</span>
+                            <span class="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-emerald-700"><i class="fa-solid fa-calendar-days"></i>{% trans "Schedule" %}</span>
+                            <span class="text-right text-xs font-semibold text-slate-800">{{ job.days_per_week|bengali_digits }} {% trans "days/week" %}{% if job.time_slot %} • {{ job.time_slot }}{% endif %}</span>
                         </div>
                         {% if is_tutor_viewer %}
                             <div class="flex items-start justify-between gap-4">
-                                <span class="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-emerald-700"><i class="fa-solid fa-user-tie"></i>Guardian</span>
+                                <span class="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-emerald-700"><i class="fa-solid fa-user-tie"></i>{% trans "Guardian" %}</span>
                                 <span class="text-right text-xs font-semibold text-slate-800">{{ job.guardian.user.username }}</span>
                             </div>
                         {% endif %}
@@ -228,19 +229,19 @@
 
                     <div class="space-y-3 bg-emerald-50/25 px-5 py-4">
                         <div class="flex items-center justify-between">
-                            <span class="text-xs font-semibold text-slate-500">মাসিক সম্মানী</span>
-                            <span class="text-lg font-extrabold text-emerald-700">৳{{ job.salary_offer|floatformat:0 }}/মাস</span>
+                            <span class="text-xs font-semibold text-slate-500">{% trans "মাসিক সম্মানী" %}</span>
+                            <span class="text-lg font-extrabold text-emerald-700">৳{{ job.salary_offer|floatformat:0|bengali_digits }}{% trans "/মাস" %}</span>
                         </div>
 
                         {% if job.id in own_job_ids %}
                             <a href="{% url 'guardian_dashboard' %}"
                                {% if viewer_profile and viewer_profile.role %}hx-get="{% url 'guardian_dashboard' %}" hx-target="#dashboard-content" hx-push-url="true"{% endif %}
                                class="flex min-h-[44px] w-full items-center justify-center space-x-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm font-bold text-amber-800 transition hover:bg-amber-100">
-                                <i class="fa-solid fa-list-check"></i><span>Your post • View applicants</span>
+                                <i class="fa-solid fa-list-check"></i><span>{% trans "Your post • View applicants" %}</span>
                             </a>
                         {% elif is_tutor_viewer and tutor_profile and tutor_profile.is_banned %}
                                 <span class="flex min-h-[44px] w-full cursor-not-allowed items-center justify-center space-x-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm font-bold text-rose-600">
-                                    <i class="fa-solid fa-ban"></i><span>Account restricted</span>
+                                    <i class="fa-solid fa-ban"></i><span>{% trans "Account restricted" %}</span>
                                 </span>
                         {% elif job.id in applied_job_ids %}
                             {% include "partials/applied_button.html" %}
@@ -249,30 +250,30 @@
                                 <button hx-post="{% url 'apply_to_job' job.id %}"
                                         hx-target="this"
                                         hx-swap="outerHTML"
-                                        hx-on:htmx:afterRequest="if(event.detail.successful && window.showToast){ showToast('আবেদন সফলভাবে জমা হয়েছে!'); }"
+                                        hx-on:htmx:afterRequest="if(event.detail.successful && window.showToast){ showToast('{% trans "আবেদন সফলভাবে জমা হয়েছে!" %}'); }"
                                         class="flex min-h-[44px] w-full cursor-pointer items-center justify-center space-x-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-all hover:from-emerald-500 hover:to-teal-500">
-                                    <i class="fa-solid fa-paper-plane text-xs"></i><span>আবেদন করুন (Apply Now)</span>
+                                    <i class="fa-solid fa-paper-plane text-xs"></i><span>{% trans "আবেদন করুন (Apply Now)" %}</span>
                                 </button>
                             {% else %}
                                 <a href="{% url 'profile_edit' %}?warning=complete_profile"
                                    {% if viewer_profile and viewer_profile.role %}hx-get="{% url 'profile_edit' %}?warning=complete_profile" hx-target="#dashboard-content" hx-push-url="true"{% endif %}
                                    class="flex min-h-[44px] w-full items-center justify-center space-x-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm font-bold text-amber-800 transition hover:bg-amber-100">
-                                    <i class="fa-solid fa-user-pen text-xs"></i><span>Complete profile to apply</span>
+                                    <i class="fa-solid fa-user-pen text-xs"></i><span>{% trans "Complete profile to apply" %}</span>
                                 </a>
                             {% endif %}
                         {% elif is_guardian_viewer %}
                             <span class="flex min-h-[44px] w-full items-center justify-center space-x-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-500">
-                                <i class="fa-solid fa-eye text-xs"></i><span>Guardian view</span>
+                                <i class="fa-solid fa-eye text-xs"></i><span>{% trans "Guardian view" %}</span>
                             </span>
                         {% elif request.user.is_authenticated %}
                             <a href="{% url 'dashboard_dispatch' %}"
                                class="flex min-h-[44px] w-full items-center justify-center space-x-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-700">
-                                <i class="fa-solid fa-user-check text-xs"></i><span>Select role to apply</span>
+                                <i class="fa-solid fa-user-check text-xs"></i><span>{% trans "Select role to apply" %}</span>
                             </a>
                         {% else %}
                             <a href="{% url 'account_login' %}?next={{ request.path|urlencode }}"
                                class="flex min-h-[44px] w-full items-center justify-center space-x-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:from-emerald-500 hover:to-teal-500">
-                                <i class="fa-solid fa-right-to-bracket text-xs"></i><span>Login to Apply</span>
+                                <i class="fa-solid fa-right-to-bracket text-xs"></i><span>{% trans "Login to Apply" %}</span>
                             </a>
                         {% endif %}
                     </div>
@@ -282,23 +283,23 @@
 
         {% if page_obj.has_other_pages %}
             <div class="flex items-center justify-between pt-4 text-xs text-slate-500">
-                <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+                <span>{% trans "Page" %} {{ page_obj.number|bengali_digits }} {% trans "of" %} {{ page_obj.paginator.num_pages|bengali_digits }}</span>
                 <div class="flex items-center space-x-2">
                     {% if page_obj.has_previous %}
                         <a href="?page={{ page_obj.previous_page_number }}{% if querystring_without_page %}&{{ querystring_without_page }}{% endif %}"
                            {% if viewer_profile and viewer_profile.role %}hx-get="{% url 'job_board' %}?page={{ page_obj.previous_page_number }}{% if querystring_without_page %}&{{ querystring_without_page }}{% endif %}" hx-target="#dashboard-content" hx-push-url="true"{% endif %}
-                           class="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 font-semibold text-slate-700 transition hover:border-emerald-300 hover:text-emerald-700">Previous</a>
+                           class="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 font-semibold text-slate-700 transition hover:border-emerald-300 hover:text-emerald-700">{% trans "Previous" %}</a>
                     {% endif %}
                     {% if page_obj.has_next %}
                         <a href="?page={{ page_obj.next_page_number }}{% if querystring_without_page %}&{{ querystring_without_page }}{% endif %}"
                            {% if viewer_profile and viewer_profile.role %}hx-get="{% url 'job_board' %}?page={{ page_obj.next_page_number }}{% if querystring_without_page %}&{{ querystring_without_page }}{% endif %}" hx-target="#dashboard-content" hx-push-url="true"{% endif %}
-                           class="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 font-semibold text-slate-700 transition hover:border-emerald-300 hover:text-emerald-700">Next</a>
+                           class="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 font-semibold text-slate-700 transition hover:border-emerald-300 hover:text-emerald-700">{% trans "Next" %}</a>
                     {% endif %}
                 </div>
             </div>
         {% endif %}
     {% else %}
-        {% include "components/empty_state.html" with illustration="folder" title="এই মুহূর্তে কোনো টিউশন পাওয়া যায়নি" description="ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন অথবা কিছুক্ষণ পর দেখুন।" %}
+        {% trans "এই মুহূর্তে কোনো টিউশন পাওয়া যায়নি" as es_title %}{% trans "ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন অথবা কিছুক্ষণ পর দেখুন।" as es_description %}{% include "components/empty_state.html" with illustration="folder" title=es_title description=es_description %}
     {% endif %}
 </div>
 {% endblock %}

@@ -3,12 +3,13 @@ from django.db import models
 from django.contrib.auth.models import User
 from django.db.models.signals import post_save
 from django.dispatch import receiver
+from django.utils.translation import gettext_lazy as _
 
 
 class Profile(models.Model):
     ROLE_CHOICES = [
-        ('GUARDIAN', 'Guardian'),
-        ('TUTOR', 'Tutor'),
+        ('GUARDIAN', _('Guardian')),
+        ('TUTOR', _('Tutor')),
     ]
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='profile')
     role = models.CharField(max_length=10, choices=ROLE_CHOICES, blank=True, default='')
@@ -38,9 +39,9 @@ class GuardianProfile(models.Model):
 
 class TutorProfile(models.Model):
     GENDER_CHOICES = [
-        ('MALE', 'Male'),
-        ('FEMALE', 'Female'),
-        ('OTHER', 'Other'),
+        ('MALE', _('Male')),
+        ('FEMALE', _('Female')),
+        ('OTHER', _('Other')),
     ]
 
     profile = models.OneToOneField(Profile, on_delete=models.CASCADE, related_name='tutor_profile')
@@ -88,15 +89,15 @@ class TutorProfile(models.Model):
 
 class TuitionJobPost(models.Model):
     STATUS_CHOICES = [
-        ('OPEN', 'Open'),
-        ('ON-HOLD', 'On Hold'),
-        ('FILLED', 'Filled'),
-        ('CLOSED', 'Closed'),
+        ('OPEN', _('Open')),
+        ('ON-HOLD', _('On Hold')),
+        ('FILLED', _('Filled')),
+        ('CLOSED', _('Closed')),
     ]
     GENDER_REQ_CHOICES = [
-        ('MALE', 'Male'),
-        ('FEMALE', 'Female'),
-        ('ANY', 'Any'),
+        ('MALE', _('Male')),
+        ('FEMALE', _('Female')),
+        ('ANY', _('Any')),
     ]
     
     guardian = models.ForeignKey(
@@ -156,14 +157,14 @@ class TuitionJobPost(models.Model):
 
 class Application(models.Model):
     STATUS_CHOICES = [
-        ('PENDING', 'Pending'),
-        ('SCHEDULING', 'Shortlisted/Scheduling'),
-        ('INTERVIEWING', 'Interviewing'),
+        ('PENDING', _('Pending')),
+        ('SCHEDULING', _('Shortlisted/Scheduling')),
+        ('INTERVIEWING', _('Interviewing')),
         ('WAITING_CONFIRMATION', 'Waiting Confirmation'),
-        ('ACCEPTED', 'Accepted'),
-        ('HIRED', 'Hired'),
-        ('REJECTED', 'Rejected'),
-        ('WITHDRAWN', 'Withdrawn'),
+        ('ACCEPTED', _('Accepted')),
+        ('HIRED', _('Hired')),
+        ('REJECTED', _('Rejected')),
+        ('WITHDRAWN', _('Withdrawn')),
     ]
     TERMINAL_STATUSES = ('HIRED', 'REJECTED', 'WITHDRAWN')
     ACTIVE_CONVERSATION_STATUSES = ('SCHEDULING', 'INTERVIEWING', 'WAITING_CONFIRMATION', 'ACCEPTED', 'HIRED')

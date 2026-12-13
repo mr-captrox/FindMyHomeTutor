@@ -1,7 +1,7 @@
+{% load i18n %}
 {% comment %}
-Skeleton Loading Component
-Usage: {% include "components/skeleton.html" with type="card" count=3 %}
-Types: card, table-row, list-item, avatar, text, button, stat
+{% trans "Skeleton Loading Component Usage:" %} {% include "components/skeleton.html" with type="card" count=3 %}
+{% trans "Types: card, table-row, list-item, avatar, text, button, stat" %}
 {% endcomment %}
 
 {% with type=type|default:"card" count=count|default:1 classes=classes|default:"" %}
@@ -19,7 +19,7 @@ Types: card, table-row, list-item, avatar, text, button, stat
   </div>
 
 {% elif type == "table-row" %}
-  <div class="skeleton-table" aria-hidden="true" aria-label="Loading table rows">
+  <div class="skeleton-table" aria-hidden="true" aria-label="{% trans "Loading table rows" %}">
     {% for i in ""|center:count %}
       <div class="skeleton-table-row">
         <div class="skeleton skeleton-avatar"></div>
@@ -33,7 +33,7 @@ Types: card, table-row, list-item, avatar, text, button, stat
   </div>
 
 {% elif type == "list-item" %}
-  <div class="skeleton-list" aria-hidden="true" aria-label="Loading list items">
+  <div class="skeleton-list" aria-hidden="true" aria-label="{% trans "Loading list items" %}">
     {% for i in ""|center:count %}
       <div class="skeleton-list-item">
         <div class="skeleton skeleton-avatar"></div>

@@ -1,24 +1,26 @@
-{% load socialaccount %}
+{% load socialaccount i18n %}
 <!DOCTYPE html>
-<html lang="en" class="h-full bg-slate-50 text-slate-900">
+<html lang="{{ LANGUAGE_CODE }}" class="h-full bg-slate-50 text-slate-900">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Complete Signup - FindMyHomeTutor</title>
+    <title>{% trans "Complete Signup - FindMyHomeTutor" %}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>body { font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', 'Inter', sans-serif; }</style>
 </head>
 <body class="min-h-screen flex items-center justify-center p-6 bg-gradient-to-br from-emerald-50 via-white to-teal-50 text-slate-900">
+    {% include "components/language_toggle.html" with form_class="fixed top-4 right-4 z-50" %}
+
     <div class="w-full max-w-md bg-white border border-emerald-100 rounded-3xl p-8 shadow-xl relative overflow-hidden">
         <div class="relative space-y-6">
             <div class="flex flex-col items-center text-center space-y-2">
                 <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center shadow-lg shadow-emerald-600/20 mb-1">
                     <i class="fa-solid fa-user-plus text-white text-xl"></i>
                 </div>
-                <h2 class="text-2xl font-extrabold text-slate-900">অ্যাকাউন্ট সম্পন্ন করুন</h2>
-                <p class="text-xs text-slate-500">Google অ্যাকাউন্ট দিয়ে সাইন আপ সম্পূর্ণ করতে নিচের তথ্য দিন।</p>
+                <h2 class="text-2xl font-extrabold text-slate-900">{% trans "অ্যাকাউন্ট সম্পন্ন করুন" %}</h2>
+                <p class="text-xs text-slate-500">{% trans "Google অ্যাকাউন্ট দিয়ে সাইন আপ সম্পূর্ণ করতে নিচের তথ্য দিন।" %}</p>
             </div>
             <form method="post" class="space-y-4">
                 {% csrf_token %}
@@ -37,7 +39,7 @@
                     </div>
                 {% endfor %}
                 <button type="submit" class="w-full py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-xl font-bold text-sm shadow-md cursor-pointer">
-                    এগিয়ে যান (Continue)
+                    {% trans "এগিয়ে যান (Continue)" %}
                 </button>
             </form>
         </div>

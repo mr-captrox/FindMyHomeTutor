@@ -1,7 +1,8 @@
 {% extends base_template %}
+{% load i18n l10n  i18n_extras %}
 
-{% block title %}আমার টিউশন পোস্টসমূহ - FindMyHomeTutor{% endblock %}
-{% block page_title %}My Tuition Job Posts{% endblock %}
+{% block title %}{% trans "আমার টিউশন পোস্টসমূহ - FindMyHomeTutor" %}{% endblock %}
+{% block page_title %}{% trans "My Tuition Job Posts" %}{% endblock %}
 
 {% block content %}
 <div class="max-w-6xl mx-auto space-y-8">
@@ -10,8 +11,8 @@
         <div class="absolute -right-10 -top-10 w-40 h-40 bg-emerald-100/70 rounded-full blur-3xl pointer-events-none"></div>
         <div class="relative flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-                <h2 class="text-2xl font-extrabold text-slate-900">স্বাগতম, {{ request.user.username }}</h2>
-                <p class="text-slate-600 text-sm mt-1">আপনার টিউশন পোস্ট পরিচালনা করুন এবং টিউটরদের আবেদন পর্যালোচনা করুন।</p>
+                <h2 class="text-2xl font-extrabold text-slate-900">{% trans "স্বাগতম," %} {{ request.user.username }}</h2>
+                <p class="text-slate-600 text-sm mt-1">{% trans "আপনার টিউশন পোস্ট পরিচালনা করুন এবং টিউটরদের আবেদন পর্যালোচনা করুন।" %}</p>
             </div>
             <a href="{% url 'create_job' %}"
                hx-get="{% url 'create_job' %}"
@@ -19,7 +20,7 @@
                hx-push-url="true"
                class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm px-5 py-2.5 rounded-xl transition-all shadow-md shadow-emerald-600/15 flex items-center space-x-2 self-start md:self-auto cursor-pointer">
                 <i class="fa-solid fa-plus text-xs"></i>
-                <span>নতুন টিউশন পোস্ট</span>
+                <span>{% trans "নতুন টিউশন পোস্ট" %}</span>
             </a>
         </div>
     </div>
@@ -41,14 +42,14 @@
                 <input type="text"
                        id="search-query"
                        name="q"
-                       placeholder="আপনার পোস্ট খুঁজুন..."
+                       placeholder="{% trans "আপনার পোস্ট খুঁজুন..." %}"
                        value="{{ search_query }}"
                        class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2 pl-9 pr-4
                               text-xs text-slate-900 placeholder-slate-400
                               focus:outline-none focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15
                               transition-all duration-200"
                        hx-trigger="keyup changed delay:300ms"
-                       aria-label="Search jobs"
+                       aria-label="{% trans "Search jobs" %}"
                        aria-describedby="search-clear">
             </form>
             {% else %}
@@ -64,14 +65,14 @@
                 <input type="text"
                        id="search-query"
                        name="q"
-                       placeholder="বিষয় বা এলাকা খুঁজুন (e.g. Math, Dhanmondi)"
+                       placeholder="{% trans "বিষয় বা এলাকা খুঁজুন (e.g. Math, Dhanmondi)" %}"
                        value="{{ search_query }}"
                        class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2 pl-9 pr-4
                               text-xs text-slate-900 placeholder-slate-400
                               focus:outline-none focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15
                               transition-all duration-200"
                        hx-trigger="keyup changed delay:300ms"
-                       aria-label="Search jobs"
+                       aria-label="{% trans "Search jobs" %}"
                        aria-describedby="search-clear">
             </form>
             {% endif %}
@@ -81,7 +82,7 @@
             <button type="button"
                     onclick="window.location='{% url 'guardian_dashboard' %}'"
                     class="absolute right-3 top-3 text-emerald-600 hover:text-emerald-700 text-xs font-bold"
-                    aria-label="Clear search">
+                    aria-label="{% trans "Clear search" %}">
                 <i class="fa-solid fa-x text-xs"></i>
             </button>
             {% endif %}
@@ -96,7 +97,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <h3 class="text-lg font-extrabold text-slate-800 flex items-center space-x-2">
                 <i class="fa-solid fa-clipboard-list text-emerald-600"></i>
-                <span>আপনার পোস্টকৃত টিউশনসমূহ{% if search_query %} (\"{{ search_query }}\"){% endif %}</span>
+                <span>{% trans "আপনার পোস্টকৃত টিউশনসমূহ" %}{% if search_query %} ("{{ search_query }}"){% endif %}</span>
             </h3>
             {% if search_query %}
                 <a href="{% url 'guardian_dashboard' %}"
@@ -104,7 +105,7 @@
                    hx-target="#dashboard-content"
                    hx-push-url="true"
                    class="text-xs text-emerald-700 hover:text-emerald-800 font-bold">
-                    Clear Search
+                    {% trans "Clear Search" %}
                 </a>
             {% endif %}
         </div>
@@ -126,15 +127,13 @@
                                         {{ job.get_status_display }}</span>
                                 </div>
                                 <p class="text-slate-600 text-xs">
-                                    Class: <span class="text-slate-900 font-semibold">{{ job.student_class }}</span> &bull;
-                                    Days: <span class="text-slate-900 font-semibold">{{ job.days_per_week }} days/wk</span> &bull;
-                                    Location: <span class="text-slate-900 font-semibold">{{ job.location }}</span>
+                                    {% trans "Class:" %} <span class="text-slate-900 font-semibold">{{ job.student_class }}</span> {% trans "&bull; Days:" %} <span class="text-slate-900 font-semibold">{{ job.days_per_week }} {% trans "days/wk" %}</span> {% trans "&bull; Location:" %} <span class="text-slate-900 font-semibold">{{ job.location }}</span>
                                 </p>
                             </div>
                             <div class="flex flex-wrap items-center gap-2.5 md:justify-end">
                                 <div class="text-left md:text-right mr-2">
-                                    <span class="text-[11px] text-slate-500 block">নির্ধারিত বেতন</span>
-                                    <span class="text-lg font-extrabold text-emerald-700">৳{{ job.salary_offer|floatformat:0 }}/মাস</span>
+                                    <span class="text-[11px] text-slate-500 block">{% trans "নির্ধারিত বেতন" %}</span>
+                                    <span class="text-lg font-extrabold text-emerald-700">৳{{ job.salary_offer|floatformat:0|bengali_digits }}{% trans "/মাস" %}</span>
                                 </div>
 
                                 {% if job.status != 'FILLED' %}
@@ -143,8 +142,8 @@
                                        hx-target="#dashboard-content"
                                        hx-push-url="true"
                                        class="px-3 py-1.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition-colors"
-                                       aria-label="Edit job post">
-                                        <i class="fa-solid fa-pen mr-1 text-[10px]"></i>Edit
+                                       aria-label="{% trans "Edit job post" %}">
+                                        <i class="fa-solid fa-pen mr-1 text-[10px]"></i>{% trans "Edit" %}
                                     </a>
                                 {% endif %}
 
@@ -153,8 +152,8 @@
                                         {% csrf_token %}
                                         <input type="hidden" name="status" value="ON-HOLD">
                                         <button type="submit" class="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-semibold rounded-lg transition-colors cursor-pointer"
-                                                aria-label="Pause job post">
-                                            Pause
+                                                aria-label="{% trans "Pause job post" %}">
+                                            {% trans "Pause" %}
                                         </button>
                                     </form>
                                 {% elif job.status == 'ON-HOLD' or job.status == 'CLOSED' %}
@@ -162,8 +161,8 @@
                                         {% csrf_token %}
                                         <input type="hidden" name="status" value="OPEN">
                                         <button type="submit" class="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-semibold rounded-lg transition-colors cursor-pointer"
-                                                aria-label="Reopen job post">
-                                            Reopen
+                                                aria-label="{% trans "Reopen job post" %}">
+                                            {% trans "Reopen" %}
                                         </button>
                                     </form>
                                 {% endif %}
@@ -173,8 +172,8 @@
                                         {% csrf_token %}
                                         <input type="hidden" name="status" value="CLOSED">
                                         <button type="submit" class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-semibold rounded-lg transition-colors cursor-pointer"
-                                                aria-label="Close job post">
-                                            Close
+                                                aria-label="{% trans "Close job post" %}">
+                                            {% trans "Close" %}
                                         </button>
                                     </form>
                                 {% endif %}
@@ -185,7 +184,7 @@
                         <div class="p-6 bg-slate-50/50">
                             <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4">
                                 <i class="fa-solid fa-users text-emerald-600 mr-1.5"></i>
-                                আবেদনকারী টিউটর ({{ job.applications.all|length }})
+                                {% trans "আবেদনকারী টিউটর (" %}{{ job.applications.all|length|bengali_digits }})
                             </h4>
 
                             {% if job.applications.all %}
@@ -208,7 +207,7 @@
                                                                     {{ app.tutor.profile.user.username }}
                                                                 </a>
                                                                 {% if app.tutor.is_verified %}
-                                                                    <span class="text-emerald-600 text-xs" title="Verified Tutor">
+                                                                    <span class="text-emerald-600 text-xs" title="{% trans "Verified Tutor" %}">
                                                                         <i class="fa-solid fa-circle-check"></i>
                                                                     </span>
                                                                 {% endif %}
@@ -222,17 +221,17 @@
                                                         {% elif app.status == 'INTERVIEWING' %}bg-rose-50 text-rose-700 border border-rose-200
                                                         {% elif app.status == 'HIRED' %}bg-emerald-50 text-emerald-700 border border-emerald-200
                                                         {% else %}bg-slate-100 text-slate-600 border border-slate-200{% endif %}">
-                                                        {% if app.status == 'SCHEDULING' %}Scheduling{% else %}{{ app.get_status_display }}{% endif %}
+                                                        {% if app.status == 'SCHEDULING' %}{% trans "Scheduling" %}{% else %}{{ app.get_status_display }}{% endif %}
                                                     </span>
                                                 </div>
 
                                                 <div class="text-xs space-y-1 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
-                                                    <p class="text-slate-600"><strong class="text-slate-800">Degree:</strong> {{ app.tutor.education_background }}</p>
-                                                    <p class="text-slate-600"><strong class="text-slate-800">Expertise:</strong> {{ app.tutor.expertise }}</p>
+                                                    <p class="text-slate-600"><strong class="text-slate-800">{% trans "Degree:" %}</strong> {{ app.tutor.education_background }}</p>
+                                                    <p class="text-slate-600"><strong class="text-slate-800">{% trans "Expertise:" %}</strong> {{ app.tutor.expertise }}</p>
                                                     {% if app.selected_time %}
-                                                        <p class="text-emerald-700 pt-1"><i class="fa-solid fa-calendar-check mr-1"></i><strong>Confirmed Visit:</strong> {{ app.selected_time }}</p>
+                                                        <p class="text-emerald-700 pt-1"><i class="fa-solid fa-calendar-check mr-1"></i><strong>{% trans "Confirmed Visit:" %}</strong> {{ app.selected_time }}</p>
                                                     {% elif app.proposed_time_1 %}
-                                                        <p class="text-teal-700 pt-1"><i class="fa-solid fa-calendar-days mr-1"></i><strong>Proposed:</strong> {{ app.proposed_time_1 }}{% if app.proposed_time_2 %}, {{ app.proposed_time_2 }}{% endif %}</p>
+                                                        <p class="text-teal-700 pt-1"><i class="fa-solid fa-calendar-days mr-1"></i><strong>{% trans "Proposed:" %}</strong> {{ app.proposed_time_1 }}{% if app.proposed_time_2 %}, {{ app.proposed_time_2 }}{% endif %}</p>
                                                     {% endif %}
                                                 </div>
                                             </div>
@@ -240,34 +239,34 @@
                                             <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
                                                 <div class="flex items-center gap-3">
                                                     <span class="text-[11px] text-slate-500">
-                                                        Expected: <span class="text-emerald-700 font-bold">৳{{ app.tutor.expected_salary|floatformat:0 }}/মাস</span>
+                                                        {% trans "Expected:" %} <span class="text-emerald-700 font-bold">৳{{ app.tutor.expected_salary|floatformat:0|bengali_digits }}{% trans "/মাস" %}</span>
                                                     </span>
                                                     <a href="{% url 'tutor_detail' app.tutor.id %}"
                                                        hx-get="{% url 'tutor_detail' app.tutor.id %}"
                                                        hx-target="#dashboard-content"
                                                        hx-push-url="true"
                                                        class="text-[11px] font-bold text-emerald-700 hover:text-emerald-800">
-                                                        Profile
+                                                        {% trans "Profile" %}
                                                     </a>
                                                 </div>
                                                 <div class="flex flex-wrap gap-2">
                                                     {% if app.status == 'PENDING' %}
                                                         <form method="post" action="{% url 'reject_tutor' app.id %}" hx-post="{% url 'reject_tutor' app.id %}"
-                                                              hx-on:htmx:afterRequest="if(event.detail.successful && window.showToast){ showToast('আবেদনটি বাদ দেওয়া হয়েছে'); }">
+                                                              hx-on:htmx:afterRequest="if(event.detail.successful && window.showToast){ showToast('{% trans "আবেদনটি বাদ দেওয়া হয়েছে" %}'); }">
                                                             {% csrf_token %}
                                                             <input type="hidden" name="next" value="guardian_dashboard">
                                                             <button type="submit" class="min-h-[44px] bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-700 border border-slate-200 text-xs font-semibold px-3 py-2 rounded-lg transition-colors cursor-pointer"
-                                                                    aria-label="Pass on tutor">
-                                                                Pass
+                                                                    aria-label="{% trans "Pass on tutor" %}">
+                                                                {% trans "Pass" %}
                                                             </button>
                                                         </form>
                                                         <form method="post" action="{% url 'shortlist_tutor' app.id %}" hx-post="{% url 'shortlist_tutor' app.id %}"
-                                                              hx-on:htmx:afterRequest="if(event.detail.successful && window.showToast){ showToast('টিউটরকে শর্টলিস্ট ও চ্যাট শুরু করা হয়েছে'); }">
+                                                              hx-on:htmx:afterRequest="if(event.detail.successful && window.showToast){ showToast('{% trans "টিউটরকে শর্টলিস্ট ও চ্যাট শুরু করা হয়েছে" %}'); }">
                                                             {% csrf_token %}
                                                             <button type="submit" class="min-h-[44px] bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition-colors flex items-center space-x-1.5 cursor-pointer"
-                                                                    aria-label="Shortlist and schedule tutor">
+                                                                    aria-label="{% trans "Shortlist and schedule tutor" %}">
                                                                 <i class="fa-solid fa-star text-[10px]"></i>
-                                                                <span>Shortlist &amp; Chat</span>
+                                                                <span>{% trans "Shortlist &amp; Chat" %}</span>
                                                             </button>
                                                         </form>
                                                     {% elif app.status == 'SCHEDULING' %}
@@ -276,9 +275,9 @@
                                                            hx-target="#dashboard-content"
                                                            hx-push-url="true"
                                                            class="min-h-[44px] bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold px-3.5 py-2 rounded-lg flex items-center space-x-1.5 cursor-pointer"
-                                                           aria-label="Schedule and chat with tutor">
+                                                           aria-label="{% trans "Schedule and chat with tutor" %}">
                                                             <i class="fa-solid fa-comments text-[11px]"></i>
-                                                            <span>Schedule &amp; Chat</span>
+                                                            <span>{% trans "Schedule &amp; Chat" %}</span>
                                                         </a>
                                                     {% elif app.status == 'INTERVIEWING' %}
                                                         <a href="{% url 'structured_chat' app.id %}"
@@ -286,18 +285,18 @@
                                                            hx-target="#dashboard-content"
                                                            hx-push-url="true"
                                                            class="min-h-[44px] bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold px-3 py-2 rounded-lg flex items-center space-x-1.5 cursor-pointer"
-                                                           aria-label="Open chat with tutor">
+                                                           aria-label="{% trans "Open chat with tutor" %}">
                                                             <i class="fa-solid fa-comments text-[11px]"></i>
-                                                            <span>Chat</span>
+                                                            <span>{% trans "Chat" %}</span>
                                                         </a>
                                                         <a href="{% url 'interview_room' app.id %}"
                                                            hx-get="{% url 'interview_room' app.id %}"
                                                            hx-target="#dashboard-content"
                                                            hx-push-url="true"
                                                            class="min-h-[44px] bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs px-3.5 py-2 rounded-lg flex items-center space-x-1.5 cursor-pointer"
-                                                           aria-label="Enter video interview room">
+                                                           aria-label="{% trans "Enter video interview room" %}">
                                                             <i class="fa-solid fa-video text-[10px]"></i>
-                                                            <span>Enter Interview</span>
+                                                            <span>{% trans "Enter Interview" %}</span>
                                                         </a>
                                                     {% elif app.status == 'HIRED' %}
                                                         <a href="{% url 'structured_chat' app.id %}"
@@ -305,18 +304,18 @@
                                                            hx-target="#dashboard-content"
                                                            hx-push-url="true"
                                                            class="min-h-[44px] bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold px-3 py-2 rounded-lg flex items-center space-x-1.5 cursor-pointer"
-                                                           aria-label="Open chat with hired tutor">
+                                                           aria-label="{% trans "Open chat with hired tutor" %}">
                                                             <i class="fa-solid fa-comments text-[11px]"></i>
-                                                            <span>Chat</span>
+                                                            <span>{% trans "Chat" %}</span>
                                                         </a>
                                                         <a href="{% url 'interview_room' app.id %}"
                                                            hx-get="{% url 'interview_room' app.id %}"
                                                            hx-target="#dashboard-content"
                                                            hx-push-url="true"
                                                            class="min-h-[44px] text-xs text-emerald-700 font-bold bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-lg flex items-center space-x-1.5"
-                                                           aria-label="View hired interview room and review">
+                                                           aria-label="{% trans "View hired interview room and review" %}">
                                                             <i class="fa-solid fa-circle-check"></i>
-                                                            <span>Hired!</span>
+                                                            <span>{% trans "Hired!" %}</span>
                                                         </a>
                                                     {% else %}
                                                         <span class="min-h-[44px] inline-flex items-center text-xs text-slate-500 border border-slate-200 px-3 py-2 rounded-lg">
@@ -330,7 +329,7 @@
                                 </div>
                             {% else %}
                                 <div class="text-center py-6 bg-white rounded-xl border border-dashed border-slate-200">
-                                    <p class="text-slate-500 text-xs">এখনো কোনো টিউটর আবেদন করেননি।</p>
+                                    <p class="text-slate-500 text-xs">{% trans "এখনো কোনো টিউটর আবেদন করেননি।" %}</p>
                                 </div>
                             {% endif %}
                         </div>
@@ -340,7 +339,7 @@
 
             {% if page_obj.has_other_pages %}
                 <div class="flex items-center justify-between pt-2 text-xs text-slate-500">
-                    <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+                    <span>{% trans "Page" %} {{ page_obj.number|bengali_digits }} {% trans "of" %} {{ page_obj.paginator.num_pages|bengali_digits }}</span>
                     <div class="flex items-center space-x-2">
                         {% if page_obj.has_previous %}
                             <a href="?page={{ page_obj.previous_page_number }}{% if search_query %}&q={{ search_query }}{% endif %}"
@@ -348,7 +347,7 @@
                                hx-target="#dashboard-content"
                                hx-push-url="true"
                                class="px-3.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-emerald-300 text-slate-700 font-semibold">
-                                Previous
+                                {% trans "Previous" %}
                             </a>
                         {% endif %}
                         {% if page_obj.has_next %}
@@ -357,7 +356,7 @@
                                hx-target="#dashboard-content"
                                hx-push-url="true"
                                class="px-3.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-emerald-300 text-slate-700 font-semibold">
-                                Next
+                                {% trans "Next" %}
                             </a>
                         {% endif %}
                     </div>
@@ -365,7 +364,7 @@
             {% endif %}
         {% else %}
             {% url 'create_job' as create_job_url %}
-            {% include "components/empty_state.html" with illustration="folder" title="কোনো টিউশন পোস্ট নেই" description="যোগ্য টিউটর পেতে আপনার প্রথম টিউশন রিকোয়েস্ট পোস্ট করুন।" action_label="নতুন টিউশন পোস্ট করুন" action_url=create_job_url %}
+            {% trans "কোনো টিউশন পোস্ট নেই" as es_title %}{% trans "যোগ্য টিউটর পেতে আপনার প্রথম টিউশন রিকোয়েস্ট পোস্ট করুন।" as es_description %}{% trans "নতুন টিউশন পোস্ট করুন" as es_action %}{% include "components/empty_state.html" with illustration="folder" title=es_title description=es_description action_label=es_action action_url=create_job_url %}
         {% endif %}
     </div>
 </div>

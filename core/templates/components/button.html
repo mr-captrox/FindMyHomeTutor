@@ -1,10 +1,8 @@
 {% comment %}
-Unified Button Component
-Usage: {% include "components/button.html" with variant="primary" size="md" label="Click me" icon_left="fa-solid fa-plus" url="/path/" %}
-Variants: primary, secondary, outline, ghost, danger, success
-Sizes: sm, md, lg, xl
+{% trans "Unified Button Component Usage:" %} {% include "components/button.html" with variant="primary" size="md" label="Click me" icon_left="fa-solid fa-plus" url="/path/" %}
+{% trans "Variants: primary, secondary, outline, ghost, danger, success Sizes: sm, md, lg, xl" %}
 {% endcomment %}
-{% load static %}
+{% load static i18n %}
 
 {% with variant=variant|default:"primary" size=size|default:"md" label=label|default:"" icon_left=icon_left|default:"" icon_right=icon_right|default:"" url=url|default:"#" type=type|default:"button" disabled=disabled|default:False loading=loading|default:False classes=classes|default:"" target=target|default:"" method=method|default:"" form_id=form_id|default:"" aria_label=aria_label|default:"" %}
   {% if url != "#" and type == "button" %}

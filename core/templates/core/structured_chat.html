@@ -1,6 +1,7 @@
 {% extends base_template %}
+{% load i18n l10n  i18n_extras %}
 
-{% block title %}চ্যাট ও বাসায় ভিজিট শিডিউল - FindMyHomeTutor{% endblock %}
+{% block title %}{% trans "চ্যাট ও বাসায় ভিজিট শিডিউল - FindMyHomeTutor" %}{% endblock %}
 
 {% block content %}
 <div class="max-w-6xl mx-auto space-y-6">
@@ -13,7 +14,7 @@
                hx-push-url="true"
                class="flex items-center space-x-2 text-xs font-bold text-slate-600 hover:text-emerald-700 transition-colors cursor-pointer bg-white border border-slate-200 px-3.5 py-2 rounded-xl shadow-2xs">
                 <i class="fa-solid fa-arrow-left"></i>
-                <span>ড্যাশবোর্ডে ফিরুন</span>
+                <span>{% trans "ড্যাশবোর্ডে ফিরুন" %}</span>
             </a>
         {% else %}
             <a href="{% url 'tutor_applications' %}"
@@ -22,7 +23,7 @@
                hx-push-url="true"
                class="flex items-center space-x-2 text-xs font-bold text-slate-600 hover:text-emerald-700 transition-colors cursor-pointer bg-white border border-slate-200 px-3.5 py-2 rounded-xl shadow-2xs">
                 <i class="fa-solid fa-arrow-left"></i>
-                <span>আবেদন তালিকায় ফিরুন</span>
+                <span>{% trans "আবেদন তালিকায় ফিরুন" %}</span>
             </a>
         {% endif %}
 
@@ -36,16 +37,15 @@
     <!-- Job Briefing Banner -->
     <div class="bg-white border border-emerald-100 rounded-3xl p-5 shadow-xs flex flex-wrap items-center justify-between gap-4 animate-fade-up">
         <div>
-            <p class="text-[10px] text-emerald-700 uppercase font-bold tracking-widest">টিউশন বিস্তারিত</p>
-            <h2 class="text-lg font-extrabold text-slate-900 mt-0.5">{{ job.subject }} &bull; Class {{ job.student_class }}</h2>
+            <p class="text-[10px] text-emerald-700 uppercase font-bold tracking-widest">{% trans "টিউশন বিস্তারিত" %}</p>
+            <h2 class="text-lg font-extrabold text-slate-900 mt-0.5">{{ job.subject }} {% trans "&bull; Class" %} {{ job.student_class }}</h2>
             <p class="text-xs text-slate-600 mt-0.5">
-                {{ job.days_per_week }} days/week &bull; {{ job.location }} &bull;
-                অভিভাবক: <span class="text-slate-900 font-bold">{{ job.guardian.user.username }}</span>
+                {{ job.days_per_week|bengali_digits }} {% trans "days/week &bull;" %} {{ job.location }} {% trans "&bull; অভিভাবক:" %} <span class="text-slate-900 font-bold">{{ job.guardian.user.username }}</span>
             </p>
         </div>
         <div class="text-right">
-            <p class="text-[10px] text-slate-500 uppercase font-bold tracking-widest">মাসিক বেতন</p>
-            <p class="text-xl font-extrabold text-emerald-700">৳{{ job.salary_offer|floatformat:0 }}/মাস</p>
+            <p class="text-[10px] text-slate-500 uppercase font-bold tracking-widest">{% trans "মাসিক বেতন" %}</p>
+            <p class="text-xl font-extrabold text-emerald-700">৳{{ job.salary_offer|floatformat:0|bengali_digits }}{% trans "/মাস" %}</p>
         </div>
     </div>
 
@@ -67,7 +67,7 @@
                         <div>
                             <div class="flex items-center space-x-2">
                                 <h3 class="text-sm font-extrabold text-slate-900">{{ tutor.profile.user.username }}</h3>
-                                <span class="text-[9px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Tutor</span>
+                                <span class="text-[9px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">{% trans "Tutor" %}</span>
                             </div>
                             <p class="text-[11px] text-slate-500">{{ tutor.institution }}</p>
                         </div>
@@ -81,7 +81,7 @@
                         <div>
                             <div class="flex items-center space-x-2">
                                 <h3 class="text-sm font-extrabold text-slate-900">{{ job.guardian.user.username }}</h3>
-                                <span class="text-[9px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Guardian</span>
+                                <span class="text-[9px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">{% trans "Guardian" %}</span>
                             </div>
                             <p class="text-[11px] text-slate-500">{{ job.location }}</p>
                         </div>
@@ -89,7 +89,7 @@
                 </div>
                 <span class="inline-flex items-center space-x-1.5 text-[10px] text-emerald-700 uppercase font-bold tracking-wider bg-emerald-100/80 border border-emerald-200 px-2.5 py-1 rounded-full">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span>Live Chat</span>
+                    <span>{% trans "Live Chat" %}</span>
                 </span>
             </div>
 
@@ -105,7 +105,7 @@
             <!-- Compose Bar -->
             {% if application.status == 'PENDING' %}
                 <div class="p-3.5 border-t border-slate-100 text-center text-[11px] text-amber-700 bg-amber-50/70">
-                    অভিভাবক আবেদনটি শর্টলিস্ট/গ্রহণ করলে মেসেজ পাঠানো যাবে। (Messaging unlocks after the guardian accepts your request.)
+                    {% trans "অভিভাবক আবেদনটি শর্টলিস্ট/গ্রহণ করলে মেসেজ পাঠানো যাবে। (Messaging unlocks after the guardian accepts your request.)" %}
                 </div>
             {% elif not application.is_terminal or application.status == 'HIRED' %}
                 <form method="post"
@@ -117,18 +117,18 @@
                       class="p-4 border-t border-slate-100 flex items-center gap-3 bg-white">
                     {% csrf_token %}
                     <input type="text" name="body" required maxlength="2000" autocomplete="off"
-                           placeholder="এখানে মেসেজ লিখুন..."
+                           placeholder="{% trans "এখানে মেসেজ লিখুন..." %}"
                            class="flex-1 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-emerald-500 transition-colors">
                     <button type="submit"
                             class="min-h-[44px] px-5 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold rounded-2xl transition-all cursor-pointer flex items-center space-x-1.5 shadow-sm"
-                            aria-label="Send message">
+                            aria-label="{% trans "Send message" %}">
                         <i class="fa-solid fa-paper-plane text-[11px]"></i>
-                        <span>পাঠান</span>
+                        <span>{% trans "পাঠান" %}</span>
                     </button>
                 </form>
             {% else %}
                 <div class="p-3.5 border-t border-slate-100 text-center text-[11px] text-slate-500 bg-slate-50">
-                    This conversation is closed because the application is {{ application.get_status_display|lower }}.
+                    {% trans "This conversation is closed because the application is" %} {{ application.get_status_display|lower }}.
                 </div>
             {% endif %}
         </div>
@@ -141,9 +141,9 @@
                 <div class="p-5 border-b border-slate-100 bg-emerald-50/40 flex items-center justify-between">
                     <h3 class="text-sm font-extrabold text-slate-900 flex items-center space-x-2">
                         <i class="fa-solid fa-calendar-check text-emerald-600 text-sm"></i>
-                        <span>বাসায় ভিজিট ও শিডিউল (Scheduled Dates)</span>
+                        <span>{% trans "বাসায় ভিজিট ও শিডিউল (Scheduled Dates)" %}</span>
                     </h3>
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Step Flow</span>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">{% trans "Step Flow" %}</span>
                 </div>
 
                 <div class="p-5 space-y-5">
@@ -155,7 +155,7 @@
                             <div class="w-7 h-7 rounded-full bg-emerald-600 border-2 border-emerald-200 flex items-center justify-center text-xs font-bold text-white">
                                 <i class="fa-solid fa-check text-[10px]"></i>
                             </div>
-                            <span class="text-[9px] font-bold text-slate-500 mt-1 uppercase tracking-wider">Shortlisted</span>
+                            <span class="text-[9px] font-bold text-slate-500 mt-1 uppercase tracking-wider">{% trans "Shortlisted" %}</span>
                         </div>
 
                         <div class="relative z-10 flex flex-col items-center">
@@ -168,7 +168,7 @@
                                     <span>2</span>
                                 {% endif %}
                             </div>
-                            <span class="text-[9px] font-bold text-slate-500 mt-1 uppercase tracking-wider">Scheduling</span>
+                            <span class="text-[9px] font-bold text-slate-500 mt-1 uppercase tracking-wider">{% trans "Scheduling" %}</span>
                         </div>
 
                         <div class="relative z-10 flex flex-col items-center">
@@ -182,7 +182,7 @@
                                     <span>3</span>
                                 {% endif %}
                             </div>
-                            <span class="text-[9px] font-bold text-slate-500 mt-1 uppercase tracking-wider">Interview</span>
+                            <span class="text-[9px] font-bold text-slate-500 mt-1 uppercase tracking-wider">{% trans "Interview" %}</span>
                         </div>
 
                         <div class="relative z-10 flex flex-col items-center">
@@ -191,7 +191,7 @@
                                 {% else %}bg-white border-slate-200 text-slate-400{% endif %}">
                                 <span>4</span>
                             </div>
-                            <span class="text-[9px] font-bold text-slate-500 mt-1 uppercase tracking-wider">Match</span>
+                            <span class="text-[9px] font-bold text-slate-500 mt-1 uppercase tracking-wider">{% trans "Match" %}</span>
                         </div>
                     </div>
 
@@ -202,36 +202,36 @@
                                 <h4 class="text-xs font-extrabold uppercase tracking-wider {% if application.selected_time %}text-emerald-800{% else %}text-teal-800{% endif %} flex items-center space-x-2">
                                     <i class="fa-solid fa-house-user"></i>
                                     <span>
-                                        {% if application.selected_time %}Confirmed Home Visit / Interview{% else %}Proposed Dates for Student House Visit{% endif %}
+                                        {% if application.selected_time %}{% trans "Confirmed Home Visit / Interview" %}{% else %}{% trans "Proposed Dates for Student House Visit" %}{% endif %}
                                     </span>
                                 </h4>
                                 <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full {% if application.selected_time %}bg-emerald-600 text-white{% else %}bg-amber-100 text-amber-800{% endif %}">
-                                    {% if application.selected_time %}Confirmed{% else %}Awaiting Tutor{% endif %}
+                                    {% if application.selected_time %}{% trans "Confirmed" %}{% else %}{% trans "Awaiting Tutor" %}{% endif %}
                                 </span>
                             </div>
 
                             {% if application.selected_time %}
                                 <div class="bg-white border border-emerald-200 rounded-xl p-3 flex items-center justify-between">
-                                    <span class="text-xs text-slate-500 font-semibold">নির্ধারিত তারিখ ও সময়</span>
+                                    <span class="text-xs text-slate-500 font-semibold">{% trans "নির্ধারিত তারিখ ও সময়" %}</span>
                                     <span class="text-xs font-extrabold text-emerald-700">{{ application.selected_time }}</span>
                                 </div>
                             {% else %}
                                 <div class="space-y-2">
                                     {% if application.proposed_time_1 %}
                                         <div class="bg-white border border-slate-200 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
-                                            <span class="text-slate-500 font-semibold">Option 1</span>
+                                            <span class="text-slate-500 font-semibold">{% trans "Option 1" %}</span>
                                             <span class="text-slate-900 font-bold">{{ application.proposed_time_1 }}</span>
                                         </div>
                                     {% endif %}
                                     {% if application.proposed_time_2 %}
                                         <div class="bg-white border border-slate-200 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
-                                            <span class="text-slate-500 font-semibold">Option 2</span>
+                                            <span class="text-slate-500 font-semibold">{% trans "Option 2" %}</span>
                                             <span class="text-slate-900 font-bold">{{ application.proposed_time_2 }}</span>
                                         </div>
                                     {% endif %}
                                     {% if application.proposed_time_3 %}
                                         <div class="bg-white border border-slate-200 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
-                                            <span class="text-slate-500 font-semibold">Option 3</span>
+                                            <span class="text-slate-500 font-semibold">{% trans "Option 3" %}</span>
                                             <span class="text-slate-900 font-bold">{{ application.proposed_time_3 }}</span>
                                         </div>
                                     {% endif %}
@@ -240,16 +240,16 @@
 
                             <div class="pt-2 border-t border-slate-200/70 space-y-1.5 text-xs">
                                 <div class="flex items-start justify-between gap-2">
-                                    <span class="text-slate-500 shrink-0"><i class="fa-solid fa-location-dot text-emerald-600 mr-1.5"></i>শিক্ষার্থীর বাসা:</span>
+                                    <span class="text-slate-500 shrink-0"><i class="fa-solid fa-location-dot text-emerald-600 mr-1.5"></i>{% trans "শিক্ষার্থীর বাসা:" %}</span>
                                     <span class="text-slate-900 font-semibold text-right">{{ job.location_details|default:job.location }}</span>
                                 </div>
                                 <div class="flex items-center justify-between gap-2">
-                                    <span class="text-slate-500"><i class="fa-solid fa-clock text-emerald-600 mr-1.5"></i>পড়ানোর সময়:</span>
-                                    <span class="text-slate-900 font-semibold">{{ job.days_per_week }} days/wk{% if job.time_slot %} &bull; {{ job.time_slot }}{% endif %}</span>
+                                    <span class="text-slate-500"><i class="fa-solid fa-clock text-emerald-600 mr-1.5"></i>{% trans "পড়ানোর সময়:" %}</span>
+                                    <span class="text-slate-900 font-semibold">{{ job.days_per_week|bengali_digits }} {% trans "days/wk" %}{% if job.time_slot %} {% trans "&bull;" %} {{ job.time_slot }}{% endif %}</span>
                                 </div>
                                 {% if application.guardian_phone_provided %}
                                     <div class="flex items-center justify-between gap-2">
-                                        <span class="text-slate-500"><i class="fa-solid fa-phone text-emerald-600 mr-1.5"></i>অভিভাবকের ফোন:</span>
+                                        <span class="text-slate-500"><i class="fa-solid fa-phone text-emerald-600 mr-1.5"></i>{% trans "অভিভাবকের ফোন:" %}</span>
                                         <span class="text-emerald-700 font-extrabold">{{ application.guardian_phone_provided }}</span>
                                     </div>
                                 {% endif %}
@@ -267,8 +267,8 @@
                                         <i class="fa-solid fa-comment-dots text-sm"></i>
                                     </div>
                                     <div>
-                                        <p class="text-[10px] text-emerald-700 font-bold uppercase tracking-wider">টিউটরের নোট</p>
-                                        <p class="text-xs text-slate-700 mt-0.5">"I'm generally available: <strong class="text-slate-900">{{ application.tutor_propose_time }}</strong>"</p>
+                                        <p class="text-[10px] text-emerald-700 font-bold uppercase tracking-wider">{% trans "টিউটরের নোট" %}</p>
+                                        <p class="text-xs text-slate-700 mt-0.5">"{% trans "I'm generally available:" %} <strong class="text-slate-900">{{ application.tutor_propose_time }}</strong>"</p>
                                     </div>
                                 </div>
                             {% endif %}
@@ -278,9 +278,9 @@
                                     <summary class="flex items-center justify-between cursor-pointer text-xs font-extrabold text-emerald-700 hover:text-emerald-800 py-1">
                                         <span>
                                             {% if application.proposed_time_1 or application.guardian_phone_provided %}
-                                                <i class="fa-solid fa-pen-to-square mr-1.5"></i>ভিজিটের তারিখ ও ফোন পরিবর্তন করুন
+                                                <i class="fa-solid fa-pen-to-square mr-1.5"></i>{% trans "ভিজিটের তারিখ ও ফোন পরিবর্তন করুন" %}
                                             {% else %}
-                                                <i class="fa-solid fa-calendar-plus mr-1.5"></i>বাসায় ভিজিট / ইন্টারভিউয়ের তারিখ দিন
+                                                <i class="fa-solid fa-calendar-plus mr-1.5"></i>{% trans "বাসায় ভিজিট / ইন্টারভিউয়ের তারিখ দিন" %}
                                             {% endif %}
                                         </span>
                                         <i class="fa-solid fa-chevron-down text-[10px] group-open:rotate-180 transition-transform"></i>
@@ -297,12 +297,12 @@
                                             </div>
                                         {% endif %}
 
-                                        <p class="text-[11px] text-slate-600">বাসায় ভিজিট বা ইন্টারভিউয়ের জন্য ৩টি সম্ভাব্য তারিখ/সময় দিন। টিউটর যেকোনো একটি নির্বাচন করবেন।</p>
+                                        <p class="text-[11px] text-slate-600">{% trans "বাসায় ভিজিট বা ইন্টারভিউয়ের জন্য ৩টি সম্ভাব্য তারিখ/সময় দিন। টিউটর যেকোনো একটি নির্বাচন করবেন।" %}</p>
 
                                         <div class="grid grid-cols-1 gap-3">
                                             <div>
-                                                <label for="id_proposed_time_1" class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">তারিখ ও সময় ১ (Option 1)</label>
-                                                <input type="text" id="id_proposed_time_1" name="proposed_time_1" value="{{ form.proposed_time_1.value|default:application.proposed_time_1 }}" placeholder="e.g. রবিবার বিকাল ৪টা"
+                                                <label for="id_proposed_time_1" class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">{% trans "তারিখ ও সময় ১ (Option 1)" %}</label>
+                                                <input type="text" id="id_proposed_time_1" name="proposed_time_1" value="{{ form.proposed_time_1.value|default:application.proposed_time_1 }}" placeholder="{% trans "e.g. রবিবার বিকাল ৪টা" %}"
                                                        {% if form.proposed_time_1.errors %}aria-invalid="true" aria-describedby="err_proposed_time_1"{% endif %}
                                                        class="w-full bg-white border {% if form.proposed_time_1.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl px-4 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-emerald-500">
                                                 {% if form.proposed_time_1.errors %}
@@ -310,8 +310,8 @@
                                                 {% endif %}
                                             </div>
                                             <div>
-                                                <label for="id_proposed_time_2" class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">তারিখ ও সময় ২ (Option 2)</label>
-                                                <input type="text" id="id_proposed_time_2" name="proposed_time_2" value="{{ form.proposed_time_2.value|default:application.proposed_time_2 }}" placeholder="e.g. সোমবার সন্ধ্যা ৬টা"
+                                                <label for="id_proposed_time_2" class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">{% trans "তারিখ ও সময় ২ (Option 2)" %}</label>
+                                                <input type="text" id="id_proposed_time_2" name="proposed_time_2" value="{{ form.proposed_time_2.value|default:application.proposed_time_2 }}" placeholder="{% trans "e.g. সোমবার সন্ধ্যা ৬টা" %}"
                                                        {% if form.proposed_time_2.errors %}aria-invalid="true" aria-describedby="err_proposed_time_2"{% endif %}
                                                        class="w-full bg-white border {% if form.proposed_time_2.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl px-4 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-emerald-500">
                                                 {% if form.proposed_time_2.errors %}
@@ -319,8 +319,8 @@
                                                 {% endif %}
                                             </div>
                                             <div>
-                                                <label for="id_proposed_time_3" class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">তারিখ ও সময় ৩ (Option 3)</label>
-                                                <input type="text" id="id_proposed_time_3" name="proposed_time_3" value="{{ form.proposed_time_3.value|default:application.proposed_time_3 }}" placeholder="e.g. মঙ্গলবার বিকাল ৫টা"
+                                                <label for="id_proposed_time_3" class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">{% trans "তারিখ ও সময় ৩ (Option 3)" %}</label>
+                                                <input type="text" id="id_proposed_time_3" name="proposed_time_3" value="{{ form.proposed_time_3.value|default:application.proposed_time_3 }}" placeholder="{% trans "e.g. মঙ্গলবার বিকাল ৫টা" %}"
                                                        {% if form.proposed_time_3.errors %}aria-invalid="true" aria-describedby="err_proposed_time_3"{% endif %}
                                                        class="w-full bg-white border {% if form.proposed_time_3.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl px-4 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-emerald-500">
                                                 {% if form.proposed_time_3.errors %}
@@ -328,8 +328,8 @@
                                                 {% endif %}
                                             </div>
                                             <div class="border-t border-slate-200 pt-3">
-                                                <label for="id_guardian_phone_provided" class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">অভিভাবকের ফোন নম্বর (ঐচ্ছিক)</label>
-                                                <input type="text" id="id_guardian_phone_provided" name="guardian_phone_provided" value="{{ form.guardian_phone_provided.value|default:application.guardian_phone_provided }}" placeholder="e.g. +880 1712-345678"
+                                                <label for="id_guardian_phone_provided" class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">{% trans "অভিভাবকের ফোন নম্বর (ঐচ্ছিক)" %}</label>
+                                                <input type="text" id="id_guardian_phone_provided" name="guardian_phone_provided" value="{{ form.guardian_phone_provided.value|default:application.guardian_phone_provided }}" placeholder="{% trans "e.g. +880 1712-345678" %}"
                                                        {% if form.guardian_phone_provided.errors %}aria-invalid="true" aria-describedby="err_guardian_phone_provided"{% endif %}
                                                        class="w-full bg-white border {% if form.guardian_phone_provided.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl px-4 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-emerald-500">
                                                 {% if form.guardian_phone_provided.errors %}
@@ -339,10 +339,10 @@
                                         </div>
 
                                         <button type="submit"
-                                                onclick="if(window.showToast){ setTimeout(function(){ showToast('ভিজিট ও শিডিউল সেভ করা হচ্ছে...'); }, 100); }"
+                                                onclick="if(window.showToast){ setTimeout(function(){ showToast('{% trans "ভিজিট ও শিডিউল সেভ করা হচ্ছে..." %}'); }, 100); }"
                                                 class="w-full min-h-[44px] py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center justify-center space-x-2 shadow-sm">
                                             <i class="fa-solid fa-paper-plane"></i>
-                                            <span>তারিখ সেভ ও পাঠান</span>
+                                            <span>{% trans "তারিখ সেভ ও পাঠান" %}</span>
                                         </button>
                                     </form>
                                 </details>
@@ -354,15 +354,15 @@
                                             <i class="fa-solid fa-hourglass-start text-base"></i>
                                         </div>
                                         <div>
-                                            <h4 class="text-sm font-bold text-slate-900">অভিভাবকের তারিখের অপেক্ষায়</h4>
-                                            <p class="text-xs text-slate-600 mt-1 max-w-xs mx-auto">অভিভাবক আপনাকে শর্টলিস্ট করেছেন এবং শীঘ্রই ভিজিটের সম্ভাব্য তারিখ দেবেন।</p>
+                                            <h4 class="text-sm font-bold text-slate-900">{% trans "অভিভাবকের তারিখের অপেক্ষায়" %}</h4>
+                                            <p class="text-xs text-slate-600 mt-1 max-w-xs mx-auto">{% trans "অভিভাবক আপনাকে শর্টলিস্ট করেছেন এবং শীঘ্রই ভিজিটের সম্ভাব্য তারিখ দেবেন।" %}</p>
                                         </div>
                                     </div>
                                 {% else %}
                                     <div class="space-y-3">
                                         <div>
-                                            <h4 class="text-xs font-extrabold text-slate-900">যেকোনো একটি তারিখ নিশ্চিত করুন</h4>
-                                            <p class="text-[11px] text-slate-600 mt-0.5">আপনার সুবিধামতো সময়ে ক্লিক করে ভিজিট নিশ্চিত করুন।</p>
+                                            <h4 class="text-xs font-extrabold text-slate-900">{% trans "যেকোনো একটি তারিখ নিশ্চিত করুন" %}</h4>
+                                            <p class="text-[11px] text-slate-600 mt-0.5">{% trans "আপনার সুবিধামতো সময়ে ক্লিক করে ভিজিট নিশ্চিত করুন।" %}</p>
                                         </div>
 
                                         <div class="grid grid-cols-1 gap-2">
@@ -372,7 +372,7 @@
                                                     <input type="hidden" name="selected_slot" value="{{ application.proposed_time_1 }}">
                                                     <button type="submit" class="w-full p-3 bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 rounded-xl text-left transition-all group cursor-pointer flex items-center justify-between">
                                                         <span class="text-xs font-bold text-slate-900 group-hover:text-emerald-800">{{ application.proposed_time_1 }}</span>
-                                                        <span class="text-[10px] font-bold text-emerald-700 uppercase">Confirm &rarr;</span>
+                                                        <span class="text-[10px] font-bold text-emerald-700 uppercase">{% trans "Confirm &rarr;" %}</span>
                                                     </button>
                                                 </form>
                                             {% endif %}
@@ -382,7 +382,7 @@
                                                     <input type="hidden" name="selected_slot" value="{{ application.proposed_time_2 }}">
                                                     <button type="submit" class="w-full p-3 bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 rounded-xl text-left transition-all group cursor-pointer flex items-center justify-between">
                                                         <span class="text-xs font-bold text-slate-900 group-hover:text-emerald-800">{{ application.proposed_time_2 }}</span>
-                                                        <span class="text-[10px] font-bold text-emerald-700 uppercase">Confirm &rarr;</span>
+                                                        <span class="text-[10px] font-bold text-emerald-700 uppercase">{% trans "Confirm &rarr;" %}</span>
                                                     </button>
                                                 </form>
                                             {% endif %}
@@ -392,7 +392,7 @@
                                                     <input type="hidden" name="selected_slot" value="{{ application.proposed_time_3 }}">
                                                     <button type="submit" class="w-full p-3 bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 rounded-xl text-left transition-all group cursor-pointer flex items-center justify-between">
                                                         <span class="text-xs font-bold text-slate-900 group-hover:text-emerald-800">{{ application.proposed_time_3 }}</span>
-                                                        <span class="text-[10px] font-bold text-emerald-700 uppercase">Confirm &rarr;</span>
+                                                        <span class="text-[10px] font-bold text-emerald-700 uppercase">{% trans "Confirm &rarr;" %}</span>
                                                     </button>
                                                 </form>
                                             {% endif %}
@@ -403,13 +403,13 @@
                                                 <a href="https://wa.me/{{ application.guardian_phone_provided|cut:' ' }}" target="_blank"
                                                    class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3 py-2 rounded-lg flex items-center space-x-1.5">
                                                     <i class="fa-brands fa-whatsapp"></i>
-                                                    <span>WhatsApp</span>
+                                                    <span>{% trans "WhatsApp" %}</span>
                                                 </a>
                                                 <form method="post" action="{% url 'accept_scheduling' application.id %}" hx-post="{% url 'accept_scheduling' application.id %}">
                                                     {% csrf_token %}
                                                     <input type="hidden" name="selected_slot" value="Direct Phone Contact">
                                                     <button type="submit" class="bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">
-                                                        Confirm Phone Call
+                                                        {% trans "Confirm Phone Call" %}
                                                     </button>
                                                 </form>
                                             </div>
@@ -424,8 +424,8 @@
                                     <i class="fa-solid fa-video text-lg"></i>
                                 </div>
                                 <div class="space-y-1">
-                                    <h4 class="text-sm font-extrabold text-slate-900">ভিজিট ও ইন্টারভিউ নিশ্চিত হয়েছে!</h4>
-                                    <p class="text-xs text-slate-600">ভিডিও রুমে প্রবেশ করে ইন্টারভিউ ও নিয়োগ চূড়ান্ত করুন।</p>
+                                    <h4 class="text-sm font-extrabold text-slate-900">{% trans "ভিজিট ও ইন্টারভিউ নিশ্চিত হয়েছে!" %}</h4>
+                                    <p class="text-xs text-slate-600">{% trans "ভিডিও রুমে প্রবেশ করে ইন্টারভিউ ও নিয়োগ চূড়ান্ত করুন।" %}</p>
                                 </div>
                                 <a href="{% url 'interview_room' application.id %}"
                                    hx-get="{% url 'interview_room' application.id %}"
@@ -433,7 +433,7 @@
                                    hx-push-url="true"
                                    class="bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs px-5 py-2.5 rounded-xl transition-all flex items-center space-x-2 cursor-pointer">
                                     <i class="fa-solid fa-video text-[11px]"></i>
-                                    <span>Enter Video Interview Room</span>
+                                    <span>{% trans "Enter Video Interview Room" %}</span>
                                 </a>
                             </div>
 
@@ -442,21 +442,21 @@
                                 <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
                                     <i class="fa-solid fa-circle-check text-xl"></i>
                                 </div>
-                                <h4 class="text-base font-extrabold text-slate-900">নিয়োগ সফলভাবে সম্পন্ন!</h4>
-                                <p class="text-xs text-slate-600">নির্ধারিত মাসিক বেতন: ৳{{ job.salary_offer|floatformat:0 }}/মাস</p>
+                                <h4 class="text-base font-extrabold text-slate-900">{% trans "নিয়োগ সফলভাবে সম্পন্ন!" %}</h4>
+                                <p class="text-xs text-slate-600">{% trans "নির্ধারিত মাসিক বেতন: ৳" %}{{ job.salary_offer|floatformat:0 }}{% trans "/মাস" %}</p>
                                 <a href="{% url 'interview_room' application.id %}"
                                    hx-get="{% url 'interview_room' application.id %}"
                                    hx-target="#dashboard-content"
                                    hx-push-url="true"
                                    class="px-4 py-2 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold rounded-xl">
-                                    চুক্তি ও রিভিউ দেখুন
+                                    {% trans "চুক্তি ও রিভিউ দেখুন" %}
                                 </a>
                             </div>
 
                         {% else %}
                             <div class="flex flex-col items-center justify-center py-4 text-center space-y-2">
-                                <h4 class="text-sm font-bold text-slate-900">Application Status: {{ application.get_status_display }}</h4>
-                                <p class="text-xs text-slate-500">This matchmaking flow has concluded.</p>
+                                <h4 class="text-sm font-bold text-slate-900">{% trans "Application Status:" %} {{ application.get_status_display }}</h4>
+                                <p class="text-xs text-slate-500">{% trans "This matchmaking flow has concluded." %}</p>
                             </div>
                         {% endif %}
 
@@ -472,7 +472,7 @@
                             {{ tutor.profile.user.username|slice:":2"|upper }}
                         </div>
                         {% if tutor.is_verified %}
-                            <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center text-[8px] text-white" title="Verified Tutor">
+                            <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center text-[8px] text-white" title="{% trans "Verified Tutor" %}">
                                 <i class="fa-solid fa-check"></i>
                             </span>
                         {% endif %}
@@ -485,7 +485,7 @@
                                hx-target="#dashboard-content"
                                hx-push-url="true"
                                class="text-[11px] font-bold text-emerald-700 hover:text-emerald-800 shrink-0">
-                                সম্পূর্ণ প্রোফাইল &rarr;
+                                {% trans "সম্পূর্ণ প্রোফাইল &rarr;" %}
                             </a>
                         </div>
                         <p class="text-xs text-emerald-700 font-semibold truncate">{{ tutor.institution }}</p>
@@ -495,20 +495,20 @@
                 <div class="p-5 space-y-3 text-xs">
                     <div class="bg-emerald-50/50 border border-emerald-100 rounded-xl p-3 flex items-center justify-between">
                         <div>
-                            <p class="text-[10px] text-slate-500 uppercase font-bold">Expected Salary</p>
-                            <p class="text-sm font-extrabold text-emerald-700">৳{{ tutor.expected_salary|floatformat:0 }}/মাস</p>
+                            <p class="text-[10px] text-slate-500 uppercase font-bold">{% trans "Expected Salary" %}</p>
+                            <p class="text-sm font-extrabold text-emerald-700">৳{{ tutor.expected_salary|floatformat:0|bengali_digits }}{% trans "/মাস" %}</p>
                         </div>
                         <div class="text-right">
-                            <p class="text-[10px] text-slate-500 uppercase font-bold">Area</p>
+                            <p class="text-[10px] text-slate-500 uppercase font-bold">{% trans "Area" %}</p>
                             <p class="text-slate-900 font-semibold">{{ tutor.current_area }}, {{ tutor.city }}</p>
                         </div>
                     </div>
-                    <p class="text-slate-600"><strong class="text-slate-900">Background:</strong> {{ tutor.education_background }} ({{ tutor.academic_year }} &bull; {{ tutor.medium }})</p>
-                    <p class="text-slate-600"><strong class="text-slate-900">Expertise:</strong> {{ tutor.expertise }}</p>
+                    <p class="text-slate-600"><strong class="text-slate-900">{% trans "Background:" %}</strong> {{ tutor.education_background }} ({{ tutor.academic_year }} {% trans "&bull;" %} {{ tutor.medium }})</p>
+                    <p class="text-slate-600"><strong class="text-slate-900">{% trans "Expertise:" %}</strong> {{ tutor.expertise }}</p>
                     {% if tutor.cv_url %}
                         <a href="{{ tutor.cv_url }}" target="_blank" class="inline-flex items-center space-x-2 text-emerald-700 hover:text-emerald-800 font-bold">
                             <i class="fa-solid fa-file-pdf"></i>
-                            <span>View CV / Resume</span>
+                            <span>{% trans "View CV / Resume" %}</span>
                         </a>
                     {% endif %}
                 </div>

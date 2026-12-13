@@ -1,15 +1,16 @@
+{% load i18n %}
 {% for msg in chat_messages %}{% if msg.is_system %}<div class="flex items-center gap-3 py-1" data-msg-id="{{ msg.id }}">
     <span class="h-px flex-1 bg-slate-200"></span>
     <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-[10px] text-slate-500 font-medium text-center shrink-0 shadow-2xs">
-        {{ msg.body }} &bull; {{ msg.created_at|time:"H:i" }}
+        {{ msg.body }} {% trans "&bull;" %} {{ msg.created_at|time:"H:i" }}
     </span>
     <span class="h-px flex-1 bg-slate-200"></span>
 </div>{% elif msg.sender_id == current_user.id %}<div class="flex items-end justify-end gap-2.5" data-msg-id="{{ msg.id }}">
     <div class="flex flex-col items-end max-w-[75%]">
         <div class="flex items-center gap-1.5 mb-1 px-1">
-            <span class="text-[10px] font-semibold text-slate-500">আপনি (You)</span>
+            <span class="text-[10px] font-semibold text-slate-500">{% trans "আপনি (You)" %}</span>
             <span class="text-[9px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded {% if msg.sender_id == guardian_user_id %}bg-amber-100 text-amber-800{% else %}bg-emerald-100 text-emerald-800{% endif %}">
-                {% if msg.sender_id == guardian_user_id %}Guardian{% else %}Tutor{% endif %}
+                {% if msg.sender_id == guardian_user_id %}{% trans "Guardian" %}{% else %}{% trans "Tutor" %}{% endif %}
             </span>
         </div>
         <div class="bg-gradient-to-br from-emerald-600 to-teal-600 text-white rounded-2xl rounded-br-sm px-4 py-2.5 text-[13px] shadow-sm">
@@ -26,9 +27,9 @@
     </div>
     <div class="flex flex-col items-start max-w-[75%]">
         <div class="flex items-center gap-1.5 mb-1 px-1">
-            <span class="text-[11px] font-bold text-slate-800">{{ msg.sender.username|default:"User" }}</span>
+            <span class="text-[11px] font-bold text-slate-800">{% trans "User" as user_text %}{{ msg.sender.username|default:user_text }}</span>
             <span class="text-[9px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded {% if msg.sender_id == guardian_user_id %}bg-amber-100 text-amber-800{% else %}bg-emerald-100 text-emerald-800{% endif %}">
-                {% if msg.sender_id == guardian_user_id %}Guardian{% else %}Tutor{% endif %}
+                {% if msg.sender_id == guardian_user_id %}{% trans "Guardian" %}{% else %}{% trans "Tutor" %}{% endif %}
             </span>
         </div>
         <div class="bg-white border border-slate-200 text-slate-800 rounded-2xl rounded-bl-sm px-4 py-2.5 text-[13px] shadow-xs">

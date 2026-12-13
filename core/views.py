@@ -9,6 +9,7 @@ from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_GET, require_POST
 
 from .forms import (
@@ -123,9 +124,9 @@ def _require_profile(request, expected_role=None):
     try:
         profile = request.user.profile
     except Profile.DoesNotExist:
-        return None, _forbidden(request, "Access Denied: User profile not found.")
+        return None, _forbidden(request, _("Access Denied: User profile not found."))
     if expected_role and profile.role != expected_role:
-        return None, _forbidden(request, f"Access Denied: Only {expected_role.title()}s can access this page.")
+        return None, _forbidden(request, _("Access Denied: Only %(role)s can access this page.") % {"role": expected_role.title() + "s"})
     return profile, None
 
 
@@ -137,9 +138,9 @@ def _require_tutor(request, allow_banned=False):
     try:
         tutor_profile = profile.tutor_profile
     except TutorProfile.DoesNotExist:
-        return None, None, _forbidden(request, "Access Denied: Please set up your Tutor Profile first.")
+        return None, None, _forbidden(request, _("Access Denied: Please set up your Tutor Profile first."))
     if not allow_banned and tutor_profile.is_banned:
-        return None, None, _forbidden(request, "Your account has been banned. Access is restricted.")
+        return None, None, _forbidden(request, _("Your account has been banned. Access is restricted."))
     return profile, tutor_profile, None
 
 
@@ -165,7 +166,7 @@ def _get_participant_application(request, app_id, allow_banned=False):
             tutor=tutor_profile,
         )
         return profile, app, None
-    return None, None, _forbidden(request, "Access Denied: Role not configured.")
+    return None, None, _forbidden(request, _("Access Denied: Role not configured."))
 
 
 def _redirect_response(request, target_url):
@@ -598,12 +599,12 @@ def profile_edit_view(request):
         )
 
     if profile.role != 'TUTOR':
-        return _forbidden(request, "Access Denied: Role not configured.")
+        return _forbidden(request, _("Access Denied: Role not configured."))
 
     try:
         tutor = profile.tutor_profile
     except TutorProfile.DoesNotExist:
-        return _forbidden(request, "Access Denied: Tutor Profile not found.")
+        return _forbidden(request, _("Access Denied: Tutor Profile not found."))
 
     warning_msg = None
     if request.GET.get('warning') == 'complete_profile':
@@ -654,7 +655,7 @@ def edit_job_view(request, job_id):
 
     job = get_object_or_404(TuitionJobPost, id=job_id, guardian=profile)
     if job.status == 'FILLED':
-        return _forbidden(request, "Filled job posts cannot be edited.")
+        return _forbidden(request, _("Filled job posts cannot be edited."))
 
     if request.method == 'POST':
         form = TuitionJobPostForm(request.POST, instance=job)
@@ -691,14 +692,14 @@ def tutor_detail_view(request, tutor_id):
     if err:
         return err
     if profile.role not in ('GUARDIAN', 'TUTOR'):
-        return _forbidden(request, "Access Denied.")
+        return _forbidden(request, _("Access Denied."))
 
     tutor = get_object_or_404(
         TutorProfile.objects.select_related('profile__user'),
         id=tutor_id,
     )
     if profile.role == 'TUTOR' and tutor.profile_id != profile.id:
-        return _forbidden(request, "Access Denied.")
+        return _forbidden(request, _("Access Denied."))
 
     reviews = tutor.reviews.select_related('reviewer', 'application__job_post').all()
     stats = reviews.aggregate(avg_rating=Avg('rating'), review_count=Count('id'))
@@ -810,7 +811,7 @@ def interview_room_view(request, app_id):
 
     allowed_states = ('INTERVIEWING', 'WAITING_CONFIRMATION', 'ACCEPTED', 'HIRED', 'REJECTED')
     if application.status not in allowed_states:
-        return _forbidden(request, "Access Denied: The interview has not been scheduled yet.")
+        return _forbidden(request, _("Access Denied: The interview has not been scheduled yet."))
 
     embed_url = get_interview_embed_url(
         application,
@@ -933,7 +934,7 @@ def conversations_view(request):
             .order_by('-updated_at')
         )
     else:
-        return _forbidden(request, "Access Denied: Role not configured.")
+        return _forbidden(request, _("Access Denied: Role not configured."))
 
     for thread in threads:
         thread.last_message = thread.ordered_messages[0] if thread.ordered_messages else None
@@ -1022,7 +1023,7 @@ def submit_review_view(request, app_id):
 
     form = ReviewForm(request.POST)
     if not form.is_valid():
-        return HttpResponse("Please enter a valid rating between 1 and 5.", status=400)
+        return HttpResponse(_("Please enter a valid rating between 1 and 5."), status=400)
 
     try:
         submit_review_tx(

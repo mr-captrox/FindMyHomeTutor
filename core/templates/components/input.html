@@ -1,8 +1,7 @@
+{% load i18n %}
 {% comment %}
-Unified Form Input Component
-Usage: {% include "components/input.html" with type="text" name="email" label="Email" placeholder="you@example.com" value="" required=True error="" hint="" icon_left="fa-solid fa-envelope" %}
-Types: text, email, password, number, tel, url, search, date, datetime-local, textarea, select, checkbox, radio, file
-Sizes: sm, md, lg
+{% trans "Unified Form Input Component Usage:" %} {% include "components/input.html" with type="text" name="email" label="Email" placeholder="you@example.com" value="" required=True error="" hint="" icon_left="fa-solid fa-envelope" %}
+{% trans "Types: text, email, password, number, tel, url, search, date, datetime-local, textarea, select, checkbox, radio, file Sizes: sm, md, lg" %}
 {% endcomment %}
 
 {% with type=type|default:"text" name=name|default:"" id=id|default:name label=label|default:"" placeholder=placeholder|default:"" value=value|default:"" required=required|default:False disabled=disabled|default:False error=error|default:"" hint=hint|default:"" icon_left=icon_left|default:"" icon_right=icon_right|default:"" size=size|default:"md" classes=classes|default:"" autocomplete=autocomplete|default:"off" readonly=readonly|default:False multiple=multiple|default:False options=options|default:None %}

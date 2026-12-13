@@ -1,6 +1,7 @@
 {% extends base_template %}
+{% load i18n i18n_extras %}
 
-{% block title %}ড্যাশবোর্ড — FindMyHomeTutor{% endblock %}
+{% block title %}{% trans "ড্যাশবোর্ড — FindMyHomeTutor" %}{% endblock %}
 
 {% block content %}
 <div class="max-w-6xl mx-auto space-y-8">
@@ -13,9 +14,9 @@
                 <i class="fa-solid fa-triangle-exclamation"></i>
             </div>
             <div class="space-y-1">
-                <h4 class="text-sm font-bold text-amber-900">আপনার টিউটর প্রোফাইল সম্পূর্ণ করুন</h4>
+                <h4 class="text-sm font-bold text-amber-900">{% trans "আপনার টিউটর প্রোফাইল সম্পূর্ণ করুন" %}</h4>
                 <p class="text-xs text-amber-800/80 leading-relaxed">
-                    টিউশনে আবেদন করার আগে আপনার ফোন নম্বর, বিশ্ববিদ্যালয়, বিষয় ও প্রত্যাশিত বেতন যোগ করুন।
+                    {% trans "টিউশনে আবেদন করার আগে আপনার ফোন নম্বর, বিশ্ববিদ্যালয়, বিষয় ও প্রত্যাশিত বেতন যোগ করুন।" %}
                 </p>
             </div>
         </div>
@@ -23,7 +24,7 @@
                 hx-target="#dashboard-content"
                 hx-push-url="true"
                 class="px-4 py-2.5 bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold rounded-xl transition-all shadow-xs shrink-0 self-start sm:self-auto cursor-pointer">
-            প্রোফাইল আপডেট করুন
+            {% trans "প্রোফাইল আপডেট করুন" %}
         </button>
     </div>
     {% endif %}
@@ -36,16 +37,16 @@
                 <span class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider
                     {% if profile.role == 'GUARDIAN' %}bg-amber-100 text-amber-800
                     {% else %}bg-emerald-100 text-emerald-800{% endif %}">
-                    <span>{% if profile.role == 'GUARDIAN' %}অভিভাবক ড্যাশবোর্ড &bull; Guardian{% else %}টিউটর ড্যাশবোর্ড &bull; Tutor{% endif %}</span>
+                    <span>{% if profile.role == 'GUARDIAN' %}{% trans "অভিভাবক ড্যাশবোর্ড &bull; Guardian" %}{% else %}{% trans "টিউটর ড্যাশবোর্ড &bull; Tutor" %}{% endif %}</span>
                 </span>
                 <h1 class="text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
-                    স্বাগতম, {{ request.user.username }}
+                    {% trans "স্বাগতম," %} {{ request.user.username }}
                 </h1>
                 <p class="text-slate-600 text-sm lg:text-base max-w-xl leading-relaxed">
                     {% if profile.role == 'GUARDIAN' %}
-                        আপনার টিউশন পোস্ট পরিচালনা করুন, আবেদনকারীদের প্রোফাইল দেখুন, বাসায় ভিজিটের তারিখ ঠিক করুন এবং সেরা শিক্ষক নির্বাচন করুন।
+                        {% trans "আপনার টিউশন পোস্ট পরিচালনা করুন, আবেদনকারীদের প্রোফাইল দেখুন, বাসায় ভিজিটের তারিখ ঠিক করুন এবং সেরা শিক্ষক নির্বাচন করুন।" %}
                     {% else %}
-                        আপনার এলাকার নতুন টিউশনগুলো দেখুন, আবেদন করুন এবং অভিভাবকদের সাথে সরাসরি যোগাযোগ করুন।
+                        {% trans "আপনার এলাকার নতুন টিউশনগুলো দেখুন, আবেদন করুন এবং অভিভাবকদের সাথে সরাসরি যোগাযোগ করুন।" %}
                     {% endif %}
                 </p>
             </div>
@@ -59,10 +60,10 @@
                     {% endif %}
                 </div>
                 <div>
-                    <p class="text-[11px] text-slate-500 font-semibold uppercase tracking-wider">অ্যাকাউন্ট স্ট্যাটাস</p>
+                    <p class="text-[11px] text-slate-500 font-semibold uppercase tracking-wider">{% trans "অ্যাকাউন্ট স্ট্যাটাস" %}</p>
                     <p class="text-sm font-bold text-emerald-700 flex items-center space-x-1.5">
                         <i class="fa-solid fa-circle-check text-xs"></i>
-                        <span>সক্রিয় (Active)</span>
+                        <span>{% trans "সক্রিয় (Active)" %}</span>
                     </p>
                 </div>
             </div>
@@ -78,7 +79,7 @@
                 </div>
                 <div>
                     <h3 class="text-2xl font-extrabold text-slate-900">{{ total_posts|default:"0" }}</h3>
-                    <p class="text-xs text-slate-500 font-semibold mt-0.5">মোট টিউশন পোস্ট</p>
+                    <p class="text-xs text-slate-500 font-semibold mt-0.5">{% trans "মোট টিউশন পোস্ট" %}</p>
                 </div>
             </div>
             <div class="bg-white border border-slate-200/80 rounded-2xl p-6 flex items-center space-x-4 shadow-2xs hover:border-emerald-300 transition-colors">
@@ -87,7 +88,7 @@
                 </div>
                 <div>
                     <h3 class="text-2xl font-extrabold text-slate-900">{{ total_applications|default:"0" }}</h3>
-                    <p class="text-xs text-slate-500 font-semibold mt-0.5">টিউটর আবেদন</p>
+                    <p class="text-xs text-slate-500 font-semibold mt-0.5">{% trans "টিউটর আবেদন" %}</p>
                 </div>
             </div>
             <div class="bg-white border border-slate-200/80 rounded-2xl p-6 flex items-center space-x-4 shadow-2xs hover:border-emerald-300 transition-colors">
@@ -96,7 +97,7 @@
                 </div>
                 <div>
                     <h3 class="text-2xl font-extrabold text-slate-900">{{ active_chats|default:"0" }}</h3>
-                    <p class="text-xs text-slate-500 font-semibold mt-0.5">চলমান কথোপকথন</p>
+                    <p class="text-xs text-slate-500 font-semibold mt-0.5">{% trans "চলমান কথোপকথন" %}</p>
                 </div>
             </div>
         {% else %}
@@ -106,7 +107,7 @@
                 </div>
                 <div>
                     <h3 class="text-2xl font-extrabold text-slate-900">{{ total_applications|default:"0" }}</h3>
-                    <p class="text-xs text-slate-500 font-semibold mt-0.5">মোট আবেদন</p>
+                    <p class="text-xs text-slate-500 font-semibold mt-0.5">{% trans "মোট আবেদন" %}</p>
                 </div>
             </div>
             <div class="bg-white border border-slate-200/80 rounded-2xl p-6 flex items-center space-x-4 shadow-2xs hover:border-emerald-300 transition-colors">
@@ -115,7 +116,7 @@
                 </div>
                 <div>
                     <h3 class="text-2xl font-extrabold text-slate-900">{{ available_jobs|default:"0" }}</h3>
-                    <p class="text-xs text-slate-500 font-semibold mt-0.5">উপলব্ধ টিউশন</p>
+                    <p class="text-xs text-slate-500 font-semibold mt-0.5">{% trans "উপলব্ধ টিউশন" %}</p>
                 </div>
             </div>
             <div class="bg-white border border-slate-200/80 rounded-2xl p-6 flex items-center space-x-4 shadow-2xs hover:border-emerald-300 transition-colors">
@@ -124,7 +125,7 @@
                 </div>
                 <div>
                     <h3 class="text-2xl font-extrabold text-slate-900">{{ active_chats|default:"0" }}</h3>
-                    <p class="text-xs text-slate-500 font-semibold mt-0.5">চলমান কথোপকথন</p>
+                    <p class="text-xs text-slate-500 font-semibold mt-0.5">{% trans "চলমান কথোপকথন" %}</p>
                 </div>
             </div>
         {% endif %}
@@ -134,7 +135,7 @@
     <div class="bg-white border border-slate-200/80 rounded-2xl p-6 lg:p-8 shadow-2xs">
         <h2 class="text-base font-extrabold text-slate-900 mb-5 flex items-center space-x-2">
             <i class="fa-solid fa-bolt text-emerald-600 text-sm"></i>
-            <span>দ্রুত কার্যক্রম (Quick Actions)</span>
+            <span>{% trans "দ্রুত কার্যক্রম (Quick Actions)" %}</span>
         </h2>
         <div class="flex flex-wrap gap-3">
             {% if profile.role == 'GUARDIAN' %}
@@ -145,7 +146,7 @@
                                text-white text-xs font-bold px-5 py-3 rounded-xl
                                transition-all shadow-md shadow-emerald-600/15 cursor-pointer flex items-center space-x-2">
                     <i class="fa-solid fa-plus text-[10px]"></i>
-                    <span>নতুন টিউশন পোস্ট করুন</span>
+                    <span>{% trans "নতুন টিউশন পোস্ট করুন" %}</span>
                 </button>
                 <button hx-get="{% url 'guardian_dashboard' %}"
                         hx-target="#dashboard-content"
@@ -153,7 +154,7 @@
                         class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold px-5 py-3 rounded-xl
                                border border-emerald-200 transition-all cursor-pointer flex items-center space-x-2">
                     <i class="fa-solid fa-list-check text-[10px]"></i>
-                    <span>পোস্ট ও আবেদন দেখুন</span>
+                    <span>{% trans "পোস্ট ও আবেদন দেখুন" %}</span>
                 </button>
                 <button hx-get="{% url 'job_board' %}"
                         hx-target="#dashboard-content"
@@ -161,7 +162,7 @@
                         class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold px-5 py-3 rounded-xl
                                border border-emerald-200 transition-all cursor-pointer flex items-center space-x-2">
                     <i class="fa-solid fa-magnifying-glass text-[10px]"></i>
-                    <span>Available Tuitions খুঁজুন</span>
+                    <span>{% trans "Available Tuitions খুঁজুন" %}</span>
                 </button>
             {% else %}
                 <button hx-get="{% url 'job_board' %}"
@@ -171,7 +172,7 @@
                                text-white text-xs font-bold px-5 py-3 rounded-xl
                                transition-all shadow-md shadow-emerald-600/15 cursor-pointer flex items-center space-x-2">
                     <i class="fa-solid fa-magnifying-glass text-[10px]"></i>
-                    <span>টিউশন বোর্ড দেখুন</span>
+                    <span>{% trans "টিউশন বোর্ড দেখুন" %}</span>
                 </button>
                 <button hx-get="{% url 'profile_edit' %}"
                         hx-target="#dashboard-content"
@@ -179,7 +180,7 @@
                         class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold px-5 py-3 rounded-xl
                                border border-emerald-200 transition-all cursor-pointer flex items-center space-x-2">
                     <i class="fa-solid fa-user-pen text-[10px]"></i>
-                    <span>প্রোফাইল আপডেট করুন</span>
+                    <span>{% trans "প্রোফাইল আপডেট করুন" %}</span>
                 </button>
             {% endif %}
         </div>
@@ -190,14 +191,14 @@
         <div class="flex items-center justify-between mb-5">
             <h2 class="text-base font-extrabold text-slate-900 flex items-center space-x-2">
                 <i class="fa-solid fa-clock-rotate-left text-emerald-600 text-sm"></i>
-                <span>সাম্প্রতিক কার্যক্রম (Recent Activity)</span>
+                <span>{% trans "সাম্প্রতিক কার্যক্রম (Recent Activity)" %}</span>
             </h2>
             <a href="{% url 'conversations' %}"
                hx-get="{% url 'conversations' %}"
                hx-target="#dashboard-content"
                hx-push-url="true"
                class="text-xs font-bold text-emerald-700 hover:text-emerald-800">
-                কথোপকথন দেখুন &rarr;
+                {% trans "কথোপকথন দেখুন &rarr;" %}
             </a>
         </div>
         {% if recent_notifications %}
@@ -211,7 +212,7 @@
                                 <p class="text-[11px] text-slate-600">{{ item.body }}</p>
                             {% endif %}
                         </div>
-                        <span class="text-[10px] text-slate-400 shrink-0">{{ item.created_at|timesince }} ago</span>
+                        <span class="text-[10px] text-slate-400 shrink-0">{{ item.created_at|timesince|bengali_digits }} {% trans "ago" %}</span>
                     </a>
                 {% endfor %}
             </div>
@@ -220,8 +221,8 @@
                 <div class="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-500 mb-3">
                     <i class="fa-solid fa-inbox text-xl"></i>
                 </div>
-                <p class="text-sm font-bold text-slate-700">কোনো সাম্প্রতিক কার্যক্রম নেই</p>
-                <p class="text-xs text-slate-500 mt-1 max-w-xs">আপনার আবেদন, ভিজিট শিডিউল ও চ্যাট আপডেট এখানে দেখা যাবে।</p>
+                <p class="text-sm font-bold text-slate-700">{% trans "কোনো সাম্প্রতিক কার্যক্রম নেই" %}</p>
+                <p class="text-xs text-slate-500 mt-1 max-w-xs">{% trans "আপনার আবেদন, ভিজিট শিডিউল ও চ্যাট আপডেট এখানে দেখা যাবে।" %}</p>
             </div>
         {% endif %}
     </div>

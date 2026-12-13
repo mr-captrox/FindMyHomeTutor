@@ -1,10 +1,10 @@
-{% load socialaccount %}
+{% load socialaccount i18n %}
 <!DOCTYPE html>
-<html lang="en" class="h-full bg-slate-50 text-slate-900">
+<html lang="{{ LANGUAGE_CODE }}" class="h-full bg-slate-50 text-slate-900">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign Up - FindMyHomeTutor</title>
+    <title>{% trans "Sign Up - FindMyHomeTutor" %}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -13,27 +13,29 @@
     </style>
 </head>
 <body class="min-h-screen flex items-center justify-center p-6 bg-gradient-to-br from-emerald-50 via-white to-teal-50/70 text-slate-900">
+    {% include "components/language_toggle.html" with form_class="fixed top-4 right-4 z-50" %}
+
     <div class="w-full max-w-md bg-white border border-emerald-100 rounded-3xl p-8 shadow-xl shadow-emerald-900/5 relative overflow-hidden">
         <div class="relative space-y-6">
             <div class="flex flex-col items-center text-center space-y-2">
                 <a href="{% url 'home' %}" class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center shadow-lg shadow-emerald-600/20 mb-1">
                     <i class="fa-solid fa-graduation-cap text-white text-xl"></i>
                 </a>
-                <h2 class="text-2xl font-extrabold text-slate-900">নতুন অ্যাকাউন্ট তৈরি করুন</h2>
-                <p class="text-xs text-slate-500">Google অথবা ইমেইল দিয়ে FindMyHomeTutor-এ যুক্ত হোন।</p>
+                <h2 class="text-2xl font-extrabold text-slate-900">{% trans "নতুন অ্যাকাউন্ট তৈরি করুন" %}</h2>
+                <p class="text-xs text-slate-500">{% trans "Google অথবা ইমেইল দিয়ে FindMyHomeTutor-এ যুক্ত হোন।" %}</p>
             </div>
 
             <div class="space-y-3">
                 <a href="{% provider_login_url 'google' process='login' %}"
                    class="w-full inline-flex items-center justify-center gap-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50 hover:border-emerald-200 py-3 px-4 text-sm font-bold text-slate-800 transition duration-200">
                     <i class="fa-brands fa-google text-emerald-600 text-lg"></i>
-                    <span>Continue with Google</span>
+                    <span>{% trans "Continue with Google" %}</span>
                 </a>
             </div>
 
             <div class="flex items-center gap-2 text-slate-400 text-[11px] uppercase tracking-[0.2em]">
                 <span class="h-px flex-1 bg-slate-200"></span>
-                <span>অথবা ইমেইল</span>
+                <span>{% trans "অথবা ইমেইল" %}</span>
                 <span class="h-px flex-1 bg-slate-200"></span>
             </div>
 
@@ -49,9 +51,9 @@
                 {% endif %}
 
                 <div>
-                    <label for="id_email" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Email</label>
+                    <label for="id_email" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Email" %}</label>
                     <input type="email" name="email" id="id_email" required value="{{ form.email.value|default:'' }}"
-                           placeholder="you@example.com"
+                           placeholder="{% trans "you@example.com" %}"
                            class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-colors">
                     {% if form.email.errors %}
                         <p class="text-xs text-rose-600 mt-1">{{ form.email.errors.0 }}</p>
@@ -59,9 +61,9 @@
                 </div>
 
                 <div>
-                    <label for="id_username" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Username</label>
+                    <label for="id_username" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Username" %}</label>
                     <input type="text" name="username" id="id_username" required value="{{ form.username.value|default:'' }}"
-                           placeholder="Choose a username"
+                           placeholder="{% trans "Choose a username" %}"
                            class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-colors">
                     {% if form.username.errors %}
                         <p class="text-xs text-rose-600 mt-1">{{ form.username.errors.0 }}</p>
@@ -69,12 +71,12 @@
                 </div>
 
                 <div>
-                    <label for="id_password1" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Password</label>
+                    <label for="id_password1" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Password" %}</label>
                     <input type="password" name="password1" id="id_password1" required
-                           placeholder="At least 8 characters"
+                           placeholder="{% trans "At least 8 characters" %}"
                            class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-colors">
                     <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">
-                        কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড ব্যবহার করুন।
+                        {% trans "কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড ব্যবহার করুন।" %}
                     </p>
                     {% if form.password1.errors %}
                         <p class="text-xs text-rose-600 mt-1">{{ form.password1.errors.0 }}</p>
@@ -82,9 +84,9 @@
                 </div>
 
                 <div>
-                    <label for="id_password2" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Confirm Password</label>
+                    <label for="id_password2" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Confirm Password" %}</label>
                     <input type="password" name="password2" id="id_password2" required
-                           placeholder="Re-enter your password"
+                           placeholder="{% trans "Re-enter your password" %}"
                            class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-colors">
                     {% if form.password2.errors %}
                         <p class="text-xs text-rose-600 mt-1">{{ form.password2.errors.0 }}</p>
@@ -93,11 +95,11 @@
 
                 <button type="submit"
                         class="w-full py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-xl font-bold text-sm transition-all shadow-md shadow-emerald-600/20 cursor-pointer">
-                    অ্যাকাউন্ট খুলুন (Sign Up)
+                    {% trans "অ্যাকাউন্ট খুলুন (Sign Up)" %}
                 </button>
 
                 <div class="pt-2 text-center text-slate-600 text-xs">
-                    আগে থেকেই অ্যাকাউন্ট আছে? <a href="{% url 'account_login' %}" class="text-emerald-700 hover:text-emerald-800 font-bold">লগইন করুন (Sign In)</a>
+                    {% trans "আগে থেকেই অ্যাকাউন্ট আছে?" %} <a href="{% url 'account_login' %}" class="text-emerald-700 hover:text-emerald-800 font-bold">{% trans "লগইন করুন (Sign In)" %}</a>
                 </div>
             </form>
         </div>

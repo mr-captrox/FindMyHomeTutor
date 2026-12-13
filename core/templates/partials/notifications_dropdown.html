@@ -1,14 +1,15 @@
+{% load i18n i18n_extras %}
 <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-emerald-50/40">
-    <h3 class="text-sm font-bold text-slate-900">নোটিফিকেশন</h3>
+    <h3 class="text-sm font-bold text-slate-900">{% trans "নোটিফিকেশন" %}</h3>
     <div class="flex items-center space-x-2">
         <span class="text-[10px] uppercase font-bold tracking-wider {% if unread_count %}text-emerald-700 bg-emerald-100 border-emerald-200{% else %}text-slate-500 bg-slate-100 border-slate-200{% endif %} px-2 py-0.5 rounded-full border">
-            {{ unread_count }} New
+            {{ unread_count }} {% trans "New" %}
         </span>
         {% if unread_count %}
             <form hx-post="{% url 'notifications_mark_read' %}" hx-target="#notifications-panel" hx-swap="innerHTML">
                 {% csrf_token %}
                 <button type="submit" class="text-[10px] font-semibold text-emerald-700 hover:text-emerald-800 cursor-pointer">
-                    Mark read
+                    {% trans "Mark read" %}
                 </button>
             </form>
         {% endif %}
@@ -28,14 +29,14 @@
                 {% if notif.body %}
                     <p class="text-[11px] text-slate-600 mt-0.5 line-clamp-2">{{ notif.body }}</p>
                 {% endif %}
-                <p class="text-[10px] text-slate-400 mt-1">{{ notif.created_at|timesince }} ago</p>
+                <p class="text-[10px] text-slate-400 mt-1">{{ notif.created_at|timesince|bengali_digits }} {% trans "ago" %}</p>
             </a>
         {% endfor %}
     </div>
 {% else %}
     <div class="px-5 py-10 text-center">
         <i class="fa-regular fa-bell-slash text-2xl text-slate-300 mb-2"></i>
-        <p class="text-xs text-slate-500">এখনো কোনো নতুন নোটিফিকেশন নেই।</p>
+        <p class="text-xs text-slate-500">{% trans "এখনো কোনো নতুন নোটিফিকেশন নেই।" %}</p>
     </div>
 {% endif %}
 {% if unread_count %}

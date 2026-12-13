@@ -1,8 +1,7 @@
+{% load i18n %}
 {% comment %}
-Unified Card Component
-Usage: {% include "components/card.html" with variant="default" hoverable=True clickable=False %}
-Variants: default, bordered, elevated, flat, interactive
-Slots: header, body, footer (pass as template fragments or use block.super pattern)
+{% trans "Unified Card Component Usage:" %} {% include "components/card.html" with variant="default" hoverable=True clickable=False %}
+{% trans "Variants: default, bordered, elevated, flat, interactive Slots: header, body, footer (pass as template fragments or use block.super pattern)" %}
 {% endcomment %}
 
 {% with variant=variant|default:"default" hoverable=hoverable|default:False clickable=clickable|default:False classes=classes|default:"" id=id|default:"" %}

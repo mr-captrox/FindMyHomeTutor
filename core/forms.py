@@ -1,4 +1,5 @@
 from django import forms
+from django.utils.translation import gettext as _
 
 from . import bd_locations
 from .models import Application, GuardianProfile, Review, TuitionJobPost, TutorProfile
@@ -45,11 +46,11 @@ def validate_bangladeshi_phone(phone: str) -> str:
     # This allows dummy/test data like "+8801911" to pass through
     if len(phone) >= 10:
         if not phone.isdigit():
-            raise forms.ValidationError("Phone number must contain only digits.")
+            raise forms.ValidationError(_("Phone number must contain only digits."))
         if len(phone) != 11:
-            raise forms.ValidationError("Phone number must be exactly 11 digits (Bangladeshi format).")
+            raise forms.ValidationError(_("Phone number must be exactly 11 digits (Bangladeshi format)."))
         if not phone.startswith('01'):
-            raise forms.ValidationError("Phone number must start with 01 (Bangladeshi mobile prefix).")
+            raise forms.ValidationError(_("Phone number must start with 01 (Bangladeshi mobile prefix)."))
     return phone
 
 
@@ -118,7 +119,7 @@ class TutorProfileForm(forms.ModelForm):
         if salary is None:
             return 0
         if salary < 0:
-            raise forms.ValidationError("Expected salary cannot be negative.")
+            raise forms.ValidationError(_("Expected salary cannot be negative."))
         return salary
 
     def clean_institution(self):
@@ -126,7 +127,7 @@ class TutorProfileForm(forms.ModelForm):
         if institution:
             institution = institution.strip()
             if len(institution) > 200:
-                raise forms.ValidationError("Institution name cannot exceed 200 characters.")
+                raise forms.ValidationError(_("Institution name cannot exceed 200 characters."))
         return institution
 
     def clean_expertise(self):
@@ -134,7 +135,7 @@ class TutorProfileForm(forms.ModelForm):
         if expertise:
             expertise = expertise.strip()
             if len(expertise) > 500:
-                raise forms.ValidationError("Expertise description cannot exceed 500 characters.")
+                raise forms.ValidationError(_("Expertise description cannot exceed 500 characters."))
         return expertise
 
     def clean_academic_year(self):
@@ -142,7 +143,7 @@ class TutorProfileForm(forms.ModelForm):
         if year:
             year = year.strip()
             if len(year) > 20:
-                raise forms.ValidationError("Academic year cannot exceed 20 characters.")
+                raise forms.ValidationError(_("Academic year cannot exceed 20 characters."))
         return year
 
     def clean_masters_dept(self):
@@ -150,7 +151,7 @@ class TutorProfileForm(forms.ModelForm):
         if dept:
             dept = dept.strip()
             if len(dept) > 100:
-                raise forms.ValidationError("Masters department cannot exceed 100 characters.")
+                raise forms.ValidationError(_("Masters department cannot exceed 100 characters."))
         return dept
 
     def clean_masters_univ(self):
@@ -158,7 +159,7 @@ class TutorProfileForm(forms.ModelForm):
         if univ:
             univ = univ.strip()
             if len(univ) > 200:
-                raise forms.ValidationError("Masters university cannot exceed 200 characters.")
+                raise forms.ValidationError(_("Masters university cannot exceed 200 characters."))
         return univ
 
     def clean_honours_dept(self):
@@ -166,7 +167,7 @@ class TutorProfileForm(forms.ModelForm):
         if dept:
             dept = dept.strip()
             if len(dept) > 100:
-                raise forms.ValidationError("Honours department cannot exceed 100 characters.")
+                raise forms.ValidationError(_("Honours department cannot exceed 100 characters."))
         return dept
 
     def clean_honours_univ(self):
@@ -174,7 +175,7 @@ class TutorProfileForm(forms.ModelForm):
         if univ:
             univ = univ.strip()
             if len(univ) > 200:
-                raise forms.ValidationError("Honours university cannot exceed 200 characters.")
+                raise forms.ValidationError(_("Honours university cannot exceed 200 characters."))
         return univ
 
     def clean_hsc_group(self):
@@ -182,7 +183,7 @@ class TutorProfileForm(forms.ModelForm):
         if group:
             group = group.strip()
             if len(group) > 50:
-                raise forms.ValidationError("HSC group cannot exceed 50 characters.")
+                raise forms.ValidationError(_("HSC group cannot exceed 50 characters."))
         return group
 
     def clean_hsc_result(self):
@@ -190,7 +191,7 @@ class TutorProfileForm(forms.ModelForm):
         if result:
             result = result.strip()
             if len(result) > 20:
-                raise forms.ValidationError("HSC result cannot exceed 20 characters.")
+                raise forms.ValidationError(_("HSC result cannot exceed 20 characters."))
         return result
 
     def clean_hsc_college(self):
@@ -198,7 +199,7 @@ class TutorProfileForm(forms.ModelForm):
         if college:
             college = college.strip()
             if len(college) > 200:
-                raise forms.ValidationError("HSC college cannot exceed 200 characters.")
+                raise forms.ValidationError(_("HSC college cannot exceed 200 characters."))
         return college
 
     def clean_ssc_group(self):
@@ -206,7 +207,7 @@ class TutorProfileForm(forms.ModelForm):
         if group:
             group = group.strip()
             if len(group) > 50:
-                raise forms.ValidationError("SSC group cannot exceed 50 characters.")
+                raise forms.ValidationError(_("SSC group cannot exceed 50 characters."))
         return group
 
     def clean_ssc_result(self):
@@ -214,7 +215,7 @@ class TutorProfileForm(forms.ModelForm):
         if result:
             result = result.strip()
             if len(result) > 20:
-                raise forms.ValidationError("SSC result cannot exceed 20 characters.")
+                raise forms.ValidationError(_("SSC result cannot exceed 20 characters."))
         return result
 
     def clean_ssc_school(self):
@@ -222,7 +223,7 @@ class TutorProfileForm(forms.ModelForm):
         if school:
             school = school.strip()
             if len(school) > 200:
-                raise forms.ValidationError("SSC school cannot exceed 200 characters.")
+                raise forms.ValidationError(_("SSC school cannot exceed 200 characters."))
         return school
 
     def clean_medium(self):
@@ -230,7 +231,7 @@ class TutorProfileForm(forms.ModelForm):
         if medium:
             medium = medium.strip()
             if len(medium) > 50:
-                raise forms.ValidationError("Medium cannot exceed 50 characters.")
+                raise forms.ValidationError(_("Medium cannot exceed 50 characters."))
         return medium
 
 
@@ -261,7 +262,7 @@ class GuardianProfileForm(forms.ModelForm):
         if city:
             city = city.strip()
             if len(city) > 100:
-                raise forms.ValidationError("City name cannot exceed 100 characters.")
+                raise forms.ValidationError(_("City name cannot exceed 100 characters."))
         return city
 
     def clean_area(self):
@@ -269,7 +270,7 @@ class GuardianProfileForm(forms.ModelForm):
         if area:
             area = area.strip()
             if len(area) > 100:
-                raise forms.ValidationError("Area name cannot exceed 100 characters.")
+                raise forms.ValidationError(_("Area name cannot exceed 100 characters."))
         return area
 
     def clean_bio(self):
@@ -277,7 +278,7 @@ class GuardianProfileForm(forms.ModelForm):
         if bio:
             bio = bio.strip()
             if len(bio) > 500:
-                raise forms.ValidationError("Bio cannot exceed 500 characters.")
+                raise forms.ValidationError(_("Bio cannot exceed 500 characters."))
         return bio
 
 
@@ -324,19 +325,19 @@ class TuitionJobPostForm(forms.ModelForm):
             if derived:
                 cleaned['location'] = derived
             else:
-                raise forms.ValidationError('Please select a location from the cascade or type an area/city.')
+                raise forms.ValidationError(_('Please select a location from the cascade or type an area/city.'))
         return cleaned
 
     def clean_days_per_week(self):
         days = self.cleaned_data.get('days_per_week')
         if days is None or days < 1 or days > 7:
-            raise forms.ValidationError("Days per week must be between 1 and 7.")
+            raise forms.ValidationError(_("Days per week must be between 1 and 7."))
         return days
 
     def clean_salary_offer(self):
         salary = self.cleaned_data.get('salary_offer')
         if salary is None or salary < 0:
-            raise forms.ValidationError("Salary offer must be 0 or greater.")
+            raise forms.ValidationError(_("Salary offer must be 0 or greater."))
         return salary
 
     def clean_joining_date(self):
@@ -344,7 +345,7 @@ class TuitionJobPostForm(forms.ModelForm):
         if joining_date:
             joining_date = joining_date.strip()
             if len(joining_date) > 100:
-                raise forms.ValidationError("Joining date cannot exceed 100 characters.")
+                raise forms.ValidationError(_("Joining date cannot exceed 100 characters."))
         return joining_date
 
 
@@ -368,7 +369,7 @@ class SchedulingProposalForm(forms.ModelForm):
 
         if not cleaned.get('proposed_time_1') and not cleaned.get('guardian_phone_provided'):
             raise forms.ValidationError(
-                "Please provide at least one interview time slot or a contact phone number."
+                _("Please provide at least one interview time slot or a contact phone number.")
             )
         return cleaned
 
@@ -383,5 +384,5 @@ class ReviewForm(forms.ModelForm):
     def clean_rating(self):
         rating = self.cleaned_data.get('rating')
         if rating is None or rating < 1 or rating > 5:
-            raise forms.ValidationError("Rating must be between 1 and 5 stars.")
+            raise forms.ValidationError(_("Rating must be between 1 and 5 stars."))
         return rating

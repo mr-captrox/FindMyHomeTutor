@@ -4,6 +4,7 @@ from __future__ import annotations
 from django.db import transaction
 from django.http import Http404
 from django.urls import reverse
+from django.utils.translation import gettext as _
 
 from core.models import (
     Application,
@@ -30,7 +31,7 @@ class IncompleteProfileError(MatchmakingError):
     """Raised when a tutor attempts to apply before completing mandatory profile fields."""
 
     def __init__(self):
-        super().__init__("Please complete your tutor profile before applying to jobs.", status_code=400)
+        super().__init__(_("Please complete your tutor profile before applying to jobs."), status_code=400)
 
 
 def is_tutor_profile_complete(tutor: TutorProfile) -> bool:
@@ -80,7 +81,7 @@ def _get_locked_application_for_guardian(guardian_profile: Profile, app_id: int)
         .first()
     )
     if application is None:
-        raise Http404("Application not found.")
+        raise Http404(_("Application not found."))
     return application
 
 
@@ -93,14 +94,14 @@ def _get_locked_application_for_tutor(tutor_profile: TutorProfile, app_id: int) 
         .first()
     )
     if application is None:
-        raise Http404("Application not found.")
+        raise Http404(_("Application not found."))
     return application
 
 
 def apply_to_job_tx(tutor_profile: TutorProfile, job_id: int, proposed_time: str = 'Any time') -> tuple[Application, bool]:
     """Validate tutor eligibility and atomically create a PENDING application."""
     if tutor_profile.is_banned:
-        raise MatchmakingError("Your account has been banned. You cannot apply for jobs.", status_code=403)
+        raise MatchmakingError(_("Your account has been banned. You cannot apply for jobs."), status_code=403)
     if not is_tutor_profile_complete(tutor_profile):
         raise IncompleteProfileError()
 
@@ -114,7 +115,7 @@ def apply_to_job_tx(tutor_profile: TutorProfile, job_id: int, proposed_time: str
             .first()
         )
         if job is None:
-            raise Http404("Open tuition job not found.")
+            raise Http404(_("Open tuition job not found."))
 
         application, created = Application.objects.get_or_create(
             tutor=tutor_profile,
@@ -127,14 +128,14 @@ def apply_to_job_tx(tutor_profile: TutorProfile, job_id: int, proposed_time: str
         if created:
             add_system_message(
                 application,
-                f"{tutor_profile.profile.user.username} applied with availability note: {cleaned_note}.",
+                _("%(username)s applied with availability note: %(note)s.") % {"username": tutor_profile.profile.user.username, "note": cleaned_note},
                 actor=tutor_profile.profile.user,
             )
             create_notification(
                 recipient=job.guardian.user,
                 kind='APPLICATION',
-                title=f"New application for {job.subject}",
-                body=f"{tutor_profile.profile.user.username} applied to your class {job.student_class} post.",
+                title=_("New application for %(subject)s") % {"subject": job.subject},
+                body=_("%(username)s applied to your class %(student_class)s post.") % {"username": tutor_profile.profile.user.username, "student_class": job.student_class},
                 target_url=reverse('guardian_dashboard'),
             )
 
@@ -148,21 +149,21 @@ def shortlist_application_tx(guardian_profile: Profile, app_id: int) -> Applicat
         if application.status == 'SCHEDULING':
             return application
         if application.status != 'PENDING':
-            raise MatchmakingError("Only pending applications can be shortlisted.", status_code=409)
+            raise MatchmakingError(_("Only pending applications can be shortlisted."), status_code=409)
 
         application.status = 'SCHEDULING'
         application.save(update_fields=['status', 'updated_at'])
 
         add_system_message(
             application,
-            f"{guardian_profile.user.username} shortlisted {application.tutor.profile.user.username} for interview scheduling.",
+            _("%(guardian)s shortlisted %(tutor)s for interview scheduling.") % {"guardian": guardian_profile.user.username, "tutor": application.tutor.profile.user.username},
             actor=guardian_profile.user,
         )
         create_notification(
             recipient=application.tutor.profile.user,
             kind='SHORTLIST',
-            title=f"Shortlisted for {application.job_post.subject}",
-            body="The guardian shortlisted your application. Check the scheduling board.",
+            title=_("Shortlisted for %(subject)s") % {"subject": application.job_post.subject},
+            body=_("The guardian shortlisted your application. Check the scheduling board."),
             target_url=reverse('structured_chat', args=[application.id]),
         )
     return application
@@ -173,7 +174,7 @@ def propose_schedule_tx(guardian_profile: Profile, app_id: int, cleaned_data: di
     with transaction.atomic():
         application = _get_locked_application_for_guardian(guardian_profile, app_id)
         if application.status != 'SCHEDULING':
-            raise MatchmakingError("Interview slots can only be proposed while scheduling.", status_code=409)
+            raise MatchmakingError(_("Interview slots can only be proposed while scheduling."), status_code=409)
 
         application.proposed_time_1 = cleaned_data.get('proposed_time_1', '')
         application.proposed_time_2 = cleaned_data.get('proposed_time_2', '')
@@ -193,14 +194,14 @@ def propose_schedule_tx(guardian_profile: Profile, app_id: int, cleaned_data: di
         summary = ', '.join(slots) if slots else f"Direct phone contact ({application.guardian_phone_provided})"
         add_system_message(
             application,
-            f"{guardian_profile.user.username} proposed interview options: {summary}.",
+            _("%(guardian)s proposed interview options: %(summary)s.") % {"guardian": guardian_profile.user.username, "summary": summary},
             actor=guardian_profile.user,
         )
         create_notification(
             recipient=application.tutor.profile.user,
             kind='SCHEDULE',
-            title=f"Interview slots proposed for {application.job_post.subject}",
-            body="Select a time slot to confirm your video interview.",
+            title=_("Interview slots proposed for %(subject)s") % {"subject": application.job_post.subject},
+            body=_("Select a time slot to confirm your video interview."),
             target_url=reverse('structured_chat', args=[application.id]),
         )
     return application
@@ -209,16 +210,16 @@ def propose_schedule_tx(guardian_profile: Profile, app_id: int, cleaned_data: di
 def accept_schedule_tx(tutor_profile: TutorProfile, app_id: int, selected_slot: str) -> Application:
     """Validate Tutor's selected slot against Guardian proposals and move to INTERVIEWING."""
     if tutor_profile.is_banned:
-        raise MatchmakingError("Your account has been banned.", status_code=403)
+        raise MatchmakingError(_("Your account has been banned."), status_code=403)
 
     slot = (selected_slot or '').strip()
     if not slot:
-        raise MatchmakingError("Please select an interview time slot.", status_code=400)
+        raise MatchmakingError(_("Please select an interview time slot."), status_code=400)
 
     with transaction.atomic():
         application = _get_locked_application_for_tutor(tutor_profile, app_id)
         if application.status != 'SCHEDULING':
-            raise MatchmakingError("Scheduling is not active for this application.", status_code=409)
+            raise MatchmakingError(_("Scheduling is not active for this application."), status_code=409)
 
         valid_slots = {
             s.strip()
@@ -230,7 +231,7 @@ def accept_schedule_tx(tutor_profile: TutorProfile, app_id: int, selected_slot: 
             valid_slots.add('Direct Phone Contact')
 
         if slot not in valid_slots:
-            raise MatchmakingError("Selected slot does not match the guardian's proposed options.", status_code=400)
+            raise MatchmakingError(_("Selected slot does not match the guardian's proposed options."), status_code=400)
 
         application.selected_time = slot
         application.status = 'INTERVIEWING'
@@ -240,14 +241,14 @@ def accept_schedule_tx(tutor_profile: TutorProfile, app_id: int, selected_slot: 
 
         add_system_message(
             application,
-            f"{tutor_profile.profile.user.username} confirmed interview slot: {slot}.",
+            _("%(username)s confirmed interview slot: %(slot)s.") % {"username": tutor_profile.profile.user.username, "slot": slot},
             actor=tutor_profile.profile.user,
         )
         create_notification(
             recipient=application.job_post.guardian.user,
             kind='INTERVIEW',
-            title=f"Interview confirmed for {application.job_post.subject}",
-            body=f"{tutor_profile.profile.user.username} confirmed {slot}.",
+            title=_("Interview confirmed for %(subject)s") % {"subject": application.job_post.subject},
+            body=_("%(username)s confirmed %(slot)s.") % {"username": tutor_profile.profile.user.username, "slot": slot},
             target_url=reverse('interview_room', args=[application.id]),
         )
 
@@ -265,12 +266,12 @@ def finalize_hire_tx(guardian_profile: Profile, app_id: int) -> Application:
             .first()
         )
         if job_ref is None:
-            raise Http404("Application not found.")
+            raise Http404(_("Application not found."))
 
         # Lock TuitionJobPost before Application rows to guarantee consistent lock order
         job = TuitionJobPost.objects.select_for_update().get(id=job_ref['job_post_id'])
         if job.status not in ('OPEN', 'ON-HOLD'):
-            raise MatchmakingError("This job post is no longer open for hiring.", status_code=409)
+            raise MatchmakingError(_("This job post is no longer open for hiring."), status_code=409)
 
         locked_apps = list(
             Application.objects.select_for_update()
@@ -280,11 +281,11 @@ def finalize_hire_tx(guardian_profile: Profile, app_id: int) -> Application:
         )
         target_app = next((a for a in locked_apps if a.id == app_id), None)
         if target_app is None:
-            raise Http404("Application not found.")
+            raise Http404(_("Application not found."))
 
         allowed_hire_sources = ('INTERVIEWING', 'WAITING_CONFIRMATION', 'ACCEPTED')
         if target_app.status not in allowed_hire_sources:
-            raise MatchmakingError("Candidate must reach the interview stage before hiring.", status_code=409)
+            raise MatchmakingError(_("Candidate must reach the interview stage before hiring."), status_code=409)
 
         target_app.status = 'HIRED'
         target_app.save(update_fields=['status', 'updated_at'])
@@ -294,14 +295,14 @@ def finalize_hire_tx(guardian_profile: Profile, app_id: int) -> Application:
 
         add_system_message(
             target_app,
-            f"{guardian_profile.user.username} hired {target_app.tutor.profile.user.username}. Job marked as Filled.",
+            _("%(guardian)s hired %(tutor)s. Job marked as Filled.") % {"guardian": guardian_profile.user.username, "tutor": target_app.tutor.profile.user.username},
             actor=guardian_profile.user,
         )
         create_notification(
             recipient=target_app.tutor.profile.user,
             kind='HIRE',
-            title=f"You were hired for {job.subject}!",
-            body=f"{guardian_profile.user.username} finalized your contract.",
+            title=_("You were hired for %(subject)s!") % {"subject": job.subject},
+            body=_("%(username)s finalized your contract.") % {"username": guardian_profile.user.username},
             target_url=reverse('interview_room', args=[target_app.id]),
         )
 
@@ -315,13 +316,13 @@ def finalize_hire_tx(guardian_profile: Profile, app_id: int) -> Application:
             for competing in competing_apps:
                 add_system_message(
                     competing,
-                    "This tuition position has been filled by another candidate.",
+                    _("This tuition position has been filled by another candidate."),
                 )
                 create_notification(
                     recipient=competing.tutor.profile.user,
                     kind='REJECT',
-                    title=f"Position filled: {job.subject}",
-                    body="The guardian hired another tutor for this tuition request.",
+                    title=_("Position filled: %(subject)s") % {"subject": job.subject},
+                    body=_("The guardian hired another tutor for this tuition request."),
                     target_url=reverse('tutor_applications'),
                 )
 
@@ -333,21 +334,21 @@ def reject_application_tx(guardian_profile: Profile, app_id: int) -> Application
     with transaction.atomic():
         application = _get_locked_application_for_guardian(guardian_profile, app_id)
         if application.status in Application.TERMINAL_STATUSES:
-            raise MatchmakingError("This application has already concluded.", status_code=409)
+            raise MatchmakingError(_("This application has already concluded."), status_code=409)
 
         application.status = 'REJECTED'
         application.save(update_fields=['status', 'updated_at'])
 
         add_system_message(
             application,
-            f"{guardian_profile.user.username} passed on this application.",
+            _("%(guardian)s passed on this application.") % {"guardian": guardian_profile.user.username},
             actor=guardian_profile.user,
         )
         create_notification(
             recipient=application.tutor.profile.user,
             kind='REJECT',
-            title=f"Application update: {application.job_post.subject}",
-            body="The guardian decided to pass on this application.",
+            title=_("Application update: %(subject)s") % {"subject": application.job_post.subject},
+            body=_("The guardian decided to pass on this application."),
             target_url=reverse('tutor_applications'),
         )
     return application
@@ -358,21 +359,21 @@ def withdraw_application_tx(tutor_profile: TutorProfile, app_id: int) -> Applica
     with transaction.atomic():
         application = _get_locked_application_for_tutor(tutor_profile, app_id)
         if application.status in Application.TERMINAL_STATUSES:
-            raise MatchmakingError("This application can no longer be withdrawn.", status_code=409)
+            raise MatchmakingError(_("This application can no longer be withdrawn."), status_code=409)
 
         application.status = 'WITHDRAWN'
         application.save(update_fields=['status', 'updated_at'])
 
         add_system_message(
             application,
-            f"{tutor_profile.profile.user.username} withdrew their application.",
+            _("%(username)s withdrew their application.") % {"username": tutor_profile.profile.user.username},
             actor=tutor_profile.profile.user,
         )
         create_notification(
             recipient=application.job_post.guardian.user,
             kind='WITHDRAW',
-            title=f"Application withdrawn: {application.job_post.subject}",
-            body=f"{tutor_profile.profile.user.username} withdrew their application.",
+            title=_("Application withdrawn: %(subject)s") % {"subject": application.job_post.subject},
+            body=_("%(username)s withdrew their application.") % {"username": tutor_profile.profile.user.username},
             target_url=reverse('guardian_dashboard'),
         )
     return application
@@ -381,7 +382,7 @@ def withdraw_application_tx(tutor_profile: TutorProfile, app_id: int) -> Applica
 def update_job_status_tx(guardian_profile: Profile, job_id: int, new_status: str) -> TuitionJobPost:
     """Allow a Guardian to pause, reopen, or close a job post (unless FILLED)."""
     if new_status not in ('OPEN', 'ON-HOLD', 'CLOSED'):
-        raise MatchmakingError("Invalid job status.", status_code=400)
+        raise MatchmakingError(_("Invalid job status."), status_code=400)
 
     with transaction.atomic():
         job = (
@@ -390,9 +391,9 @@ def update_job_status_tx(guardian_profile: Profile, job_id: int, new_status: str
             .first()
         )
         if job is None:
-            raise Http404("Job post not found.")
+            raise Http404(_("Job post not found."))
         if job.status == 'FILLED':
-            raise MatchmakingError("Filled job posts cannot change status.", status_code=409)
+            raise MatchmakingError(_("Filled job posts cannot change status."), status_code=409)
 
         job.status = new_status
         job.save(update_fields=['status', 'updated_at'])
@@ -407,12 +408,12 @@ def update_job_status_tx(guardian_profile: Profile, job_id: int, new_status: str
             if active_apps:
                 Application.objects.filter(id__in=[a.id for a in active_apps]).update(status='REJECTED')
                 for app in active_apps:
-                    add_system_message(app, "This tuition job post was closed by the guardian.")
+                    add_system_message(app, _("This tuition job post was closed by the guardian."))
                     create_notification(
                         recipient=app.tutor.profile.user,
                         kind='REJECT',
-                        title=f"Job closed: {job.subject}",
-                        body="The guardian closed this tuition job post.",
+                        title=_("Job closed: %(subject)s") % {"subject": job.subject},
+                        body=_("The guardian closed this tuition job post."),
                         target_url=reverse('tutor_applications'),
                     )
     return job
@@ -422,9 +423,9 @@ def send_chat_message_tx(user, role: str, app_id: int, body: str) -> Message:
     """Persist a 1-on-1 message between Guardian and Tutor inside an active application."""
     cleaned_body = (body or '').strip()
     if not cleaned_body:
-        raise MatchmakingError("Message cannot be empty.", status_code=400)
+        raise MatchmakingError(_("Message cannot be empty."), status_code=400)
     if len(cleaned_body) > 2000:
-        raise MatchmakingError("Message exceeds 2000 characters.", status_code=400)
+        raise MatchmakingError(_("Message exceeds 2000 characters."), status_code=400)
 
     if role == 'GUARDIAN':
         application = (
@@ -435,19 +436,19 @@ def send_chat_message_tx(user, role: str, app_id: int, body: str) -> Message:
     elif role == 'TUTOR':
         tutor_profile = user.profile.tutor_profile
         if tutor_profile.is_banned:
-            raise MatchmakingError("Banned accounts cannot send messages.", status_code=403)
+            raise MatchmakingError(_("Banned accounts cannot send messages."), status_code=403)
         application = (
             Application.objects.select_related('job_post__guardian__user', 'tutor__profile__user')
             .filter(id=app_id, tutor=tutor_profile)
             .first()
         )
     else:
-        raise MatchmakingError("Role not configured.", status_code=403)
+        raise MatchmakingError(_("Role not configured."), status_code=403)
 
     if application is None:
-        raise Http404("Conversation not found.")
+        raise Http404(_("Conversation not found."))
     if application.status not in Application.ACTIVE_CONVERSATION_STATUSES:
-        raise MatchmakingError("Messaging is only available for shortlisted or active conversations.", status_code=409)
+        raise MatchmakingError(_("Messaging is only available for shortlisted or active conversations."), status_code=409)
 
     msg = Message.objects.create(
         application=application,
@@ -463,8 +464,8 @@ def send_chat_message_tx(user, role: str, app_id: int, body: str) -> Message:
     create_notification(
         recipient=recipient,
         kind='MESSAGE',
-        title=f"New message on {application.job_post.subject}",
-        body=f"{user.username}: {cleaned_body[:90]}",
+        title=_("New message on %(subject)s") % {"subject": application.job_post.subject},
+        body=_("%(username)s: %(message)s") % {"username": user.username, "message": cleaned_body[:90]},
         target_url=reverse('structured_chat', args=[application.id]),
     )
     return msg
@@ -475,9 +476,9 @@ def submit_review_tx(guardian_profile: Profile, app_id: int, rating: int, commen
     with transaction.atomic():
         application = _get_locked_application_for_guardian(guardian_profile, app_id)
         if application.status != 'HIRED':
-            raise MatchmakingError("You can only review a hired tutor.", status_code=409)
+            raise MatchmakingError(_("You can only review a hired tutor."), status_code=409)
         if hasattr(application, 'review') or Review.objects.filter(application=application).exists():
-            raise MatchmakingError("You have already submitted a review for this hire.", status_code=409)
+            raise MatchmakingError(_("You have already submitted a review for this hire."), status_code=409)
 
         review = Review.objects.create(
             application=application,
@@ -489,8 +490,8 @@ def submit_review_tx(guardian_profile: Profile, app_id: int, rating: int, commen
         create_notification(
             recipient=application.tutor.profile.user,
             kind='REVIEW',
-            title=f"New {rating}-star review received",
-            body=f"{guardian_profile.user.username} reviewed your tutoring on {application.job_post.subject}.",
+            title=_("New %(rating)s-star review received") % {"rating": rating},
+            body=_("%(username)s reviewed your tutoring on %(subject)s.") % {"username": guardian_profile.user.username, "subject": application.job_post.subject},
             target_url=reverse('interview_room', args=[application.id]),
         )
     return review

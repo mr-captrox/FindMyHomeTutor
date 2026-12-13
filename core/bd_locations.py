@@ -10,6 +10,19 @@ fields blank and type a free-text location instead (see forms).
 """
 from __future__ import annotations
 
+try:
+    from django.utils.translation import gettext as _django_gettext
+
+    def _(message):
+        try:
+            return _django_gettext(message)
+        except Exception:
+            return message
+except Exception:  # Django not configured (standalone import) - messages stay English
+    def _(message):
+        return message
+
+
 # Common English aliases -> canonical dataset names.
 ALIASES = {
     'chittagong': 'Chattogram',
@@ -614,11 +627,11 @@ def validate_path(division='', district='', upazila='', ward_union='', area=''):
     parts = canonicalise(division, district, upazila, ward_union, area)
     errors = []
     levels = [
-        ('division', parts['division'], list_divisions(), 'Division'),
-        ('district', parts['district'], list_districts(parts['division']), 'District'),
-        ('upazila', parts['upazila'], list_upazilas(parts['division'], parts['district']), 'Upazila/Thana'),
-        ('ward_union', parts['ward_union'], list_wards(parts['division'], parts['district'], parts['upazila']), 'Ward/Union'),
-        ('area', parts['area'], list_areas(parts['division'], parts['district'], parts['upazila']), 'Area'),
+        ('division', parts['division'], list_divisions(), _('Division')),
+        ('district', parts['district'], list_districts(parts['division']), _('District')),
+        ('upazila', parts['upazila'], list_upazilas(parts['division'], parts['district']), _('Upazila/Thana')),
+        ('ward_union', parts['ward_union'], list_wards(parts['division'], parts['district'], parts['upazila']), _('Ward/Union')),
+        ('area', parts['area'], list_areas(parts['division'], parts['district'], parts['upazila']), _('Area')),
     ]
     parent_value = None
     parent_label = ''
@@ -632,15 +645,15 @@ def validate_path(division='', district='', upazila='', ward_union='', area=''):
             if idx > 0:
                 parent_key = levels[idx - 1][0]
                 if not parts[parent_key] and _key != 'area':
-                    errors.append(f'Select {levels[idx-1][3]} before {label}.')
+                    errors.append(_('Select %(parent)s before %(label)s.') % {'parent': levels[idx-1][3], 'label': label})
                     continue
                 if not parts[parent_key] and _key == 'area':
                     # Area without upazila/ward chain: only valid if district chain present
                     if not parts['upazila']:
-                        errors.append('Select Upazila/Thana before Area.')
+                        errors.append(_('Select Upazila/Thana before Area.'))
                         continue
             if value not in options:
-                errors.append(f'{label} "{value}" is not valid for the selected parent location.')
+                errors.append(_('%(label)s "%(value)s" is not valid for the selected parent location.') % {'label': label, 'value': value})
         parent_value = value or parent_value
         if value:
             parent_label = label

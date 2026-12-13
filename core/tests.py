@@ -8,6 +8,8 @@ from core.services.daily import create_or_get_daily_room, get_interview_embed_ur
 class MatchmakingStateMachineTests(TestCase):
     def setUp(self):
         self.client = Client()
+        # Pre-i18n assertions below expect English copy; Bangla is the site default.
+        self.client.cookies['django_language'] = 'en'
         
         # 1. Create Guardian and Tutor Users
         self.guardian_user = User.objects.create_user(username='guardian', password='password123', email='g@etuition.com')
@@ -279,11 +281,13 @@ class MatchmakingStateMachineTests(TestCase):
             status='OPEN',
         )
         self.client.login(username='tutor', password='password123')
+        # This filter-count assertion is written against the Bangla UI.
+        self.client.cookies['django_language'] = 'bn'
 
         resp_q = self.client.get(reverse('job_board'), {'q': 'Chemistry'})
         self.assertEqual(len(resp_q.context['jobs']), 1)
         self.assertEqual(resp_q.context['jobs'][0].subject, 'Chemistry')
-        self.assertContains(resp_q, '>1</span> টি টিউশন পাওয়া গেছে')
+        self.assertContains(resp_q, '>১</span> টি টিউশন পাওয়া গেছে')
 
         resp_gender = self.client.get(reverse('job_board'), {'gender': 'FEMALE'})
         self.assertEqual(len(resp_gender.context['jobs']), 1)
@@ -318,6 +322,8 @@ class ExtendedSystemAndAuthTests(TestCase):
 
     def setUp(self):
         self.client = Client()
+        # Pre-i18n assertions below expect English copy; Bangla is the site default.
+        self.client.cookies['django_language'] = 'en'
         self.guardian_user = User.objects.create_user(username='guardian1', password='password123', email='g1@etuition.com')
         self.other_guardian_user = User.objects.create_user(username='guardian2', password='password123', email='g2@etuition.com')
         self.tutor_user = User.objects.create_user(username='tutor1', password='password123', email='t1@etuition.com')
@@ -376,6 +382,8 @@ class ExtendedSystemAndAuthTests(TestCase):
         self.assertIn('image/svg+xml', resp['Content-Type'])
 
     def test_unscheduled_interview_uses_styled_403_page(self):
+        # 403 page heading assertion is written against the Bangla UI.
+        self.client.cookies['django_language'] = 'bn'
         app = Application.objects.create(tutor=self.tutor_profile, job_post=self.job, status='PENDING')
         self.client.login(username='guardian1', password='password123')
         resp = self.client.get(reverse('interview_room', args=[app.id]))
@@ -390,6 +398,8 @@ class ExtendedSystemAndAuthTests(TestCase):
         self.assertNotContains(resp, '</n></style>')
 
     def test_landing_page_has_bangla_copy_and_generated_images(self):
+        # Landing copy assertions are written against the Bangla UI.
+        self.client.cookies['django_language'] = 'bn'
         resp = self.client.get(reverse('home'))
         self.assertEqual(resp.status_code, 200)
         self.assertContains(resp, 'কেন আমাদের ওয়েবসাইট ব্যবহার করবেন?')
@@ -796,3 +806,94 @@ class ExtendedSystemAndAuthTests(TestCase):
             self.assertEqual(self.client.get(url, HTTP_HX_REQUEST='true').status_code, 200)
 
 
+
+
+class LanguageSwitchTests(TestCase):
+    """Bangla-default site with an English toggle (django i18n cookie flow)."""
+
+    def setUp(self):
+        self.guardian_user = User.objects.create_user(
+            username='lang_guardian', password='password123', email='lg@etuition.com'
+        )
+        self.guardian_profile = self.guardian_user.profile
+        self.guardian_profile.role = 'GUARDIAN'
+        self.guardian_profile.save()
+        guardian_gp, _ = GuardianProfile.objects.get_or_create(profile=self.guardian_profile)
+        guardian_gp.city = 'Dhaka'
+        guardian_gp.area = 'Banani'
+        guardian_gp.save()
+        self.job = TuitionJobPost.objects.create(
+            guardian=self.guardian_profile, subject='Mathematics', student_class='Class 10',
+            medium='English Medium', salary_offer=5000, days_per_week=3,
+            location='Banani, Dhaka', status='OPEN',
+            division='Dhaka', district='Dhaka', upazila='Gulshan',
+            ward_union='Ward 19', area='Banani',
+        )
+
+    def test_default_language_is_bangla_for_guest(self):
+        client = Client()
+        resp = client.get(reverse('job_board'))
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, 'পাওয়া যাওয়া টিউশন খুঁজে নিন')
+        self.assertContains(resp, 'lang="bn"')
+        # Toggle flips to English by default
+        self.assertContains(resp, 'action="/i18n/setlang/"')
+        self.assertContains(resp, 'value="en"')
+
+    def test_set_language_persists_cookie_and_redirects_back(self):
+        client = Client()
+        resp = client.post(reverse('set_language'), {
+            'language': 'en', 'next': '/jobs/?area=Banani',
+        })
+        self.assertEqual(resp.status_code, 302)
+        self.assertEqual(resp.url, '/jobs/?area=Banani')
+        self.assertEqual(resp.cookies['django_language'].value, 'en')
+
+        page = client.get(reverse('job_board'))
+        self.assertContains(page, 'Find available tuitions')
+        self.assertContains(page, 'Login to Apply')
+        self.assertContains(page, 'lang="en"')
+        self.assertNotContains(page, 'পাওয়া যাওয়া টিউশন খুঁজে নিন')
+
+    def test_set_language_rejects_open_redirect(self):
+        client = Client()
+        resp = client.post(reverse('set_language'), {
+            'language': 'en', 'next': 'https://evil.example/phish',
+        })
+        self.assertEqual(resp.status_code, 302)
+        self.assertNotIn('evil.example', resp.url)
+
+    def test_bangla_digits_on_salary_but_code_stays_latin(self):
+        client = Client()
+        resp = client.get(reverse('job_board'))
+        self.assertContains(resp, '৳৫০০০')
+        self.assertContains(resp, f'FMHT-{self.job.id:05d}')
+        client.cookies['django_language'] = 'en'
+        resp_en = client.get(reverse('job_board'))
+        self.assertContains(resp_en, '৳5000')
+
+    def test_toggle_present_on_standalone_pages(self):
+        client = Client()
+        for url in ('/', reverse('account_login'), reverse('account_signup')):
+            resp = client.get(url)
+            self.assertEqual(resp.status_code, 200, url)
+            self.assertContains(resp, '/i18n/setlang/')
+
+    def test_choice_labels_and_catalog_translate(self):
+        from django.utils import translation
+
+        translation.activate('bn')
+        try:
+            self.assertEqual(self.job.get_status_display(), 'খোলা আছে')
+            self.assertEqual(translation.gettext('Login to Apply'), 'আবেদন করতে লগইন করুন')
+            from core.templatetags.i18n_extras import bengali_digits
+            self.assertEqual(bengali_digits(5000), '৫০০০')
+        finally:
+            translation.deactivate_all()
+        translation.activate('en')
+        try:
+            self.assertEqual(self.job.get_status_display(), 'Open')
+            from core.templatetags.i18n_extras import bengali_digits
+            self.assertEqual(bengali_digits(5000), 5000)
+        finally:
+            translation.deactivate_all()

@@ -1,10 +1,10 @@
-{% load static %}<!DOCTYPE html>
-<html lang="en" class="h-full bg-slate-50 text-slate-900">
+{% load static i18n %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" class="h-full bg-slate-50 text-slate-900">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="FindMyHomeTutor — বাংলাদেশের বিশ্বস্ত হোম টিউটর ও অভিভাবক ম্যাচমেকিং প্ল্যাটফর্ম।">
-    <title>{% block title %}FindMyHomeTutor — হোম টিউটর মার্কেটপ্লেস{% endblock %}</title>
+    <title>{% block title %}{% trans "FindMyHomeTutor — হোম টিউটর মার্কেটপ্লেস" %}{% endblock %}</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Cpath d='M32 16L10 26l22 10 18-8.2V42h4V26L32 16zm-12 16.4V42c0 4.4 5.4 8 12 8s12-3.6 12-8v-9.6L32 38l-12-5.6z' fill='white'/%3E%3C/svg%3E">
 
     <!-- Tailwind CSS CDN -->
@@ -222,7 +222,7 @@
       hx-indicator="#page-loader">
 
     <!-- Skip to main content (accessibility) -->
-    <a href="#dashboard-content" class="skip-link">Skip to main content</a>
+    <a href="#dashboard-content" class="skip-link">{% trans "Skip to main content" %}</a>
 
     <!-- Screen-reader-only live region for announcements -->
     <div id="aria-live-region" class="sr-only" aria-live="polite" aria-atomic="true" role="status"></div>
@@ -259,7 +259,7 @@
             {% include "components/topbar.html" %}
 
             <!-- Central Main Content Area -->
-            <main id="dashboard-content" role="main" aria-label="Dashboard content"
+            <main id="dashboard-content" role="main" aria-label="{% trans "Dashboard content" %}"
                   class="flex-1 overflow-y-auto p-5 lg:p-8 bg-gradient-to-b from-emerald-50/40 via-slate-50 to-white">
                 {% block content %}
                 {% endblock %}

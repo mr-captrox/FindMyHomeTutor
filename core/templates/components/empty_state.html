@@ -1,8 +1,7 @@
+{% load i18n %}
 {% comment %}
-Empty State Component
-Usage: {% include "components/empty_state.html" with illustration="inbox" title="No messages yet" description="When you receive messages, they'll appear here." action_label="Start a conversation" action_url="/conversations/" %}
-Illustrations: inbox, search, users, clipboard, calendar, shield, star, folder, chat, document
-Sizes: sm, md, lg
+{% trans "Empty State Component Usage:" %} {% include "components/empty_state.html" with illustration="inbox" title="No messages yet" description="When you receive messages, they'll appear here." action_label="Start a conversation" action_url="/conversations/" %}
+{% trans "Illustrations: inbox, search, users, clipboard, calendar, shield, star, folder, chat, document Sizes: sm, md, lg" %}
 {% endcomment %}
 
 {% with illustration=illustration|default:"inbox" title=title|default:"Nothing here" description=description|default:"" action_label=action_label|default:"" action_url=action_url|default:"" action_icon=action_icon|default:"fa-solid fa-plus" size=size|default:"md" classes=classes|default:"" %}

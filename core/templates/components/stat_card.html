@@ -1,8 +1,7 @@
+{% load i18n l10n  i18n_extras %}
 {% comment %}
-Dashboard Stat Card Component
-Usage: {% include "components/stat_card.html" with label="Total Posts" value="42" icon="fa-solid fa-clipboard-list" color="emerald" trend="+12%" trend_dir="up" link_url="/guardian/" link_text="View all" %}
-Colors: emerald, teal, amber, rose, blue, indigo, purple
-Trend directions: up, down, neutral
+{% trans "Dashboard Stat Card Component Usage:" %} {% include "components/stat_card.html" with label="Total Posts" value="42" icon="fa-solid fa-clipboard-list" color="emerald" trend="+12%" trend_dir="up" link_url="/guardian/" link_text="View all" %}
+{% trans "Colors: emerald, teal, amber, rose, blue, indigo, purple Trend directions: up, down, neutral" %}
 {% endcomment %}
 
 {% with label=label|default:"" value=value|default:"0" icon=icon|default:"fa-solid fa-chart-bar" color=color|default:"emerald" trend=trend|default:"" trend_dir=trend_dir|default:"neutral" link_url=link_url|default:"" link_text=link_text|default:"" classes=classes|default:"" animate=animate|default:True %}
@@ -12,7 +11,7 @@ Trend directions: up, down, neutral
   </div>
   <div class="stat-content">
     <p class="stat-label">{{ label }}</p>
-    <p class="stat-value" {% if animate %}data-count="{{ value }}"{% endif %}>{{ value }}</p>
+    <p class="stat-value" {% if animate %}data-count="{{ value }}"{% endif %}>{{ value|bengali_digits }}</p>
     {% if trend %}
       <span class="stat-trend stat-trend-{{ trend_dir }}">
         <i class="fa-solid {% if trend_dir == 'up' %}fa-arrow-up{% elif trend_dir == 'down' %}fa-arrow-down{% else %}fa-minus{% endif %}" aria-hidden="true"></i>

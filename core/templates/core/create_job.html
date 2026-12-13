@@ -1,6 +1,7 @@
 {% extends base_template %}
+{% load i18n %}
 
-{% block title %}{% if is_edit %}টিউশন পোস্ট সম্পাদনা{% else %}নতুন টিউশন পোস্ট{% endif %} - FindMyHomeTutor{% endblock %}
+{% block title %}{% if is_edit %}{% trans "টিউশন পোস্ট সম্পাদনা" %}{% else %}{% trans "নতুন টিউশন পোস্ট" %}{% endif %} {% trans "- FindMyHomeTutor" %}{% endblock %}
 
 {% block content %}
 <div class="max-w-4xl mx-auto space-y-6 animate-fade-up">
@@ -8,10 +9,10 @@
     <div class="relative bg-white border border-emerald-100 rounded-2xl p-6 overflow-hidden shadow-xs">
         <h2 class="text-2xl font-extrabold text-slate-900 flex items-center space-x-2">
             <i class="fa-solid {% if is_edit %}fa-pen-to-square{% else %}fa-circle-plus{% endif %} text-emerald-600"></i>
-            <span>{% if is_edit %}টিউশন পোস্ট সম্পাদনা করুন{% else %}নতুন টিউশন রিকোয়েস্ট পোস্ট করুন{% endif %}</span>
+            <span>{% if is_edit %}{% trans "টিউশন পোস্ট সম্পাদনা করুন" %}{% else %}{% trans "নতুন টিউশন রিকোয়েস্ট পোস্ট করুন" %}{% endif %}</span>
         </h2>
         <p class="text-slate-600 text-sm mt-1">
-            {% if is_edit %}টিউশনের তথ্য আপডেট করুন।{% else %}বিষয়, শ্রেণি, এলাকা ও বেতন উল্লেখ করুন — যোগ্য টিউটররা সরাসরি আবেদন করবেন।{% endif %}
+            {% if is_edit %}{% trans "টিউশনের তথ্য আপডেট করুন।" %}{% else %}{% trans "বিষয়, শ্রেণি, এলাকা ও বেতন উল্লেখ করুন — যোগ্য টিউটররা সরাসরি আবেদন করবেন।" %}{% endif %}
         </p>
     </div>
 
@@ -20,7 +21,7 @@
 
         {% if form.errors %}
             <div class="bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-2xl p-4 space-y-1" role="alert">
-                <p class="font-bold uppercase tracking-wider">অনুগ্রহ করে নিচের ত্রুটিগুলো ঠিক করুন:</p>
+                <p class="font-bold uppercase tracking-wider">{% trans "অনুগ্রহ করে নিচের ত্রুটিগুলো ঠিক করুন:" %}</p>
                 {% if form.non_field_errors %}
                     {% for error in form.non_field_errors %}
                         <p>{{ error }}</p>
@@ -32,40 +33,40 @@
         <!-- Group A -->
         <div class="space-y-4">
             <h3 class="text-xs font-extrabold text-emerald-700 uppercase tracking-widest border-b border-slate-100 pb-2">
-                <i class="fa-solid fa-graduation-cap mr-1.5"></i>একাডেমিক ও বিষয় তথ্য
+                <i class="fa-solid fa-graduation-cap mr-1.5"></i>{% trans "একাডেমিক ও বিষয় তথ্য" %}
             </h3>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                    <label for="subject" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Subject(s) / বিষয়</label>
+                    <label for="subject" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Subject(s) / বিষয়" %}</label>
                     <input type="text" id="subject" name="subject" required value="{{ form.subject.value|default:'' }}"
                            {% if form.subject.errors %}aria-invalid="true" aria-describedby="err_subject"{% endif %}
                            class="w-full bg-white border {% if form.subject.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500"
-                           placeholder="e.g. Mathematics, Physics">
+                           placeholder="{% trans "e.g. Mathematics, Physics" %}">
                     {% if form.subject.errors %}<p id="err_subject" class="mt-1 text-xs text-rose-600 font-medium">{{ form.subject.errors.0 }}</p>{% endif %}
                 </div>
 
                 <div>
-                    <label for="student_class" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Class / Grade (শ্রেণি)</label>
+                    <label for="student_class" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Class / Grade (শ্রেণি)" %}</label>
                     <input type="text" id="student_class" name="student_class" required value="{{ form.student_class.value|default:'' }}"
                            {% if form.student_class.errors %}aria-invalid="true" aria-describedby="err_student_class"{% endif %}
                            class="w-full bg-white border {% if form.student_class.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500"
-                           placeholder="e.g. Class 8, HSC 1st Year">
+                           placeholder="{% trans "e.g. Class 8, HSC 1st Year" %}">
                     {% if form.student_class.errors %}<p id="err_student_class" class="mt-1 text-xs text-rose-600 font-medium">{{ form.student_class.errors.0 }}</p>{% endif %}
                 </div>
 
                 <div>
-                    <label for="medium" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Medium (মাধ্যম)</label>
+                    <label for="medium" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Medium (মাধ্যম)" %}</label>
                     <input type="text" id="medium" name="medium" value="{{ form.medium.value|default:'' }}"
                            class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500"
-                           placeholder="e.g. Bangla Medium, English Version">
+                           placeholder="{% trans "e.g. Bangla Medium, English Version" %}">
                 </div>
 
                 <div>
-                    <label for="institute" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Student's School/College</label>
+                    <label for="institute" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Student's School/College" %}</label>
                     <input type="text" id="institute" name="institute" value="{{ form.institute.value|default:'' }}"
                            class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500"
-                           placeholder="e.g. Viqarunnisa Noon School (optional)">
+                           placeholder="{% trans "e.g. Viqarunnisa Noon School (optional)" %}">
                 </div>
             </div>
         </div>
@@ -73,25 +74,25 @@
         <!-- Group B -->
         <div class="space-y-4">
             <h3 class="text-xs font-extrabold text-emerald-700 uppercase tracking-widest border-b border-slate-100 pb-2">
-                <i class="fa-solid fa-users-gear mr-1.5"></i>টিউটর ও শিক্ষার্থীর তথ্য
+                <i class="fa-solid fa-users-gear mr-1.5"></i>{% trans "টিউটর ও শিক্ষার্থীর তথ্য" %}
             </h3>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
                 <div>
-                    <label for="wanted_teacher_gender" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Preferred Tutor Gender</label>
+                    <label for="wanted_teacher_gender" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Preferred Tutor Gender" %}</label>
                     <select id="wanted_teacher_gender" name="wanted_teacher_gender"
                             class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500">
-                        <option value="ANY" {% if form.wanted_teacher_gender.value == 'ANY' or not form.wanted_teacher_gender.value %}selected{% endif %}>Any Gender</option>
-                        <option value="MALE" {% if form.wanted_teacher_gender.value == 'MALE' %}selected{% endif %}>Male</option>
-                        <option value="FEMALE" {% if form.wanted_teacher_gender.value == 'FEMALE' %}selected{% endif %}>Female</option>
+                        <option value="ANY" {% if form.wanted_teacher_gender.value == 'ANY' or not form.wanted_teacher_gender.value %}selected{% endif %}>{% trans "Any Gender" %}</option>
+                        <option value="MALE" {% if form.wanted_teacher_gender.value == 'MALE' %}selected{% endif %}>{% trans "Male" %}</option>
+                        <option value="FEMALE" {% if form.wanted_teacher_gender.value == 'FEMALE' %}selected{% endif %}>{% trans "Female" %}</option>
                     </select>
                 </div>
 
                 <div class="sm:col-span-2">
-                    <label for="student_count_and_gender" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Student Count and Gender</label>
+                    <label for="student_count_and_gender" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Student Count and Gender" %}</label>
                     <input type="text" id="student_count_and_gender" name="student_count_and_gender" value="{{ form.student_count_and_gender.value|default:'' }}"
                            class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500"
-                           placeholder="e.g. 1 Male Student, 2 Female Students">
+                           placeholder="{% trans "e.g. 1 Male Student, 2 Female Students" %}">
                 </div>
             </div>
         </div>
@@ -99,12 +100,12 @@
         <!-- Group C -->
         <div class="space-y-4">
             <h3 class="text-xs font-extrabold text-emerald-700 uppercase tracking-widest border-b border-slate-100 pb-2">
-                <i class="fa-solid fa-calendar-check mr-1.5"></i>সময়সূচি ও মাসিক বেতন
+                <i class="fa-solid fa-calendar-check mr-1.5"></i>{% trans "সময়সূচি ও মাসিক বেতন" %}
             </h3>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                    <label for="days_per_week" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Days Per Week (সপ্তাহে কত দিন)</label>
+                    <label for="days_per_week" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Days Per Week (সপ্তাহে কত দিন)" %}</label>
                     <input type="number" id="days_per_week" name="days_per_week" min="1" max="7" value="{{ form.days_per_week.value|default:'3' }}" required
                            {% if form.days_per_week.errors %}aria-invalid="true" aria-describedby="err_days_per_week"{% endif %}
                            class="w-full bg-white border {% if form.days_per_week.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500">
@@ -112,27 +113,27 @@
                 </div>
 
                 <div>
-                    <label for="time_slot" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Preferred Timing</label>
+                    <label for="time_slot" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Preferred Timing" %}</label>
                     <input type="text" id="time_slot" name="time_slot" value="{{ form.time_slot.value|default:'' }}"
                            class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500"
-                           placeholder="e.g. বিকাল ৪:০০ - ৫:৩০">
+                           placeholder="{% trans "e.g. বিকাল ৪:০০ - ৫:৩০" %}">
                 </div>
 
                 <div>
-                    <label for="salary_offer" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Offered Monthly Salary (৳ BDT)</label>
+                    <label for="salary_offer" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Offered Monthly Salary (৳ BDT)" %}</label>
                     <input type="number" id="salary_offer" name="salary_offer" min="0" step="1" required value="{{ form.salary_offer.value|default:'' }}"
                            {% if form.salary_offer.errors %}aria-invalid="true" aria-describedby="err_salary_offer"{% endif %}
                            class="w-full bg-white border {% if form.salary_offer.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500"
-                           placeholder="e.g. 6000">
+                           placeholder="{% trans "e.g. 6000" %}">
                     {% if form.salary_offer.errors %}<p id="err_salary_offer" class="mt-1 text-xs text-rose-600 font-medium">{{ form.salary_offer.errors.0 }}</p>{% endif %}
                 </div>
 
                 <div>
-                    <label for="joining_date" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Starting Date / Month</label>
+                    <label for="joining_date" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Starting Date / Month" %}</label>
                     <input type="text" id="joining_date" name="joining_date" value="{{ form.joining_date.value|default:'' }}"
                            {% if form.joining_date.errors %}aria-invalid="true" aria-describedby="err_joining_date"{% endif %}
                            class="w-full bg-white border {% if form.joining_date.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500"
-                           placeholder="e.g. Immediate, 1st January">
+                           placeholder="{% trans "e.g. Immediate, 1st January" %}">
                     {% if form.joining_date.errors %}<p id="err_joining_date" class="mt-1 text-xs text-rose-600 font-medium">{{ form.joining_date.errors.0 }}</p>{% endif %}
                 </div>
             </div>
@@ -141,42 +142,42 @@
         <!-- Group D -->
         <div class="space-y-4">
             <h3 class="text-xs font-extrabold text-emerald-700 uppercase tracking-widest border-b border-slate-100 pb-2">
-                <i class="fa-solid fa-location-dot mr-1.5"></i>বাসার এলাকা ও ঠিকানা
+                <i class="fa-solid fa-location-dot mr-1.5"></i>{% trans "বাসার এলাকা ও ঠিকানা" %}
             </h3>
 
             <div class="space-y-4">
                 {% include "components/location_cascade.html" with id_prefix="job-geo" location_input_id="location" label_class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5" select_class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500" %}
-                <p class="text-[11px] text-slate-500">আপনার এলাকা তালিকায় না থাকলে ক্যাসকেড ফাঁকা রেখে নিচে সরাসরি ঠিকানা লিখুন।</p>
+                <p class="text-[11px] text-slate-500">{% trans "আপনার এলাকা তালিকায় না থাকলে ক্যাসকেড ফাঁকা রেখে নিচে সরাসরি ঠিকানা লিখুন।" %}</p>
                 <div>
-                    <label for="location" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Full Address / ঠিকানা (ক্যাসকেড থেকে অটো-ফিল হবে)</label>
+                    <label for="location" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Full Address / ঠিকানা (ক্যাসকেড থেকে অটো-ফিল হবে)" %}</label>
                     <input type="text" id="location" name="location" value="{{ form.location.value|default:'' }}"
                            {% if form.location.errors %}aria-invalid="true" aria-describedby="err_location"{% endif %}
                            class="w-full bg-white border {% if form.location.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500"
-                           placeholder="e.g. Dhanmondi, Dhaka">
+                           placeholder="{% trans "e.g. Dhanmondi, Dhaka" %}">
                     {% if form.location.errors %}<p id="err_location" class="mt-1 text-xs text-rose-600 font-medium">{{ form.location.errors.0 }}</p>{% endif %}
                 </div>
                 <div>
-                    <label for="location_details" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Detailed Address / Landmark</label>
+                    <label for="location_details" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Detailed Address / Landmark" %}</label>
                     <textarea id="location_details" name="location_details" rows="3"
                               class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500"
-                              placeholder="e.g. House 42, Road 11, near LabAid Hospital">{{ form.location_details.value|default:'' }}</textarea>
+                              placeholder="{% trans "e.g. House 42, Road 11, near LabAid Hospital" %}">{{ form.location_details.value|default:'' }}</textarea>
                 </div>
             </div>
         </div>
 
         <div class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <span class="text-xs text-slate-500">
-                {% if is_edit %}পরিবর্তনগুলো সাথে সাথেই আপডেট হবে।{% else %}পোস্ট করার সাথে সাথে টিউশন বোর্ডে প্রকাশিত হবে।{% endif %}
+                {% if is_edit %}{% trans "পরিবর্তনগুলো সাথে সাথেই আপডেট হবে।" %}{% else %}{% trans "পোস্ট করার সাথে সাথে টিউশন বোর্ডে প্রকাশিত হবে।" %}{% endif %}
             </span>
 
             <div class="flex items-center space-x-3">
                 <a href="{% url 'guardian_dashboard' %}"
                    class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition-all">
-                    Cancel
+                    {% trans "Cancel" %}
                 </a>
                 <button type="submit"
                         class="px-6 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-xl text-xs font-bold transition-all shadow-md cursor-pointer">
-                    {% if is_edit %}পরিবর্তন সেভ করুন{% else %}টিউশন পোস্ট করুন{% endif %}
+                    {% if is_edit %}{% trans "পরিবর্তন সেভ করুন" %}{% else %}{% trans "টিউশন পোস্ট করুন" %}{% endif %}
                 </button>
             </div>
         </div>

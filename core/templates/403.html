@@ -1,9 +1,10 @@
+{% load i18n %}
 <!DOCTYPE html>
-<html lang="en" class="h-full bg-slate-50 text-slate-900">
+<html lang="{{ LANGUAGE_CODE }}" class="h-full bg-slate-50 text-slate-900">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>403 - Forbidden | FindMyHomeTutor</title>
+    <title>{% trans "403 - Forbidden | FindMyHomeTutor" %}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -11,18 +12,20 @@
     </style>
 </head>
 <body class="h-full bg-slate-50 text-slate-900 flex flex-col items-center justify-center min-h-screen p-5">
+    {% include "components/language_toggle.html" with form_class="fixed top-4 right-4 z-50" %}
+
     <div class="w-full max-w-2xl text-center space-y-8">
         <div class="w-64 h-64 rounded-full bg-amber-50 flex items-center justify-center border border-amber-100 text-amber-600 mx-auto">
             <i class="fa-solid fa-lock text-6xl"></i>
         </div>
-        <h1 class="text-4xl font-extrabold text-slate-900">অনুমতি না দেওয়া</h1>
-        <p class="text-slate-600 text-lg">দুঃখিত, এই পৃষ্ঠায় প্রবেশ করার অনুমতি নেই।</p>
+        <h1 class="text-4xl font-extrabold text-slate-900">{% trans "অনুমতি না দেওয়া" %}</h1>
+        <p class="text-slate-600 text-lg">{% trans "দুঃখিত, এই পৃষ্ঠায় প্রবেশ করার অনুমতি নেই।" %}</p>
         <div class="flex gap-4 justify-center">
             <a href="/" class="px-6 py-3 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-sm font-bold transition-all shadow-md shadow-amber-600/20">
-                হোম পেজে ফিরুন
+                {% trans "হোম পেজে ফিরুন" %}
             </a>
             <a href="/login/" class="px-6 py-3 bg-white hover:bg-slate-50 text-amber-700 rounded-xl text-sm font-bold transition-colors shadow-sm">
-                লগইন করুন
+                {% trans "লগইন করুন" %}
             </a>
         </div>
     </div>

@@ -1,6 +1,7 @@
 {% extends base_template %}
+{% load i18n %}
 
-{% block title %}টিউটর প্রোফাইল সম্পাদনা - FindMyHomeTutor{% endblock %}
+{% block title %}{% trans "টিউটর প্রোফাইল সম্পাদনা - FindMyHomeTutor" %}{% endblock %}
 
 {% block content %}
 <div class="max-w-4xl mx-auto space-y-6">
@@ -9,8 +10,8 @@
     <div class="relative bg-white border border-emerald-100 rounded-2xl p-6 overflow-hidden shadow-xs">
         <div class="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-                <h2 class="text-2xl font-extrabold text-slate-900">টিউটর প্রোফাইল সাজান</h2>
-                <p class="text-slate-600 text-sm mt-1">আপনার সঠিক একাডেমিক ও ব্যক্তিগত তথ্য দিন। অভিভাবকরা আবেদন দেখার সময় এই তথ্য দেখবেন।</p>
+                <h2 class="text-2xl font-extrabold text-slate-900">{% trans "টিউটর প্রোফাইল সাজান" %}</h2>
+                <p class="text-slate-600 text-sm mt-1">{% trans "আপনার সঠিক একাডেমিক ও ব্যক্তিগত তথ্য দিন। অভিভাবকরা আবেদন দেখার সময় এই তথ্য দেখবেন।" %}</p>
             </div>
 
             {% if message_warning %}
@@ -28,7 +29,7 @@
 
         {% if form.errors %}
             <div class="m-6 mb-0 bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-xl p-4 space-y-1" role="alert">
-                <p class="font-bold uppercase tracking-wider">অনুগ্রহ করে নিচের ত্রুটিগুলো ঠিক করুন:</p>
+                <p class="font-bold uppercase tracking-wider">{% trans "অনুগ্রহ করে নিচের ত্রুটিগুলো ঠিক করুন:" %}</p>
                 {% if form.non_field_errors %}
                     {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
                 {% endif %}
@@ -39,11 +40,11 @@
         <div class="flex border-b border-slate-200 bg-slate-50">
             <button type="button" id="btn-tab-personal" onclick="switchTab('personal')"
                     class="flex-1 py-4 text-xs sm:text-sm font-bold uppercase tracking-wider text-emerald-700 border-b-2 border-emerald-600 bg-white focus:outline-none transition-all cursor-pointer">
-                <i class="fa-solid fa-user mr-2"></i>ব্যক্তিগত তথ্য (Personal)
+                <i class="fa-solid fa-user mr-2"></i>{% trans "ব্যক্তিগত তথ্য (Personal)" %}
             </button>
             <button type="button" id="btn-tab-academic" onclick="switchTab('academic')"
                     class="flex-1 py-4 text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-500 hover:text-emerald-700 focus:outline-none transition-all cursor-pointer">
-                <i class="fa-solid fa-graduation-cap mr-2"></i>একাডেমিক তথ্য (Academic)
+                <i class="fa-solid fa-graduation-cap mr-2"></i>{% trans "একাডেমিক তথ্য (Academic)" %}
             </button>
         </div>
 
@@ -51,22 +52,22 @@
 
             <!-- Tab A: Personal Info -->
             <div id="tab-personal" class="space-y-6">
-                <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wider border-b border-slate-100 pb-2">যোগাযোগ ও এলাকা</h3>
+                <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wider border-b border-slate-100 pb-2">{% trans "যোগাযোগ ও এলাকা" %}</h3>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                        <label for="gender" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Gender</label>
+                        <label for="gender" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Gender" %}</label>
                         <select id="gender" name="gender"
                                 class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500">
-                            <option value="" {% if not tutor.gender %}selected{% endif %}>Select Gender</option>
-                            <option value="MALE" {% if tutor.gender == "MALE" %}selected{% endif %}>Male</option>
-                            <option value="FEMALE" {% if tutor.gender == "FEMALE" %}selected{% endif %}>Female</option>
-                            <option value="OTHER" {% if tutor.gender == "OTHER" %}selected{% endif %}>Other</option>
+                            <option value="" {% if not tutor.gender %}selected{% endif %}>{% trans "Select Gender" %}</option>
+                            <option value="MALE" {% if tutor.gender == "MALE" %}selected{% endif %}>{% trans "Male" %}</option>
+                            <option value="FEMALE" {% if tutor.gender == "FEMALE" %}selected{% endif %}>{% trans "Female" %}</option>
+                            <option value="OTHER" {% if tutor.gender == "OTHER" %}selected{% endif %}>{% trans "Other" %}</option>
                         </select>
                     </div>
 
                     <div>
-                        <label for="phone_number" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Phone (WhatsApp Preferred)</label>
+                        <label for="phone_number" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Phone (WhatsApp Preferred)" %}</label>
                         <input type="text" id="phone_number" name="phone_number" value="{{ form.phone_number.value|default:tutor.phone_number }}" required
                                {% if form.phone_number.errors %}aria-invalid="true" aria-describedby="err_phone_number"{% endif %}
                                class="w-full bg-white border {% if form.phone_number.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
@@ -75,16 +76,16 @@
                     </div>
 
                     <div>
-                        <label for="email_contact" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Contact Email</label>
+                        <label for="email_contact" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Contact Email" %}</label>
                         <input type="email" id="email_contact" name="email_contact" value="{{ form.email_contact.value|default:tutor.email_contact|default:request.user.email }}" required
                                {% if form.email_contact.errors %}aria-invalid="true" aria-describedby="err_email_contact"{% endif %}
                                class="w-full bg-white border {% if form.email_contact.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
-                               placeholder="tutor@gmail.com">
+                               placeholder="{% trans "tutor@gmail.com" %}">
                         {% if form.email_contact.errors %}<p id="err_email_contact" class="mt-1 text-xs text-rose-600 font-medium">{{ form.email_contact.errors.0 }}</p>{% endif %}
                     </div>
 
                     <div>
-                        <label for="expected_salary" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Expected Monthly Salary (৳ BDT)</label>
+                        <label for="expected_salary" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Expected Monthly Salary (৳ BDT)" %}</label>
                         <input type="number" step="1" id="expected_salary" name="expected_salary" value="{{ form.expected_salary.value|default:tutor.expected_salary|floatformat:0 }}" required
                                {% if form.expected_salary.errors %}aria-invalid="true" aria-describedby="err_expected_salary"{% endif %}
                                class="w-full bg-white border {% if form.expected_salary.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
@@ -97,37 +98,37 @@
                     </div>
 
                     <div>
-                        <label for="city" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">City (শহর)</label>
+                        <label for="city" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "City (শহর)" %}</label>
                         <input type="text" id="city" name="city" value="{{ form.city.value|default:tutor.city }}" required
                                {% if form.city.errors %}aria-invalid="true" aria-describedby="err_city"{% endif %}
                                class="w-full bg-white border {% if form.city.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
-                               placeholder="Dhaka">
+                               placeholder="{% trans "Dhaka" %}">
                         {% if form.city.errors %}<p id="err_city" class="mt-1 text-xs text-rose-600 font-medium">{{ form.city.errors.0 }}</p>{% endif %}
                     </div>
 
                     <div>
-                        <label for="current_area" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Current Area (বর্তমান এলাকা)</label>
+                        <label for="current_area" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Current Area (বর্তমান এলাকা)" %}</label>
                         <input type="text" id="current_area" name="current_area" value="{{ form.current_area.value|default:tutor.current_area }}" required
                                {% if form.current_area.errors %}aria-invalid="true" aria-describedby="err_current_area"{% endif %}
                                class="w-full bg-white border {% if form.current_area.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
-                               placeholder="Banani, Mirpur, Uttara...">
+                               placeholder="{% trans "Banani, Mirpur, Uttara..." %}">
                         {% if form.current_area.errors %}<p id="err_current_area" class="mt-1 text-xs text-rose-600 font-medium">{{ form.current_area.errors.0 }}</p>{% endif %}
                     </div>
                 </div>
 
                 <div class="space-y-4 pt-2">
                     <div>
-                        <label for="avatar_url" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Profile Avatar URL</label>
+                        <label for="avatar_url" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Profile Avatar URL" %}</label>
                         <input type="url" id="avatar_url" name="avatar_url" value="{{ form.avatar_url.value|default:tutor.avatar_url }}"
                                class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
-                               placeholder="https://... (optional)">
+                               placeholder="{% trans "https://... (optional)" %}">
                     </div>
 
                     <div>
-                        <label for="cv_url" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">CV / Resume Link</label>
+                        <label for="cv_url" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "CV / Resume Link" %}</label>
                         <input type="url" id="cv_url" name="cv_url" value="{{ form.cv_url.value|default:tutor.cv_url }}"
                                class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
-                               placeholder="https://drive.google.com/file/... (optional)">
+                               placeholder="{% trans "https://drive.google.com/file/... (optional)" %}">
                     </div>
                 </div>
             </div>
@@ -135,122 +136,122 @@
             <!-- Tab B: Academic Info -->
             <div id="tab-academic" class="space-y-6 hidden">
                 <div class="space-y-4">
-                    <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wider border-b border-slate-100 pb-2">শিক্ষাগত যোগ্যতা ও অভিজ্ঞতা</h3>
+                    <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wider border-b border-slate-100 pb-2">{% trans "শিক্ষাগত যোগ্যতা ও অভিজ্ঞতা" %}</h3>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         <div>
-                            <label for="institution" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">University / Institution</label>
+                            <label for="institution" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "University / Institution" %}</label>
                             <input type="text" id="institution" name="institution" value="{{ form.institution.value|default:tutor.institution }}" required
                                    {% if form.institution.errors %}aria-invalid="true" aria-describedby="err_institution"{% endif %}
                                    class="w-full bg-white border {% if form.institution.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
-                                   placeholder="e.g. Dhaka University, BUET">
+                                   placeholder="{% trans "e.g. Dhaka University, BUET" %}">
                             {% if form.institution.errors %}<p id="err_institution" class="mt-1 text-xs text-rose-600 font-medium">{{ form.institution.errors.0 }}</p>{% endif %}
                         </div>
                         <div>
-                            <label for="academic_year" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Academic Year / Status</label>
+                            <label for="academic_year" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Academic Year / Status" %}</label>
                             <input type="text" id="academic_year" name="academic_year" value="{{ form.academic_year.value|default:tutor.academic_year }}" required
                                    {% if form.academic_year.errors %}aria-invalid="true" aria-describedby="err_academic_year"{% endif %}
                                    class="w-full bg-white border {% if form.academic_year.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
-                                   placeholder="e.g. 4th Year, Graduate">
+                                   placeholder="{% trans "e.g. 4th Year, Graduate" %}">
                             {% if form.academic_year.errors %}<p id="err_academic_year" class="mt-1 text-xs text-rose-600 font-medium">{{ form.academic_year.errors.0 }}</p>{% endif %}
                         </div>
                         <div class="sm:col-span-2">
-                            <label for="expertise" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Expertise / Core Subjects</label>
+                            <label for="expertise" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Expertise / Core Subjects" %}</label>
                             <input type="text" id="expertise" name="expertise" value="{{ form.expertise.value|default:tutor.expertise }}" required
                                    {% if form.expertise.errors %}aria-invalid="true" aria-describedby="err_expertise"{% endif %}
                                    class="w-full bg-white border {% if form.expertise.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
-                                   placeholder="e.g. Mathematics, Physics, Chemistry">
+                                   placeholder="{% trans "e.g. Mathematics, Physics, Chemistry" %}">
                             {% if form.expertise.errors %}<p id="err_expertise" class="mt-1 text-xs text-rose-600 font-medium">{{ form.expertise.errors.0 }}</p>{% endif %}
                         </div>
                         <div class="sm:col-span-2">
-                            <label for="education_background" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Brief Summary of Education Background</label>
+                            <label for="education_background" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Brief Summary of Education Background" %}</label>
                             <textarea id="education_background" name="education_background" rows="3" required
                                       {% if form.education_background.errors %}aria-invalid="true" aria-describedby="err_education_background"{% endif %}
                                       class="w-full bg-white border {% if form.education_background.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
-                                      placeholder="Summarize your qualifications and tutoring experience...">{{ form.education_background.value|default:tutor.education_background }}</textarea>
+                                      placeholder="{% trans "Summarize your qualifications and tutoring experience..." %}">{{ form.education_background.value|default:tutor.education_background }}</textarea>
                             {% if form.education_background.errors %}<p id="err_education_background" class="mt-1 text-xs text-rose-600 font-medium">{{ form.education_background.errors.0 }}</p>{% endif %}
                         </div>
                     </div>
                 </div>
 
                 <div class="space-y-4 pt-2">
-                    <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wider border-b border-slate-100 pb-2">বিশ্ববিদ্যালয় তথ্য</h3>
+                    <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wider border-b border-slate-100 pb-2">{% trans "বিশ্ববিদ্যালয় তথ্য" %}</h3>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         <div>
-                            <label for="masters_dept" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Masters Department</label>
+                            <label for="masters_dept" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Masters Department" %}</label>
                             <input type="text" id="masters_dept" name="masters_dept" value="{{ form.masters_dept.value|default:tutor.masters_dept }}"
                                    class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
-                                   placeholder="optional">
+                                   placeholder="{% trans "optional" %}">
                         </div>
                         <div>
-                            <label for="masters_univ" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Masters University</label>
+                            <label for="masters_univ" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Masters University" %}</label>
                             <input type="text" id="masters_univ" name="masters_univ" value="{{ form.masters_univ.value|default:tutor.masters_univ }}"
                                    class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
-                                   placeholder="optional">
+                                   placeholder="{% trans "optional" %}">
                         </div>
                         <div>
-                            <label for="honours_dept" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Honours Department</label>
+                            <label for="honours_dept" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Honours Department" %}</label>
                             <input type="text" id="honours_dept" name="honours_dept" value="{{ form.honours_dept.value|default:tutor.honours_dept }}"
                                    class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
-                                   placeholder="e.g. CSE">
+                                   placeholder="{% trans "e.g. CSE" %}">
                         </div>
                         <div>
-                            <label for="honours_univ" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Honours University</label>
+                            <label for="honours_univ" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Honours University" %}</label>
                             <input type="text" id="honours_univ" name="honours_univ" value="{{ form.honours_univ.value|default:tutor.honours_univ }}"
                                    class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
-                                   placeholder="e.g. BUET">
+                                   placeholder="{% trans "e.g. BUET" %}">
                         </div>
                     </div>
                 </div>
 
                 <div class="space-y-4 pt-2">
-                    <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wider border-b border-slate-100 pb-2">স্কুল ও কলেজ (SSC / HSC)</h3>
+                    <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wider border-b border-slate-100 pb-2">{% trans "স্কুল ও কলেজ (SSC / HSC)" %}</h3>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
                         <div class="space-y-3 p-4 bg-slate-50 border border-slate-200 rounded-xl">
-                            <span class="text-xs font-bold text-emerald-700 block uppercase tracking-wider border-b border-slate-200 pb-1.5">HSC</span>
+                            <span class="text-xs font-bold text-emerald-700 block uppercase tracking-wider border-b border-slate-200 pb-1.5">{% trans "HSC" %}</span>
                             <div>
-                                <label for="hsc_group" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Group</label>
+                                <label for="hsc_group" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">{% trans "Group" %}</label>
                                 <input type="text" id="hsc_group" name="hsc_group" value="{{ form.hsc_group.value|default:tutor.hsc_group }}"
-                                       class="w-full bg-white border border-slate-200 rounded-lg py-2 px-3 text-xs text-slate-900 focus:outline-none focus:border-emerald-500" placeholder="Science">
+                                       class="w-full bg-white border border-slate-200 rounded-lg py-2 px-3 text-xs text-slate-900 focus:outline-none focus:border-emerald-500" placeholder="{% trans "Science" %}">
                             </div>
                             <div>
-                                <label for="hsc_result" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">GPA</label>
+                                <label for="hsc_result" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">{% trans "GPA" %}</label>
                                 <input type="text" id="hsc_result" name="hsc_result" value="{{ form.hsc_result.value|default:tutor.hsc_result }}"
                                        class="w-full bg-white border border-slate-200 rounded-lg py-2 px-3 text-xs text-slate-900 focus:outline-none focus:border-emerald-500" placeholder="5.00">
                             </div>
                             <div>
-                                <label for="hsc_college" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">College</label>
+                                <label for="hsc_college" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">{% trans "College" %}</label>
                                 <input type="text" id="hsc_college" name="hsc_college" value="{{ form.hsc_college.value|default:tutor.hsc_college }}"
-                                       class="w-full bg-white border border-slate-200 rounded-lg py-2 px-3 text-xs text-slate-900 focus:outline-none focus:border-emerald-500" placeholder="Notre Dame College">
+                                       class="w-full bg-white border border-slate-200 rounded-lg py-2 px-3 text-xs text-slate-900 focus:outline-none focus:border-emerald-500" placeholder="{% trans "Notre Dame College" %}">
                             </div>
                         </div>
 
                         <div class="space-y-3 p-4 bg-slate-50 border border-slate-200 rounded-xl">
-                            <span class="text-xs font-bold text-emerald-700 block uppercase tracking-wider border-b border-slate-200 pb-1.5">SSC</span>
+                            <span class="text-xs font-bold text-emerald-700 block uppercase tracking-wider border-b border-slate-200 pb-1.5">{% trans "SSC" %}</span>
                             <div>
-                                <label for="ssc_group" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Group</label>
+                                <label for="ssc_group" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">{% trans "Group" %}</label>
                                 <input type="text" id="ssc_group" name="ssc_group" value="{{ form.ssc_group.value|default:tutor.ssc_group }}"
-                                       class="w-full bg-white border border-slate-200 rounded-lg py-2 px-3 text-xs text-slate-900 focus:outline-none focus:border-emerald-500" placeholder="Science">
+                                       class="w-full bg-white border border-slate-200 rounded-lg py-2 px-3 text-xs text-slate-900 focus:outline-none focus:border-emerald-500" placeholder="{% trans "Science" %}">
                             </div>
                             <div>
-                                <label for="ssc_result" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">GPA</label>
+                                <label for="ssc_result" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">{% trans "GPA" %}</label>
                                 <input type="text" id="ssc_result" name="ssc_result" value="{{ form.ssc_result.value|default:tutor.ssc_result }}"
                                        class="w-full bg-white border border-slate-200 rounded-lg py-2 px-3 text-xs text-slate-900 focus:outline-none focus:border-emerald-500" placeholder="5.00">
                             </div>
                             <div>
-                                <label for="ssc_school" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">School</label>
+                                <label for="ssc_school" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">{% trans "School" %}</label>
                                 <input type="text" id="ssc_school" name="ssc_school" value="{{ form.ssc_school.value|default:tutor.ssc_school }}"
-                                       class="w-full bg-white border border-slate-200 rounded-lg py-2 px-3 text-xs text-slate-900 focus:outline-none focus:border-emerald-500" placeholder="School name">
+                                       class="w-full bg-white border border-slate-200 rounded-lg py-2 px-3 text-xs text-slate-900 focus:outline-none focus:border-emerald-500" placeholder="{% trans "School name" %}">
                             </div>
                         </div>
 
                         <div class="space-y-3 p-4 bg-emerald-50/50 border border-emerald-200 rounded-xl flex flex-col justify-center">
-                            <span class="text-xs font-bold text-emerald-700 block uppercase tracking-wider border-b border-emerald-200 pb-1.5">Medium</span>
+                            <span class="text-xs font-bold text-emerald-700 block uppercase tracking-wider border-b border-emerald-200 pb-1.5">{% trans "Medium" %}</span>
                             <div>
-                                <label for="medium" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Language Medium</label>
+                                <label for="medium" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">{% trans "Language Medium" %}</label>
                                 <input type="text" id="medium" name="medium" value="{{ form.medium.value|default:tutor.medium }}" required
                                        {% if form.medium.errors %}aria-invalid="true" aria-describedby="err_medium"{% endif %}
                                        class="w-full bg-white border {% if form.medium.errors %}border-rose-400{% else %}border-slate-200{% endif %} rounded-lg py-2.5 px-3 text-xs text-slate-900 focus:outline-none focus:border-emerald-500"
-                                       placeholder="Bangla Medium, English Version">
+                                       placeholder="{% trans "Bangla Medium, English Version" %}">
                                 {% if form.medium.errors %}<p id="err_medium" class="mt-1 text-xs text-rose-600 font-medium">{{ form.medium.errors.0 }}</p>{% endif %}
                             </div>
                         </div>
@@ -260,15 +261,15 @@
         </div>
 
         <div class="p-6 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <span class="text-xs text-slate-500">সঠিক তথ্য দিলে অভিভাবকদের আস্থা দ্রুত বাড়ে।</span>
+            <span class="text-xs text-slate-500">{% trans "সঠিক তথ্য দিলে অভিভাবকদের আস্থা দ্রুত বাড়ে।" %}</span>
             <div class="flex items-center space-x-3">
                 <a href="{% url 'dashboard_dispatch' %}"
                    class="px-5 py-2.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-xl text-xs font-bold transition-all">
-                    Cancel
+                    {% trans "Cancel" %}
                 </a>
                 <button type="submit"
                         class="px-6 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-xl text-xs font-bold transition-all shadow-md cursor-pointer">
-                    প্রোফাইল সেভ করুন
+                    {% trans "প্রোফাইল সেভ করুন" %}
                 </button>
             </div>
         </div>
