@@ -1,0 +1,58 @@
+{% load i18n l10n i18n_extras %}
+{# Guardian-facing tutor education. variant="compact" for dashboard cards, "full" for profile/interview pages. #}
+<div class="space-y-2.5 text-xs">
+    {% if variant == 'full' %}
+        <div class="space-y-1">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">{% trans "বর্তমান প্রতিষ্ঠান" %}</p>
+            <p class="break-words text-slate-800 font-semibold">{{ tutor.institution }}{% if tutor.academic_year %} • {{ tutor.academic_year }}{% endif %}{% if tutor.medium %} • {{ tutor.medium }}{% endif %}</p>
+        </div>
+    {% endif %}
+
+    {% if tutor.honours_dept or tutor.honours_univ or tutor.honours_cgpa or tutor.honours_passing_year %}
+        <div class="space-y-0.5">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">{% trans "Honours" %}</p>
+            <p class="break-words text-slate-700">
+                {% if tutor.honours_dept %}<strong class="text-slate-900">{{ tutor.honours_dept }}</strong>{% endif %}
+                {% if tutor.honours_univ %} — {{ tutor.honours_univ }}{% endif %}
+                {% if tutor.honours_cgpa %} • {% trans "CGPA" %} {{ tutor.honours_cgpa|floatformat:2|bengali_digits }}/4.00{% endif %}
+                {% if tutor.honours_passing_year %} • {{ tutor.honours_passing_year|bengali_digits }}{% endif %}
+            </p>
+        </div>
+    {% endif %}
+
+    {% if tutor.masters_dept or tutor.masters_univ or tutor.masters_cgpa or tutor.masters_passing_year %}
+        <div class="space-y-0.5">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">{% trans "Masters" %}</p>
+            <p class="break-words text-slate-700">
+                {% if tutor.masters_dept %}<strong class="text-slate-900">{{ tutor.masters_dept }}</strong>{% endif %}
+                {% if tutor.masters_univ %} — {{ tutor.masters_univ }}{% endif %}
+                {% if tutor.masters_cgpa %} • {% trans "CGPA" %} {{ tutor.masters_cgpa|floatformat:2|bengali_digits }}/4.00{% endif %}
+                {% if tutor.masters_passing_year %} • {{ tutor.masters_passing_year|bengali_digits }}{% endif %}
+            </p>
+        </div>
+    {% endif %}
+
+    {% if tutor.ssc_group or tutor.ssc_result or tutor.ssc_passing_year or tutor.ssc_school %}
+        <div class="space-y-0.5">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">{% trans "SSC" %}</p>
+            <p class="break-words text-slate-700">
+                {% if tutor.ssc_group %}{{ tutor.get_ssc_group_display }}{% endif %}
+                {% if tutor.ssc_result %} • GPA {{ tutor.ssc_result|floatformat:2|bengali_digits }}/5.00{% endif %}
+                {% if tutor.ssc_passing_year %} • {{ tutor.ssc_passing_year|bengali_digits }}{% endif %}
+                {% if tutor.ssc_school %} • {{ tutor.ssc_school }}{% endif %}
+            </p>
+        </div>
+    {% endif %}
+
+    {% if tutor.hsc_group or tutor.hsc_result or tutor.hsc_passing_year or tutor.hsc_college %}
+        <div class="space-y-0.5">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">{% trans "HSC" %}</p>
+            <p class="break-words text-slate-700">
+                {% if tutor.hsc_group %}{{ tutor.get_hsc_group_display }}{% endif %}
+                {% if tutor.hsc_result %} • GPA {{ tutor.hsc_result|floatformat:2|bengali_digits }}/5.00{% endif %}
+                {% if tutor.hsc_passing_year %} • {{ tutor.hsc_passing_year|bengali_digits }}{% endif %}
+                {% if tutor.hsc_college %} • {{ tutor.hsc_college }}{% endif %}
+            </p>
+        </div>
+    {% endif %}
+</div>

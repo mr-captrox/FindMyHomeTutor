@@ -35,8 +35,37 @@ class IncompleteProfileError(MatchmakingError):
         super().__init__(_("Please complete your tutor profile before applying to jobs."), status_code=400)
 
 
+def _education_section_complete(values) -> bool:
+    """A started education section must be filled completely (all-or-nothing)."""
+    present = [
+        value is not None and str(value).strip() != ''
+        for value in values
+    ]
+    return all(present)
+
+
+def _has_complete_university_record(tutor: TutorProfile) -> bool:
+    """At least one complete Honours or Masters record is required."""
+    honours_complete = _education_section_complete((
+        tutor.honours_dept, tutor.honours_univ, tutor.honours_cgpa, tutor.honours_passing_year,
+    ))
+    masters_complete = _education_section_complete((
+        tutor.masters_dept, tutor.masters_univ, tutor.masters_cgpa, tutor.masters_passing_year,
+    ))
+    if honours_complete or masters_complete:
+        return True
+    # A partially started university section does not satisfy the requirement
+    # on its own; the other (complete) section may still qualify the tutor.
+    return False
+
+
 def is_tutor_profile_complete(tutor: TutorProfile) -> bool:
-    """Return True when all mandatory tutor onboarding fields are populated."""
+    """Return True when all mandatory tutor onboarding + education fields are set.
+
+    Education required before applying: complete SSC, complete HSC, the
+    tutor's current institution/year, and at least one complete university
+    record (Honours or Masters, kept as separate records).
+    """
     required_fields = (
         tutor.phone_number,
         tutor.city,
@@ -48,6 +77,16 @@ def is_tutor_profile_complete(tutor: TutorProfile) -> bool:
         tutor.education_background,
     )
     if any(not field or field == 'Not specified yet' for field in required_fields):
+        return False
+    if not _education_section_complete((
+        tutor.ssc_group, tutor.ssc_result, tutor.ssc_passing_year, tutor.ssc_school,
+    )):
+        return False
+    if not _education_section_complete((
+        tutor.hsc_group, tutor.hsc_result, tutor.hsc_passing_year, tutor.hsc_college,
+    )):
+        return False
+    if not _has_complete_university_record(tutor):
         return False
     return tutor.expected_salary > 0
 
@@ -194,6 +233,109 @@ def _lock_application_for_role(profile: Profile, app_id: int) -> Application:
     raise MatchmakingError(_("Role not configured."), status_code=403)
 
 
+def format_session_duration(total_seconds) -> str:
+    """Short localized label for a completed video-session duration."""
+    seconds = max(0, int(total_seconds or 0))
+    if seconds < 30:
+        return _("<1 min")
+    if seconds < 60:
+        return _("1 min")
+    minutes = seconds // 60
+    if minutes < 60:
+        return _("%(minutes)d min") % {"minutes": minutes}
+    hours, mins = divmod(minutes, 60)
+    if mins:
+        return _("%(hours)d h %(minutes)d min") % {"hours": hours, "minutes": mins}
+    return _("%(hours)d h") % {"hours": hours}
+
+
+def _session_field_names(role: str):
+    prefix = 'guardian' if role == 'GUARDIAN' else 'tutor'
+    return {
+        'prefix': prefix,
+        'presence': f'{prefix}_joined_at',
+        'started': f'{prefix}_session_started_at',
+        'ended': f'{prefix}_session_ended_at',
+        'duration': f'{prefix}_last_session_duration_seconds',
+    }
+
+
+def _username_for_role(application: Application, role: str) -> str:
+    if role == 'GUARDIAN':
+        return application.job_post.guardian.user.username
+    return application.tutor.profile.user.username
+
+
+def _finalize_session_locked(application: Application, role: str, end_at=None, expired: bool = False) -> bool:
+    """End one side's open video session (caller must hold the row lock).
+
+    Saves the last-session duration, clears presence, and posts a system
+    leave message. Returns True when a session was actually finalized.
+    Explicit leaves end at ``end_at`` (now by default); stale expiry ends at
+    the last heartbeat, which is when the participant actually disappeared.
+    """
+    fields = _session_field_names(role)
+    started_at = getattr(application, fields['started'])
+    presence_at = getattr(application, fields['presence'])
+    ended_at = getattr(application, fields['ended'])
+    if ended_at is not None and presence_at is None:
+        return False
+    if started_at is None and presence_at is None:
+        return False
+    start = started_at or presence_at
+    if expired:
+        end = presence_at or end_at or timezone.now()
+        if end < start:
+            end = start
+    else:
+        end = end_at or timezone.now()
+        if end < start:
+            end = start
+    duration_seconds = max(0, int((end - start).total_seconds()))
+    setattr(application, fields['ended'], end)
+    setattr(application, fields['duration'], duration_seconds)
+    setattr(application, fields['presence'], None)
+    application.save(update_fields=[fields['presence'], fields['started'], fields['ended'], fields['duration'], 'updated_at'])
+    username = _username_for_role(application, role)
+    add_system_message(
+        application,
+        _("%(username)s left the Interview (Video Call). Last session: %(duration)s.") % {
+            "username": username,
+            "duration": format_session_duration(duration_seconds),
+        },
+        actor=application.job_post.guardian.user if role == 'GUARDIAN' else application.tutor.profile.user,
+    )
+    return True
+
+
+def _finalize_if_stale(application: Application, role: str) -> bool:
+    fields = _session_field_names(role)
+    presence_at = getattr(application, fields['presence'])
+    started_at = getattr(application, fields['started'])
+    ended_at = getattr(application, fields['ended'])
+    if presence_at is None or ended_at is not None:
+        return False
+    if started_at is None and presence_at is None:
+        return False
+    if application._presence_is_fresh(presence_at):
+        return False
+    return _finalize_session_locked(application, role, expired=True)
+
+
+def finalize_stale_video_sessions_tx(profile: Profile, app_id: int) -> Application:
+    """Finalize any stale video sessions for this application.
+
+    Called on read paths (chat / panel / status polls) so a participant who
+    closed the tab without clicking Leave still gets a leave timeline entry
+    with their last-session duration instead of staying "joined" forever.
+    """
+    with transaction.atomic():
+        application = _lock_application_for_role(profile, app_id)
+        _finalize_if_stale(application, 'GUARDIAN')
+        _finalize_if_stale(application, 'TUTOR')
+    return application
+
+
 def join_video_room_tx(profile: Profile, app_id: int) -> Application:
     """Mark the caller as present in the video room and move to INTERVIEWING.
 
@@ -212,11 +354,19 @@ def join_video_room_tx(profile: Profile, app_id: int) -> Application:
                 status_code=409,
             )
 
-        own_field = 'guardian_joined_at' if role == 'GUARDIAN' else 'tutor_joined_at'
+        # Rejoining after a stale (unclean) exit first closes the previous
+        # session so its duration/leave message are not lost; a fresh
+        # rejoin/heartbeat never resets the running session start.
+        _finalize_if_stale(application, role)
+        fields = _session_field_names(role)
         already_in = application.guardian_in_video_room if role == 'GUARDIAN' else application.tutor_in_video_room
-        setattr(application, own_field, timezone.now())
-
-        update_fields = [own_field, 'updated_at']
+        now = timezone.now()
+        setattr(application, fields['presence'], now)
+        update_fields = [fields['presence'], 'updated_at']
+        if not already_in:
+            setattr(application, fields['started'], now)
+            setattr(application, fields['ended'], None)
+            update_fields += [fields['started'], fields['ended']]
         if application.status == 'SCHEDULING':
             application.status = 'INTERVIEWING'
             update_fields.append('status')
@@ -250,14 +400,16 @@ def join_video_room_tx(profile: Profile, app_id: int) -> Application:
 
 
 def leave_video_room_tx(profile: Profile, app_id: int) -> Application:
-    """Clear the caller's video-room presence (status is kept, so the
-    other side can rejoin the same room later)."""
+    """End the caller's video session: save last-session duration, clear
+    presence, and post a leave timeline message. Status is kept so either
+    side can rejoin the same room later. Safe to call repeatedly and from
+    a page-exit beacon (no-op when the session already ended)."""
     with transaction.atomic():
         application = _lock_application_for_role(profile, app_id)
-        own_field = 'guardian_joined_at' if profile.role == 'GUARDIAN' else 'tutor_joined_at'
-        if getattr(application, own_field) is not None:
-            setattr(application, own_field, None)
-            application.save(update_fields=[own_field, 'updated_at'])
+        # If the heartbeat already went stale, close it as an expiry first;
+        # either way exactly one leave message is produced per session.
+        if not _finalize_if_stale(application, profile.role):
+            _finalize_session_locked(application, profile.role)
     return application
 
 
@@ -271,7 +423,7 @@ def heartbeat_video_room_tx(profile: Profile, app_id: int) -> bool:
     if profile.role == 'GUARDIAN':
         _ensure_guardian_not_banned(profile)
         updated = (
-            Application.objects.filter(id=app_id, job_post__guardian=profile)
+            Application.objects.filter(id=app_id, job_post__guardian=profile, guardian_session_ended_at__isnull=True)
             .exclude(guardian_joined_at__isnull=True)
             .update(guardian_joined_at=now, updated_at=now)
         )
@@ -283,7 +435,7 @@ def heartbeat_video_room_tx(profile: Profile, app_id: int) -> bool:
         if tutor_profile.is_currently_banned:
             return False
         updated = (
-            Application.objects.filter(id=app_id, tutor=tutor_profile)
+            Application.objects.filter(id=app_id, tutor=tutor_profile, tutor_session_ended_at__isnull=True)
             .exclude(tutor_joined_at__isnull=True)
             .update(tutor_joined_at=now, updated_at=now)
         )

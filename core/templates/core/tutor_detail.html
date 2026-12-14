@@ -62,18 +62,12 @@
                 <p class="text-slate-800 font-medium leading-relaxed">{{ tutor.education_background }}</p>
                 <p class="text-slate-600"><strong class="text-slate-800">{% trans "Expertise:" %}</strong> {{ tutor.expertise }}</p>
                 <p class="text-slate-600"><strong class="text-slate-800">{% trans "Medium:" %}</strong> {{ tutor.medium }}</p>
-                {% if tutor.honours_univ %}
-                    <p class="text-slate-600"><strong class="text-slate-800">{% trans "Honours:" %}</strong> {{ tutor.honours_dept }} — {{ tutor.honours_univ }}</p>
-                {% endif %}
-                {% if tutor.masters_univ %}
-                    <p class="text-slate-600"><strong class="text-slate-800">{% trans "Masters:" %}</strong> {{ tutor.masters_dept }} — {{ tutor.masters_univ }}</p>
-                {% endif %}
+                {% include "partials/tutor_education_summary.html" with tutor=tutor variant="full" %}
             </div>
 
             <div class="space-y-3 bg-slate-50 border border-slate-200/70 rounded-2xl p-5">
                 <h3 class="text-xs font-extrabold text-emerald-700 uppercase tracking-wider">{% trans "স্কুল ও কলেজ রেজাল্ট" %}</h3>
-                <p class="text-slate-600"><strong class="text-slate-800">{% trans "HSC:" %}</strong> {{ tutor.hsc_group|default:"—" }} {% trans "&bull; GPA" %} {{ tutor.hsc_result|default:"—" }} ({{ tutor.hsc_college|default:"—" }})</p>
-                <p class="text-slate-600"><strong class="text-slate-800">{% trans "SSC:" %}</strong> {{ tutor.ssc_group|default:"—" }} {% trans "&bull; GPA" %} {{ tutor.ssc_result|default:"—" }} ({{ tutor.ssc_school|default:"—" }})</p>
+                <p class="text-slate-600 break-words">{% trans "SSC ও HSC-এর গ্রুপ, GPA, পাসের বছর এবং স্কুল/কলেজের নাম বাম পাশের একাডেমিক কার্ডে দেখানো হয়েছে।" %}</p>
                 {% if tutor.cv_url %}
                     <a href="{{ tutor.cv_url }}" target="_blank" rel="noopener noreferrer"
                        class="mt-3 inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 hover:bg-emerald-100 font-bold">

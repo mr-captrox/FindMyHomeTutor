@@ -1,4 +1,4 @@
-{% load i18n %}
+{% load i18n i18n_extras %}
 {% if application.status == 'SCHEDULING' or application.status == 'INTERVIEWING' or application.status == 'WAITING_CONFIRMATION' or application.status == 'ACCEPTED' %}
 
     {% if application.status == 'SCHEDULING' and application.tutor_propose_time %}
@@ -21,7 +21,7 @@
             </div>
             <div class="space-y-1">
                 <h4 class="text-sm font-extrabold text-slate-900">
-                    {% if guardian_in_room %}{% trans "আপনি ভিডিও রুমে আছেন" %}{% else %}{% trans "ভিডিও ইন্টারভিউ শুরু করুন" %}{% endif %}
+                    {% if guardian_in_room %}{% trans "আপনি ভিডিও রুমে আছেন" %}{% elif guardian_left %}{% trans "আপনি ইন্টারভিউ ছেড়েছেন" %}{% else %}{% trans "Interview (Video Call) শুরু করুন" %}{% endif %}
                 </h4>
                 <p class="text-xs text-slate-600 max-w-xs mx-auto">
                     {% if tutor_in_room %}
@@ -35,11 +35,11 @@
             <div class="flex flex-wrap items-center justify-center gap-2 w-full">
                 <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full border {% if guardian_in_room %}bg-emerald-50 text-emerald-700 border-emerald-200{% else %}bg-slate-50 text-slate-500 border-slate-200{% endif %}">
                     <span class="w-1.5 h-1.5 rounded-full {% if guardian_in_room %}bg-emerald-500{% else %}bg-slate-300{% endif %}"></span>
-                    {% trans "আপনি (অভিভাবক):" %} {% if guardian_in_room %}{% trans "রুমে আছেন" %}{% else %}{% trans "এখনো আসেননি" %}{% endif %}
+                    {% trans "আপনি (অভিভাবক):" %} {% if guardian_in_room %}{% trans "রুমে আছেন" %} • {{ guardian_duration|format_duration|bengali_digits }}{% elif guardian_left %}{% trans "ছেড়ে গেছেন" %} • {{ guardian_duration|format_duration|bengali_digits }}{% else %}{% trans "এখনো আসেননি" %}{% endif %}
                 </span>
                 <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full border {% if tutor_in_room %}bg-emerald-50 text-emerald-700 border-emerald-200{% else %}bg-slate-50 text-slate-500 border-slate-200{% endif %}">
                     <span class="w-1.5 h-1.5 rounded-full {% if tutor_in_room %}bg-emerald-500{% else %}bg-slate-300{% endif %}"></span>
-                    {% trans "টিউটর:" %} {% if tutor_in_room %}{% trans "রুমে আছেন" %}{% else %}{% trans "এখনো আসেননি" %}{% endif %}
+                    {% trans "টিউটর:" %} {% if tutor_in_room %}{% trans "রুমে আছেন" %} • {{ tutor_duration|format_duration|bengali_digits }}{% elif tutor_left %}{% trans "ছেড়ে গেছেন" %} • {{ tutor_duration|format_duration|bengali_digits }}{% else %}{% trans "এখনো আসেননি" %}{% endif %}
                 </span>
             </div>
 
@@ -63,7 +63,7 @@
                 <div class="space-y-1">
                     <h4 class="text-sm font-extrabold text-slate-900">{% trans "আপনি ভিডিও রুমে আছেন" %}</h4>
                     <p class="text-xs text-slate-600 max-w-xs mx-auto">
-                        {% if guardian_in_room %}{% trans "অভিভাবকও রুমে আছেন।" %}{% else %}{% trans "অভিভাবকের যোগ দেওয়ার অপেক্ষায় আছেন।" %}{% endif %}
+                        {% if guardian_in_room %}{% trans "অভিভাবকও রুমে আছেন।" %} • {{ guardian_duration|format_duration|bengali_digits }}{% elif guardian_left %}{% trans "অভিভাবক ইন্টারভিউ ছেড়ে গেছেন।" %} • {{ guardian_duration|format_duration|bengali_digits }}{% else %}{% trans "অভিভাবকের যোগ দেওয়ার অপেক্ষায় আছেন।" %}{% endif %}
                     </p>
                 </div>
                 <form method="post" action="{% url 'join_video_room' application.id %}" hx-post="{% url 'join_video_room' application.id %}" class="w-full max-w-xs">
@@ -105,7 +105,7 @@
                 </div>
                 <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full border bg-slate-50 text-slate-500 border-slate-200">
                     <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
-                    {% trans "অভিভাবক:" %} {% trans "এখনো আসেননি" %}
+                    {% trans "অভিভাবক:" %} {% if guardian_left %}{% trans "ছেড়ে গেছেন" %} • {{ guardian_duration|format_duration|bengali_digits }}{% else %}{% trans "এখনো আসেননি" %}{% endif %}
                 </span>
             </div>
         {% endif %}

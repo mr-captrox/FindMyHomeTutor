@@ -67,6 +67,21 @@ class TutorProfile(models.Model):
         ('FEMALE', _('Female')),
         ('OTHER', _('Other')),
     ]
+    SSC_GROUP_CHOICES = [
+        ('Science', _('Science')),
+        ('Humanities', _('Humanities')),
+        ('Business Studies', _('Business Studies')),
+        ('General', _('General')),
+        ('Other', _('Other')),
+    ]
+    HSC_GROUP_CHOICES = [
+        ('Science', _('Science')),
+        ('Humanities', _('Humanities')),
+        ('Business Studies', _('Business Studies')),
+        ('Islamic Studies', _('Islamic Studies')),
+        ('General', _('General')),
+        ('Other', _('Other')),
+    ]
 
     profile = models.OneToOneField(Profile, on_delete=models.CASCADE, related_name='tutor_profile')
     
@@ -90,13 +105,51 @@ class TutorProfile(models.Model):
     medium = models.CharField(max_length=50, blank=True, default='', help_text="e.g. English Medium, Bangla Medium")
     masters_dept = models.CharField(max_length=100, blank=True, default='', help_text="Masters Department")
     masters_univ = models.CharField(max_length=255, blank=True, default='', help_text="Masters University")
+    masters_cgpa = models.DecimalField(
+        max_digits=4, decimal_places=2, null=True, blank=True,
+        validators=[MinValueValidator(0), MaxValueValidator(4)],
+        help_text="Masters CGPA out of 4.00",
+    )
+    masters_passing_year = models.PositiveIntegerField(
+        null=True, blank=True,
+        validators=[MinValueValidator(1980), MaxValueValidator(2100)],
+        help_text="Masters passing / expected passing year",
+    )
     honours_dept = models.CharField(max_length=100, blank=True, default='', help_text="Honours Department")
     honours_univ = models.CharField(max_length=255, blank=True, default='', help_text="Honours University")
-    hsc_group = models.CharField(max_length=50, blank=True, default='', help_text="HSC Group (e.g. Science)")
-    hsc_result = models.CharField(max_length=20, blank=True, default='', help_text="HSC GPA/Result")
+    honours_cgpa = models.DecimalField(
+        max_digits=4, decimal_places=2, null=True, blank=True,
+        validators=[MinValueValidator(0), MaxValueValidator(4)],
+        help_text="Honours CGPA out of 4.00",
+    )
+    honours_passing_year = models.PositiveIntegerField(
+        null=True, blank=True,
+        validators=[MinValueValidator(1980), MaxValueValidator(2100)],
+        help_text="Honours passing / expected passing year",
+    )
+    hsc_group = models.CharField(max_length=50, choices=HSC_GROUP_CHOICES, blank=True, default='', help_text="HSC Group (e.g. Science)")
+    hsc_result = models.DecimalField(
+        max_digits=4, decimal_places=2, null=True, blank=True,
+        validators=[MinValueValidator(0), MaxValueValidator(5)],
+        help_text="HSC GPA out of 5.00",
+    )
+    hsc_passing_year = models.PositiveIntegerField(
+        null=True, blank=True,
+        validators=[MinValueValidator(1980), MaxValueValidator(2100)],
+        help_text="HSC passing year",
+    )
     hsc_college = models.CharField(max_length=255, blank=True, default='', help_text="HSC College")
-    ssc_group = models.CharField(max_length=50, blank=True, default='', help_text="SSC Group")
-    ssc_result = models.CharField(max_length=20, blank=True, default='', help_text="SSC GPA/Result")
+    ssc_group = models.CharField(max_length=50, choices=SSC_GROUP_CHOICES, blank=True, default='', help_text="SSC Group")
+    ssc_result = models.DecimalField(
+        max_digits=4, decimal_places=2, null=True, blank=True,
+        validators=[MinValueValidator(0), MaxValueValidator(5)],
+        help_text="SSC GPA out of 5.00",
+    )
+    ssc_passing_year = models.PositiveIntegerField(
+        null=True, blank=True,
+        validators=[MinValueValidator(1980), MaxValueValidator(2100)],
+        help_text="SSC passing year",
+    )
     ssc_school = models.CharField(max_length=255, blank=True, default='', help_text="SSC School")
 
     # Basic Info
@@ -201,12 +254,16 @@ class TuitionJobPost(models.Model):
 
 
 class Application(models.Model):
+    INTERVIEW_DISPLAY = _('Interview (Video Call)')
     STATUS_CHOICES = [
         ('PENDING', _('Pending')),
-        ('SCHEDULING', _('Video Interview')),
-        ('INTERVIEWING', _('Interviewing')),
-        ('WAITING_CONFIRMATION', 'Waiting Confirmation'),
-        ('ACCEPTED', _('Accepted')),
+        # SCHEDULING and INTERVIEWING are the same guardian-facing stage:
+        # "Interview (Video Call)". Presence/sub-status distinguishes
+        # not-started / guardian joined / live / left in the UI.
+        ('SCHEDULING', INTERVIEW_DISPLAY),
+        ('INTERVIEWING', INTERVIEW_DISPLAY),
+        ('WAITING_CONFIRMATION', INTERVIEW_DISPLAY),
+        ('ACCEPTED', INTERVIEW_DISPLAY),
         ('HIRED', _('Hired')),
         ('REJECTED', _('Rejected')),
         ('WITHDRAWN', _('Withdrawn')),
@@ -228,6 +285,18 @@ class Application(models.Model):
     # (see VIDEO_PRESENCE_TIMEOUT) or the tutor is already in the room.
     guardian_joined_at = models.DateTimeField(null=True, blank=True, help_text="Last time the guardian joined the video room")
     tutor_joined_at = models.DateTimeField(null=True, blank=True, help_text="Last time the tutor joined the video room")
+
+    # Per-side session tracking for the most recent Interview (Video Call)
+    # session. `*_joined_at` doubles as the heartbeat/presence timestamp;
+    # `*_session_started_at` stays fixed for the whole session so the last
+    # completed session duration can be saved when the participant leaves
+    # (explicit Leave, page exit, or stale-presence expiry).
+    guardian_session_started_at = models.DateTimeField(null=True, blank=True, help_text="Start of the guardian's current/last video session")
+    guardian_session_ended_at = models.DateTimeField(null=True, blank=True, help_text="End of the guardian's last video session")
+    guardian_last_session_duration_seconds = models.PositiveIntegerField(null=True, blank=True, help_text="Duration of the guardian's last completed video session")
+    tutor_session_started_at = models.DateTimeField(null=True, blank=True, help_text="Start of the tutor's current/last video session")
+    tutor_session_ended_at = models.DateTimeField(null=True, blank=True, help_text="End of the tutor's last video session")
+    tutor_last_session_duration_seconds = models.PositiveIntegerField(null=True, blank=True, help_text="Duration of the tutor's last completed video session")
 
     interview_room_name = models.CharField(max_length=100, blank=True, default='', help_text="Daily.co WebRTC room name")
     interview_room_url = models.URLField(max_length=500, blank=True, default='', help_text="Daily.co WebRTC room URL")
@@ -259,6 +328,41 @@ class Application(models.Model):
     @property
     def tutor_in_video_room(self) -> bool:
         return self._presence_is_fresh(self.tutor_joined_at)
+
+    def _session_duration(self, started_at, ended_at, last_seconds):
+        if started_at and ended_at:
+            return timedelta(seconds=max(0, int((ended_at - started_at).total_seconds())))
+        if last_seconds is not None:
+            return timedelta(seconds=last_seconds)
+        return None
+
+    @property
+    def guardian_last_session_duration(self):
+        return self._session_duration(
+            self.guardian_session_started_at,
+            self.guardian_session_ended_at,
+            self.guardian_last_session_duration_seconds,
+        )
+
+    @property
+    def tutor_last_session_duration(self):
+        return self._session_duration(
+            self.tutor_session_started_at,
+            self.tutor_session_ended_at,
+            self.tutor_last_session_duration_seconds,
+        )
+
+    @property
+    def guardian_current_session_duration(self):
+        if self.guardian_session_started_at and self.guardian_in_video_room:
+            return timedelta(seconds=max(0, int((timezone.now() - self.guardian_session_started_at).total_seconds())))
+        return self.guardian_last_session_duration
+
+    @property
+    def tutor_current_session_duration(self):
+        if self.tutor_session_started_at and self.tutor_in_video_room:
+            return timedelta(seconds=max(0, int((timezone.now() - self.tutor_session_started_at).total_seconds())))
+        return self.tutor_last_session_duration
 
     def can_role_join_video(self, role: str) -> bool:
         """Guardian may start the room anytime; the tutor may join only

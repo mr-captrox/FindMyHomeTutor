@@ -6,6 +6,25 @@ from django.utils import timezone
 from core.models import Application, GuardianProfile, Message, Notification, Profile, Review, TuitionJobPost, TutorProfile
 from core.services.daily import create_or_get_daily_room, get_interview_embed_url
 
+
+def complete_tutor_education(tutor):
+    """Fill complete SSC + HSC + Honours education on a TutorProfile."""
+    from decimal import Decimal
+
+    tutor.ssc_group = 'Science'
+    tutor.ssc_result = Decimal('5.00')
+    tutor.ssc_passing_year = 2018
+    tutor.ssc_school = 'Ideal School'
+    tutor.hsc_group = 'Science'
+    tutor.hsc_result = Decimal('4.75')
+    tutor.hsc_passing_year = 2020
+    tutor.hsc_college = 'Notre Dame College'
+    tutor.honours_dept = 'CSE'
+    tutor.honours_univ = 'BUET'
+    tutor.honours_cgpa = Decimal('3.80')
+    tutor.honours_passing_year = 2024
+    return tutor
+
 class MatchmakingStateMachineTests(TestCase):
     def setUp(self):
         self.client = Client()
@@ -66,6 +85,7 @@ class MatchmakingStateMachineTests(TestCase):
         self.tutor_profile.expertise = 'Math, Physics'
         self.tutor_profile.education_background = 'B.Sc. in CSE'
         self.tutor_profile.expected_salary = 6000.00
+        complete_tutor_education(self.tutor_profile)
         self.tutor_profile.save()
 
         self.client.login(username='tutor', password='password123')
@@ -81,6 +101,71 @@ class MatchmakingStateMachineTests(TestCase):
         self.assertEqual(app.status, 'PENDING')
         self.assertEqual(app.tutor_propose_time, 'Sundays 4PM')
 
+    def test_missing_education_blocks_application(self):
+        """Basic fields alone are no longer enough: education is required to apply."""
+        self.tutor_profile.phone_number = '+8801700000000'
+        self.tutor_profile.city = 'Dhaka'
+        self.tutor_profile.current_area = 'Gulshan'
+        self.tutor_profile.institution = 'BUET'
+        self.tutor_profile.academic_year = '3rd Year'
+        self.tutor_profile.medium = 'English Medium'
+        self.tutor_profile.expertise = 'Math, Physics'
+        self.tutor_profile.education_background = 'B.Sc. in CSE'
+        self.tutor_profile.expected_salary = 6000.00
+        self.tutor_profile.save()
+
+        self.client.login(username='tutor', password='password123')
+        response = self.client.post(reverse('apply_to_job', args=[self.job.id]), {'tutor_propose_time': 'Any'})
+        self.assertRedirects(response, reverse('profile_edit') + '?warning=complete_profile')
+        self.assertEqual(Application.objects.count(), 0)
+
+    def test_partial_university_section_blocks_application(self):
+        """Honours started but missing CGPA/year does not count as complete."""
+        self.tutor_profile.phone_number = '+8801700000000'
+        self.tutor_profile.city = 'Dhaka'
+        self.tutor_profile.current_area = 'Gulshan'
+        self.tutor_profile.institution = 'BUET'
+        self.tutor_profile.academic_year = '3rd Year'
+        self.tutor_profile.medium = 'English Medium'
+        self.tutor_profile.expertise = 'Math, Physics'
+        self.tutor_profile.education_background = 'B.Sc. in CSE'
+        self.tutor_profile.expected_salary = 6000.00
+        complete_tutor_education(self.tutor_profile)
+        self.tutor_profile.honours_cgpa = None
+        self.tutor_profile.save()
+
+        self.client.login(username='tutor', password='password123')
+        response = self.client.post(reverse('apply_to_job', args=[self.job.id]), {'tutor_propose_time': 'Any'})
+        self.assertRedirects(response, reverse('profile_edit') + '?warning=complete_profile')
+        self.assertEqual(Application.objects.count(), 0)
+
+    def test_profile_form_rejects_partial_education_and_out_of_range_gpa(self):
+        """Started education sections must be complete; GPA/CGPA ranges enforced."""
+        self.client.login(username='tutor', password='password123')
+        base = {
+            'phone_number': '+8801700000000', 'expected_salary': '8000',
+            'city': 'Dhaka', 'current_area': 'Dhanmondi', 'institution': 'DU',
+            'academic_year': '4th Year', 'expertise': 'Math',
+            'education_background': 'BSc', 'medium': 'Bangla Medium',
+        }
+        partial = self.client.post(reverse('profile_edit'), {
+            **base,
+            'ssc_group': 'Science', 'ssc_result': '5.00', 'ssc_school': 'Ideal School',
+            # ssc_passing_year deliberately missing
+        })
+        self.assertEqual(partial.status_code, 200)
+        self.assertContains(partial, 'complete every')
+
+        bad_gpa = self.client.post(reverse('profile_edit'), {
+            **base,
+            'ssc_group': 'Science', 'ssc_result': '5.50', 'ssc_passing_year': '2018', 'ssc_school': 'Ideal School',
+            'hsc_group': 'Science', 'hsc_result': '4.75', 'hsc_passing_year': '2020', 'hsc_college': 'NDC',
+            'honours_dept': 'CSE', 'honours_univ': 'BUET', 'honours_cgpa': '4.50', 'honours_passing_year': '2024',
+        })
+        self.assertEqual(bad_gpa.status_code, 200)
+        self.tutor_profile.refresh_from_db()
+        self.assertEqual(self.tutor_profile.city, '')
+
     def test_matchmaking_state_transitions(self):
         """Verify the full step-by-step state machine transitions from PENDING -> SCHEDULING -> INTERVIEWING -> HIRED."""
         # 1. Setup complete tutor and create application
@@ -93,6 +178,7 @@ class MatchmakingStateMachineTests(TestCase):
         self.tutor_profile.expertise = 'Math, Physics'
         self.tutor_profile.education_background = 'B.Sc. in CSE'
         self.tutor_profile.expected_salary = 6000.00
+        complete_tutor_education(self.tutor_profile)
         self.tutor_profile.save()
 
         app = Application.objects.create(
@@ -351,6 +437,7 @@ class ExtendedSystemAndAuthTests(TestCase):
         self.tutor_profile.expertise = 'Physics, Math'
         self.tutor_profile.education_background = 'B.Sc. in EEE'
         self.tutor_profile.expected_salary = 7000
+        complete_tutor_education(self.tutor_profile)
         self.tutor_profile.save()
 
         self.job = TuitionJobPost.objects.create(
@@ -720,6 +807,84 @@ class ExtendedSystemAndAuthTests(TestCase):
         self.client.login(username='tutor1', password='password123')
         panel_resp = self.client.get(reverse('video_room_panel', args=[app.id]))
         self.assertNotContains(panel_resp, '>Join Now<')
+
+    def test_video_leave_saves_last_session_duration_and_message(self):
+        from datetime import timedelta
+
+        app = Application.objects.create(tutor=self.tutor_profile, job_post=self.job, status='SCHEDULING')
+        self.client.login(username='guardian1', password='password123')
+        self.client.post(reverse('join_video_room', args=[app.id]))
+        app.refresh_from_db()
+        # Backdate the session start to simulate a 5-minute call.
+        app.guardian_session_started_at = timezone.now() - timedelta(minutes=5)
+        app.save(update_fields=['guardian_session_started_at'])
+
+        self.client.login(username='tutor1', password='password123')
+        self.client.post(reverse('join_video_room', args=[app.id]))
+        app.refresh_from_db()
+        app.tutor_session_started_at = timezone.now() - timedelta(minutes=3)
+        app.save(update_fields=['tutor_session_started_at'])
+
+        self.client.post(reverse('leave_video_room', args=[app.id]))
+        app.refresh_from_db()
+        self.assertIsNone(app.tutor_joined_at)
+        self.assertIsNotNone(app.tutor_last_session_duration_seconds)
+        self.assertGreaterEqual(app.tutor_last_session_duration_seconds, 170)
+        self.assertLessEqual(app.tutor_last_session_duration_seconds, 190)
+        leave_msgs = Message.objects.filter(application=app, is_system=True, body__contains='left the Interview (Video Call)')
+        self.assertTrue(leave_msgs.exists())
+        self.assertTrue(any('3 min' in m.body for m in leave_msgs))
+
+        # Panel (guardian view) shows the tutor as left with the duration.
+        self.client.login(username='guardian1', password='password123')
+        panel = self.client.get(reverse('video_room_panel', args=[app.id]))
+        self.assertContains(panel, '3 min')
+
+        # Rejoining starts a fresh session (last duration replaced on next leave).
+        self.client.login(username='tutor1', password='password123')
+        self.client.post(reverse('join_video_room', args=[app.id]))
+        app.refresh_from_db()
+        self.assertIsNotNone(app.tutor_session_started_at)
+        self.assertIsNone(app.tutor_session_ended_at)
+        self.assertIsNotNone(app.tutor_joined_at)
+
+    def test_stale_video_session_finalized_on_panel_poll(self):
+        from datetime import timedelta
+
+        app = Application.objects.create(tutor=self.tutor_profile, job_post=self.job, status='INTERVIEWING')
+        now = timezone.now()
+        app.guardian_session_started_at = now - timedelta(minutes=10)
+        app.guardian_joined_at = now - timedelta(minutes=5)  # stale heartbeat
+        app.save()
+        self.assertFalse(app.guardian_in_video_room)
+
+        self.client.login(username='tutor1', password='password123')
+        panel = self.client.get(reverse('video_room_panel', args=[app.id]))
+        self.assertEqual(panel.status_code, 200)
+        app.refresh_from_db()
+        self.assertIsNone(app.guardian_joined_at)
+        self.assertIsNotNone(app.guardian_last_session_duration_seconds)
+        # Expiry ends at the last heartbeat, so ~5 minutes, not 10.
+        self.assertTrue(290 <= app.guardian_last_session_duration_seconds <= 310)
+        self.assertTrue(
+            Message.objects.filter(application=app, is_system=True, body__contains='left the Interview (Video Call)').exists()
+        )
+
+    def test_guardian_dashboard_shows_accept_and_education(self):
+        app = Application.objects.create(tutor=self.tutor_profile, job_post=self.job, status='PENDING')
+        self.client.login(username='guardian1', password='password123')
+        resp = self.client.get(reverse('guardian_dashboard'))
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, 'Accept &amp; Chat')
+        self.assertNotContains(resp, 'Shortlist &amp; Chat')
+        self.assertContains(resp, '3.80')
+        self.assertContains(resp, 'BUET')
+        self.assertContains(resp, 'Ideal School')
+        self.assertContains(resp, 'Notre Dame College')
+
+        detail = self.client.get(reverse('tutor_detail', args=[self.tutor_profile.id]))
+        self.assertContains(detail, '3.80')
+        self.assertContains(detail, '4.75')
 
     def test_withdraw_application_workflow(self):
         app = Application.objects.create(tutor=self.tutor_profile, job_post=self.job, status='PENDING')

@@ -175,6 +175,7 @@
 
                 <div class="space-y-4 pt-2">
                     <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wider border-b border-slate-100 pb-2">{% trans "বিশ্ববিদ্যালয় তথ্য" %}</h3>
+                    <p class="text-xs text-slate-500">{% trans "আবেদন করার আগে অন্তত একটি সম্পূর্ণ বিশ্ববিদ্যালয় রেকর্ড (Honours অথবা Masters) লাগবে। কোনো বিভাগ শুরু করলে পুরো বিভাগটি পূরণ করুন।" %}</p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         <div>
                             <label for="masters_dept" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Masters Department" %}</label>
@@ -187,6 +188,22 @@
                             <input type="text" id="masters_univ" name="masters_univ" value="{{ form.masters_univ.value|default:tutor.masters_univ }}"
                                    class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
                                    placeholder="{% trans "optional" %}">
+                            {% if form.masters_univ.errors %}<p class="mt-1 text-xs text-rose-600 font-medium">{{ form.masters_univ.errors.0 }}</p>{% endif %}
+                        </div>
+                        <div>
+                            <label for="masters_cgpa" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Masters CGPA (out of 4.00)" %}</label>
+                            <input type="number" step="0.01" min="0" max="4" id="masters_cgpa" name="masters_cgpa" value="{{ form.masters_cgpa.value|default:tutor.masters_cgpa }}"
+                                   class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
+                                   placeholder="3.50">
+                            {% if form.masters_cgpa.errors %}<p class="mt-1 text-xs text-rose-600 font-medium">{{ form.masters_cgpa.errors.0 }}</p>{% endif %}
+                        </div>
+                        <div>
+                            <label for="masters_passing_year" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Masters Passing / Expected Year" %}</label>
+                            <select id="masters_passing_year" name="masters_passing_year" class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500">
+                                <option value="">---------</option>
+                                {% for year in expected_years %}<option value="{{ year }}" {% if form.masters_passing_year.value|stringformat:"s" == year|stringformat:"s" or not form.masters_passing_year.value and tutor.masters_passing_year == year %}selected{% endif %}>{{ year }}</option>{% endfor %}
+                            </select>
+                            {% if form.masters_passing_year.errors %}<p class="mt-1 text-xs text-rose-600 font-medium">{{ form.masters_passing_year.errors.0 }}</p>{% endif %}
                         </div>
                         <div>
                             <label for="honours_dept" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Honours Department" %}</label>
@@ -199,6 +216,22 @@
                             <input type="text" id="honours_univ" name="honours_univ" value="{{ form.honours_univ.value|default:tutor.honours_univ }}"
                                    class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
                                    placeholder="{% trans "e.g. BUET" %}">
+                            {% if form.honours_univ.errors %}<p class="mt-1 text-xs text-rose-600 font-medium">{{ form.honours_univ.errors.0 }}</p>{% endif %}
+                        </div>
+                        <div>
+                            <label for="honours_cgpa" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Honours CGPA (out of 4.00)" %}</label>
+                            <input type="number" step="0.01" min="0" max="4" id="honours_cgpa" name="honours_cgpa" value="{{ form.honours_cgpa.value|default:tutor.honours_cgpa }}"
+                                   class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
+                                   placeholder="3.50">
+                            {% if form.honours_cgpa.errors %}<p class="mt-1 text-xs text-rose-600 font-medium">{{ form.honours_cgpa.errors.0 }}</p>{% endif %}
+                        </div>
+                        <div>
+                            <label for="honours_passing_year" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Honours Passing / Expected Year" %}</label>
+                            <select id="honours_passing_year" name="honours_passing_year" class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500">
+                                <option value="">---------</option>
+                                {% for year in expected_years %}<option value="{{ year }}" {% if form.honours_passing_year.value|stringformat:"s" == year|stringformat:"s" or not form.honours_passing_year.value and tutor.honours_passing_year == year %}selected{% endif %}>{{ year }}</option>{% endfor %}
+                            </select>
+                            {% if form.honours_passing_year.errors %}<p class="mt-1 text-xs text-rose-600 font-medium">{{ form.honours_passing_year.errors.0 }}</p>{% endif %}
                         </div>
                     </div>
                 </div>
@@ -210,13 +243,32 @@
                             <span class="text-xs font-bold text-emerald-700 block uppercase tracking-wider border-b border-slate-200 pb-1.5">{% trans "HSC" %}</span>
                             <div>
                                 <label for="hsc_group" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">{% trans "Group" %}</label>
-                                <input type="text" id="hsc_group" name="hsc_group" value="{{ form.hsc_group.value|default:tutor.hsc_group }}"
-                                       class="w-full bg-white border border-slate-200 rounded-lg py-2 px-3 text-xs text-slate-900 focus:outline-none focus:border-emerald-500" placeholder="{% trans "Science" %}">
+                                <select id="hsc_group" name="hsc_group" class="w-full bg-white border border-slate-200 rounded-lg py-2 px-3 text-xs text-slate-900 focus:outline-none focus:border-emerald-500">
+                                    <option value="">---------</option>
+                                    {% with selected_group=form.hsc_group.value|default:tutor.hsc_group %}
+                                    <option value="Science" {% if selected_group == 'Science' %}selected{% endif %}>{% trans "Science" %}</option>
+                                    <option value="Humanities" {% if selected_group == 'Humanities' %}selected{% endif %}>{% trans "Humanities" %}</option>
+                                    <option value="Business Studies" {% if selected_group == 'Business Studies' %}selected{% endif %}>{% trans "Business Studies" %}</option>
+                                    <option value="Islamic Studies" {% if selected_group == 'Islamic Studies' %}selected{% endif %}>{% trans "Islamic Studies" %}</option>
+                                    <option value="General" {% if selected_group == 'General' %}selected{% endif %}>{% trans "General" %}</option>
+                                    <option value="Other" {% if selected_group == 'Other' %}selected{% endif %}>{% trans "Other" %}</option>
+                                    {% endwith %}
+                                </select>
+                                {% if form.hsc_group.errors %}<p class="mt-1 text-xs text-rose-600 font-medium">{{ form.hsc_group.errors.0 }}</p>{% endif %}
                             </div>
                             <div>
-                                <label for="hsc_result" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">{% trans "GPA" %}</label>
-                                <input type="text" id="hsc_result" name="hsc_result" value="{{ form.hsc_result.value|default:tutor.hsc_result }}"
+                                <label for="hsc_result" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">{% trans "GPA (out of 5.00)" %}</label>
+                                <input type="number" step="0.01" min="0" max="5" id="hsc_result" name="hsc_result" value="{{ form.hsc_result.value|default:tutor.hsc_result }}"
                                        class="w-full bg-white border border-slate-200 rounded-lg py-2 px-3 text-xs text-slate-900 focus:outline-none focus:border-emerald-500" placeholder="5.00">
+                                {% if form.hsc_result.errors %}<p class="mt-1 text-xs text-rose-600 font-medium">{{ form.hsc_result.errors.0 }}</p>{% endif %}
+                            </div>
+                            <div>
+                                <label for="hsc_passing_year" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">{% trans "Passing Year" %}</label>
+                                <select id="hsc_passing_year" name="hsc_passing_year" class="w-full bg-white border border-slate-200 rounded-lg py-2 px-3 text-xs text-slate-900 focus:outline-none focus:border-emerald-500">
+                                    <option value="">---------</option>
+                                    {% for year in education_years %}<option value="{{ year }}" {% if form.hsc_passing_year.value|stringformat:"s" == year|stringformat:"s" or not form.hsc_passing_year.value and tutor.hsc_passing_year == year %}selected{% endif %}>{{ year }}</option>{% endfor %}
+                                </select>
+                                {% if form.hsc_passing_year.errors %}<p class="mt-1 text-xs text-rose-600 font-medium">{{ form.hsc_passing_year.errors.0 }}</p>{% endif %}
                             </div>
                             <div>
                                 <label for="hsc_college" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">{% trans "College" %}</label>
@@ -229,13 +281,31 @@
                             <span class="text-xs font-bold text-emerald-700 block uppercase tracking-wider border-b border-slate-200 pb-1.5">{% trans "SSC" %}</span>
                             <div>
                                 <label for="ssc_group" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">{% trans "Group" %}</label>
-                                <input type="text" id="ssc_group" name="ssc_group" value="{{ form.ssc_group.value|default:tutor.ssc_group }}"
-                                       class="w-full bg-white border border-slate-200 rounded-lg py-2 px-3 text-xs text-slate-900 focus:outline-none focus:border-emerald-500" placeholder="{% trans "Science" %}">
+                                <select id="ssc_group" name="ssc_group" class="w-full bg-white border border-slate-200 rounded-lg py-2 px-3 text-xs text-slate-900 focus:outline-none focus:border-emerald-500">
+                                    <option value="">---------</option>
+                                    {% with selected_group=form.ssc_group.value|default:tutor.ssc_group %}
+                                    <option value="Science" {% if selected_group == 'Science' %}selected{% endif %}>{% trans "Science" %}</option>
+                                    <option value="Humanities" {% if selected_group == 'Humanities' %}selected{% endif %}>{% trans "Humanities" %}</option>
+                                    <option value="Business Studies" {% if selected_group == 'Business Studies' %}selected{% endif %}>{% trans "Business Studies" %}</option>
+                                    <option value="General" {% if selected_group == 'General' %}selected{% endif %}>{% trans "General" %}</option>
+                                    <option value="Other" {% if selected_group == 'Other' %}selected{% endif %}>{% trans "Other" %}</option>
+                                    {% endwith %}
+                                </select>
+                                {% if form.ssc_group.errors %}<p class="mt-1 text-xs text-rose-600 font-medium">{{ form.ssc_group.errors.0 }}</p>{% endif %}
                             </div>
                             <div>
-                                <label for="ssc_result" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">{% trans "GPA" %}</label>
-                                <input type="text" id="ssc_result" name="ssc_result" value="{{ form.ssc_result.value|default:tutor.ssc_result }}"
+                                <label for="ssc_result" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">{% trans "GPA (out of 5.00)" %}</label>
+                                <input type="number" step="0.01" min="0" max="5" id="ssc_result" name="ssc_result" value="{{ form.ssc_result.value|default:tutor.ssc_result }}"
                                        class="w-full bg-white border border-slate-200 rounded-lg py-2 px-3 text-xs text-slate-900 focus:outline-none focus:border-emerald-500" placeholder="5.00">
+                                {% if form.ssc_result.errors %}<p class="mt-1 text-xs text-rose-600 font-medium">{{ form.ssc_result.errors.0 }}</p>{% endif %}
+                            </div>
+                            <div>
+                                <label for="ssc_passing_year" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">{% trans "Passing Year" %}</label>
+                                <select id="ssc_passing_year" name="ssc_passing_year" class="w-full bg-white border border-slate-200 rounded-lg py-2 px-3 text-xs text-slate-900 focus:outline-none focus:border-emerald-500">
+                                    <option value="">---------</option>
+                                    {% for year in education_years %}<option value="{{ year }}" {% if form.ssc_passing_year.value|stringformat:"s" == year|stringformat:"s" or not form.ssc_passing_year.value and tutor.ssc_passing_year == year %}selected{% endif %}>{{ year }}</option>{% endfor %}
+                                </select>
+                                {% if form.ssc_passing_year.errors %}<p class="mt-1 text-xs text-rose-600 font-medium">{{ form.ssc_passing_year.errors.0 }}</p>{% endif %}
                             </div>
                             <div>
                                 <label for="ssc_school" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">{% trans "School" %}</label>

@@ -56,7 +56,7 @@
                                     {% elif app.status == 'INTERVIEWING' %}bg-rose-50 text-rose-700 border border-rose-200
                                     {% elif app.status == 'HIRED' %}bg-emerald-50 text-emerald-700 border border-emerald-200
                                     {% else %}bg-slate-100 text-slate-600 border border-slate-200{% endif %}">
-                                    {% if app.status == 'SCHEDULING' %}{% trans "Shortlisted/Scheduling" %}{% else %}{{ app.get_status_display }}{% endif %}
+                                    {% if app.status == 'SCHEDULING' or app.status == 'INTERVIEWING' or app.status == 'WAITING_CONFIRMATION' or app.status == 'ACCEPTED' %}{% trans "Interview (Video Call)" %}{% else %}{{ app.get_status_display }}{% endif %}
                                 </span>
                             </div>
 
@@ -103,7 +103,7 @@
                                        hx-push-url="true"
                                        class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition-all flex items-center space-x-2 shadow-xs cursor-pointer">
                                         <i class="fa-solid fa-comments"></i>
-                                        <span>{% trans "চ্যাট ও ভিডিও ইন্টারভিউ" %}</span>
+                                        <span>{% trans "Chat & Interview (Video Call)" %}</span>
                                     </a>
                                 {% elif app.status == 'INTERVIEWING' %}
                                     <div class="flex items-center gap-2">

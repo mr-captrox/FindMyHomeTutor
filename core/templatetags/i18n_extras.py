@@ -5,11 +5,38 @@ Bengali digits in Bangla mode through the ``bengali_digits`` filter (a no-op
 in English mode). Display-only; form values and stored data are untouched.
 """
 from django import template
+from django.utils.translation import gettext as _
 from django.utils.translation import get_language
 
 register = template.Library()
 
 _BN_DIGITS = str.maketrans('0123456789', '০১২৩৪৫৬৭৮৯')
+
+
+@register.filter
+def format_duration(value):
+    """Render a timedelta/seconds value as a short localized duration.
+
+    Accepts a ``timedelta``, a number of seconds, or ``None``. Numbers stay
+    Latin here; templates pipe the result through ``bengali_digits`` when
+    Bangla numerals are wanted.
+    """
+    if value is None:
+        return ''
+    try:
+        total_seconds = int(value.total_seconds()) if hasattr(value, 'total_seconds') else int(value)
+    except (TypeError, ValueError):
+        return str(value)
+    if total_seconds < 60:
+        text = _('<1 min') if total_seconds < 30 else _('1 min')
+        return text
+    total_minutes = total_seconds // 60
+    if total_minutes < 60:
+        return _('%(minutes)d min') % {'minutes': total_minutes}
+    hours, minutes = divmod(total_minutes, 60)
+    if minutes:
+        return _('%(hours)d h %(minutes)d min') % {'hours': hours, 'minutes': minutes}
+    return _('%(hours)d h') % {'hours': hours}
 
 
 @register.filter

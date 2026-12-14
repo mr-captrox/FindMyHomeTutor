@@ -27,6 +27,7 @@ from .services.matchmaking import (
     MatchmakingError,
     apply_to_job_tx,
     finalize_hire_tx,
+    finalize_stale_video_sessions_tx,
     heartbeat_video_room_tx,
     is_tutor_profile_complete,
     join_video_room_tx,
@@ -634,10 +635,13 @@ def profile_edit_view(request):
     else:
         form = TutorProfileForm(instance=tutor)
 
+    current_year = timezone.localdate().year
     return render(
         request,
         'core/profile_edit.html',
         {'tutor': tutor, 'form': form, 'message_warning': warning_msg,
+         'education_years': list(range(current_year, 1979, -1)),
+         'expected_years': list(range(current_year + 6, 1979, -1)),
          **_geo_context(_form_geo_values(request, tutor))},
     )
 
@@ -752,16 +756,36 @@ def shortlist_tutor(request, app_id):
     return _redirect_response(request, reverse('structured_chat', args=[app_id]))
 
 
+def _finalize_stale_quietly(profile, application):
+    """Close stale video sessions (best effort) and refresh the instance."""
+    try:
+        finalize_stale_video_sessions_tx(profile, application.id)
+    except Exception:
+        return application
+    application.refresh_from_db()
+    return application
+
+
 def _video_presence_context(application, role):
-    """Presence flags shared by the chat video panel and the room banner."""
+    """Presence + last-session flags shared by the chat panel and room banner."""
     guardian_in = application.guardian_in_video_room
     tutor_in = application.tutor_in_video_room
+    guardian_left = bool(application.guardian_session_ended_at and not guardian_in)
+    tutor_left = bool(application.tutor_session_ended_at and not tutor_in)
     return {
         'guardian_in_room': guardian_in,
         'tutor_in_room': tutor_in,
         'other_in_room': tutor_in if role == 'GUARDIAN' else guardian_in,
         'own_in_room': guardian_in if role == 'GUARDIAN' else tutor_in,
         'can_join_video': application.can_role_join_video(role),
+        'guardian_duration': application.guardian_current_session_duration,
+        'tutor_duration': application.tutor_current_session_duration,
+        'other_duration': application.tutor_current_session_duration if role == 'GUARDIAN' else application.guardian_current_session_duration,
+        'own_duration': application.guardian_current_session_duration if role == 'GUARDIAN' else application.tutor_current_session_duration,
+        'guardian_left': guardian_left,
+        'tutor_left': tutor_left,
+        'other_left': tutor_left if role == 'GUARDIAN' else guardian_left,
+        'own_left': guardian_left if role == 'GUARDIAN' else tutor_left,
     }
 
 
@@ -771,6 +795,7 @@ def structured_chat_view(request, app_id):
     profile, application, err = _get_participant_application(request, app_id)
     if err:
         return err
+    application = _finalize_stale_quietly(profile, application)
 
     messages_list = application.messages.select_related('sender').all()
     last_message_id = messages_list.last().id if messages_list else 0
@@ -836,6 +861,7 @@ def video_room_panel_view(request, app_id):
     profile, application, err = _get_participant_application(request, app_id)
     if err:
         return err
+    application = _finalize_stale_quietly(profile, application)
     context = {
         'application': application,
         'job': application.job_post,
@@ -871,11 +897,14 @@ def interview_room_view(request, app_id):
     ):
         return _redirect_response(request, reverse('structured_chat', args=[app_id]))
 
-    # Entering the room counts as presence; the room page heartbeats to keep it fresh.
-    presence_field = 'guardian_joined_at' if profile.role == 'GUARDIAN' else 'tutor_joined_at'
-    now = timezone.now()
-    Application.objects.filter(id=application.id).update(**{presence_field: now})
-    setattr(application, presence_field, now)
+    # Entering the room counts as presence; the room page heartbeats to keep
+    # it fresh. Route through the join transaction so session start/stale
+    # expiry bookkeeping stays in one place (no-op refresh when already in).
+    if application.status in Application.VIDEO_JOINABLE_STATUSES:
+        try:
+            application = join_video_room_tx(profile, application.id)
+        except MatchmakingError:
+            return _redirect_response(request, reverse('structured_chat', args=[app_id]))
 
     embed_url = get_interview_embed_url(
         application,
@@ -1060,6 +1089,7 @@ def application_status_panel_view(request, app_id):
     profile, application, err = _get_participant_application(request, app_id)
     if err:
         return err
+    application = _finalize_stale_quietly(profile, application)
 
     expected_status = request.GET.get('expected', '').strip()
     changed = bool(expected_status and application.status != expected_status)

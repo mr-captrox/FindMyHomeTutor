@@ -88,13 +88,19 @@ class TutorProfileForm(forms.ModelForm):
             'education_background',
             'masters_dept',
             'masters_univ',
+            'masters_cgpa',
+            'masters_passing_year',
             'honours_dept',
             'honours_univ',
+            'honours_cgpa',
+            'honours_passing_year',
             'hsc_group',
             'hsc_result',
+            'hsc_passing_year',
             'hsc_college',
             'ssc_group',
             'ssc_result',
+            'ssc_passing_year',
             'ssc_school',
             'medium',
         ]
@@ -112,7 +118,54 @@ class TutorProfileForm(forms.ModelForm):
             cleaned['city'] = cleaned['district']
         if cleaned.get('preferred_area'):
             cleaned['current_area'] = cleaned['preferred_area']
+        self._validate_education_sections(cleaned)
         return cleaned
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        from datetime import date
+
+        current_year = date.today().year
+        past_years = [('', '---------')] + [(y, y) for y in range(current_year, 1979, -1)]
+        expected_years = [('', '---------')] + [
+            (y, y) for y in range(current_year + 6, 1979, -1)
+        ]
+        for field_name in ('ssc_passing_year', 'hsc_passing_year'):
+            self.fields[field_name].widget = forms.Select(choices=past_years)
+        for field_name in ('honours_passing_year', 'masters_passing_year'):
+            self.fields[field_name].widget = forms.Select(choices=expected_years)
+        for field_name in ('ssc_result', 'hsc_result', 'honours_cgpa', 'masters_cgpa'):
+            if field_name in self.fields:
+                self.fields[field_name].widget.attrs.update({'inputmode': 'decimal'})
+
+    def _validate_education_sections(self, cleaned):
+        """Education sections are all-or-nothing when started."""
+
+        def present(field):
+            value = cleaned.get(field)
+            return value is not None and str(value).strip() != ''
+
+        sections = (
+            ('SSC', ('ssc_group', 'ssc_result', 'ssc_passing_year', 'ssc_school')),
+            ('HSC', ('hsc_group', 'hsc_result', 'hsc_passing_year', 'hsc_college')),
+            ('Honours', ('honours_dept', 'honours_univ', 'honours_cgpa', 'honours_passing_year')),
+            ('Masters', ('masters_dept', 'masters_univ', 'masters_cgpa', 'masters_passing_year')),
+        )
+        for label, fields in sections:
+            missing = [f for f in fields if not present(f)]
+            if missing and len(missing) < len(fields):
+                raise forms.ValidationError(
+                    _("Please complete every %(section)s field, or clear the whole %(section)s section.")
+                    % {'section': label}
+                )
+        ssc_year = cleaned.get('ssc_passing_year')
+        hsc_year = cleaned.get('hsc_passing_year')
+        honours_year = cleaned.get('honours_passing_year')
+        masters_year = cleaned.get('masters_passing_year')
+        if ssc_year and hsc_year and hsc_year < ssc_year:
+            raise forms.ValidationError(_("HSC passing year cannot be earlier than SSC passing year."))
+        if honours_year and masters_year and masters_year < honours_year:
+            raise forms.ValidationError(_("Masters passing year cannot be earlier than Honours passing year."))
 
     def clean_phone_number(self):
         return validate_bangladeshi_phone(self.cleaned_data.get('phone_number'))
@@ -197,11 +250,27 @@ class TutorProfileForm(forms.ModelForm):
 
     def clean_hsc_result(self):
         result = self.cleaned_data.get('hsc_result')
-        if result:
-            result = result.strip()
-            if len(result) > 20:
-                raise forms.ValidationError(_("HSC result cannot exceed 20 characters."))
+        if result is not None and (result < 0 or result > 5):
+            raise forms.ValidationError(_("HSC GPA must be between 0.00 and 5.00."))
         return result
+
+    def clean_ssc_result(self):
+        result = self.cleaned_data.get('ssc_result')
+        if result is not None and (result < 0 or result > 5):
+            raise forms.ValidationError(_("SSC GPA must be between 0.00 and 5.00."))
+        return result
+
+    def clean_honours_cgpa(self):
+        cgpa = self.cleaned_data.get('honours_cgpa')
+        if cgpa is not None and (cgpa < 0 or cgpa > 4):
+            raise forms.ValidationError(_("Honours CGPA must be between 0.00 and 4.00."))
+        return cgpa
+
+    def clean_masters_cgpa(self):
+        cgpa = self.cleaned_data.get('masters_cgpa')
+        if cgpa is not None and (cgpa < 0 or cgpa > 4):
+            raise forms.ValidationError(_("Masters CGPA must be between 0.00 and 4.00."))
+        return cgpa
 
     def clean_hsc_college(self):
         college = self.cleaned_data.get('hsc_college')
@@ -218,14 +287,6 @@ class TutorProfileForm(forms.ModelForm):
             if len(group) > 50:
                 raise forms.ValidationError(_("SSC group cannot exceed 50 characters."))
         return group
-
-    def clean_ssc_result(self):
-        result = self.cleaned_data.get('ssc_result')
-        if result:
-            result = result.strip()
-            if len(result) > 20:
-                raise forms.ValidationError(_("SSC result cannot exceed 20 characters."))
-        return result
 
     def clean_ssc_school(self):
         school = self.cleaned_data.get('ssc_school')

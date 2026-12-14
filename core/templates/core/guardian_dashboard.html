@@ -221,13 +221,14 @@
                                                         {% elif app.status == 'INTERVIEWING' %}bg-rose-50 text-rose-700 border border-rose-200
                                                         {% elif app.status == 'HIRED' %}bg-emerald-50 text-emerald-700 border border-emerald-200
                                                         {% else %}bg-slate-100 text-slate-600 border border-slate-200{% endif %}">
-                                                        {% if app.status == 'SCHEDULING' %}{% trans "ভিডিও ইন্টারভিউ" %}{% else %}{{ app.get_status_display }}{% endif %}
+                                                        {% if app.status == 'SCHEDULING' or app.status == 'INTERVIEWING' or app.status == 'WAITING_CONFIRMATION' or app.status == 'ACCEPTED' %}{% trans "Interview (Video Call)" %}{% else %}{{ app.get_status_display }}{% endif %}
                                                     </span>
                                                 </div>
 
                                                 <div class="text-xs space-y-1 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
                                                     <p class="text-slate-600"><strong class="text-slate-800">{% trans "Degree:" %}</strong> {{ app.tutor.education_background }}</p>
                                                     <p class="text-slate-600"><strong class="text-slate-800">{% trans "Expertise:" %}</strong> {{ app.tutor.expertise }}</p>
+                                                    {% include "partials/tutor_education_summary.html" with tutor=app.tutor variant="compact" %}
                                                     {% if app.tutor_in_video_room %}
                                                         <p class="text-rose-700 pt-1"><i class="fa-solid fa-video mr-1"></i><strong>{% trans "ভিডিও রুম:" %}</strong> {% trans "টিউটর রুমে আছেন" %}</p>
                                                     {% elif app.status == 'INTERVIEWING' %}
@@ -261,12 +262,12 @@
                                                             </button>
                                                         </form>
                                                         <form method="post" action="{% url 'shortlist_tutor' app.id %}" hx-post="{% url 'shortlist_tutor' app.id %}"
-                                                              hx-on:htmx:afterRequest="if(event.detail.successful && window.showToast){ showToast('{% trans "টিউটরকে শর্টলিস্ট ও চ্যাট শুরু করা হয়েছে" %}'); }">
+                                                              hx-on:htmx:afterRequest="if(event.detail.successful && window.showToast){ showToast('{% trans "টিউটরকে গ্রহণ করা হয়েছে ও চ্যাট শুরু করা হয়েছে" %}'); }">
                                                             {% csrf_token %}
                                                             <button type="submit" class="min-h-[44px] bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition-colors flex items-center space-x-1.5 cursor-pointer"
-                                                                    aria-label="{% trans "Shortlist and schedule tutor" %}">
+                                                                    aria-label="{% trans "Accept tutor and open chat" %}">
                                                                 <i class="fa-solid fa-star text-[10px]"></i>
-                                                                <span>{% trans "Shortlist &amp; Chat" %}</span>
+                                                                <span>{% trans "Accept &amp; Chat" %}</span>
                                                             </button>
                                                         </form>
                                                     {% elif app.status == 'SCHEDULING' %}
@@ -296,7 +297,7 @@
                                                            class="min-h-[44px] bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs px-3.5 py-2 rounded-lg flex items-center space-x-1.5 cursor-pointer"
                                                            aria-label="{% trans "Enter video interview room" %}">
                                                             <i class="fa-solid fa-video text-[10px]"></i>
-                                                            <span>{% trans "Enter Interview" %}</span>
+                                                            <span>{% trans "Enter Interview (Video Call)" %}</span>
                                                         </a>
                                                     {% elif app.status == 'HIRED' %}
                                                         <a href="{% url 'structured_chat' app.id %}"

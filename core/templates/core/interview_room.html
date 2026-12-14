@@ -1,7 +1,7 @@
 {% extends base_template %}
 {% load i18n l10n  i18n_extras %}
 
-{% block title %}{% trans "ভিডিও ইন্টারভিউ রুম - FindMyHomeTutor" %}{% endblock %}
+{% block title %}{% trans "Interview (Video Call) - FindMyHomeTutor" %}{% endblock %}
 
 {% block content %}
 <div class="max-w-6xl mx-auto space-y-6">
@@ -41,16 +41,24 @@
         <!-- LEFT COLUMN: LIVE VIDEO FEED -->
         <div class="lg:col-span-7 flex flex-col justify-between bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm p-5 min-h-[min(500px,75dvh)] relative animate-fade-up">
 
+            {% if embed_url or application.interview_room_url %}
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3">
+                <span class="inline-flex min-h-[48px] items-center text-xs font-bold text-slate-700">
+                    <i class="fa-solid fa-video text-rose-600 mr-2"></i>{% trans "Interview (Video Call)" %}
+                </span>
+                <a href="{{ embed_url|default:application.interview_room_url }}" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex min-h-[48px] bg-white hover:bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-700 px-4 py-2 rounded-xl shadow-2xs items-center justify-center space-x-1.5">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    <span>{% trans "Open in Tab" %}</span>
+                </a>
+            </div>
+            {% endif %}
+
             <div class="relative flex-1 bg-slate-900 rounded-2xl overflow-hidden border border-slate-200 flex items-center justify-center min-h-[min(420px,60dvh)]">
                 {% if embed_url or application.interview_room_url %}
                     <iframe src="{{ embed_url|default:application.interview_room_url }}"
                             allow="camera; microphone; fullscreen; display-capture; autoplay"
                             class="w-full h-full min-h-[min(420px,60dvh)] border-0 rounded-2xl"></iframe>
-                    <a href="{{ embed_url|default:application.interview_room_url }}" target="_blank" rel="noopener noreferrer"
-                       class="absolute top-3 right-3 bg-white/90 hover:bg-white text-xs font-bold text-emerald-700 px-3 py-1.5 min-h-[44px] rounded-lg shadow flex items-center justify-center space-x-1.5">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        <span>{% trans "Open in Tab" %}</span>
-                    </a>
                 {% else %}
                     <video id="webcam-stream" autoplay playsinline class="hidden w-full h-full object-cover rounded-2xl"></video>
 
@@ -78,7 +86,7 @@
                 {% endif %}
             </div>
 
-            <div class="flex items-center justify-center space-x-3.5 pt-4 border-t border-slate-100 mt-3">
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-4 border-t border-slate-100 mt-3">
                 {% if not embed_url and not application.interview_room_url %}
                     <button id="btn-mic" onclick="toggleControl('btn-mic')" class="w-11 h-11 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 flex items-center justify-center text-slate-700 transition-all cursor-pointer">
                         <i class="fa-solid fa-microphone-slash"></i>
@@ -90,10 +98,10 @@
                         <i class="fa-solid fa-desktop text-xs"></i>
                     </button>
                 {% endif %}
-                <form method="post" action="{% url 'leave_video_room' application.id %}" hx-post="{% url 'leave_video_room' application.id %}">
+                <form id="leave-room-form" method="post" action="{% url 'leave_video_room' application.id %}" hx-post="{% url 'leave_video_room' application.id %}" class="w-full flex-1 min-w-[200px] max-w-md">
                     {% csrf_token %}
                     <button type="submit"
-                            class="min-h-[44px] px-5 py-2.5 bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center space-x-2">
+                            class="w-full min-h-[48px] px-5 py-3 bg-rose-600 hover:bg-rose-700 text-white border border-rose-600 text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center justify-center space-x-2">
                         <i class="fa-solid fa-arrow-right-from-bracket"></i>
                         <span>{% trans "Leave Room" %}</span>
                     </button>
@@ -124,31 +132,10 @@
                                 <p class="text-slate-600 text-[11px]">{{ tutor.institution }} ({{ tutor.academic_year }})</p>
                             </div>
 
-                            {% if tutor.honours_univ %}
-                                <div class="grid grid-cols-2 gap-3.5 border-t border-slate-200 pt-3">
-                                    <div>
-                                        <p class="text-[9px] uppercase font-bold tracking-widest text-slate-400">{% trans "Honours Univ" %}</p>
-                                        <p class="text-slate-800 font-semibold">{{ tutor.honours_univ }}</p>
-                                    </div>
-                                    <div>
-                                        <p class="text-[9px] uppercase font-bold tracking-widest text-slate-400">{% trans "Honours Dept" %}</p>
-                                        <p class="text-slate-800 font-semibold">{{ tutor.honours_dept }}</p>
-                                    </div>
-                                </div>
-                            {% endif %}
-
-                            <div class="grid grid-cols-2 gap-3.5 border-t border-slate-200 pt-3">
-                                <div>
-                                    <p class="text-[9px] uppercase font-bold tracking-widest text-slate-400">{% trans "HSC Result" %}</p>
-                                    <p class="text-slate-900 font-bold">{% trans "GPA" %} {{ tutor.hsc_result }}</p>
-                                    <p class="text-slate-500 text-[10px] truncate">{{ tutor.hsc_college }}</p>
-                                </div>
-                                <div>
-                                    <p class="text-[9px] uppercase font-bold tracking-widest text-slate-400">{% trans "SSC Result" %}</p>
-                                    <p class="text-slate-900 font-bold">{% trans "GPA" %} {{ tutor.ssc_result }}</p>
-                                    <p class="text-slate-500 text-[10px] truncate">{{ tutor.ssc_school }}</p>
-                                </div>
+                            <div class="border-t border-slate-200 pt-3">
+                                {% include "partials/tutor_education_summary.html" with tutor=tutor variant="compact" %}
                             </div>
+
 
                             <div class="border-t border-slate-200 pt-3 space-y-1">
                                 <p class="text-[9px] uppercase font-bold tracking-widest text-slate-400">{% trans "Expertise Subjects" %}</p>
@@ -340,6 +327,43 @@
                 btn.classList.add('bg-slate-100', 'text-slate-700', 'border-slate-200');
             }
         };
+
+        // End the server-side session when leaving the Daily iframe call
+        // itself, or when this page is unloaded/closed. The endpoint is
+        // idempotent, so the explicit Leave button and beacons never
+        // double-post a leave message.
+        let leaveSent = false;
+        function sendLeaveBeacon() {
+            if (leaveSent) return;
+            leaveSent = true;
+            const form = document.getElementById('leave-room-form');
+            const tokenInput = form ? form.querySelector('input[name="csrfmiddlewaretoken"]') : null;
+            const body = new FormData();
+            if (tokenInput) body.append('csrfmiddlewaretoken', tokenInput.value);
+            try {
+                if (navigator.sendBeacon('{% url "leave_video_room" application.id %}', body)) return;
+            } catch (e) { /* fall through to fetch */ }
+            try {
+                fetch('{% url "leave_video_room" application.id %}', {
+                    method: 'POST',
+                    body: body,
+                    credentials: 'same-origin',
+                    keepalive: true,
+                    headers: { 'HX-Request': 'true' }
+                });
+            } catch (e) {}
+        }
+        window.addEventListener('pagehide', sendLeaveBeacon);
+        window.addEventListener('message', function (event) {
+            try {
+                const origin = event.origin || '';
+                const data = event.data || {};
+                const action = data.action || data.event || data.type || '';
+                if (origin.indexOf('daily.co') !== -1 && action === 'left-meeting') {
+                    sendLeaveBeacon();
+                }
+            } catch (e) {}
+        });
 
         document.addEventListener('htmx:beforeSwap', function cleanUpCall() {
             if (timerInterval) clearInterval(timerInterval);
