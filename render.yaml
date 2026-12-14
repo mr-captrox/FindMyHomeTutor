@@ -13,9 +13,9 @@ services:
       - key: DJANGO_SECRET_KEY
         generateValue: true
       - key: DJANGO_ALLOWED_HOSTS
-        value: findmyhometutor.onrender.com
+        value: findmyhometutor-9gta.onrender.com,findmyhometutor.onrender.com
       - key: DJANGO_CSRF_TRUSTED_ORIGINS
-        value: https://findmyhometutor.onrender.com
+        value: https://findmyhometutor-9gta.onrender.com,https://findmyhometutor.onrender.com
       - key: DATABASE_URL
         sync: false
       - key: GOOGLE_CLIENT_ID
