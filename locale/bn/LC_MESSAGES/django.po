@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 19:23+0000\n"
+"POT-Creation-Date: 2026-12-14 02:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -503,7 +503,6 @@ msgid "Pending"
 msgstr "অপেক্ষমাণ"
 
 #: core/models.py:206
-#| msgid "Interview"
 msgid "Video Interview"
 msgstr "ভিডিও ইন্টারভিউ"
 
@@ -814,7 +813,6 @@ msgid "Role not configured."
 msgstr "ভূমিকা নির্ধারণ করা হয়নি।"
 
 #: core/services/matchmaking.py:208
-#| msgid "Scheduling is not active for this application."
 msgid "The video room is not available for this application yet."
 msgstr "এই আবেদনের জন্য ভিডিও রুম এখনো চালু হয়নি।"
 
@@ -828,13 +826,11 @@ msgstr ""
 
 #: core/services/matchmaking.py:232
 #, python-format
-#| msgid "%(username)s confirmed interview slot: %(slot)s."
 msgid "%(username)s joined the video room."
 msgstr "%(username)s ভিডিও রুমে যোগ দিয়েছেন।"
 
 #: core/services/matchmaking.py:242
 #, python-format
-#| msgid "Shortlisted for %(subject)s"
 msgid "Video room live for %(subject)s"
 msgstr "%(subject)s-এর ভিডিও রুম চালু হয়েছে"
 
@@ -2061,9 +2057,6 @@ msgid "সক্রিয় কথোপকথন (Active Conversations)"
 msgstr "সক্রিয় কথোপকথন"
 
 #: core/templates/core/conversations.html:11
-#| msgid ""
-#| "শর্টলিস্ট করা প্রার্থীদের সাথে মেসেজ করুন, বাসায় ভিজিটের তারিখ ঠিক করুন ও "
-#| "ভিডিও ইন্টারভিউতে যুক্ত হোন।"
 msgid ""
 "শর্টলিস্ট করা প্রার্থীদের সাথে মেসেজ করুন ও ভিডিও ইন্টারভিউতে যুক্ত হোন।"
 msgstr ""
@@ -2098,7 +2091,6 @@ msgstr "ইন্টারভিউ রুম"
 #: core/templates/partials/video_room_panel.html:51
 #: core/templates/partials/video_room_panel.html:74
 #: core/templates/partials/video_room_panel.html:93
-#| msgid "রিভিউ জমা দিন"
 msgid "এখনই যোগ দিন"
 msgstr "এখনই যোগ দিন"
 
@@ -2107,9 +2099,6 @@ msgid "এখনো কোনো কথোপকথন শুরু হয়নি
 msgstr "এখনো কোনো কথোপকথন শুরু হয়নি"
 
 #: core/templates/core/conversations.html:78
-#| msgid ""
-#| "শর্টলিস্ট করা প্রার্থীদের সাথে এখানে সরাসরি চ্যাট ও ভিজিট শিডিউল করতে "
-#| "পারবেন।"
 msgid ""
 "শর্টলিস্ট করা প্রার্থীদের সাথে এখানে সরাসরি চ্যাট ও ভিডিও ইন্টারভিউ করতে "
 "পারবেন।"
@@ -2315,11 +2304,11 @@ msgstr "স্বাগতম,"
 
 #: core/templates/core/dashboard_home.html:47
 msgid ""
-"আপনার টিউশন পোস্ট পরিচালনা করুন, আবেদনকারীদের প্রোফাইল দেখুন, বাসায় ভিজিটের "
-"তারিখ ঠিক করুন এবং সেরা শিক্ষক নির্বাচন করুন।"
+"আপনার টিউশন পোস্ট পরিচালনা করুন, আবেদনকারীদের প্রোফাইল দেখুন, ভিডিও "
+"ইন্টারভিউ নিন এবং সেরা শিক্ষক নির্বাচন করুন।"
 msgstr ""
-"আপনার টিউশন পোস্ট পরিচালনা করুন, আবেদনকারীদের প্রোফাইল দেখুন, বাসায় ভিজিটের "
-"তারিখ ঠিক করুন এবং সেরা শিক্ষক নির্বাচন করুন।"
+"আপনার টিউশন পোস্ট পরিচালনা করুন, আবেদনকারীদের প্রোফাইল দেখুন, ভিডিও "
+"ইন্টারভিউ নিন এবং সেরা শিক্ষক নির্বাচন করুন।"
 
 #: core/templates/core/dashboard_home.html:49
 msgid ""
@@ -2399,8 +2388,9 @@ msgid "কোনো সাম্প্রতিক কার্যক্রম �
 msgstr "কোনো সাম্প্রতিক কার্যক্রম নেই"
 
 #: core/templates/core/dashboard_home.html:225
-msgid "আপনার আবেদন, ভিজিট শিডিউল ও চ্যাট আপডেট এখানে দেখা যাবে।"
-msgstr "আপনার আবেদন, ভিজিট শিডিউল ও চ্যাট আপডেট এখানে দেখা যাবে।"
+#| msgid "আপনার আবেদন, ভিজিট শিডিউল ও চ্যাট আপডেট এখানে দেখা যাবে।"
+msgid "আপনার আবেদন, ভিডিও ইন্টারভিউ ও চ্যাট আপডেট এখানে দেখা যাবে।"
+msgstr "আপনার আবেদন, ভিডিও ইন্টারভিউ ও চ্যাট আপডেট এখানে দেখা যাবে।"
 
 #: core/templates/core/guardian_dashboard.html:4
 msgid "আমার টিউশন পোস্টসমূহ - FindMyHomeTutor"
@@ -2511,7 +2501,6 @@ msgstr "যাচাইকৃত টিউটর"
 
 #: core/templates/core/guardian_dashboard.html:224
 #: core/templates/core/structured_chat.html:144
-#| msgid "ভিডিও ইন্টারভিউ রুম - FindMyHomeTutor"
 msgid "ভিডিও ইন্টারভিউ"
 msgstr "ভিডিও ইন্টারভিউ"
 
@@ -2531,12 +2520,10 @@ msgid "ভিডিও রুম:"
 msgstr "ভিডিও রুম:"
 
 #: core/templates/core/guardian_dashboard.html:232
-#| msgid "টিউটর আবেদন"
 msgid "টিউটর রুমে আছেন"
 msgstr "টিউটর রুমে আছেন"
 
 #: core/templates/core/guardian_dashboard.html:234
-#| msgid "অভিভাবকের রিভিউয়ের অপেক্ষায়"
 msgid "টিউটরের যোগ দেওয়ার অপেক্ষায়"
 msgstr "টিউটরের যোগ দেওয়ার অপেক্ষায়"
 
@@ -2573,7 +2560,6 @@ msgid "Schedule and chat with tutor"
 msgstr "টিউটরের সাথে শিডিউল ও চ্যাট করুন"
 
 #: core/templates/core/guardian_dashboard.html:280
-#| msgid "চ্যাট ও ভিজিট শিডিউল"
 msgid "চ্যাট ও ভিডিও"
 msgstr "চ্যাট ও ভিডিও"
 
@@ -2679,7 +2665,6 @@ msgid "ভিডিও ইন্টারভিউ রুম - FindMyHomeTutor"
 msgstr "ভিডিও ইন্টারভিউ রুম - FindMyHomeTutor"
 
 #: core/templates/core/interview_room.html:16
-#| msgid "হোম পেজে ফিরুন"
 msgid "চ্যাটে ফিরুন"
 msgstr "চ্যাটে ফিরুন"
 
@@ -2789,7 +2774,6 @@ msgid "Tuition Request Details"
 msgstr "টিউশন অনুরোধের বিবরণ"
 
 #: core/templates/core/interview_room.html:174
-#| msgid "অভিভাবকের দেওয়া সময়সূচি, বাসার ঠিকানা ও বেতনের তথ্য দেখুন।"
 msgid "বাসার ঠিকানা ও বেতনের তথ্য দেখুন।"
 msgstr "বাসার ঠিকানা ও বেতনের তথ্য দেখুন।"
 
@@ -3183,12 +3167,12 @@ msgstr "সেরা ও যাচাইকৃত হোম টিউটর"
 #: core/templates/core/landing.html:1
 msgid ""
 "Find verified tutors from BUET, DU, Medical &amp; top universities across "
-"Bangladesh. কোনো মিডিয়া ফি বা দালালি ছাড়াই সরাসরি টিউটরের প্রোফাইল দেখুন, "
-"বাসায় ভিজিটের তারিখ ঠিক করুন এবং লাইভ ভিডিও ইন্টারভিউ নিন।"
+"Bangladesh. কোনো মিডিয়া ফি বা দালালি ছাড়াই সরাসরি টিউটরের প্রোফাইল দেখুন এবং"
+" লাইভ ভিডিও ইন্টারভিউ নিন।"
 msgstr ""
-"BUET, DU, মেডিকেল ও সেরা বিশ্ববিদ্যালয় থেকে যাচাইকৃত টিউটর খুঁজুন। কোনো "
-"মিডিয়া ফি বা দালালি ছাড়াই সরাসরি টিউটরের প্রোফাইল দেখুন, বাসায় ভিজিটের "
-"তারিখ ঠিক করুন এবং লাইভ ভিডিও ইন্টারভিউ নিন।"
+"Find verified tutors from BUET, DU, Medical &amp; top universities across "
+"Bangladesh. কোনো মিডিয়া ফি বা দালালি ছাড়াই সরাসরি টিউটরের প্রোফাইল দেখুন এবং"
+" লাইভ ভিডিও ইন্টারভিউ নিন।"
 
 #: core/templates/core/landing.html:1
 msgid "ইমেইল দিয়ে সাইন আপ"
@@ -3244,12 +3228,14 @@ msgid "যত্নসহকারে পাঠদান ও গাইডলা�
 msgstr "যত্নসহকারে পাঠদান ও গাইডলাইন"
 
 #: core/templates/core/landing.html:1
-msgid "লাইভ ইন্টারভিউ ও ভিজিট"
-msgstr "লাইভ ইন্টারভিউ ও ভিজিট"
+#| msgid "চ্যাট ও ভিডিও ইন্টারভিউ"
+msgid "লাইভ ভিডিও ইন্টারভিউ"
+msgstr "লাইভ ভিডিও ইন্টারভিউ"
 
 #: core/templates/core/landing.html:1
-msgid "বাসায় আসার আগে সরাসরি কথা"
-msgstr "বাসায় আসার আগে সরাসরি কথা"
+#| msgid "ভিডিও ইন্টারভিউ শুরু করুন"
+msgid "ভিডিও কলে সরাসরি কথা বলুন"
+msgstr "ভিডিও কলে সরাসরি কথা বলুন"
 
 #: core/templates/core/landing.html:1
 msgid "কেন আমাদের ওয়েবসাইট ব্যবহার করবেন?"
@@ -3292,16 +3278,13 @@ msgstr ""
 "যোগাযোগ ও নিয়োগ।"
 
 #: core/templates/core/landing.html:1
-msgid "ভিজিট তারিখ ও ভিডিও কল"
-msgstr "ভিজিট তারিখ ও ভিডিও কল"
+#| msgid "চ্যাট ও ভিডিও"
+msgid "চ্যাট ও ভিডিও কল"
+msgstr "চ্যাট ও ভিডিও কল"
 
 #: core/templates/core/landing.html:1
-msgid ""
-"অ্যাপেই মেসেঞ্জার চ্যাট করুন, বাসায় আসার সম্ভাব্য তারিখ ঠিক করুন এবং ভিডিও "
-"কলে কথা বলে নিশ্চিত হোন।"
-msgstr ""
-"অ্যাপেই মেসেঞ্জার চ্যাট করুন, বাসায় আসার সম্ভাব্য তারিখ ঠিক করুন এবং ভিডিও "
-"কলে কথা বলে নিশ্চিত হোন।"
+msgid "অ্যাপেই মেসেঞ্জার চ্যাট করুন এবং ভিডিও কলে কথা বলে নিশ্চিত হোন।"
+msgstr "অ্যাপেই মেসেঞ্জার চ্যাট করুন এবং ভিডিও কলে কথা বলে নিশ্চিত হোন।"
 
 #: core/templates/core/landing.html:1
 msgid "সব medium ও এলাকায় সুবিধা"
@@ -3340,12 +3323,12 @@ msgid ""
 "“আগে ভালো টিউটর খুঁজতে গেলে পরিচিতদের ওপর ভরসা করতে হতো বা টিউশন মিডিয়াকে "
 "টাকা দিতে হতো। FindMyHomeTutor-এ আমার ছেলের ক্লাস ও বিষয় লিখে পোস্ট দেওয়ার "
 "পরপরই কয়েকজন দক্ষ বিশ্ববিদ্যালয় শিক্ষার্থীর আবেদন পাই। চ্যাটে কথা বলে ও "
-"বাসায় আসার তারিখ ঠিক করে সহজেই সেরা টিউটর পেয়ে গেছি।”"
+"ভিডিও ইন্টারভিউ নিয়ে সহজেই সেরা টিউটর পেয়ে গেছি।”"
 msgstr ""
-"“আগে ভালো টিউটর খুঁজতে গেলে পরিচিতদের ওপর ভরসা করতে হতো বা টিউশন মিডিয়াকে "
-"টাকা দিতে হতো। FindMyHomeTutor-এ আমার ছেলের ক্লাস ও বিষয় লিখে পোস্ট দেওয়ার"
-" পরপরই কয়েকজন দক্ষ বিশ্ববিদ্যালয়ের শিক্ষার্থীর আবেদন পাই। চ্যাটে কথা বলে ও"
-" বাসায় আসার তারিখ ঠিক করে সহজেই সেরা টিউটর পেয়ে গেছি।”"
+"“আগে ভালো টিউটর খুঁজতে গেলে পরিচিতদের ওপর ভরসা করতে হতো বা টিউশন মিডিয়াকে "
+"টাকা দিতে হতো। FindMyHomeTutor-এ আমার ছেলের ক্লাস ও বিষয় লিখে পোস্ট দেওয়ার "
+"পরপরই কয়েকজন দক্ষ বিশ্ববিদ্যালয় শিক্ষার্থীর আবেদন পাই। চ্যাটে কথা বলে ও "
+"ভিডিও ইন্টারভিউ নিয়ে সহজেই সেরা টিউটর পেয়ে গেছি।”"
 
 #: core/templates/core/landing.html:1
 msgid "— ফারজানা আক্তার, অভিভাবক (ধানমন্ডি, ঢাকা)"
@@ -3356,8 +3339,9 @@ msgid "টিউটরের রেজাল্ট ও রিভিউ দেখ
 msgstr "টিউটরের রেজাল্ট ও রিভিউ দেখার সুবিধা"
 
 #: core/templates/core/landing.html:1
-msgid "বাসায় ভিজিট ও সময় নির্ধারণ কার্ড"
-msgstr "বাসায় ভিজিট ও সময় নির্ধারণ কার্ড"
+#| msgid "চ্যাট ও ভিডিও ইন্টারভিউ"
+msgid "লাইভ ভিডিও ইন্টারভিউ কার্ড"
+msgstr "লাইভ ভিডিও ইন্টারভিউ কার্ড"
 
 #: core/templates/core/landing.html:1
 msgid "টিউশন বেতন ৳ (BDT)-তে স্পষ্ট উল্লেখ"
@@ -3393,11 +3377,9 @@ msgstr "চ্যাট, তারিখ ও ভিডিও ইন্টার�
 
 #: core/templates/core/landing.html:1
 msgid ""
-"পছন্দের টিউটরকে শর্টলিস্ট করে মেসেঞ্জারে কথা বলুন, বাসায় ভিজিটের তারিখ ঠিক "
-"করুন এবং ভিডিও ইন্টারভিউ নিন।"
+"পছন্দের টিউটরকে শর্টলিস্ট করে মেসেঞ্জারে কথা বলুন এবং ভিডিও ইন্টারভিউ নিন।"
 msgstr ""
-"পছন্দের টিউটরকে শর্টলিস্ট করে মেসেঞ্জারে কথা বলুন, বাসায় ভিজিটের তারিখ ঠিক "
-"করুন এবং ভিডিও ইন্টারভিউ নিন।"
+"পছন্দের টিউটরকে শর্টলিস্ট করে মেসেঞ্জারে কথা বলুন এবং ভিডিও ইন্টারভিউ নিন।"
 
 #: core/templates/core/landing.html:1
 msgid "নিয়োগ সম্পন্ন ও রিভিউ"
@@ -3733,11 +3715,9 @@ msgstr "আমি একজন অভিভাবক"
 
 #: core/templates/core/select_role.html:34
 msgid ""
-"টিউশন পোস্ট করুন, যাচাইকৃত টিউটরদের প্রোফাইল দেখুন, বাসায় ভিজিটের তারিখ ঠিক "
-"করুন এবং ভিডিও ইন্টারভিউ নিন।"
+"টিউশন পোস্ট করুন, যাচাইকৃত টিউটরদের প্রোফাইল দেখুন এবং ভিডিও ইন্টারভিউ নিন।"
 msgstr ""
-"টিউশন পোস্ট করুন, যাচাইকৃত টিউটরদের প্রোফাইল দেখুন, বাসায় ভিজিটের তারিখ ঠিক "
-"করুন এবং ভিডিও ইন্টারভিউ নিন।"
+"টিউশন পোস্ট করুন, যাচাইকৃত টিউটরদের প্রোফাইল দেখুন এবং ভিডিও ইন্টারভিউ নিন।"
 
 #: core/templates/core/select_role.html:39
 #: core/templates/core/select_role.html:59
@@ -3761,7 +3741,6 @@ msgid "নিশ্চিত করুন (Confirm Selection)"
 msgstr "নির্বাচন নিশ্চিত করুন"
 
 #: core/templates/core/structured_chat.html:4
-#| msgid "চ্যাট ও বাসায় ভিজিট শিডিউল - FindMyHomeTutor"
 msgid "চ্যাট ও ভিডিও ইন্টারভিউ - FindMyHomeTutor"
 msgstr "চ্যাট ও ভিডিও ইন্টারভিউ - FindMyHomeTutor"
 
@@ -3857,8 +3836,8 @@ msgid "আমার টিউশন আবেদনসমূহ"
 msgstr "আমার টিউশন আবেদনসমূহ"
 
 #: core/templates/core/tutor_applications.html:14
-msgid "আবেদনের অবস্থা, বাসায় ভিজিটের তারিখ ও ইন্টারভিউ রুম দেখুন।"
-msgstr "আবেদনের অবস্থা, বাসায় ভিজিটের তারিখ ও ইন্টারভিউ রুম দেখুন।"
+msgid "আবেদনের অবস্থা ও ভিডিও ইন্টারভিউ রুম দেখুন।"
+msgstr "আবেদনের অবস্থা ও ভিডিও ইন্টারভিউ রুম দেখুন।"
 
 #: core/templates/core/tutor_applications.html:21
 msgid "নতুন টিউশন খুঁজুন"
@@ -3893,13 +3872,11 @@ msgid "অভিভাবকের রিভিউয়ের অপেক্ষ�
 msgstr "অভিভাবকের রিভিউয়ের অপেক্ষায়"
 
 #: core/templates/core/tutor_applications.html:106
-#| msgid "চ্যাট, তারিখ ও ভিডিও ইন্টারভিউ"
 msgid "চ্যাট ও ভিডিও ইন্টারভিউ"
 msgstr "চ্যাট ও ভিডিও ইন্টারভিউ"
 
 #: core/templates/core/tutor_applications.html:128
 #: core/templates/partials/video_room_panel.html:103
-#| msgid "অভিভাবকের রিভিউয়ের অপেক্ষায়"
 msgid "অভিভাবকের যোগ দেওয়ার অপেক্ষায়"
 msgstr "অভিভাবকের যোগ দেওয়ার অপেক্ষায়"
 
@@ -4025,23 +4002,18 @@ msgid "Action completed successfully!"
 msgstr "কাজ সফলভাবে সম্পন্ন হয়েছে!"
 
 #: core/templates/partials/video_presence_banner.html:9
-#| msgid "টিউটর হিসেবে যোগ দিন &rarr;"
 msgid "টিউটর ভিডিও রুমে যোগ দিয়েছেন"
 msgstr "টিউটর ভিডিও রুমে যোগ দিয়েছেন"
 
 #: core/templates/partials/video_presence_banner.html:9
-#| msgid "অভিভাবক প্রোফাইল ও যোগাযোগ"
 msgid "অভিভাবক ভিডিও রুমে যোগ দিয়েছেন"
 msgstr "অভিভাবক ভিডিও রুমে যোগ দিয়েছেন"
 
 #: core/templates/partials/video_presence_banner.html:17
-#| msgid ""
-#| "টিউটরদের সাথে দ্রুত যোগাযোগের জন্য আপনার ফোন ও এলাকা আপডেট রাখুন।"
 msgid "টিউটরের যোগ দেওয়ার অপেক্ষায় — তিনি চ্যাটে Join Now বাটন দেখতে পাবেন।"
 msgstr "টিউটরের যোগ দেওয়ার অপেক্ষায় — তিনি চ্যাটে Join Now বাটন দেখতে পাবেন।"
 
 #: core/templates/partials/video_presence_banner.html:19
-#| msgid "অভিভাবকের রিভিউয়ের অপেক্ষায়"
 msgid "অভিভাবক এই রুমে যোগ দেওয়ার অপেক্ষায়।"
 msgstr "অভিভাবক এই রুমে যোগ দেওয়ার অপেক্ষায়।"
 
@@ -4055,27 +4027,22 @@ msgstr "সাধারণত আমি পাওয়া যাই:"
 
 #: core/templates/partials/video_room_panel.html:24
 #: core/templates/partials/video_room_panel.html:64
-#| msgid "আপনি কি সাইন আউট করতে চান?"
 msgid "আপনি ভিডিও রুমে আছেন"
 msgstr "আপনি ভিডিও রুমে আছেন"
 
 #: core/templates/partials/video_room_panel.html:24
-#| msgid "ভিজিট ও ইন্টারভিউ নিশ্চিত হয়েছে!"
 msgid "ভিডিও ইন্টারভিউ শুরু করুন"
 msgstr "ভিডিও ইন্টারভিউ শুরু করুন"
 
 #: core/templates/partials/video_room_panel.html:28
-#| msgid "টিউটর ও শিক্ষার্থীর তথ্য"
 msgid "টিউটর ভিডিও রুমে আছেন।"
 msgstr "টিউটর ভিডিও রুমে আছেন।"
 
 #: core/templates/partials/video_room_panel.html:30
-#| msgid "সঠিক তথ্য দিলে অভিভাবকদের আস্থা দ্রুত বাড়ে।"
 msgid "আপনি যোগ দিলেই টিউটরের Join Now বাটন চালু হবে।"
 msgstr "আপনি যোগ দিলেই টিউটরের Join Now বাটন চালু হবে।"
 
 #: core/templates/partials/video_room_panel.html:38
-#| msgid "অভিভাবক:"
 msgid "আপনি (অভিভাবক):"
 msgstr "আপনি (অভিভাবক):"
 
@@ -4087,34 +4054,26 @@ msgstr "রুমে আছেন"
 #: core/templates/partials/video_room_panel.html:38
 #: core/templates/partials/video_room_panel.html:42
 #: core/templates/partials/video_room_panel.html:108
-#| msgid "কোনো আবেদন করা হয়নি"
 msgid "এখনো আসেননি"
 msgstr "এখনো আসেননি"
 
 #: core/templates/partials/video_room_panel.html:66
-#| msgid "অভিভাবক প্রোফাইল"
 msgid "অভিভাবকও রুমে আছেন।"
 msgstr "অভিভাবকও রুমে আছেন।"
 
 #: core/templates/partials/video_room_panel.html:66
-#| msgid "অভিভাবকের রিভিউয়ের অপেক্ষায়"
 msgid "অভিভাবকের যোগ দেওয়ার অপেক্ষায় আছেন।"
 msgstr "অভিভাবকের যোগ দেওয়ার অপেক্ষায় আছেন।"
 
 #: core/templates/partials/video_room_panel.html:85
-#| msgid "অভিভাবক প্রোফাইল"
 msgid "অভিভাবক ভিডিও রুমে আছেন!"
 msgstr "অভিভাবক ভিডিও রুমে আছেন!"
 
 #: core/templates/partials/video_room_panel.html:86
-#| msgid "টিউশন বোর্ড থেকে আপনার পছন্দের টিউশনে আবেদন শুরু করুন।"
 msgid "এখনই যোগ দিয়ে ভিডিও ইন্টারভিউ শুরু করুন।"
 msgstr "এখনই যোগ দিয়ে ভিডিও ইন্টারভিউ শুরু করুন।"
 
 #: core/templates/partials/video_room_panel.html:104
-#| msgid ""
-#| "অভিভাবক শ্রেণি, বিষয়, এলাকা ও বেতন উল্লেখ করে টিউশন পোস্ট করবেন; টিউটররা "
-#| "প্রোফাইল সাজিয়ে আবেদন করবেন।"
 msgid ""
 "অভিভাবক ভিডিও রুমে যোগ দিলেই এখানে Join Now বাটন দেখতে পাবেন। প্রয়োজনে "
 "চ্যাটে কথা বলে সময় ঠিক করে নিন।"
@@ -4234,6 +4193,18 @@ msgstr "অনুমতি নেই: ইন্টারভিউ এখনো �
 #: core/views.py:1093
 msgid "Please enter a valid rating between 1 and 5."
 msgstr "অনুগ্রহ করে ১ থেকে ৫-এর মধ্যে বৈধ রেটিং দিন।"
+
+#~ msgid "লাইভ ইন্টারভিউ ও ভিজিট"
+#~ msgstr "লাইভ ইন্টারভিউ ও ভিজিট"
+
+#~ msgid "বাসায় আসার আগে সরাসরি কথা"
+#~ msgstr "বাসায় আসার আগে সরাসরি কথা"
+
+#~ msgid "ভিজিট তারিখ ও ভিডিও কল"
+#~ msgstr "ভিজিট তারিখ ও ভিডিও কল"
+
+#~ msgid "বাসায় ভিজিট ও সময় নির্ধারণ কার্ড"
+#~ msgstr "বাসায় ভিজিট ও সময় নির্ধারণ কার্ড"
 
 #~ msgid ""
 #~ "Please provide at least one interview time slot or a contact phone number."
