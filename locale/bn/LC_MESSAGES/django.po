@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 02:25+0000\n"
+"POT-Creation-Date: 2026-12-14 04:50+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2388,7 +2388,6 @@ msgid "কোনো সাম্প্রতিক কার্যক্রম �
 msgstr "কোনো সাম্প্রতিক কার্যক্রম নেই"
 
 #: core/templates/core/dashboard_home.html:225
-#| msgid "আপনার আবেদন, ভিজিট শিডিউল ও চ্যাট আপডেট এখানে দেখা যাবে।"
 msgid "আপনার আবেদন, ভিডিও ইন্টারভিউ ও চ্যাট আপডেট এখানে দেখা যাবে।"
 msgstr "আপনার আবেদন, ভিডিও ইন্টারভিউ ও চ্যাট আপডেট এখানে দেখা যাবে।"
 
@@ -3228,12 +3227,10 @@ msgid "যত্নসহকারে পাঠদান ও গাইডলা�
 msgstr "যত্নসহকারে পাঠদান ও গাইডলাইন"
 
 #: core/templates/core/landing.html:1
-#| msgid "চ্যাট ও ভিডিও ইন্টারভিউ"
 msgid "লাইভ ভিডিও ইন্টারভিউ"
 msgstr "লাইভ ভিডিও ইন্টারভিউ"
 
 #: core/templates/core/landing.html:1
-#| msgid "ভিডিও ইন্টারভিউ শুরু করুন"
 msgid "ভিডিও কলে সরাসরি কথা বলুন"
 msgstr "ভিডিও কলে সরাসরি কথা বলুন"
 
@@ -3278,7 +3275,6 @@ msgstr ""
 "যোগাযোগ ও নিয়োগ।"
 
 #: core/templates/core/landing.html:1
-#| msgid "চ্যাট ও ভিডিও"
 msgid "চ্যাট ও ভিডিও কল"
 msgstr "চ্যাট ও ভিডিও কল"
 
@@ -3339,7 +3335,6 @@ msgid "টিউটরের রেজাল্ট ও রিভিউ দেখ
 msgstr "টিউটরের রেজাল্ট ও রিভিউ দেখার সুবিধা"
 
 #: core/templates/core/landing.html:1
-#| msgid "চ্যাট ও ভিডিও ইন্টারভিউ"
 msgid "লাইভ ভিডিও ইন্টারভিউ কার্ড"
 msgstr "লাইভ ভিডিও ইন্টারভিউ কার্ড"
 

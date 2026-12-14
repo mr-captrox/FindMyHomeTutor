@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 02:25+0000\n"
+"POT-Creation-Date: 2026-12-14 04:50+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2380,7 +2380,6 @@ msgid "কোনো সাম্প্রতিক কার্যক্রম �
 msgstr "No recent activity"
 
 #: core/templates/core/dashboard_home.html:225
-#| msgid "আপনার আবেদন, ভিজিট শিডিউল ও চ্যাট আপডেট এখানে দেখা যাবে।"
 msgid "আপনার আবেদন, ভিডিও ইন্টারভিউ ও চ্যাট আপডেট এখানে দেখা যাবে।"
 msgstr ""
 "Your applications, video interviews and chat updates will appear here."
@@ -2854,7 +2853,7 @@ msgstr "The guardian has successfully"
 
 #: core/templates/core/interview_room.html:258
 msgid "-কে এই টিউশনের জন্য নিয়োগ দিয়েছেন।"
-msgstr "hired for this tuition."
+msgstr " hired for this tuition."
 
 #: core/templates/core/interview_room.html:264
 msgid "আপনার রিভিউ"
@@ -2867,7 +2866,7 @@ msgstr "No written comment."
 
 #: core/templates/core/interview_room.html:272
 msgid "-কে রেটিং দিন"
-msgstr "Rate"
+msgstr " Rate"
 
 #: core/templates/core/interview_room.html:274
 msgid "5 ★ — অসাধারণ (Excellent)"
@@ -3222,12 +3221,10 @@ msgid "যত্নসহকারে পাঠদান ও গাইডলা�
 msgstr "Careful teaching and guidance"
 
 #: core/templates/core/landing.html:1
-#| msgid "চ্যাট ও ভিডিও ইন্টারভিউ"
 msgid "লাইভ ভিডিও ইন্টারভিউ"
 msgstr "Live video interview"
 
 #: core/templates/core/landing.html:1
-#| msgid "ভিডিও ইন্টারভিউ শুরু করুন"
 msgid "ভিডিও কলে সরাসরি কথা বলুন"
 msgstr "Talk directly over a video call"
 
@@ -3272,7 +3269,6 @@ msgstr ""
 "with no brokers or media fees."
 
 #: core/templates/core/landing.html:1
-#| msgid "চ্যাট ও ভিডিও"
 msgid "চ্যাট ও ভিডিও কল"
 msgstr "Chat & video calls"
 
@@ -3333,7 +3329,6 @@ msgid "টিউটরের রেজাল্ট ও রিভিউ দেখ
 msgstr "See tutor results and reviews"
 
 #: core/templates/core/landing.html:1
-#| msgid "চ্যাট ও ভিডিও ইন্টারভিউ"
 msgid "লাইভ ভিডিও ইন্টারভিউ কার্ড"
 msgstr "Live video interview card"
 
