@@ -98,6 +98,7 @@ AUTHENTICATION_BACKENDS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'django.middleware.gzip.GZipMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.locale.LocaleMiddleware',
@@ -140,7 +141,9 @@ import dj_database_url
 
 # We prioritize DATABASE_URL if available (standard for Supabase/Heroku),
 # then standard individual PostgreSQL fields, and fallback to SQLite for local development.
-DB_CONN_MAX_AGE = int(os.environ.get('DB_CONN_MAX_AGE', '0'))
+# Keep pooler connections alive briefly instead of reconnecting per request
+# (each reconnect costs a TLS+auth round trip to Supabase).
+DB_CONN_MAX_AGE = int(os.environ.get('DB_CONN_MAX_AGE', '60'))
 if os.environ.get('DATABASE_URL'):
     DATABASES = {
         'default': dj_database_url.config(conn_max_age=DB_CONN_MAX_AGE)

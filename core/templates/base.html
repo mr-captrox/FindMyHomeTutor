@@ -7,33 +7,8 @@
     <title>{% block title %}{% trans "FindMyHomeTutor — হোম টিউটর মার্কেটপ্লেস" %}{% endblock %}</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Cpath d='M32 16L10 26l22 10 18-8.2V42h4V26L32 16zm-12 16.4V42c0 4.4 5.4 8 12 8s12-3.6 12-8v-9.6L32 38l-12-5.6z' fill='white'/%3E%3C/svg%3E">
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'Noto Sans Bengali', 'Inter', 'sans-serif'],
-                    },
-                    keyframes: {
-                        shimmer: {
-                            '0%':   { transform: 'translateX(-100%)' },
-                            '100%': { transform: 'translateX(400%)' },
-                        },
-                        fadeUp: {
-                            '0%':   { opacity: '0', transform: 'translateY(8px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' },
-                        },
-                    },
-                    animation: {
-                        shimmer: 'shimmer 1.5s ease-in-out infinite',
-                        'fade-up': 'fadeUp 0.35s ease-out both',
-                    },
-                }
-            }
-        }
-    </script>
+    <!-- Tailwind CSS (compiled at build time; rebuild: npm run build:css) -->
+    <link rel="stylesheet" href="{% static 'core/css/app.css' %}">
 
     <!-- Google Fonts (English + Bangla) -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -41,6 +16,21 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- HTMX CDN -->
     <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <script>
+        // Pause background polling while the tab is hidden: chat/video-panel/
+        // status/notification polls every few seconds are pointless (and cause
+        // layout work) when nobody is looking. Heartbeat (presence) is exempt
+        // so an open-but-backgrounded interview room stays "present".
+        document.addEventListener('htmx:beforeRequest', function (evt) {
+            if (!document.hidden || !evt.detail || !evt.detail.requestConfig) return;
+            var path = evt.detail.requestConfig.path || '';
+            if (path.indexOf('video-heartbeat') !== -1) return;
+            if (path.indexOf('/messages') !== -1 || path.indexOf('/video-panel') !== -1 ||
+                path.indexOf('/status-panel') !== -1 || path.indexOf('/notifications') !== -1) {
+                evt.preventDefault();
+            }
+        });
+    </script>
     <!-- Toast Notification System -->
     <script src="{% static 'core/js/toast.js' %}" defer></script>
     <!-- Structured location cascade (Division -> Area) -->

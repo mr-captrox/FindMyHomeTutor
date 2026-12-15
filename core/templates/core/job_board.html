@@ -78,7 +78,7 @@
             <label for="filter-location" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">{% trans "রোড / ল্যান্ডমার্ক (Road/Landmark)" %}</label>
             <input id="filter-location" type="text" name="location" value="{{ location_filter }}" list="location-suggestions"
                    placeholder="{% trans "Select or type area…" %}"
-                   {% if viewer_profile and viewer_profile.role %}hx-trigger="keyup changed delay:300ms, change"{% endif %}
+                   {% if viewer_profile and viewer_profile.role %}hx-trigger="keyup changed delay:700ms, change"{% endif %}
                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/15">
             <datalist id="location-suggestions">
                 {% for suggestion in location_suggestions %}<option value="{{ suggestion }}"></option>{% endfor %}
@@ -89,7 +89,7 @@
             <label for="filter-q" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">{% trans "সাধারণ খোঁজ (Subject / Class / Medium)" %}</label>
             <input id="filter-q" type="text" name="q" value="{{ search_query }}"
                    placeholder="{% trans "e.g. Math, Class 10, English Medium" %}"
-                   {% if viewer_profile and viewer_profile.role %}hx-trigger="keyup changed delay:300ms"{% endif %}
+                   {% if viewer_profile and viewer_profile.role %}hx-trigger="keyup changed delay:700ms"{% endif %}
                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/15">
         </div>
 
@@ -97,7 +97,7 @@
             <label for="filter-code" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">{% trans "টিউশন কোড (Code)" %}</label>
             <input id="filter-code" type="text" name="code" value="{{ code_filter }}" inputmode="text"
                    placeholder="{% trans "FMHT-00002" %}"
-                   {% if viewer_profile and viewer_profile.role %}hx-trigger="keyup changed delay:300ms, change"{% endif %}
+                   {% if viewer_profile and viewer_profile.role %}hx-trigger="keyup changed delay:700ms, change"{% endif %}
                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/15">
         </div>
 

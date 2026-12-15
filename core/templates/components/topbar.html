@@ -32,7 +32,7 @@
                    placeholder="{% if request.user.profile.role == 'TUTOR' %}{% trans 'বিষয় বা এলাকা খুঁজুন (e.g. Math, Dhanmondi)…' %}{% else %}{% trans 'আপনার পোস্ট খুঁজুন…' %}{% endif %}"
                    aria-label="{% if request.user.profile.role == 'TUTOR' %}{% trans 'Search jobs' %}{% else %}{% trans 'Search your posts' %}{% endif %}"
                    aria-describedby="search-clear"
-                   hx-trigger="keyup changed delay:300ms">
+                   hx-trigger="keyup changed delay:700ms">
         </form>
         {% endif %}
     </div>

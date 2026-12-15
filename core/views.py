@@ -2,6 +2,7 @@ import re
 from datetime import timedelta
 
 from django.contrib.auth.decorators import login_required
+from django.core.cache import cache
 from django.core.paginator import Paginator
 from django.db import DatabaseError, connection
 from django.db.models import Avg, Case, Count, IntegerField, Prefetch, Q, Value, When
@@ -309,50 +310,56 @@ def job_board_view(request):
         Q(guardian__guardian_profile__is_banned=True, guardian__guardian_profile__ban_until__isnull=True)
         | Q(guardian__guardian_profile__is_banned=True, guardian__guardian_profile__ban_until__gt=_now)
     )
-    class_options = list(
-        open_jobs_qs.exclude(student_class='')
-        .values_list('student_class', flat=True)
-        .distinct()
-        .order_by('student_class')[:100]
-    )
-    medium_options = list(
-        open_jobs_qs.exclude(medium='')
-        .values_list('medium', flat=True)
-        .distinct()
-        .order_by('medium')[:50]
-    )
-
-    location_suggestions = []
-    for values in (
-        open_jobs_qs.exclude(location='')
-        .values_list('location', flat=True)
-        .distinct()
-        .order_by('location')[:50],
-        open_jobs_qs.exclude(guardian__guardian_profile__area='')
-        .values_list('guardian__guardian_profile__area', flat=True)
-        .distinct()
-        .order_by('guardian__guardian_profile__area')[:50],
-        open_jobs_qs.exclude(guardian__guardian_profile__city='')
-        .values_list('guardian__guardian_profile__city', flat=True)
-        .distinct()
-        .order_by('guardian__guardian_profile__city')[:50],
-        open_jobs_qs.exclude(area='')
-        .values_list('area', flat=True)
-        .distinct()
-        .order_by('area')[:50],
-        open_jobs_qs.exclude(upazila='')
-        .values_list('upazila', flat=True)
-        .distinct()
-        .order_by('upazila')[:50],
-        open_jobs_qs.exclude(district='')
-        .values_list('district', flat=True)
-        .distinct()
-        .order_by('district')[:50],
-    ):
-        for value in values:
-            value = (value or '').strip()
-            if value and value not in location_suggestions:
-                location_suggestions.append(value)
+    # Filter-option lists change rarely but cost 8 DISTINCT queries; they run
+    # on every search-as-you-type request, so cache them briefly.
+    filter_options = cache.get('job_board_filter_options_v1')
+    if filter_options is None:
+        class_options = list(
+            open_jobs_qs.exclude(student_class='')
+            .values_list('student_class', flat=True)
+            .distinct()
+            .order_by('student_class')[:100]
+        )
+        medium_options = list(
+            open_jobs_qs.exclude(medium='')
+            .values_list('medium', flat=True)
+            .distinct()
+            .order_by('medium')[:50]
+        )
+        location_suggestions = []
+        for values in (
+            open_jobs_qs.exclude(location='')
+            .values_list('location', flat=True)
+            .distinct()
+            .order_by('location')[:50],
+            open_jobs_qs.exclude(guardian__guardian_profile__area='')
+            .values_list('guardian__guardian_profile__area', flat=True)
+            .distinct()
+            .order_by('guardian__guardian_profile__area')[:50],
+            open_jobs_qs.exclude(guardian__guardian_profile__city='')
+            .values_list('guardian__guardian_profile__city', flat=True)
+            .distinct()
+            .order_by('guardian__guardian_profile__city')[:50],
+            open_jobs_qs.exclude(area='')
+            .values_list('area', flat=True)
+            .distinct()
+            .order_by('area')[:50],
+            open_jobs_qs.exclude(upazila='')
+            .values_list('upazila', flat=True)
+            .distinct()
+            .order_by('upazila')[:50],
+            open_jobs_qs.exclude(district='')
+            .values_list('district', flat=True)
+            .distinct()
+            .order_by('district')[:50],
+        ):
+            for value in values:
+                value = (value or '').strip()
+                if value and value not in location_suggestions:
+                    location_suggestions.append(value)
+        filter_options = (class_options, medium_options, location_suggestions)
+        cache.set('job_board_filter_options_v1', filter_options, 120)
+    class_options, medium_options, location_suggestions = filter_options
 
     jobs_qs = (
         open_jobs_qs.select_related('guardian__user', 'guardian__guardian_profile')

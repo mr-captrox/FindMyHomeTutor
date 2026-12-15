@@ -1055,6 +1055,14 @@ class LanguageSwitchTests(TestCase):
             ward_union='Ward 19', area='Banani',
         )
 
+    def test_pages_use_compiled_css_not_tailwind_cdn(self):
+        """No page may load the Tailwind Play CDN runtime (typing jank)."""
+        for url in (reverse('home'), reverse('job_board'), reverse('account_login')):
+            resp = self.client.get(url)
+            self.assertEqual(resp.status_code, 200, url)
+            self.assertNotContains(resp, 'cdn.tailwindcss.com')
+            self.assertContains(resp, 'core/css/app.css')
+
     def test_default_language_is_bangla_for_guest(self):
         client = Client()
         resp = client.get(reverse('job_board'))

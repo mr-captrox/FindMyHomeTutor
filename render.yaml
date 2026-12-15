@@ -10,6 +10,8 @@ services:
     envVars:
       - key: DJANGO_DEBUG
         value: "False"
+      - key: DB_CONN_MAX_AGE
+        value: "60"
       - key: DJANGO_SECRET_KEY
         generateValue: true
       - key: DJANGO_ALLOWED_HOSTS
