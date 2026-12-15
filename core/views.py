@@ -310,7 +310,14 @@ def job_board_view(request):
         if viewer_profile and viewer_profile.role == 'TUTOR':
             tutor_profile = TutorProfile.objects.filter(profile=viewer_profile).first()
 
-    is_tutor_viewer = bool(viewer_profile and viewer_profile.role == 'TUTOR')
+    # Active admins never act as tutors on the board, even when the same
+    # account also selected the TUTOR role earlier (dual-role accounts).
+    is_admin_viewer = bool(
+        request.user.is_authenticated and get_admin_profile(request.user) is not None
+    )
+    is_tutor_viewer = bool(
+        viewer_profile and viewer_profile.role == 'TUTOR' and not is_admin_viewer
+    )
     is_guardian_viewer = bool(viewer_profile and viewer_profile.role == 'GUARDIAN')
 
     # Posts by currently banned guardians are hidden from the public board.
@@ -513,6 +520,7 @@ def job_board_view(request):
         'own_job_ids': own_job_ids,
         'viewer_profile': viewer_profile,
         'is_tutor_viewer': is_tutor_viewer,
+        'is_admin_viewer': is_admin_viewer,
         'is_guardian_viewer': is_guardian_viewer,
         'tutor_profile': tutor_profile,
         'tutor_profile_complete': tutor_profile_complete,
@@ -585,13 +593,15 @@ def guardian_dashboard_view(request):
 @login_required
 @require_POST
 def apply_to_job(request, job_id):
-    _, tutor_profile, err = _require_tutor(request)
+    _profile, tutor_profile, err = _require_tutor(request)
     if err:
         return err
+    if get_admin_profile(request.user) is not None:
+        return _forbidden(request, _("Access Denied: Admin accounts cannot apply for tuition."))
 
     tutor_propose_time = request.POST.get('tutor_propose_time', 'Any time')
     try:
-        application, _ = apply_to_job_tx(tutor_profile, job_id, tutor_propose_time)
+        application, _created = apply_to_job_tx(tutor_profile, job_id, tutor_propose_time)
     except IncompleteProfileError:
         return _redirect_response(request, reverse('profile_edit') + '?warning=complete_profile')
     except MatchmakingError as exc:

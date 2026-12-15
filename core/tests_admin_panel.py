@@ -13,6 +13,7 @@ from datetime import timedelta
 from core.models import (
     AdminActivityLog,
     AdminProfile,
+    Application,
     Notification,
     Profile,
     SupportTicket,
@@ -242,6 +243,43 @@ class AdminShellAndHtmxNestingTests(TestCase):
         self.assertEqual(html.count('id="sidebar"'), 1)
         # The Admin Panel entry point lives in that same single sidebar.
         self.assertContains(resp, 'Admin Panel')
+
+
+class AdminCannotApplyTests(TestCase):
+    """An active admin must never apply for tuition, even when the same
+    account also holds the TUTOR role (dual-role accounts like
+    abhimd305@gmail.com)."""
+
+    def setUp(self):
+        self.client.cookies['django_language'] = 'en'
+        self.guardian_user = make_user('applyguardian', role='GUARDIAN')
+        self.job = TuitionJobPost.objects.create(
+            guardian=self.guardian_user.profile, subject='Mathematics',
+            student_class='Class 10', medium='English Medium', salary_offer=5000,
+            days_per_week=3, location='Banani, Dhaka', status='OPEN',
+            division='Dhaka', district='Dhaka', upazila='Gulshan',
+            ward_union='Ward 19', area='Banani',
+        )
+        self.dual_user = make_user('dualapply', role='TUTOR')
+        AdminProfile.objects.create(
+            user=self.dual_user, email='dualapply@example.com',
+            role='ADMIN', is_active=True,
+        )
+
+    def test_admin_with_tutor_role_cannot_apply(self):
+        self.client.force_login(self.dual_user)
+        resp = self.client.post(reverse('apply_to_job', args=[self.job.id]))
+        self.assertEqual(resp.status_code, 403)
+        tutor_profile = self.dual_user.profile.tutor_profile
+        self.assertFalse(Application.objects.filter(tutor=tutor_profile).exists())
+
+    def test_job_board_hides_apply_controls_from_admin(self):
+        self.client.force_login(self.dual_user)
+        resp = self.client.get(reverse('job_board'))
+        self.assertEqual(resp.status_code, 200)
+        self.assertTrue(resp.context['is_admin_viewer'])
+        self.assertFalse(resp.context['is_tutor_viewer'])
+        self.assertNotContains(resp, 'Complete profile to apply')
 
 
 class CreateSuperAdminCommandTests(TestCase):

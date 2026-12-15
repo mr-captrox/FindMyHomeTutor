@@ -820,6 +820,9 @@ msgstr "আপনার অভিভাবক অ্যাকাউন্ট ন
 msgid "Your account has been banned. You cannot apply for jobs."
 msgstr ""
 "আপনার অ্যাকাউন্ট নিষিদ্ধ করা হয়েছে। আপনি টিউশনে আবেদন করতে পারবেন না।"
+msgid "Access Denied: Admin accounts cannot apply for tuition."
+msgstr "অনুমতি নেই: অ্যাডমিন অ্যাকাউন্ট টিউশনে আবেদন করতে পারবে না।"
+
 
 #: core/services/matchmaking.py:165
 msgid "Open tuition job not found."

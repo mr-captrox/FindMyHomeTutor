@@ -149,6 +149,14 @@ def apply_to_job_tx(tutor_profile: TutorProfile, job_id: int, proposed_time: str
     """Validate tutor eligibility and atomically create a PENDING application."""
     if tutor_profile.is_currently_banned:
         raise MatchmakingError(_("Your account has been banned. You cannot apply for jobs."), status_code=403)
+    # Staff accounts (active AdminProfile) never apply, even if the same
+    # account also holds a tutor profile.
+    try:
+        _admin_profile = tutor_profile.profile.user.admin_profile
+    except Exception:
+        _admin_profile = None
+    if _admin_profile is not None and _admin_profile.is_active:
+        raise MatchmakingError(_("Access Denied: Admin accounts cannot apply for tuition."), status_code=403)
     if not is_tutor_profile_complete(tutor_profile):
         raise IncompleteProfileError()
 

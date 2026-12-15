@@ -23,7 +23,7 @@
         </div>
     </div>
 
-    {% if tutor_profile and needs_preferred_area %}
+    {% if is_tutor_viewer and tutor_profile and needs_preferred_area %}
         <div class="flex flex-col gap-4 rounded-2xl border border-amber-200 bg-amber-50 p-5 shadow-xs sm:flex-row sm:items-center sm:justify-between" role="status">
             <div class="flex items-start space-x-3.5">
                 <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
@@ -245,6 +245,11 @@
                                 </span>
                         {% elif job.id in applied_job_ids %}
                             {% include "partials/applied_button.html" %}
+                        {% elif is_admin_viewer %}
+                            <a href="{% url 'admin_panel_home' %}"
+                               class="flex min-h-[44px] w-full items-center justify-center space-x-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-600 transition hover:border-emerald-300 hover:text-emerald-700">
+                                <i class="fa-solid fa-shield-halved"></i><span>{% trans "Admin Panel" %}</span>
+                            </a>
                         {% elif is_tutor_viewer %}
                             {% if tutor_profile_complete %}
                                 <button hx-post="{% url 'apply_to_job' job.id %}"
