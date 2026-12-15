@@ -246,6 +246,15 @@ def select_role_view(request):
 @login_required
 def dashboard_home_view(request):
     if get_admin_profile(request.user) is not None:
+        # Sidebar/logo "Dashboard" links load this URL via HTMX into
+        # #dashboard-content. A plain redirect would make HTMX follow it and
+        # swap the full admin page inside the tutor shell (a second sidebar
+        # appears nested in the content). HX-Redirect makes HTMX do a full
+        # navigation to the admin panel instead.
+        if request.headers.get('HX-Request') == 'true':
+            response = HttpResponse(status=200)
+            response['HX-Redirect'] = reverse('admin_panel_home')
+            return response
         return redirect('admin_panel_home')
     profile, err = _require_profile(request)
     if err:

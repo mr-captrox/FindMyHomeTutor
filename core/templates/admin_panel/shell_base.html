@@ -1,0 +1,70 @@
+{% load static i18n %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" class="bg-slate-50 text-slate-900">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FindMyHomeTutor — বাংলাদেশের বিশ্বস্ত হোম টিউটর ও অভিভাবক ম্যাচমেকিং প্ল্যাটফর্ম।">
+    <title>{% block title %}{% trans "Admin Panel - FindMyHomeTutor" %}{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Cpath d='M32 16L10 26l22 10 18-8.2V42h4V26L32 16zm-12 16.4V42c0 4.4 5.4 8 12 8s12-3.6 12-8v-9.6L32 38l-12-5.6z' fill='white'/%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="{% static 'core/css/app.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+            outline: 2px solid #059669;
+            outline-offset: 2px;
+            border-radius: 0.5rem;
+        }
+        .skip-link {
+            position: absolute; top: -100px; left: 0.75rem; z-index: 100;
+            padding: 0.75rem 1.5rem; background: #059669; color: #fff;
+            font-weight: 700; border-radius: 0.75rem;
+        }
+        .skip-link:focus { top: 0.75rem; }
+    @media (pointer: coarse), (max-width: 767px) { input, select, textarea { font-size: 16px !important; } } </style>
+</head>
+<body class="min-h-screen bg-slate-50 font-sans text-slate-900 antialiased">
+    <a href="#panel-content" class="skip-link">{% trans "Skip to main content" %}</a>
+
+    <!-- Dedicated admin shell: exactly one navigation list (the _nav pills in
+         panel_base). The tutor/guardian sidebar + topbar from base.html are
+         intentionally NOT included here, so an account that is both a tutor
+         and an admin never sees two nav lists on admin pages. -->
+    <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+        <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2 sm:h-16 sm:flex-nowrap sm:px-5 sm:py-0">
+            <a href="{% url 'admin_panel_home' %}" class="flex items-center space-x-2.5" aria-label="{% trans "Admin Dashboard - FindMyHomeTutor" %}">
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 shadow-md shadow-emerald-600/20">
+                    <i class="fa-solid fa-graduation-cap text-sm text-white"></i>
+                </span>
+                <span>
+                    <span class="block text-base font-extrabold leading-tight tracking-tight">FindMyHomeTutor</span>
+                    <span class="block text-[10px] font-bold leading-none text-emerald-600">{% trans "বাংলাদেশ" %}</span>
+                </span>
+            </a>
+
+            <div class="flex items-center space-x-2 sm:space-x-2.5 max-sm:basis-full max-sm:justify-end">
+                {% include "components/language_toggle.html" %}
+                <!-- Plain full-page link back to the public/tutor area for
+                     dual-role accounts (tutor + admin). Deliberately not an
+                     HTMX swap, so switching context never nests one shell
+                     inside another. -->
+                <a href="{% url 'job_board' %}" class="inline-flex min-h-[40px] items-center whitespace-nowrap rounded-xl px-3 py-2 text-xs font-bold text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-700 sm:px-4">
+                    {% trans "Available Tuitions" %}
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="panel-content" role="main" aria-label="{% trans "Admin Panel" %}" class="mx-auto w-full max-w-6xl px-4 sm:px-5 py-6 lg:py-8">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white">
+        <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-6 text-xs text-slate-500 sm:flex-row">
+            <p>{% trans "FindMyHomeTutor — বাংলাদেশের বিশ্বস্ত হোম টিউটর প্ল্যাটফর্ম" %}</p>
+            <p>© {% now "Y" %} {% trans "FindMyHomeTutor. All rights reserved." %}</p>
+        </div>
+    </footer>
+</body>
+</html>

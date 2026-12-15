@@ -21,6 +21,15 @@ def htmx_base_template(request):
     """
     admin_panel_profile = _admin_panel_profile(request)
 
+    # Admin panel pages use their own dedicated shell (no tutor/guardian
+    # sidebar/topbar, so dual-role accounts never see two nav lists), and
+    # only the content fragment when loaded via HTMX so a full HTML document
+    # is never swapped inside #dashboard-content.
+    if request.path.startswith('/admin-panel/'):
+        if request.headers.get('HX-Request') == 'true' and request.user.is_authenticated:
+            return {'base_template': 'partial_base.html', 'admin_panel_profile': admin_panel_profile}
+        return {'base_template': 'admin_panel/shell_base.html', 'admin_panel_profile': admin_panel_profile}
+
     if request.headers.get('HX-Request') == 'true' and request.user.is_authenticated:
         return {'base_template': 'partial_base.html', 'admin_panel_profile': admin_panel_profile}
 

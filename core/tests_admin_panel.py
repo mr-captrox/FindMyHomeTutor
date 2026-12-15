@@ -155,6 +155,95 @@ class AdminAccessTests(TestCase):
         self.assertEqual(resp.status_code, 403)
 
 
+class AdminShellAndHtmxNestingTests(TestCase):
+    """Regression tests for the doubled-navigation / nested-shell bug.
+
+    An account that is both a tutor and an admin used to see the tutor
+    sidebar + topbar AND the admin pill nav on admin pages, and clicking
+    the sidebar "Dashboard" link (an HTMX swap) embedded the whole admin
+    page inside #dashboard-content.
+    """
+
+    def setUp(self):
+        self.client.cookies['django_language'] = 'en'
+        self.admin = make_admin('shelladmin@example.com')
+        self.tutor_user = make_user('shelltutor', role='TUTOR')
+        self.guardian_user = make_user('shellguardian', role='GUARDIAN')
+        # Dual-role account: tutor profile AND an active AdminProfile.
+        self.dual_user = make_user('dualtutor', role='TUTOR')
+        AdminProfile.objects.create(
+            user=self.dual_user, email='dual@example.com', role='ADMIN', is_active=True,
+        )
+
+    def test_admin_panel_full_page_shows_only_admin_nav(self):
+        self.client.force_login(self.dual_user)
+        resp = self.client.get(reverse('admin_panel_home'))
+        self.assertEqual(resp.status_code, 200)
+        html = resp.content.decode()
+        # Exactly one document, and no tutor sidebar/topbar search at all.
+        self.assertEqual(html.count('<html'), 1)
+        self.assertNotContains(resp, 'id="sidebar"')
+        self.assertNotContains(resp, 'topbar-search')
+        # No unrendered template comment text leaks into the page.
+        self.assertNotContains(resp, '{#')
+        # The (single) admin pill nav and the language toggle are present.
+        self.assertContains(resp, 'Report Tickets')
+        self.assertContains(resp, 'name="language"')
+
+    def test_admin_panel_hx_load_returns_fragment_only(self):
+        self.client.force_login(self.dual_user)
+        resp = self.client.get(reverse('admin_panel_home'), HTTP_HX_REQUEST='true')
+        self.assertEqual(resp.status_code, 200)
+        self.assertNotContains(resp, '<!DOCTYPE')
+        self.assertNotContains(resp, '<html')
+        self.assertContains(resp, 'Report Tickets')
+
+    def test_dashboard_hx_for_admin_uses_hx_redirect(self):
+        self.client.force_login(self.dual_user)
+        resp = self.client.get(reverse('dashboard_dispatch'), HTTP_HX_REQUEST='true')
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.headers.get('HX-Redirect'), reverse('admin_panel_home'))
+        self.assertNotContains(resp, '<html')
+
+    def test_dashboard_hx_for_tutor_is_fragment_without_shell(self):
+        self.client.force_login(self.tutor_user)
+        resp = self.client.get(reverse('dashboard_dispatch'), HTTP_HX_REQUEST='true')
+        self.assertEqual(resp.status_code, 200)
+        self.assertNotContains(resp, '<!DOCTYPE')
+        self.assertNotContains(resp, '<html')
+        self.assertNotContains(resp, 'id="sidebar"')
+
+    def test_core_pages_hx_never_nest_a_full_shell(self):
+        tutor_urls = [
+            reverse('job_board'),
+            reverse('tutor_applications'),
+            reverse('conversations'),
+            reverse('my_reports'),
+            reverse('profile_edit'),
+        ]
+        self.client.force_login(self.tutor_user)
+        for url in tutor_urls:
+            resp = self.client.get(url, HTTP_HX_REQUEST='true')
+            self.assertEqual(resp.status_code, 200, url)
+            self.assertNotContains(resp, '<!DOCTYPE', msg_prefix=url)
+            self.assertNotContains(resp, '<html', msg_prefix=url)
+
+        self.client.force_login(self.guardian_user)
+        resp = self.client.get(reverse('guardian_dashboard'), HTTP_HX_REQUEST='true')
+        self.assertEqual(resp.status_code, 200)
+        self.assertNotContains(resp, '<!DOCTYPE')
+        self.assertNotContains(resp, '<html')
+
+    def test_tutor_pages_keep_single_sidebar_for_dual_role(self):
+        self.client.force_login(self.dual_user)
+        resp = self.client.get(reverse('job_board'))
+        self.assertEqual(resp.status_code, 200)
+        html = resp.content.decode()
+        self.assertEqual(html.count('id="sidebar"'), 1)
+        # The Admin Panel entry point lives in that same single sidebar.
+        self.assertContains(resp, 'Admin Panel')
+
+
 class CreateSuperAdminCommandTests(TestCase):
     def test_command_bootstraps_super_admin(self):
         with patch('core.management.commands.create_super_admin.getpass',
