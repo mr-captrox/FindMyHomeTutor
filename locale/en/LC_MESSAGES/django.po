@@ -816,6 +816,9 @@ msgid "Your account has been banned. You cannot apply for jobs."
 msgstr "Your account has been banned. You cannot apply for jobs."
 msgid "Access Denied: Admin accounts cannot apply for tuition."
 msgstr "Access Denied: Admin accounts cannot apply for tuition."
+msgid "Access Denied: Admin accounts use the Admin Panel only."
+msgstr "Access Denied: Admin accounts use the Admin Panel only."
+
 
 
 #: core/services/matchmaking.py:165

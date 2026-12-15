@@ -233,7 +233,12 @@
                             <span class="text-lg font-extrabold text-emerald-700">৳{{ job.salary_offer|floatformat:0|bengali_digits }}{% trans "/মাস" %}</span>
                         </div>
 
-                        {% if job.id in own_job_ids %}
+                        {% if is_admin_viewer %}
+                            <a href="{% url 'admin_panel_home' %}"
+                               class="flex min-h-[44px] w-full items-center justify-center space-x-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-600 transition hover:border-emerald-300 hover:text-emerald-700">
+                                <i class="fa-solid fa-shield-halved"></i><span>{% trans "Admin Panel" %}</span>
+                            </a>
+                        {% elif job.id in own_job_ids %}
                             <a href="{% url 'guardian_dashboard' %}"
                                {% if viewer_profile and viewer_profile.role %}hx-get="{% url 'guardian_dashboard' %}" hx-target="#dashboard-content" hx-push-url="true"{% endif %}
                                class="flex min-h-[44px] w-full items-center justify-center space-x-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm font-bold text-amber-800 transition hover:bg-amber-100">
@@ -245,11 +250,6 @@
                                 </span>
                         {% elif job.id in applied_job_ids %}
                             {% include "partials/applied_button.html" %}
-                        {% elif is_admin_viewer %}
-                            <a href="{% url 'admin_panel_home' %}"
-                               class="flex min-h-[44px] w-full items-center justify-center space-x-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-600 transition hover:border-emerald-300 hover:text-emerald-700">
-                                <i class="fa-solid fa-shield-halved"></i><span>{% trans "Admin Panel" %}</span>
-                            </a>
                         {% elif is_tutor_viewer %}
                             {% if tutor_profile_complete %}
                                 <button hx-post="{% url 'apply_to_job' job.id %}"

@@ -124,6 +124,12 @@ def _forbidden(request, message):
 
 def _require_profile(request, expected_role=None):
     """Return (profile, None) or (None, HttpResponseForbidden) for role checks."""
+    # Active admins are staff-only: they never use tutor/guardian marketplace
+    # pages, even when the same account also holds a marketplace role.
+    # (dashboard_home_view handles admins before calling this, and the
+    # public job board intentionally does not call this helper.)
+    if get_admin_profile(request.user) is not None:
+        return None, _forbidden(request, _("Access Denied: Admin accounts use the Admin Panel only."))
     try:
         profile = request.user.profile
     except Profile.DoesNotExist:
@@ -227,6 +233,9 @@ def signup_role_view(request, role):
 @login_required
 def select_role_view(request):
     """Let the user pick GUARDIAN or TUTOR after their first login."""
+    # Admins are staff-only and must never (re)pick a marketplace role.
+    if get_admin_profile(request.user) is not None:
+        return redirect('dashboard_dispatch')
     profile = request.user.profile
     if profile.role:
         return redirect('dashboard_dispatch')

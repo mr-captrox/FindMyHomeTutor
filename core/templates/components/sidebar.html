@@ -33,10 +33,11 @@
         <div class="overflow-hidden min-w-0">
             <p class="text-sm font-bold text-slate-900 truncate">{{ request.user.username }}</p>
             <span class="inline-flex items-center text-[10px] uppercase font-bold tracking-wider mt-0.5 px-2 py-0.5 rounded-full
-                {% if request.user.profile.role == 'GUARDIAN' %}bg-amber-100 text-amber-800
+                {% if admin_panel_profile %}bg-slate-900 text-white
+                {% elif request.user.profile.role == 'GUARDIAN' %}bg-amber-100 text-amber-800
                 {% elif request.user.profile.role == 'TUTOR' %}bg-emerald-100 text-emerald-800
                 {% else %}bg-slate-100 text-slate-600{% endif %}">
-                {% if request.user.profile.role == 'GUARDIAN' %}{% trans "অভিভাবক &bull; Guardian" %}{% elif request.user.profile.role == 'TUTOR' %}{% trans "টিউটর &bull; Tutor" %}{% else %}{% trans "Select Role" %}{% endif %}
+                {% if admin_panel_profile %}{% trans "Admin Panel" %}{% elif request.user.profile.role == 'GUARDIAN' %}{% trans "অভিভাবক &bull; Guardian" %}{% elif request.user.profile.role == 'TUTOR' %}{% trans "টিউটর &bull; Tutor" %}{% else %}{% trans "Select Role" %}{% endif %}
             </span>
         </div>
     </div>
@@ -45,7 +46,9 @@
     <nav class="flex-1 px-3 py-5 space-y-1 overflow-y-auto"
          aria-label="{% trans "Dashboard navigation" %}">
 
-        {% if request.user.profile.role == 'GUARDIAN' %}
+        {# Staff-only: active admins never see tutor/guardian menus. #}
+        {% if admin_panel_profile %}
+        {% elif request.user.profile.role == 'GUARDIAN' %}
             <p class="px-3 pb-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">{% trans "প্রধান মেনু &bull; Main" %}</p>
 
             <a href="{% url 'dashboard_dispatch' %}"

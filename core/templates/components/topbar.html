@@ -12,6 +12,7 @@
             <i class="fa-solid fa-bars text-sm"></i>
         </label>
 
+        {% if not admin_panel_profile %}
         {% if request.user.profile.role == 'TUTOR' or request.user.profile.role == 'GUARDIAN' %}
         <form method="get"
               action="{% if request.user.profile.role == 'TUTOR' %}{% url 'job_board' %}{% else %}{% url 'guardian_dashboard' %}{% endif %}"
@@ -35,6 +36,7 @@
                    hx-trigger="keyup changed delay:700ms">
         </form>
         {% endif %}
+        {% endif %}
     </div>
 
     <!-- Right: Language, Notifications & Profile -->
@@ -42,7 +44,8 @@
 
         {% include "components/language_toggle.html" %}
 
-        <!-- ── Notifications Bell ── -->
+        <!-- ── Notifications Bell (marketplace only; admins have none) ── -->
+        {% if not admin_panel_profile %}
         <details class="relative" id="notification-dropdown">
             <summary class="flex items-center justify-center w-9 h-9 rounded-xl
                            text-slate-500 hover:text-emerald-700 hover:bg-emerald-50
@@ -64,6 +67,7 @@
                 </div>
             </div>
         </details>
+        {% endif %}
 
         <div class="w-px h-7 bg-slate-200 hidden sm:block"></div>
 
@@ -92,6 +96,15 @@
                         <p class="text-[11px] text-slate-500 truncate">{% trans "No email set" as no_email_text %}{{ request.user.email|default:no_email_text }}</p>
                     </div>
                 </div>
+                {% if admin_panel_profile %}
+                <div class="p-2">
+                    <a href="{% url 'admin_panel_home' %}"
+                       class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 transition-all duration-200">
+                        <i class="fa-solid fa-shield-halved w-4 text-center text-slate-400"></i>
+                        <span>{% trans "Admin Panel" %}</span>
+                    </a>
+                </div>
+                {% else %}
                 <div class="p-2">
                     <a href="{% url 'profile_edit' %}"
                        hx-get="{% url 'profile_edit' %}"
@@ -110,6 +123,7 @@
                         <span>{% trans "কথোপকথন (Conversations)" %}</span>
                     </a>
                 </div>
+                {% endif %}
                 <div class="p-2 border-t border-slate-100">
                     <form method="post" action="{% url 'account_logout' %}">
                         {% csrf_token %}

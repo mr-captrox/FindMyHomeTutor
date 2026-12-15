@@ -281,6 +281,41 @@ class AdminCannotApplyTests(TestCase):
         self.assertFalse(resp.context['is_tutor_viewer'])
         self.assertNotContains(resp, 'Complete profile to apply')
 
+    def test_admin_blocked_from_tutor_and_guardian_pages(self):
+        """Active admins are staff-only: every marketplace page that goes
+        through _require_profile/_require_tutor must 403, even for a
+        dual-role account whose Profile.role is still TUTOR."""
+        self.client.force_login(self.dual_user)
+        for name in ('tutor_applications', 'profile_edit', 'conversations',
+                     'guardian_dashboard'):
+            resp = self.client.get(reverse(name))
+            self.assertEqual(resp.status_code, 403, name)
+
+    def test_admin_job_board_shows_no_tutor_features(self):
+        """No tutor sidebar menu, topbar search, or profile links for admins,
+        and no unrendered template-comment text ({#) leaks."""
+        self.client.force_login(self.dual_user)
+        resp = self.client.get(reverse('job_board'))
+        self.assertEqual(resp.status_code, 200)
+        self.assertNotContains(resp, '{#')
+        self.assertNotContains(resp, 'topbar-search')
+        self.assertNotContains(resp, reverse('tutor_applications'))
+        self.assertNotContains(resp, reverse('profile_edit'))
+        self.assertContains(resp, 'Admin Panel')
+
+    def test_admin_cannot_select_marketplace_role(self):
+        """An admin (role '') must not be able to pick TUTOR/GUARDIAN, so a
+        cleared admin account can never drift back into tutor features."""
+        admin_profile = make_admin('rolepick@example.com')
+        self.client.force_login(admin_profile.user)
+        self.assertEqual(admin_profile.user.profile.role, '')
+        resp = self.client.get(reverse('select_role'))
+        self.assertEqual(resp.status_code, 302)
+        resp = self.client.post(reverse('select_role'), {'role': 'TUTOR'})
+        self.assertEqual(resp.status_code, 302)
+        admin_profile.user.profile.refresh_from_db()
+        self.assertEqual(admin_profile.user.profile.role, '')
+
 
 class CreateSuperAdminCommandTests(TestCase):
     def test_command_bootstraps_super_admin(self):

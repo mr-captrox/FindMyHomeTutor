@@ -822,6 +822,9 @@ msgstr ""
 "আপনার অ্যাকাউন্ট নিষিদ্ধ করা হয়েছে। আপনি টিউশনে আবেদন করতে পারবেন না।"
 msgid "Access Denied: Admin accounts cannot apply for tuition."
 msgstr "অনুমতি নেই: অ্যাডমিন অ্যাকাউন্ট টিউশনে আবেদন করতে পারবে না।"
+msgid "Access Denied: Admin accounts use the Admin Panel only."
+msgstr "অনুমতি নেই: অ্যাডমিন অ্যাকাউন্ট শুধু অ্যাডমিন প্যানেল ব্যবহার করতে পারবে।"
+
 
 
 #: core/services/matchmaking.py:165
