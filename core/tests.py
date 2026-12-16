@@ -1063,6 +1063,23 @@ class LanguageSwitchTests(TestCase):
             self.assertNotContains(resp, 'cdn.tailwindcss.com')
             self.assertContains(resp, 'core/css/app.css')
 
+    def test_robots_txt_served_and_excludes_private_areas(self):
+        resp = self.client.get('/robots.txt')
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp['Content-Type'], 'text/plain; charset=utf-8')
+        body = resp.content.decode()
+        self.assertIn('User-agent: *', body)
+        self.assertIn('Disallow: /admin-panel/', body)
+        self.assertIn('Disallow: /dashboard/', body)
+
+    def test_language_toggle_visible_label_is_accessible_name(self):
+        """Label-in-name: the toggle button's accessible name must be its
+        visible text (no conflicting aria-label)."""
+        resp = self.client.get(reverse('job_board'))
+        html = resp.content.decode()
+        self.assertIn('<span>English</span>', html)
+        self.assertNotIn('aria-label="View in English"', html)
+
     def test_default_language_is_bangla_for_guest(self):
         client = Client()
         resp = client.get(reverse('job_board'))

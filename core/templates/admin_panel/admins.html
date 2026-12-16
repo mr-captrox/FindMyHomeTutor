@@ -48,7 +48,7 @@
         <div class="overflow-x-auto">
             <table class="w-full text-sm">
                 <thead>
-                    <tr class="text-left text-[11px] uppercase tracking-wider text-slate-400 border-b border-slate-100">
+                    <tr class="text-left text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-100">
                         <th class="px-5 py-3">{% trans "Email" %}</th>
                         <th class="px-5 py-3">{% trans "Role" %}</th>
                         <th class="px-5 py-3">{% trans "Status" %}</th>
@@ -60,9 +60,9 @@
                 <tbody class="divide-y divide-slate-100">
                     {% for admin in admins %}
                         <tr>
-                            <td class="px-5 py-3 font-semibold text-slate-800">{{ admin.email }}{% if admin.display_name %} <span class="text-slate-400 font-normal">({{ admin.display_name }})</span>{% endif %}</td>
+                            <td class="px-5 py-3 font-semibold text-slate-800">{{ admin.email }}{% if admin.display_name %} <span class="text-slate-500 font-normal">({{ admin.display_name }})</span>{% endif %}</td>
                             <td class="px-5 py-3"><span class="rounded-full px-2.5 py-1 text-[10px] font-bold {% if admin.is_super_admin %}bg-slate-900 text-white{% else %}bg-emerald-100 text-emerald-800{% endif %}">{{ admin.get_role_display }}</span></td>
-                            <td class="px-5 py-3">{% if admin.is_active %}<span class="text-emerald-600 font-bold text-xs">{% trans "Active" %}</span>{% else %}<span class="text-rose-600 font-bold text-xs">{% trans "Deactivated" %}</span>{% endif %}</td>
+                            <td class="px-5 py-3">{% if admin.is_active %}<span class="text-emerald-700 font-bold text-xs">{% trans "Active" %}</span>{% else %}<span class="text-rose-600 font-bold text-xs">{% trans "Deactivated" %}</span>{% endif %}</td>
                             <td class="px-5 py-3 text-slate-500">{{ admin.invited_by.email|default:"—" }}</td>
                             <td class="px-5 py-3 text-slate-500">{{ admin.last_login_at|date:"d M Y, h:i A"|default:"—" }}</td>
                             <td class="px-5 py-3">
@@ -78,7 +78,7 @@
                                         {% endif %}
                                     </form>
                                 {% else %}
-                                    <span class="text-xs text-slate-400">{% trans "You" %}</span>
+                                    <span class="text-xs text-slate-500">{% trans "You" %}</span>
                                 {% endif %}
                             </td>
                         </tr>

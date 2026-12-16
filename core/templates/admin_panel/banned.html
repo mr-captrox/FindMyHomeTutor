@@ -12,13 +12,13 @@
         <div class="px-5 py-4 border-b border-slate-100"><h2 class="font-extrabold text-slate-900">{% trans "Banned Tutors" %}</h2></div>
         <div class="overflow-x-auto">
             <table class="w-full text-sm">
-                <thead><tr class="text-left text-[11px] uppercase tracking-wider text-slate-400 border-b border-slate-100">
+                <thead><tr class="text-left text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-100">
                     <th class="px-5 py-3">{% trans "Tutor" %}</th><th class="px-5 py-3">{% trans "Reason" %}</th><th class="px-5 py-3">{% trans "Until" %}</th><th class="px-5 py-3">{% trans "Banned by" %}</th><th class="px-5 py-3 text-right">{% trans "Action" %}</th>
                 </tr></thead>
                 <tbody class="divide-y divide-slate-100">
                     {% for tutor in tutors %}
                         <tr>
-                            <td class="px-5 py-3 font-semibold text-slate-800">{{ tutor.profile.user.username }} <span class="text-slate-400 font-normal">· {{ tutor.institution }}</span></td>
+                            <td class="px-5 py-3 font-semibold text-slate-800">{{ tutor.profile.user.username }} <span class="text-slate-500 font-normal">· {{ tutor.institution }}</span></td>
                             <td class="px-5 py-3 text-slate-600">{{ tutor.ban_reason }}</td>
                             <td class="px-5 py-3 text-slate-500">{% if tutor.ban_until %}{{ tutor.ban_until|date:"d M Y" }}{% else %}{% trans "Permanent" %}{% endif %}</td>
                             <td class="px-5 py-3 text-slate-500">{{ tutor.banned_by.email|default:"—" }}</td>
@@ -32,7 +32,7 @@
                             </td>
                         </tr>
                     {% empty %}
-                        <tr><td colspan="5" class="px-5 py-8 text-center text-slate-400">{% trans "No tutors are currently banned." %}</td></tr>
+                        <tr><td colspan="5" class="px-5 py-8 text-center text-slate-500">{% trans "No tutors are currently banned." %}</td></tr>
                     {% endfor %}
                 </tbody>
             </table>
@@ -43,13 +43,13 @@
         <div class="px-5 py-4 border-b border-slate-100"><h2 class="font-extrabold text-slate-900">{% trans "Banned Guardians" %}</h2></div>
         <div class="overflow-x-auto">
             <table class="w-full text-sm">
-                <thead><tr class="text-left text-[11px] uppercase tracking-wider text-slate-400 border-b border-slate-100">
+                <thead><tr class="text-left text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-100">
                     <th class="px-5 py-3">{% trans "Guardian" %}</th><th class="px-5 py-3">{% trans "Reason" %}</th><th class="px-5 py-3">{% trans "Until" %}</th><th class="px-5 py-3">{% trans "Banned by" %}</th><th class="px-5 py-3 text-right">{% trans "Action" %}</th>
                 </tr></thead>
                 <tbody class="divide-y divide-slate-100">
                     {% for guardian in guardians %}
                         <tr>
-                            <td class="px-5 py-3 font-semibold text-slate-800">{{ guardian.profile.user.username }} <span class="text-slate-400 font-normal">· {{ guardian.city }}</span></td>
+                            <td class="px-5 py-3 font-semibold text-slate-800">{{ guardian.profile.user.username }} <span class="text-slate-500 font-normal">· {{ guardian.city }}</span></td>
                             <td class="px-5 py-3 text-slate-600">{{ guardian.ban_reason }}</td>
                             <td class="px-5 py-3 text-slate-500">{% if guardian.ban_until %}{{ guardian.ban_until|date:"d M Y" }}{% else %}{% trans "Permanent" %}{% endif %}</td>
                             <td class="px-5 py-3 text-slate-500">{{ guardian.banned_by.email|default:"—" }}</td>
@@ -63,7 +63,7 @@
                             </td>
                         </tr>
                     {% empty %}
-                        <tr><td colspan="5" class="px-5 py-8 text-center text-slate-400">{% trans "No guardians are currently banned." %}</td></tr>
+                        <tr><td colspan="5" class="px-5 py-8 text-center text-slate-500">{% trans "No guardians are currently banned." %}</td></tr>
                     {% endfor %}
                 </tbody>
             </table>

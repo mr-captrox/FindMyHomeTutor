@@ -10,23 +10,23 @@
 
     <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
         <a href="{% url 'admin_panel_tickets' %}?status=OPEN" class="bg-white border border-slate-200 rounded-2xl p-4 hover:border-emerald-300 transition-colors">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">{% trans "Open tickets" %}</p>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">{% trans "Open tickets" %}</p>
             <p class="text-3xl font-extrabold text-slate-900 mt-1">{{ open_tickets_count|bengali_digits }}</p>
         </a>
         <a href="{% url 'admin_panel_tickets' %}?status=IN_REVIEW" class="bg-white border border-slate-200 rounded-2xl p-4 hover:border-emerald-300 transition-colors">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">{% trans "In review" %}</p>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">{% trans "In review" %}</p>
             <p class="text-3xl font-extrabold text-slate-900 mt-1">{{ in_review_count|bengali_digits }}</p>
         </a>
         <div class="bg-white border border-slate-200 rounded-2xl p-4">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">{% trans "Resolved today" %}</p>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">{% trans "Resolved today" %}</p>
             <p class="text-3xl font-extrabold text-slate-900 mt-1">{{ resolved_today_count|bengali_digits }}</p>
         </div>
         <a href="{% url 'admin_panel_banned' %}" class="bg-white border border-slate-200 rounded-2xl p-4 hover:border-rose-300 transition-colors">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">{% trans "Banned tutors" %}</p>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">{% trans "Banned tutors" %}</p>
             <p class="text-3xl font-extrabold text-rose-600 mt-1">{{ banned_tutors_count|bengali_digits }}</p>
         </a>
         <a href="{% url 'admin_panel_banned' %}" class="bg-white border border-slate-200 rounded-2xl p-4 hover:border-rose-300 transition-colors">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">{% trans "Banned guardians" %}</p>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">{% trans "Banned guardians" %}</p>
             <p class="text-3xl font-extrabold text-rose-600 mt-1">{{ banned_guardians_count|bengali_digits }}</p>
         </a>
     </div>
@@ -35,7 +35,7 @@
         <section class="bg-white border border-slate-200 rounded-2xl p-5">
             <div class="flex items-center justify-between mb-3">
                 <h2 class="font-extrabold text-slate-900">{% trans "Latest tickets" %}</h2>
-                <a class="inline-flex min-h-[44px] items-center text-xs font-bold text-emerald-600 hover:text-emerald-700" href="{% url 'admin_panel_tickets' %}">{% trans "View all" %}</a>
+                <a class="inline-flex min-h-[44px] items-center text-xs font-bold text-emerald-700 hover:text-emerald-800" href="{% url 'admin_panel_tickets' %}">{% trans "View all" %}</a>
             </div>
             {% if recent_tickets %}
                 <ul class="divide-y divide-slate-100">
@@ -53,26 +53,26 @@
                     {% endfor %}
                 </ul>
             {% else %}
-                <p class="text-sm text-slate-400 py-6 text-center">{% trans "No report tickets yet." %}</p>
+                <p class="text-sm text-slate-500 py-6 text-center">{% trans "No report tickets yet." %}</p>
             {% endif %}
         </section>
 
         <section class="bg-white border border-slate-200 rounded-2xl p-5">
             <div class="flex items-center justify-between mb-3">
                 <h2 class="font-extrabold text-slate-900">{% trans "Recent admin activity" %}</h2>
-                <a class="inline-flex min-h-[44px] items-center text-xs font-bold text-emerald-600 hover:text-emerald-700" href="{% url 'admin_panel_activity' %}">{% trans "View all" %}</a>
+                <a class="inline-flex min-h-[44px] items-center text-xs font-bold text-emerald-700 hover:text-emerald-800" href="{% url 'admin_panel_activity' %}">{% trans "View all" %}</a>
             </div>
             {% if recent_activity %}
                 <ul class="divide-y divide-slate-100">
                     {% for log in recent_activity %}
                         <li class="py-3">
                             <p class="text-sm text-slate-700"><span class="font-bold text-slate-900">{{ log.admin_email_snapshot }}</span> · {{ log.get_action_display }}</p>
-                            <p class="text-xs text-slate-400 mt-0.5">{{ log.target_type }}{% if log.target_id %} #{{ log.target_id }}{% endif %}{% if log.target_label %} · {{ log.target_label }}{% endif %} · {{ log.created_at|date:"d M Y, h:i A" }}</p>
+                            <p class="text-xs text-slate-500 mt-0.5">{{ log.target_type }}{% if log.target_id %} #{{ log.target_id }}{% endif %}{% if log.target_label %} · {{ log.target_label }}{% endif %} · {{ log.created_at|date:"d M Y, h:i A" }}</p>
                         </li>
                     {% endfor %}
                 </ul>
             {% else %}
-                <p class="text-sm text-slate-400 py-6 text-center">{% trans "No admin activity yet." %}</p>
+                <p class="text-sm text-slate-500 py-6 text-center">{% trans "No admin activity yet." %}</p>
             {% endif %}
         </section>
     </div>

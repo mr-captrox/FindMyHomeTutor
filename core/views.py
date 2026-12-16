@@ -207,6 +207,30 @@ def healthz_view(request):
     return JsonResponse({'status': 'ok', 'database': 'connected'})
 
 
+def robots_txt_view(request):
+    """Serve /robots.txt: public pages crawlable, private app areas excluded."""
+    lines = [
+        "User-agent: *",
+        "Allow: /",
+        "Disallow: /admin/",
+        "Disallow: /admin-panel/",
+        "Disallow: /admin-login/",
+        "Disallow: /admin-invite/",
+        "Disallow: /dashboard/",
+        "Disallow: /tutor/",
+        "Disallow: /guardian/",
+        "Disallow: /conversations/",
+        "Disallow: /applications/",
+        "Disallow: /reports/",
+        "Disallow: /notifications/",
+        "Disallow: /profile/",
+        "Disallow: /select-role/",
+        "Disallow: /accounts/",
+        "Disallow: /api/",
+    ]
+    return HttpResponse("\n".join(lines) + "\n", content_type="text/plain; charset=utf-8")
+
+
 def favicon_view(request):
     """Serve the inline SVG brand icon so browsers never 404 on /favicon.ico."""
     svg = (
