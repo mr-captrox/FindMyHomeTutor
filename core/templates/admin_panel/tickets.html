@@ -11,7 +11,7 @@
     <div class="flex flex-wrap gap-2">
         <a href="{% url 'admin_panel_tickets' %}" class="inline-flex min-h-[40px] items-center rounded-full px-3 py-1.5 text-xs font-bold {% if not status_filter %}bg-slate-900 text-white{% else %}bg-white border border-slate-200 text-slate-600{% endif %}">{% trans "All" %}</a>
         {% for value, label in status_choices %}
-            <a href="{% url 'admin_panel_tickets' %}?status={{ value }}" class="inline-flex min-h-[40px] items-center rounded-full px-3 py-1.5 text-xs font-bold {% if status_filter == value %}bg-emerald-600 text-white{% else %}bg-white border border-slate-200 text-slate-600{% endif %}">{{ label }}</a>
+            <a href="{% url 'admin_panel_tickets' %}?status={{ value }}" class="inline-flex min-h-[40px] items-center rounded-full px-3 py-1.5 text-xs font-bold {% if status_filter == value %}bg-emerald-700 text-white{% else %}bg-white border border-slate-200 text-slate-600{% endif %}">{{ label }}</a>
         {% endfor %}
         <a href="{% url 'admin_panel_tickets' %}?mine=1" class="inline-flex min-h-[40px] items-center rounded-full px-3 py-1.5 text-xs font-bold bg-white border border-slate-200 text-slate-600">{% trans "Assigned to me" %}</a>
         <a href="{% url 'admin_panel_tickets' %}?unassigned=1" class="inline-flex min-h-[40px] items-center rounded-full px-3 py-1.5 text-xs font-bold bg-white border border-slate-200 text-slate-600">{% trans "Unassigned" %}</a>

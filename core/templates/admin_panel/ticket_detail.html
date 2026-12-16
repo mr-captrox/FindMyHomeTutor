@@ -33,7 +33,7 @@
                             <p class="text-slate-500 mt-1">
                                 {% if target_kind == 'TUTOR' %}{{ target_sub.institution }} · {{ target_sub.expertise }}{% else %}{{ target_sub.city }} · {{ target_sub.area }}{% endif %}
                                 · {% if target_sub.is_verified %}{% trans "Verified" %}{% else %}{% trans "Not verified" %}{% endif %}
-                                {% if target_is_banned %}· <span class="text-rose-600 font-bold">{% trans "BANNED" %}</span>{% endif %}
+                                {% if target_is_banned %}· <span class="text-rose-700 font-bold">{% trans "BANNED" %}</span>{% endif %}
                             </p>
                         {% endif %}
                     </div>
@@ -88,7 +88,7 @@
                         <input type="checkbox" name="is_internal" class="w-4 h-4 accent-emerald-600">
                         {% trans "Internal note (only admins can see this)" %}
                     </label>
-                    <button type="submit" class="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 text-sm font-bold transition-colors">{% trans "Send reply" %}</button>
+                    <button type="submit" class="rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 text-sm font-bold transition-colors">{% trans "Send reply" %}</button>
                 </form>
             </section>
         </div>
@@ -124,7 +124,7 @@
                         <form method="post">
                             {% csrf_token %}
                             <input type="hidden" name="action" value="unban_target">
-                            <button type="submit" class="w-full rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2.5 text-sm font-bold">{% trans "Unban user" %}</button>
+                            <button type="submit" class="w-full rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-2.5 text-sm font-bold">{% trans "Unban user" %}</button>
                         </form>
                     {% else %}
                         <form method="post" class="space-y-3">

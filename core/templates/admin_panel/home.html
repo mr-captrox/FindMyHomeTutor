@@ -23,11 +23,11 @@
         </div>
         <a href="{% url 'admin_panel_banned' %}" class="bg-white border border-slate-200 rounded-2xl p-4 hover:border-rose-300 transition-colors">
             <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">{% trans "Banned tutors" %}</p>
-            <p class="text-3xl font-extrabold text-rose-600 mt-1">{{ banned_tutors_count|bengali_digits }}</p>
+            <p class="text-3xl font-extrabold text-rose-700 mt-1">{{ banned_tutors_count|bengali_digits }}</p>
         </a>
         <a href="{% url 'admin_panel_banned' %}" class="bg-white border border-slate-200 rounded-2xl p-4 hover:border-rose-300 transition-colors">
             <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">{% trans "Banned guardians" %}</p>
-            <p class="text-3xl font-extrabold text-rose-600 mt-1">{{ banned_guardians_count|bengali_digits }}</p>
+            <p class="text-3xl font-extrabold text-rose-700 mt-1">{{ banned_guardians_count|bengali_digits }}</p>
         </a>
     </div>
 

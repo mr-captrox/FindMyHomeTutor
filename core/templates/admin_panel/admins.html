@@ -15,7 +15,7 @@
             </p>
             <p class="mt-2 flex flex-wrap items-center gap-2">
                 <code class="bg-white border border-emerald-200 rounded-lg px-3 py-2 text-xs text-emerald-900 break-all">{{ invite_path }}</code>
-                <button type="button" onclick="navigator.clipboard.writeText('{{ invite_path }}')" class="rounded-lg bg-emerald-600 text-white px-3 py-2 text-xs font-bold hover:bg-emerald-700">{% trans "Copy link" %}</button>
+                <button type="button" onclick="navigator.clipboard.writeText('{{ invite_path }}')" class="rounded-lg bg-emerald-700 text-white px-3 py-2 text-xs font-bold hover:bg-emerald-800">{% trans "Copy link" %}</button>
             </p>
             <p class="text-xs text-emerald-700 mt-2">{% trans "Share this link privately. It stops working after the password is set or 7 days pass." %}</p>
         </div>
@@ -29,13 +29,13 @@
             <div>
                 <label for="id_email">{% trans "Admin email" %}</label>
                 <input type="email" name="email" id="id_email" required value="{{ form.email.value|default:'' }}" placeholder="name@example.com">
-                {% if form.email.errors %}<p class="text-xs text-rose-600 mt-1">{{ form.email.errors|join:", " }}</p>{% endif %}
+                {% if form.email.errors %}<p class="text-xs text-rose-700 mt-1">{{ form.email.errors|join:", " }}</p>{% endif %}
             </div>
             <div>
                 <label for="id_display_name">{% trans "Display name (optional)" %}</label>
                 <input type="text" name="display_name" id="id_display_name" value="{{ form.display_name.value|default:'' }}">
             </div>
-            <button type="submit" class="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 text-sm font-bold transition-colors">
+            <button type="submit" class="rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 text-sm font-bold transition-colors">
                 <i class="fa-solid fa-user-plus mr-1"></i>{% trans "Add admin &amp; create invite" %}
             </button>
         </form>
@@ -62,7 +62,7 @@
                         <tr>
                             <td class="px-5 py-3 font-semibold text-slate-800">{{ admin.email }}{% if admin.display_name %} <span class="text-slate-500 font-normal">({{ admin.display_name }})</span>{% endif %}</td>
                             <td class="px-5 py-3"><span class="rounded-full px-2.5 py-1 text-[10px] font-bold {% if admin.is_super_admin %}bg-slate-900 text-white{% else %}bg-emerald-100 text-emerald-800{% endif %}">{{ admin.get_role_display }}</span></td>
-                            <td class="px-5 py-3">{% if admin.is_active %}<span class="text-emerald-700 font-bold text-xs">{% trans "Active" %}</span>{% else %}<span class="text-rose-600 font-bold text-xs">{% trans "Deactivated" %}</span>{% endif %}</td>
+                            <td class="px-5 py-3">{% if admin.is_active %}<span class="text-emerald-700 font-bold text-xs">{% trans "Active" %}</span>{% else %}<span class="text-rose-700 font-bold text-xs">{% trans "Deactivated" %}</span>{% endif %}</td>
                             <td class="px-5 py-3 text-slate-500">{{ admin.invited_by.email|default:"—" }}</td>
                             <td class="px-5 py-3 text-slate-500">{{ admin.last_login_at|date:"d M Y, h:i A"|default:"—" }}</td>
                             <td class="px-5 py-3">
