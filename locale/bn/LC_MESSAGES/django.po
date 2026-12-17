@@ -825,8 +825,6 @@ msgstr "অনুমতি নেই: অ্যাডমিন অ্যাক�
 msgid "Access Denied: Admin accounts use the Admin Panel only."
 msgstr "অনুমতি নেই: অ্যাডমিন অ্যাকাউন্ট শুধু অ্যাডমিন প্যানেল ব্যবহার করতে পারবে।"
 
-
-
 #: core/services/matchmaking.py:165
 msgid "Open tuition job not found."
 msgstr "খোলা টিউশন পোস্ট পাওয়া যায়নি।"
@@ -1111,7 +1109,7 @@ msgid "পাতা খুঁজে পাওয়া যায় নি"
 msgstr "পাতা খুঁজে পাওয়া যায় নি"
 
 #: core/templates/404.html:25
-msgid "দুঃখিত, আপনার অনুরোধ করা পাতা উপস্থিত নেই বা হটায় already হয়েছে।"
+msgid "দুঃখিত, আপনার অনুরোধ করা পাতাটি উপস্থিত নেই বা সরিয়ে ফেলা হয়েছে।"
 msgstr "দুঃখিত, আপনার অনুরোধ করা পাতাটি নেই অথবা সরিয়ে দেওয়া হয়েছে।"
 
 #: core/templates/500.html:7
@@ -4563,3 +4561,429 @@ msgstr "অনুগ্রহ করে ১ থেকে ৫-এর মধ্য
 
 #~ msgid "Schedules"
 #~ msgstr "সময়সূচি"
+
+msgid "Contact & area"
+msgstr "যোগাযোগ ও এলাকা"
+
+msgid "Current studies & subjects"
+msgstr "বর্তমান পড়াশোনা ও বিষয়"
+
+msgid "SSC result"
+msgstr "SSC ফলাফল"
+
+msgid "HSC result"
+msgstr "HSC ফলাফল"
+
+msgid "University record & expected salary"
+msgstr "বিশ্ববিদ্যালয় রেকর্ড ও প্রত্যাশিত বেতন"
+
+msgid "New tuition matches your saved search: %(subject)s"
+msgstr "আপনার সেভ করা সার্চের সাথে নতুন টিউশন মিলেছে: %(subject)s"
+
+msgid "FMHT-%(id)05d · Class %(student_class)s · %(location)s"
+msgstr "FMHT-%(id)05d · শ্রেণি %(student_class)s · %(location)s"
+
+msgid "Mobile bottom navigation"
+msgstr "মোবাইল নিচের নেভিগেশন"
+
+msgid "Jobs"
+msgstr "টিউশন"
+
+msgid "Messages"
+msgstr "বার্তা"
+
+msgid "বাংলায় দেখুন"
+msgstr "বাংলায় দেখুন"
+
+msgid "Toggle dark mode"
+msgstr "ডার্ক মোড চালু/বন্ধ করুন"
+
+msgid "Compare Applicants - FindMyHomeTutor"
+msgstr "আবেদনকারী তুলনা - FindMyHomeTutor"
+
+msgid "Compare Applicants"
+msgstr "আবেদনকারী তুলনা"
+
+msgid "Back to my posts"
+msgstr "আমার পোস্টে ফিরুন"
+
+msgid "Compare applicants side by side"
+msgstr "আবেদনকারীদের পাশাপাশি তুলনা করুন"
+
+msgid "Compare education, expected salary, area, rating and status, then take the next action."
+msgstr "শিক্ষাগত যোগ্যতা, প্রত্যাশিত বেতন, এলাকা, রেটিং ও অবস্থা তুলনা করে পরবর্তী পদক্ষেপ নিন।"
+
+msgid "New tutor"
+msgstr "নতুন টিউটর"
+
+msgid "Expected salary"
+msgstr "প্রত্যাশিত বেতন"
+
+msgid "/month"
+msgstr "/মাস"
+
+msgid "Education"
+msgstr "শিক্ষাগত যোগ্যতা"
+
+msgid "Expertise"
+msgstr "বিষয় দক্ষতা"
+
+msgid "Accept & Chat"
+msgstr "গ্রহণ করুন ও চ্যাট"
+
+msgid "View full profile"
+msgstr "সম্পূর্ণ প্রোফাইল দেখুন"
+
+msgid "No applicants to compare yet"
+msgstr "তুলনা করার মতো কোনো আবেদনকারী নেই"
+
+msgid "When tutors apply to this tuition, you can compare them side by side here."
+msgstr "কোনো টিউটর এই টিউশনে আবেদন করলে এখানে তাদের পাশাপাশি তুলনা করতে পারবেন।"
+
+msgid "আপনার পোস্টে আসা আবেদন Accept & Chat করলে এখানে সরাসরি চ্যাট ও ভিডিও ইন্টারভিউ শুরু হবে।"
+msgstr "আপনার পোস্টে আসা আবেদন Accept & Chat করলে এখানে সরাসরি চ্যাট ও ভিডিও ইন্টারভিউ শুরু হবে।"
+
+msgid "আমার পোস্ট দেখুন"
+msgstr "আমার পোস্ট দেখুন"
+
+msgid "টিউশনে আবেদন করুন; অভিভাবক Accept & Chat করলে এখানে সরাসরি চ্যাট ও ভিডিও ইন্টারভিউ শুরু হবে।"
+msgstr "টিউশনে আবেদন করুন; অভিভাবক Accept & Chat করলে এখানে সরাসরি চ্যাট ও ভিডিও ইন্টারভিউ শুরু হবে।"
+
+msgid "Profile completeness"
+msgstr "প্রোফাইল সম্পূর্ণতা"
+
+msgid "sections complete"
+msgstr "টি সেকশন সম্পূর্ণ"
+
+msgid "add"
+msgstr "যোগ করুন"
+
+msgid "Ready to apply"
+msgstr "আবেদনের জন্য প্রস্তুত"
+
+msgid "Action needed"
+msgstr "পদক্ষেপ প্রয়োজন"
+
+msgid "Add"
+msgstr "যোগ করুন"
+
+msgid "Saved searches & alerts"
+msgstr "সেভ করা সার্চ ও অ্যালার্ট"
+
+msgid "Browse tuitions &rarr;"
+msgstr "টিউশন দেখুন &rarr;"
+
+msgid "Delete saved search"
+msgstr "সেভ করা সার্চ মুছুন"
+
+msgid "Post a tuition"
+msgstr "টিউশন পোস্ট করুন"
+
+msgid "Browse tuitions"
+msgstr "টিউশন দেখুন"
+
+msgid "Compare applicants"
+msgstr "আবেদনকারী তুলনা করুন"
+
+msgid "প্রোফাইলে শিক্ষাগত তথ্য ও বেতন স্পষ্ট থাকলে উপযুক্ত টিউটর দ্রুত আবেদন করেন। পোস্ট রিপোস্ট করলে বেশি টিউটর দেখতে পান।"
+msgstr "প্রোফাইলে শিক্ষাগত তথ্য ও বেতন স্পষ্ট থাকলে উপযুক্ত টিউটর দ্রুত আবেদন করেন। পোস্ট রিপোস্ট করলে বেশি টিউটর দেখতে পান।"
+
+msgid "Interview (Video Call) Lobby - FindMyHomeTutor"
+msgstr "ইন্টারভিউ (ভিডিও কল) লবি - FindMyHomeTutor"
+
+msgid "Back to chat"
+msgstr "চ্যাটে ফিরুন"
+
+msgid "Call ended — duration"
+msgstr "কল শেষ — সময়কাল"
+
+msgid "You can rejoin when you are ready. The other participant will see you return in the room."
+msgstr "প্রস্তুত হলে আবার যোগ দিতে পারবেন। অন্য অংশগ্রহণকারী দেখতে পাবেন আপনি রুমে ফিরেছেন।"
+
+msgid "Pre-join check"
+msgstr "যোগ দেওয়ার আগের যাচাই"
+
+msgid "Test your camera and microphone, then join when you are ready."
+msgstr "ক্যামেরা ও মাইক পরীক্ষা করুন, তারপর প্রস্তুত হলে যোগ দিন।"
+
+msgid "Camera preview is off"
+msgstr "ক্যামেরা প্রিভিউ বন্ধ আছে"
+
+msgid "Click the button below to test your camera and microphone before joining."
+msgstr "যোগ দেওয়ার আগে ক্যামেরা ও মাইক পরীক্ষা করতে নিচের বাটনে ক্লিক করুন।"
+
+msgid "Test camera & mic"
+msgstr "ক্যামেরা ও মাইক পরীক্ষা করুন"
+
+msgid "Stop preview"
+msgstr "প্রিভিউ বন্ধ করুন"
+
+msgid "Use a stable internet connection"
+msgstr "স্থিতিশীল ইন্টারনেট সংযোগ ব্যবহার করুন"
+
+msgid "Find a quiet, well-lit place"
+msgstr "শান্ত ও ভালো আলোওয়ালা জায়গা বেছে নিন"
+
+msgid "Never share passwords or OTPs"
+msgstr "কখনো পাসওয়ার্ড বা OTP শেয়ার করবেন না"
+
+msgid "Tuition details"
+msgstr "টিউশন বিস্তারিত"
+
+msgid "Tutor is waiting in the video room"
+msgstr "টিউটর ভিডিও রুমে অপেক্ষা করছেন"
+
+msgid "Tutor left the room"
+msgstr "টিউটর রুম ছেড়ে গেছেন"
+
+msgid "last session"
+msgstr "শেষ সেশন"
+
+msgid "Tutor has not joined yet. They will see Join Now after you enter."
+msgstr "টিউটর এখনো যোগ দেননি। আপনি রুমে ঢুকলেই তিনি Join Now বাটন দেখতে পাবেন।"
+
+msgid "Guardian is waiting in the video room"
+msgstr "অভিভাবক ভিডিও রুমে অপেক্ষা করছেন"
+
+msgid "Guardian left the room"
+msgstr "অভিভাবক রুম ছেড়ে গেছেন"
+
+msgid "Waiting for the guardian to start the interview. The Join button unlocks once they join."
+msgstr "অভিভাবক ইন্টারভিউ শুরু করার অপেক্ষায়। তিনি যোগ দিলেই Join বাটন চালু হবে।"
+
+msgid "When you join, the other participant is notified in the room."
+msgstr "আপনি যোগ দিলে অন্য অংশগ্রহণকারীকে রুমে জানানো হবে।"
+
+msgid "Leaving posts a timeline update with your last session duration."
+msgstr "রুম ছাড়লে আপনার শেষ সেশনের সময়কালসহ টাইমলাইনে আপডেট পোস্ট হবে।"
+
+msgid "Join Interview (Video Call)"
+msgstr "ইন্টারভিউতে যোগ দিন (ভিডিও কল)"
+
+msgid "Waiting for the other participant to join"
+msgstr "অন্য অংশগ্রহণকারীর যোগ দেওয়ার অপেক্ষায়"
+
+msgid "tuition found"
+msgstr "টি টিউশন পাওয়া গেছে"
+
+msgid "tuitions found"
+msgstr "টি টিউশন পাওয়া গেছে"
+
+msgid "More filters"
+msgstr "আরও ফিল্টার"
+
+msgid "Code, Division, Thana, Ward, Gender, Near me"
+msgstr "কোড, বিভাগ, থানা, ওয়ার্ড, লিঙ্গ, কাছাকাছি"
+
+msgid "Active filters"
+msgstr "সক্রিয় ফিল্টার"
+
+msgid "Active filters:"
+msgstr "সক্রিয় ফিল্টার:"
+
+msgid "Remove filter"
+msgstr "ফিল্টার সরান"
+
+msgid "Clear all"
+msgstr "সব মুছুন"
+
+msgid "Save this filter combination and get notified when a matching tuition is posted."
+msgstr "এই ফিল্টার সংমিশ্রণ সেভ করুন এবং মিলে এমন টিউশন পোস্ট হলে জানানো হবে।"
+
+msgid "Search name (optional)"
+msgstr "সার্চের নাম (ঐচ্ছিক)"
+
+msgid "Save this search"
+msgstr "এই সার্চ সেভ করুন"
+
+msgid "ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন, আপনার এলাকা বাড়ান অথবা নতুন পোস্ট আসার জন্য কিছুক্ষণ পর দেখুন।"
+msgstr "ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন, আপনার এলাকা বাড়ান অথবা নতুন পোস্ট আসার জন্য কিছুক্ষণ পর দেখুন।"
+
+msgid "ফিল্টার রিসেট করুন"
+msgstr "ফিল্টার রিসেট করুন"
+
+msgid "নিরাপত্তা টিপস"
+msgstr "নিরাপত্তা টিপস"
+
+msgid "নিরাপদে টিউটর ও টিউশন নির্বাচন করুন"
+msgstr "নিরাপদে টিউটর ও টিউশন নির্বাচন করুন"
+
+msgid "অভিভাবক ও টিউটর উভয়ের নিরাপত্তা নিশ্চিত করতে এই বিষয়গুলো মেনে চলুন।"
+msgstr "অভিভাবক ও টিউটর উভয়ের নিরাপত্তা নিশ্চিত করতে এই বিষয়গুলো মেনে চলুন।"
+
+msgid "পরিচয় যাচাই করুন"
+msgstr "পরিচয় যাচাই করুন"
+
+msgid "টিউটরের শিক্ষাগত তথ্য, যাচাইকৃত ব্যাজ ও আগের রিভিউ ভালো করে দেখে সিদ্ধান্ত নিন।"
+msgstr "টিউটরের শিক্ষাগত তথ্য, যাচাইকৃত ব্যাজ ও আগের রিভিউ ভালো করে দেখে সিদ্ধান্ত নিন।"
+
+msgid "ভিডিও ইন্টারভিউ ব্যবহার করুন"
+msgstr "ভিডিও ইন্টারভিউ ব্যবহার করুন"
+
+msgid "চ্যাট ও Interview (Video Call) রুমে সরাসরি কথা বলে বিষয়, সময় ও বেতন নিশ্চিত করুন।"
+msgstr "চ্যাট ও Interview (Video Call) রুমে সরাসরি কথা বলে বিষয়, সময় ও বেতন নিশ্চিত করুন।"
+
+msgid "ব্যক্তিগত তথ্য শেয়ার করবেন না"
+msgstr "ব্যক্তিগত তথ্য শেয়ার করবেন না"
+
+msgid "পাসওয়ার্ড, ওটিপি বা ব্যাংক তথ্য কখনো কারো সাথে শেয়ার করবেন না; সন্দেহ হলে রিপোর্ট করুন।"
+msgstr "পাসওয়ার্ড, ওটিপি বা ব্যাংক তথ্য কখনো কারো সাথে শেয়ার করবেন না; সন্দেহ হলে রিপোর্ট করুন।"
+
+msgid "সাধারণ প্রশ্ন"
+msgstr "সাধারণ প্রশ্ন"
+
+msgid "আপনার প্রশ্নের উত্তর"
+msgstr "আপনার প্রশ্নের উত্তর"
+
+msgid "প্ল্যাটফর্ম ব্যবহারের আগে সবচেয়ে বেশি জিজ্ঞাসিত প্রশ্নগুলোর উত্তর দেখে নিন।"
+msgstr "প্ল্যাটফর্ম ব্যবহারের আগে সবচেয়ে বেশি জিজ্ঞাসিত প্রশ্নগুলোর উত্তর দেখে নিন।"
+
+msgid "FindMyHomeTutor ব্যবহার করতে কি টাকা লাগে?"
+msgstr "FindMyHomeTutor ব্যবহার করতে কি টাকা লাগে?"
+
+msgid "না। অভিভাবক ও টিউটর উভয়ের জন্য অ্যাকাউন্ট খোলা, টিউশন পোস্ট, আবেদন, চ্যাট ও ভিডিও ইন্টারভিউ সম্পূর্ণ ফ্রি।"
+msgstr "না। অভিভাবক ও টিউটর উভয়ের জন্য অ্যাকাউন্ট খোলা, টিউশন পোস্ট, আবেদন, চ্যাট ও ভিডিও ইন্টারভিউ সম্পূর্ণ ফ্রি।"
+
+msgid "টিউটর হিসেবে আবেদন করতে কী লাগবে?"
+msgstr "টিউটর হিসেবে আবেদন করতে কী লাগবে?"
+
+msgid "সম্পূর্ণ SSC ও HSC ফলাফল, অন্তত একটি সম্পূর্ণ অনার্স/মাস্টার্স রেকর্ড, যোগাযোগের তথ্য ও প্রত্যাশিত বেতন দিয়ে প্রোফাইল সম্পূর্ণ করলেই আপনি আবেদন করতে পারবেন।"
+msgstr "সম্পূর্ণ SSC ও HSC ফলাফল, অন্তত একটি সম্পূর্ণ অনার্স/মাস্টার্স রেকর্ড, যোগাযোগের তথ্য ও প্রত্যাশিত বেতন দিয়ে প্রোফাইল সম্পূর্ণ করলেই আপনি আবেদন করতে পারবেন।"
+
+msgid "অভিভাবকরা কীভাবে টিউটর বাছাই করবেন?"
+msgstr "অভিভাবকরা কীভাবে টিউটর বাছাই করবেন?"
+
+msgid "আবেদনকারীদের একাডেমিক তথ্য, অভিজ্ঞতা ও রেটিং দেখে Accept &amp; Chat করুন, চ্যাটে কথা বলুন এবং Interview (Video Call) রুমে চূড়ান্ত সিদ্ধান্ত নিন।"
+msgstr "আবেদনকারীদের একাডেমিক তথ্য, অভিজ্ঞতা ও রেটিং দেখে Accept &amp; Chat করুন, চ্যাটে কথা বলুন এবং Interview (Video Call) রুমে চূড়ান্ত সিদ্ধান্ত নিন।"
+
+msgid "কোনো সমস্যা হলে কীভাবে রিপোর্ট করব?"
+msgstr "কোনো সমস্যা হলে কীভাবে রিপোর্ট করব?"
+
+msgid "যেকোনো পোস্ট, টিউটর বা অভিভাবকের পাশে থাকা রিপোর্ট বাটন ব্যবহার করুন। আপনি আপনার রিপোর্টের অবস্থা ও অ্যাডমিন আপডেট ট্র্যাক করতে পারবেন।"
+msgstr "যেকোনো পোস্ট, টিউটর বা অভিভাবকের পাশে থাকা রিপোর্ট বাটন ব্যবহার করুন। আপনি আপনার রিপোর্টের অবস্থা ও অ্যাডমিন আপডেট ট্র্যাক করতে পারবেন।"
+
+msgid "একাডেমিক তথ্য যাচাই"
+msgstr "একাডেমিক তথ্য যাচাই"
+
+msgid "রিয়েল রিভিউ"
+msgstr "রিয়েল রিভিউ"
+
+msgid "নিয়োগের পর অভিভাবকের রেটিং"
+msgstr "নিয়োগের পর অভিভাবকের রেটিং"
+
+msgid "বিভাগ থেকে এলাকা পর্যন্ত বিস্তৃত"
+msgstr "বিভাগ থেকে এলাকা পর্যন্ত বিস্তৃত"
+
+msgid "আপনি এখনো কোনো রিপোর্ট করেননি"
+msgstr "আপনি এখনো কোনো রিপোর্ট করেননি"
+
+msgid "কোনো পোস্ট বা ব্যবহারকারীর সমস্যা হলে রিপোর্ট করুন; এখানে এর অবস্থা ও অ্যাডমিন আপডেট দেখতে পাবেন।"
+msgstr "কোনো পোস্ট বা ব্যবহারকারীর সমস্যা হলে রিপোর্ট করুন; এখানে এর অবস্থা ও অ্যাডমিন আপডেট দেখতে পাবেন।"
+
+msgid "রিপোর্ট করুন"
+msgstr "রিপোর্ট করুন"
+
+msgid "No messages yet"
+msgstr "এখনো কোনো বার্তা নেই"
+
+msgid "Say hello, share a convenient time, or use a quick reply below to start the conversation."
+msgstr "শুরু করতে হ্যালো বলুন, সুবিধাজনক সময় জানান অথবা নিচের কুইক রিপ্লাই ব্যবহার করুন।"
+
+msgid "Assalamu Alaikum, when are you available for the interview?"
+msgstr "আসসালামু আলাইকুম, ইন্টারভিউয়ের জন্য কখন সুবিধা হয়?"
+
+msgid "I am available today after 5 PM."
+msgstr "আজ বিকেল ৫টার পরে আমি ফ্রি আছি।"
+
+msgid "Could we adjust the class time?"
+msgstr "ক্লাসের সময় কি একটু ঠিক করা যায়?"
+
+msgid "Thank you!"
+msgstr "ধন্যবাদ!"
+
+msgid "Quick replies"
+msgstr "কুইক রিপ্লাই"
+
+msgid "Application progress"
+msgstr "আবেদনের অগ্রগতি"
+
+msgid "Applied"
+msgstr "আবেদন করা হয়েছে"
+
+msgid "Not selected"
+msgstr "নির্বাচিত হননি"
+
+msgid "Next step: the guardian will review your application. You can withdraw if you change your mind."
+msgstr "পরবর্তী ধাপ: অভিভাবক আপনার আবেদন পর্যালোচনা করবেন। মন পরিবর্তন হলে আপনি প্রত্যাহার করতে পারবেন।"
+
+msgid "Next step: chat with the guardian to agree on a time, then join the interview when they start the video call."
+msgstr "পরবর্তী ধাপ: সময় ঠিক করতে অভিভাবকের সাথে চ্যাট করুন, তারপর তিনি ভিডিও কল শুরু করলে ইন্টারভিউতে যোগ দিন।"
+
+msgid "Next step: join the video interview when the guardian is in the room."
+msgstr "পরবর্তী ধাপ: অভিভাবক রুমে থাকলে ভিডিও ইন্টারভিউতে যোগ দিন।"
+
+msgid "You are hired! Coordinate the first class with the guardian in chat."
+msgstr "আপনি নিয়োগ পেয়েছেন! চ্যাটে অভিভাবকের সাথে প্রথম ক্লাসের সময় ঠিক করুন।"
+
+msgid "This application was not selected. Keep browsing other tuitions that match your subjects."
+msgstr "এই আবেদনটি নির্বাচিত হয়নি। আপনার বিষয়ের সাথে মেলে এমন অন্য টিউশন দেখতে থাকুন।"
+
+msgid "You withdrew this application. You can apply to other open tuitions anytime."
+msgstr "আপনি এই আবেদন প্রত্যাহার করেছেন। যেকোনো সময় অন্য খোলা টিউশনে আবেদন করতে পারবেন।"
+
+msgid "Next step: the guardian will update you here after the interview."
+msgstr "পরবর্তী ধাপ: ইন্টারভিউয়ের পর অভিভাবক এখানে আপনাকে জানাবেন।"
+
+msgid "Code"
+msgstr "কোড"
+
+msgid "Upazila"
+msgstr "উপজেলা"
+
+msgid "Ward"
+msgstr "ওয়ার্ড"
+
+msgid "On"
+msgstr "চালু"
+
+msgid "Saved search"
+msgstr "সেভ করা সার্চ"
+
+msgid "মূল কন্টেন্টে যান"
+msgstr "মূল কন্টেন্টে যান"
+
+msgid "প্রধান নেভিগেশন"
+msgstr "প্রধান নেভিগেশন"
+
+msgid "০% ফি"
+msgstr "০% ফি"
+
+msgid "Hello %(name)s,\n\n"
+msgstr "হ্যালো %(name)s,\n\n"
+
+msgid "Search saved — we will alert you when a matching tuition is posted."
+msgstr "সার্চ সেভ হয়েছে — নতুন মিল পেলে জানানো হবে।"
+
+msgid "Saved search removed."
+msgstr "সেভ করা সার্চ মুছে ফেলা হয়েছে।"
+
+msgid "Close notification"
+msgstr "নোটিফিকেশন বন্ধ করুন"
+
+msgid "Dark mode"
+msgstr "ডার্ক মোড"
+
+msgid "Light mode"
+msgstr "লাইট মোড"
+
+msgid "Checking camera and microphone…"
+msgstr "ক্যামেরা ও মাইক পরীক্ষা করা হচ্ছে…"
+
+msgid "Camera and mic look good ✓"
+msgstr "ক্যামেরা ও মাইক ঠিক আছে ✓"
+
+msgid "Allow camera/mic permission or check your browser settings."
+msgstr "ক্যামেরা/মাইক ব্যবহারের অনুমতি দিন অথবা ব্রাউজার সেটিংস দেখুন।"
+
+msgid "Camera preview is not supported in this browser."
+msgstr "এই ব্রাউজারে ক্যামেরা পরীক্ষা সমর্থিত নয়।"

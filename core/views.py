@@ -1,5 +1,6 @@
 import re
 from datetime import timedelta
+from urllib.parse import urlencode
 
 from django.contrib.auth.decorators import login_required
 from django.core.cache import cache
@@ -20,7 +21,7 @@ from .forms import (
     TutorProfileForm,
 )
 from . import bd_locations
-from .models import Application, Message, Notification, Profile, TuitionJobPost, TutorProfile
+from .models import Application, Message, Notification, Profile, SavedSearch, TuitionJobPost, TutorProfile
 from .services.admin_panel import get_admin_profile
 from .services.daily import get_interview_embed_url
 from .services.matchmaking import (
@@ -33,10 +34,12 @@ from .services.matchmaking import (
     is_tutor_profile_complete,
     join_video_room_tx,
     leave_video_room_tx,
+    notify_saved_searches_for_job,
     reject_application_tx,
     send_chat_message_tx,
     shortlist_application_tx,
     submit_review_tx,
+    tutor_profile_completeness,
     update_job_status_tx,
     withdraw_application_tx,
 )
@@ -296,10 +299,15 @@ def dashboard_home_view(request):
     if not profile.role:
         return redirect('select_role')
 
+    saved_searches = list(SavedSearch.objects.filter(user=request.user)[:6])
+    for saved in saved_searches:
+        saved.run_querystring = urlencode(saved.filters)
+
     context = {
         'profile': profile,
         'unread_notifications': Notification.objects.filter(recipient=request.user, is_read=False).count(),
         'recent_notifications': Notification.objects.filter(recipient=request.user)[:6],
+        'saved_searches': saved_searches,
     }
 
     if profile.role == 'GUARDIAN':
@@ -321,6 +329,7 @@ def dashboard_home_view(request):
             ).count()
             context['tutor_profile'] = tutor_profile
             context['is_profile_incomplete'] = not is_tutor_profile_complete(tutor_profile)
+            context['profile_completeness'] = tutor_profile_completeness(tutor_profile)
         except TutorProfile.DoesNotExist:
             context['total_applications'] = 0
             context['available_jobs'] = 0
@@ -545,6 +554,58 @@ def job_board_view(request):
         tutor_profile and (not tutor_profile.city or not tutor_profile.current_area)
     )
 
+    # Active filter chips with individual remove links.
+    filter_labels = [
+        ('q', _("Search")),
+        ('code', _("Code")),
+        ('student_class', _("Class")),
+        ('location', _("Area")),
+        ('medium', _("Medium")),
+        ('gender', _("Gender")),
+        ('near_me', _("Near me")),
+        ('division', _("Division")),
+        ('district', _("District")),
+        ('upazila', _("Upazila")),
+        ('ward_union', _("Ward")),
+        ('area', _("Area")),
+    ]
+    base_qp = request.GET.copy()
+    base_qp.pop('page', None)
+    active_filters = []
+    for key, label in filter_labels:
+        value = (base_qp.get(key) or '').strip()
+        if not value:
+            continue
+        if key == 'near_me' and not near_me_active:
+            continue
+        if key == 'gender':
+            value = {'MALE': _("Male"), 'FEMALE': _("Female"), 'ANY': _("Any")}.get(value, value)
+        elif key == 'near_me':
+            value = _("On")
+        params = base_qp.copy()
+        params.pop(key, None)
+        if key == 'upazila':
+            params.pop('thana', None)
+        remove_url = reverse('job_board') + (('?' + params.urlencode()) if params else '')
+        active_filters.append({
+            'key': key,
+            'label': label,
+            'value': value,
+            'remove_url': remove_url,
+        })
+
+    saved_searches = []
+    can_save_search = bool(
+        request.user.is_authenticated and viewer_profile and viewer_profile.role in ('TUTOR', 'GUARDIAN') and not is_admin_viewer
+    )
+    if can_save_search:
+        saved_searches = list(SavedSearch.objects.filter(user=request.user)[:8])
+        for saved in saved_searches:
+            saved.run_querystring = urlencode(saved.filters)
+    save_params = base_qp.copy()
+    save_params.pop('saved', None)
+    save_querystring = save_params.urlencode()
+
     context = {
         'jobs': page_obj,
         'page_obj': page_obj,
@@ -555,6 +616,10 @@ def job_board_view(request):
         'is_tutor_viewer': is_tutor_viewer,
         'is_admin_viewer': is_admin_viewer,
         'is_guardian_viewer': is_guardian_viewer,
+        'has_advanced_filters': bool(
+            code_filter or gender_filter or near_me_active
+            or any((geo_filters.get(k) or '').strip() for k in ('division', 'district', 'upazila', 'ward_union', 'area'))
+        ),
         'tutor_profile': tutor_profile,
         'tutor_profile_complete': tutor_profile_complete,
         'needs_preferred_area': needs_preferred_area,
@@ -576,6 +641,12 @@ def job_board_view(request):
         'upazila_filter': geo_filters['upazila'],
         'ward_union_filter': geo_filters['ward_union'],
         'area_filter': geo_filters['area'],
+        'active_filters': active_filters,
+        'saved_searches': saved_searches,
+        'can_save_search': can_save_search,
+        'save_querystring': save_querystring,
+        'search_saved_ok': request.GET.get('saved') == '1',
+        'search_deleted_ok': request.GET.get('deleted') == '1',
         **_geo_context(geo_filters),
     }
     return render(request, 'core/job_board.html', context)
@@ -593,7 +664,12 @@ def guardian_dashboard_view(request):
         .prefetch_related(
             Prefetch(
                 'applications',
-                queryset=Application.objects.select_related('tutor__profile__user').order_by('-created_at'),
+                queryset=Application.objects.select_related('tutor__profile__user')
+                .annotate(
+                    tutor_avg_rating=Avg('tutor__reviews__rating'),
+                    tutor_review_count=Count('tutor__reviews', distinct=True),
+                )
+                .order_by('-created_at'),
             )
         )
         .order_by('-created_at')
@@ -695,12 +771,17 @@ def profile_edit_view(request):
         form = TutorProfileForm(instance=tutor)
 
     current_year = timezone.localdate().year
+    open_tab = request.GET.get('tab', '')
+    if open_tab not in ('personal', 'academic'):
+        open_tab = ''
     return render(
         request,
         'core/profile_edit.html',
         {'tutor': tutor, 'form': form, 'message_warning': warning_msg,
          'education_years': list(range(current_year, 1979, -1)),
          'expected_years': list(range(current_year + 6, 1979, -1)),
+         'open_tab': open_tab,
+         'focus_field': request.GET.get('focus', ''),
          **_geo_context(_form_geo_values(request, tutor))},
     )
 
@@ -721,6 +802,7 @@ def create_job_view(request):
             job.guardian = profile
             job.status = 'OPEN'
             job.save()
+            notify_saved_searches_for_job(job)
             return redirect('guardian_dashboard')
     else:
         form = TuitionJobPostForm()
@@ -859,6 +941,9 @@ def structured_chat_view(request, app_id):
     messages_list = application.messages.select_related('sender').all()
     last_message_id = messages_list.last().id if messages_list else 0
 
+    tutor_review_stats = application.tutor.reviews.aggregate(
+        avg_rating=Avg('rating'), review_count=Count('id'),
+    )
     context = {
         'application': application,
         'job': application.job_post,
@@ -867,6 +952,8 @@ def structured_chat_view(request, app_id):
         'chat_messages': messages_list,
         'last_message_id': last_message_id,
         'guardian_user_id': application.job_post.guardian.user_id,
+        'tutor_avg_rating': tutor_review_stats['avg_rating'],
+        'tutor_review_count': tutor_review_stats['review_count'],
         **_video_presence_context(application, profile.role),
     }
     return render(request, 'core/structured_chat.html', context)
@@ -956,14 +1043,33 @@ def interview_room_view(request, app_id):
     ):
         return _redirect_response(request, reverse('structured_chat', args=[app_id]))
 
-    # Entering the room counts as presence; the room page heartbeats to keep
-    # it fresh. Route through the join transaction so session start/stale
-    # expiry bookkeeping stays in one place (no-op refresh when already in).
+    # Pre-join lobby: a participant who has not yet joined sees a camera/mic
+    # check and an explicit "Join Interview" button instead of being silently
+    # marked present on page load. Joining itself goes through
+    # join_video_room_tx (which records presence/session start).
     if application.status in Application.VIDEO_JOINABLE_STATUSES:
         try:
-            application = join_video_room_tx(profile, application.id)
+            finalize_stale_video_sessions_tx(profile, application.id)
         except MatchmakingError:
-            return _redirect_response(request, reverse('structured_chat', args=[app_id]))
+            pass
+        application.refresh_from_db()
+    presence = _video_presence_context(application, profile.role)
+    if application.status in Application.VIDEO_JOINABLE_STATUSES and not presence['own_in_room']:
+        lobby_context = {
+            'application': application,
+            'job': application.job_post,
+            'tutor': application.tutor,
+            'role': profile.role,
+            'guardian_last_duration': application.guardian_last_session_duration,
+            'tutor_last_duration': application.tutor_last_session_duration,
+            'own_last_duration': (
+                application.guardian_last_session_duration
+                if profile.role == 'GUARDIAN'
+                else application.tutor_last_session_duration
+            ),
+            **presence,
+        }
+        return render(request, 'core/interview_lobby.html', lobby_context)
 
     embed_url = get_interview_embed_url(
         application,
@@ -980,7 +1086,7 @@ def interview_room_view(request, app_id):
         'embed_url': embed_url,
         'existing_review': existing_review,
         'review_form': ReviewForm() if (profile.role == 'GUARDIAN' and application.status == 'HIRED' and not existing_review) else None,
-        **_video_presence_context(application, profile.role),
+        **presence,
     }
     return render(request, 'core/interview_room.html', context)
 
@@ -1014,6 +1120,10 @@ def reject_tutor_view(request, app_id):
 
     if request.POST.get('next') == 'guardian_dashboard':
         return _redirect_response(request, reverse('guardian_dashboard'))
+    if request.POST.get('next') == 'guardian_compare':
+        job_post_id = Application.objects.filter(id=app_id).values_list('job_post_id', flat=True).first()
+        if job_post_id:
+            return _redirect_response(request, reverse('guardian_compare', args=[job_post_id]))
     return _redirect_response(request, reverse('interview_room', args=[app_id]))
 
 
@@ -1192,6 +1302,85 @@ def submit_review_view(request, app_id):
         return HttpResponse(exc.message, status=exc.status_code)
 
     return _redirect_response(request, reverse('interview_room', args=[app_id]))
+
+
+@login_required
+@require_POST
+def save_saved_search_view(request):
+    """Save the current job-board filter combination for quick reuse + alerts."""
+    profile, err = _require_profile(request)
+    if err:
+        return err
+    if profile.role not in ('GUARDIAN', 'TUTOR') or get_admin_profile(request.user) is not None:
+        return _forbidden(request, _("Access Denied: Role not configured."))
+
+    allowed_keys = (
+        'q', 'code', 'student_class', 'location', 'medium', 'gender',
+        'division', 'district', 'upazila', 'ward_union', 'area', 'near_me',
+    )
+    filters = {}
+    for key in allowed_keys:
+        value = (request.POST.get(key) or '').strip()
+        if value:
+            if key == 'near_me':
+                value = '1'
+            filters[key] = value
+
+    if not filters:
+        return _redirect_response(request, reverse('job_board'))
+
+    name = (request.POST.get('name') or '').strip()[:120]
+    if not name:
+        parts = [filters.get('q'), filters.get('student_class'), filters.get('location') or filters.get('area')]
+        name = ' · '.join(p for p in parts if p)[:120] or _("Saved search")
+
+    existing = SavedSearch.objects.filter(user=request.user, filters=filters).first()
+    if existing is not None:
+        existing.name = name
+        existing.notify = True
+        existing.save(update_fields=['name', 'notify'])
+    else:
+        SavedSearch.objects.create(user=request.user, name=name, filters=filters, notify=True)
+    return _redirect_response(request, reverse('job_board') + '?saved=1')
+
+
+@login_required
+@require_POST
+def delete_saved_search_view(request, search_id):
+    """Delete one of the caller's saved searches."""
+    profile, err = _require_profile(request)
+    if err:
+        return err
+    SavedSearch.objects.filter(id=search_id, user=request.user).delete()
+    next_url = request.POST.get('next') or reverse('job_board')
+    if not next_url.startswith('/') or next_url.startswith('//'):
+        next_url = reverse('job_board')
+    separator = '&' if '?' in next_url else '?'
+    return _redirect_response(request, f"{next_url}{separator}deleted=1")
+
+
+@login_required
+def guardian_compare_view(request, job_id):
+    """Side-by-side comparison of all applicants for one guardian job post."""
+    profile, err = _require_profile(request, expected_role='GUARDIAN')
+    if err:
+        return err
+    job = get_object_or_404(TuitionJobPost, id=job_id, guardian=profile)
+    applications = list(
+        Application.objects.filter(job_post=job)
+        .exclude(status='WITHDRAWN')
+        .select_related('tutor__profile__user')
+        .annotate(
+            tutor_avg_rating=Avg('tutor__reviews__rating'),
+            tutor_review_count=Count('tutor__reviews', distinct=True),
+        )
+        .order_by('-created_at')
+    )
+    return render(
+        request,
+        'core/compare_applicants.html',
+        {'job': job, 'applications': applications, 'profile': profile},
+    )
 
 
 @login_required

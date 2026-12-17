@@ -380,6 +380,20 @@
         if (academicTab.querySelector('[aria-invalid="true"]') && !personalTab.querySelector('[aria-invalid="true"]')) {
             switchTab('academic');
         }
+        // Deep link from the dashboard completeness meter: open the right tab
+        // and focus the missing field.
+        const requestedTab = "{{ open_tab|escapejs }}";
+        const focusField = "{{ focus_field|escapejs }}";
+        if (requestedTab === 'academic' || requestedTab === 'personal') {
+            switchTab(requestedTab);
+        }
+        if (focusField) {
+            const target = document.getElementById(focusField);
+            if (target) {
+                target.scrollIntoView({ block: 'center', behavior: 'smooth' });
+                try { target.focus({ preventScroll: true }); } catch (e) { target.focus(); }
+            }
+        }
     })();
 </script>
 {% endblock %}

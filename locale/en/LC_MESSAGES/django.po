@@ -814,12 +814,11 @@ msgstr "Your guardian account has been banned."
 #: core/services/matchmaking.py:151
 msgid "Your account has been banned. You cannot apply for jobs."
 msgstr "Your account has been banned. You cannot apply for jobs."
+
 msgid "Access Denied: Admin accounts cannot apply for tuition."
 msgstr "Access Denied: Admin accounts cannot apply for tuition."
 msgid "Access Denied: Admin accounts use the Admin Panel only."
 msgstr "Access Denied: Admin accounts use the Admin Panel only."
-
-
 
 #: core/services/matchmaking.py:165
 msgid "Open tuition job not found."
@@ -1104,7 +1103,7 @@ msgid "পাতা খুঁজে পাওয়া যায় নি"
 msgstr "Page not found"
 
 #: core/templates/404.html:25
-msgid "দুঃখিত, আপনার অনুরোধ করা পাতা উপস্থিত নেই বা হটায় already হয়েছে।"
+msgid "দুঃখিত, আপনার অনুরোধ করা পাতাটি উপস্থিত নেই বা সরিয়ে ফেলা হয়েছে।"
 msgstr "Sorry, the page you're looking for doesn't exist or has been removed."
 
 #: core/templates/500.html:7
@@ -4560,3 +4559,429 @@ msgstr "Please enter a valid rating between 1 and 5."
 
 #~ msgid "Schedules"
 #~ msgstr "Schedules"
+
+msgid "Contact & area"
+msgstr "Contact & area"
+
+msgid "Current studies & subjects"
+msgstr "Current studies & subjects"
+
+msgid "SSC result"
+msgstr "SSC result"
+
+msgid "HSC result"
+msgstr "HSC result"
+
+msgid "University record & expected salary"
+msgstr "University record & expected salary"
+
+msgid "New tuition matches your saved search: %(subject)s"
+msgstr "New tuition matches your saved search: %(subject)s"
+
+msgid "FMHT-%(id)05d · Class %(student_class)s · %(location)s"
+msgstr "FMHT-%(id)05d · Class %(student_class)s · %(location)s"
+
+msgid "Mobile bottom navigation"
+msgstr "Mobile bottom navigation"
+
+msgid "Jobs"
+msgstr "Jobs"
+
+msgid "Messages"
+msgstr "Messages"
+
+msgid "বাংলায় দেখুন"
+msgstr "View in Bangla"
+
+msgid "Toggle dark mode"
+msgstr "Toggle dark mode"
+
+msgid "Compare Applicants - FindMyHomeTutor"
+msgstr "Compare Applicants - FindMyHomeTutor"
+
+msgid "Compare Applicants"
+msgstr "Compare Applicants"
+
+msgid "Back to my posts"
+msgstr "Back to my posts"
+
+msgid "Compare applicants side by side"
+msgstr "Compare applicants side by side"
+
+msgid "Compare education, expected salary, area, rating and status, then take the next action."
+msgstr "Compare education, expected salary, area, rating and status, then take the next action."
+
+msgid "New tutor"
+msgstr "New tutor"
+
+msgid "Expected salary"
+msgstr "Expected salary"
+
+msgid "/month"
+msgstr "/month"
+
+msgid "Education"
+msgstr "Education"
+
+msgid "Expertise"
+msgstr "Expertise"
+
+msgid "Accept & Chat"
+msgstr "Accept & Chat"
+
+msgid "View full profile"
+msgstr "View full profile"
+
+msgid "No applicants to compare yet"
+msgstr "No applicants to compare yet"
+
+msgid "When tutors apply to this tuition, you can compare them side by side here."
+msgstr "When tutors apply to this tuition, you can compare them side by side here."
+
+msgid "আপনার পোস্টে আসা আবেদন Accept & Chat করলে এখানে সরাসরি চ্যাট ও ভিডিও ইন্টারভিউ শুরু হবে।"
+msgstr "Accept & Chat on applications to your posts to start chatting and video interviews here."
+
+msgid "আমার পোস্ট দেখুন"
+msgstr "View my posts"
+
+msgid "টিউশনে আবেদন করুন; অভিভাবক Accept & Chat করলে এখানে সরাসরি চ্যাট ও ভিডিও ইন্টারভিউ শুরু হবে।"
+msgstr "Apply to tuitions; once the guardian accepts and starts a chat, your conversation and video interview will start here."
+
+msgid "Profile completeness"
+msgstr "Profile completeness"
+
+msgid "sections complete"
+msgstr "sections complete"
+
+msgid "add"
+msgstr "add"
+
+msgid "Ready to apply"
+msgstr "Ready to apply"
+
+msgid "Action needed"
+msgstr "Action needed"
+
+msgid "Add"
+msgstr "Add"
+
+msgid "Saved searches & alerts"
+msgstr "Saved searches & alerts"
+
+msgid "Browse tuitions &rarr;"
+msgstr "Browse tuitions &rarr;"
+
+msgid "Delete saved search"
+msgstr "Delete saved search"
+
+msgid "Post a tuition"
+msgstr "Post a tuition"
+
+msgid "Browse tuitions"
+msgstr "Browse tuitions"
+
+msgid "Compare applicants"
+msgstr "Compare applicants"
+
+msgid "প্রোফাইলে শিক্ষাগত তথ্য ও বেতন স্পষ্ট থাকলে উপযুক্ত টিউটর দ্রুত আবেদন করেন। পোস্ট রিপোস্ট করলে বেশি টিউটর দেখতে পান।"
+msgstr "Clear education details and salary help suitable tutors apply faster. Reposting your tuition gets more visibility."
+
+msgid "Interview (Video Call) Lobby - FindMyHomeTutor"
+msgstr "Interview (Video Call) Lobby - FindMyHomeTutor"
+
+msgid "Back to chat"
+msgstr "Back to chat"
+
+msgid "Call ended — duration"
+msgstr "Call ended — duration"
+
+msgid "You can rejoin when you are ready. The other participant will see you return in the room."
+msgstr "You can rejoin when you are ready. The other participant will see you return in the room."
+
+msgid "Pre-join check"
+msgstr "Pre-join check"
+
+msgid "Test your camera and microphone, then join when you are ready."
+msgstr "Test your camera and microphone, then join when you are ready."
+
+msgid "Camera preview is off"
+msgstr "Camera preview is off"
+
+msgid "Click the button below to test your camera and microphone before joining."
+msgstr "Click the button below to test your camera and microphone before joining."
+
+msgid "Test camera & mic"
+msgstr "Test camera & mic"
+
+msgid "Stop preview"
+msgstr "Stop preview"
+
+msgid "Use a stable internet connection"
+msgstr "Use a stable internet connection"
+
+msgid "Find a quiet, well-lit place"
+msgstr "Find a quiet, well-lit place"
+
+msgid "Never share passwords or OTPs"
+msgstr "Never share passwords or OTPs"
+
+msgid "Tuition details"
+msgstr "Tuition details"
+
+msgid "Tutor is waiting in the video room"
+msgstr "Tutor is waiting in the video room"
+
+msgid "Tutor left the room"
+msgstr "Tutor left the room"
+
+msgid "last session"
+msgstr "last session"
+
+msgid "Tutor has not joined yet. They will see Join Now after you enter."
+msgstr "Tutor has not joined yet. They will see Join Now after you enter."
+
+msgid "Guardian is waiting in the video room"
+msgstr "Guardian is waiting in the video room"
+
+msgid "Guardian left the room"
+msgstr "Guardian left the room"
+
+msgid "Waiting for the guardian to start the interview. The Join button unlocks once they join."
+msgstr "Waiting for the guardian to start the interview. The Join button unlocks once they join."
+
+msgid "When you join, the other participant is notified in the room."
+msgstr "When you join, the other participant is notified in the room."
+
+msgid "Leaving posts a timeline update with your last session duration."
+msgstr "Leaving posts a timeline update with your last session duration."
+
+msgid "Join Interview (Video Call)"
+msgstr "Join Interview (Video Call)"
+
+msgid "Waiting for the other participant to join"
+msgstr "Waiting for the other participant to join"
+
+msgid "tuition found"
+msgstr "tuition found"
+
+msgid "tuitions found"
+msgstr "tuitions found"
+
+msgid "More filters"
+msgstr "More filters"
+
+msgid "Code, Division, Thana, Ward, Gender, Near me"
+msgstr "Code, Division, Thana, Ward, Gender, Near me"
+
+msgid "Active filters"
+msgstr "Active filters"
+
+msgid "Active filters:"
+msgstr "Active filters:"
+
+msgid "Remove filter"
+msgstr "Remove filter"
+
+msgid "Clear all"
+msgstr "Clear all"
+
+msgid "Save this filter combination and get notified when a matching tuition is posted."
+msgstr "Save this filter combination and get notified when a matching tuition is posted."
+
+msgid "Search name (optional)"
+msgstr "Search name (optional)"
+
+msgid "Save this search"
+msgstr "Save this search"
+
+msgid "ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন, আপনার এলাকা বাড়ান অথবা নতুন পোস্ট আসার জন্য কিছুক্ষণ পর দেখুন।"
+msgstr "Try changing filters, widen your area, or check back later for new posts."
+
+msgid "ফিল্টার রিসেট করুন"
+msgstr "Reset filters"
+
+msgid "নিরাপত্তা টিপস"
+msgstr "Safety tips"
+
+msgid "নিরাপদে টিউটর ও টিউশন নির্বাচন করুন"
+msgstr "Choose a tutor or tuition safely"
+
+msgid "অভিভাবক ও টিউটর উভয়ের নিরাপত্তা নিশ্চিত করতে এই বিষয়গুলো মেনে চলুন।"
+msgstr "Follow these guidelines to keep both guardians and tutors safe."
+
+msgid "পরিচয় যাচাই করুন"
+msgstr "Verify identity"
+
+msgid "টিউটরের শিক্ষাগত তথ্য, যাচাইকৃত ব্যাজ ও আগের রিভিউ ভালো করে দেখে সিদ্ধান্ত নিন।"
+msgstr "Review the tutor's education, verified badge and previous reviews before deciding."
+
+msgid "ভিডিও ইন্টারভিউ ব্যবহার করুন"
+msgstr "Use the video interview"
+
+msgid "চ্যাট ও Interview (Video Call) রুমে সরাসরি কথা বলে বিষয়, সময় ও বেতন নিশ্চিত করুন।"
+msgstr "Talk directly in chat and the Interview (Video Call) room to confirm subjects, schedule and salary."
+
+msgid "ব্যক্তিগত তথ্য শেয়ার করবেন না"
+msgstr "Never share personal credentials"
+
+msgid "পাসওয়ার্ড, ওটিপি বা ব্যাংক তথ্য কখনো কারো সাথে শেয়ার করবেন না; সন্দেহ হলে রিপোর্ট করুন।"
+msgstr "Never share passwords, OTPs or bank details with anyone; report anything suspicious."
+
+msgid "সাধারণ প্রশ্ন"
+msgstr "Frequently asked questions"
+
+msgid "আপনার প্রশ্নের উত্তর"
+msgstr "Answers to your questions"
+
+msgid "প্ল্যাটফর্ম ব্যবহারের আগে সবচেয়ে বেশি জিজ্ঞাসিত প্রশ্নগুলোর উত্তর দেখে নিন।"
+msgstr "Read the most common questions before using the platform."
+
+msgid "FindMyHomeTutor ব্যবহার করতে কি টাকা লাগে?"
+msgstr "Is FindMyHomeTutor free to use?"
+
+msgid "না। অভিভাবক ও টিউটর উভয়ের জন্য অ্যাকাউন্ট খোলা, টিউশন পোস্ট, আবেদন, চ্যাট ও ভিডিও ইন্টারভিউ সম্পূর্ণ ফ্রি।"
+msgstr "No. Creating an account, posting tuitions, applying, chatting and video interviews are completely free for both guardians and tutors."
+
+msgid "টিউটর হিসেবে আবেদন করতে কী লাগবে?"
+msgstr "What do I need to apply as a tutor?"
+
+msgid "সম্পূর্ণ SSC ও HSC ফলাফল, অন্তত একটি সম্পূর্ণ অনার্স/মাস্টার্স রেকর্ড, যোগাযোগের তথ্য ও প্রত্যাশিত বেতন দিয়ে প্রোফাইল সম্পূর্ণ করলেই আপনি আবেদন করতে পারবেন।"
+msgstr "Complete your profile with full SSC and HSC results, at least one complete Honours/Masters record, contact details and expected salary to apply."
+
+msgid "অভিভাবকরা কীভাবে টিউটর বাছাই করবেন?"
+msgstr "How do guardians choose a tutor?"
+
+msgid "আবেদনকারীদের একাডেমিক তথ্য, অভিজ্ঞতা ও রেটিং দেখে Accept &amp; Chat করুন, চ্যাটে কথা বলুন এবং Interview (Video Call) রুমে চূড়ান্ত সিদ্ধান্ত নিন।"
+msgstr "Review applicants' education, experience and ratings, Accept & Chat, talk in chat and make the final decision in the Interview (Video Call) room."
+
+msgid "কোনো সমস্যা হলে কীভাবে রিপোর্ট করব?"
+msgstr "How do I report a problem?"
+
+msgid "যেকোনো পোস্ট, টিউটর বা অভিভাবকের পাশে থাকা রিপোর্ট বাটন ব্যবহার করুন। আপনি আপনার রিপোর্টের অবস্থা ও অ্যাডমিন আপডেট ট্র্যাক করতে পারবেন।"
+msgstr "Use the report button next to any post, tutor or guardian. You can track your report status and admin updates."
+
+msgid "একাডেমিক তথ্য যাচাই"
+msgstr "Verified academic details"
+
+msgid "রিয়েল রিভিউ"
+msgstr "Real reviews"
+
+msgid "নিয়োগের পর অভিভাবকের রেটিং"
+msgstr "Guardian ratings after hiring"
+
+msgid "বিভাগ থেকে এলাকা পর্যন্ত বিস্তৃত"
+msgstr "From division down to area"
+
+msgid "আপনি এখনো কোনো রিপোর্ট করেননি"
+msgstr "You have not filed any reports yet"
+
+msgid "কোনো পোস্ট বা ব্যবহারকারীর সমস্যা হলে রিপোর্ট করুন; এখানে এর অবস্থা ও অ্যাডমিন আপডেট দেখতে পাবেন।"
+msgstr "Report any post or user issue; you can track its status and admin updates here."
+
+msgid "রিপোর্ট করুন"
+msgstr "File a report"
+
+msgid "No messages yet"
+msgstr "No messages yet"
+
+msgid "Say hello, share a convenient time, or use a quick reply below to start the conversation."
+msgstr "Say hello, share a convenient time, or use a quick reply below to start the conversation."
+
+msgid "Assalamu Alaikum, when are you available for the interview?"
+msgstr "Assalamu Alaikum, when are you available for the interview?"
+
+msgid "I am available today after 5 PM."
+msgstr "I am available today after 5 PM."
+
+msgid "Could we adjust the class time?"
+msgstr "Could we adjust the class time?"
+
+msgid "Thank you!"
+msgstr "Thank you!"
+
+msgid "Quick replies"
+msgstr "Quick replies"
+
+msgid "Application progress"
+msgstr "Application progress"
+
+msgid "Applied"
+msgstr "Applied"
+
+msgid "Not selected"
+msgstr "Not selected"
+
+msgid "Next step: the guardian will review your application. You can withdraw if you change your mind."
+msgstr "Next step: the guardian will review your application. You can withdraw if you change your mind."
+
+msgid "Next step: chat with the guardian to agree on a time, then join the interview when they start the video call."
+msgstr "Next step: chat with the guardian to agree on a time, then join the interview when they start the video call."
+
+msgid "Next step: join the video interview when the guardian is in the room."
+msgstr "Next step: join the video interview when the guardian is in the room."
+
+msgid "You are hired! Coordinate the first class with the guardian in chat."
+msgstr "You are hired! Coordinate the first class with the guardian in chat."
+
+msgid "This application was not selected. Keep browsing other tuitions that match your subjects."
+msgstr "This application was not selected. Keep browsing other tuitions that match your subjects."
+
+msgid "You withdrew this application. You can apply to other open tuitions anytime."
+msgstr "You withdrew this application. You can apply to other open tuitions anytime."
+
+msgid "Next step: the guardian will update you here after the interview."
+msgstr "Next step: the guardian will update you here after the interview."
+
+msgid "Code"
+msgstr "Code"
+
+msgid "Upazila"
+msgstr "Upazila"
+
+msgid "Ward"
+msgstr "Ward"
+
+msgid "On"
+msgstr "On"
+
+msgid "Saved search"
+msgstr "Saved search"
+
+msgid "মূল কন্টেন্টে যান"
+msgstr "Skip to main content"
+
+msgid "প্রধান নেভিগেশন"
+msgstr "Main navigation"
+
+msgid "০% ফি"
+msgstr "0% fee"
+
+msgid "Hello %(name)s,\n\n"
+msgstr "Hello %(name)s,\n\n"
+
+msgid "Search saved — we will alert you when a matching tuition is posted."
+msgstr "Search saved — we will alert you when a matching tuition is posted."
+
+msgid "Saved search removed."
+msgstr "Saved search removed."
+
+msgid "Close notification"
+msgstr "Close notification"
+
+msgid "Dark mode"
+msgstr "Dark mode"
+
+msgid "Light mode"
+msgstr "Light mode"
+
+msgid "Checking camera and microphone…"
+msgstr "Checking camera and microphone…"
+
+msgid "Camera and mic look good ✓"
+msgstr "Camera and mic look good ✓"
+
+msgid "Allow camera/mic permission or check your browser settings."
+msgstr "Allow camera/mic permission or check your browser settings."
+
+msgid "Camera preview is not supported in this browser."
+msgstr "Camera preview is not supported in this browser."

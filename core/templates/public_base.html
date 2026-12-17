@@ -9,8 +9,13 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Cpath d='M32 16L10 26l22 10 18-8.2V42h4V26L32 16zm-12 16.4V42c0 4.4 5.4 8 12 8s12-3.6 12-8v-9.6L32 38l-12-5.6z' fill='white'/%3E%3C/svg%3E">
 
     <link rel="stylesheet" href="{% static 'core/css/app.css' %}">
+    <link rel="stylesheet" href="{% static 'core/css/dark.css' %}">
+    <script src="{% static 'core/js/theme.js' %}"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <script src="{% static 'core/js/toast.js' %}" defer></script>
+    <script src="{% static 'core/js/ui.js' %}" defer></script>
     <script src="{% static 'core/js/location_cascade.js' %}" defer></script>
     <style>
         body { font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', 'Inter', sans-serif; }
@@ -81,6 +86,7 @@
             </nav>
 
             <div class="flex items-center space-x-2 sm:space-x-2.5 max-sm:basis-full max-sm:justify-end">
+                {% include "components/theme_toggle.html" %}
                 {% include "components/language_toggle.html" %}
                 {% if request.user.is_authenticated %}
                     <a href="{% url 'dashboard_dispatch' %}" class="inline-flex min-h-[40px] items-center whitespace-nowrap rounded-xl bg-emerald-600 px-3 py-2 text-xs font-bold text-white shadow-sm shadow-emerald-600/20 transition hover:bg-emerald-700 sm:px-4">
@@ -110,5 +116,7 @@
             <p>© {% now "Y" %} {% trans "FindMyHomeTutor. All rights reserved." %}</p>
         </div>
     </footer>
+    {% include "components/ui_i18n.html" %}
+<div id="toast-container" aria-live="polite" aria-atomic="false"></div>
 </body>
 </html>

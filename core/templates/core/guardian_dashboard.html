@@ -131,6 +131,16 @@
                                 </p>
                             </div>
                             <div class="flex flex-wrap items-center gap-2.5 md:justify-end">
+                                {% if job.applications.all %}
+                                    <a href="{% url 'guardian_compare' job.id %}"
+                                       hx-get="{% url 'guardian_compare' job.id %}"
+                                       hx-target="#dashboard-content"
+                                       hx-push-url="true"
+                                       class="inline-flex min-h-[42px] items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold rounded-lg transition-colors">
+                                        <i class="fa-solid fa-scale-balanced text-[10px]"></i>
+                                        <span>{% trans "Compare applicants" %}</span>
+                                    </a>
+                                {% endif %}
                                 <div class="text-left md:text-right mr-2">
                                     <span class="text-[11px] text-slate-500 block">{% trans "নির্ধারিত বেতন" %}</span>
                                     <span class="text-lg font-extrabold text-emerald-700">৳{{ job.salary_offer|floatformat:0|bengali_digits }}{% trans "/মাস" %}</span>
@@ -198,7 +208,7 @@
                                                             {{ app.tutor.profile.user.username|slice:":1"|upper }}
                                                         </div>
                                                         <div>
-                                                            <div class="flex items-center space-x-1.5">
+                                                            <div class="flex flex-wrap items-center gap-1.5">
                                                                 <a href="{% url 'tutor_detail' app.tutor.id %}"
                                                                    hx-get="{% url 'tutor_detail' app.tutor.id %}"
                                                                    hx-target="#dashboard-content"
@@ -207,9 +217,16 @@
                                                                     {{ app.tutor.profile.user.username }}
                                                                 </a>
                                                                 {% if app.tutor.is_verified %}
-                                                                    <span class="text-emerald-600 text-xs" title="{% trans "Verified Tutor" %}">
-                                                                        <i class="fa-solid fa-circle-check"></i>
+                                                                    <span class="inline-flex items-center gap-0.5 rounded-full bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 text-[9px] font-bold text-emerald-700" title="{% trans "Verified Tutor" %}">
+                                                                        <i class="fa-solid fa-circle-check"></i>{% trans "Verified" %}
                                                                     </span>
+                                                                {% endif %}
+                                                                {% if app.tutor_review_count %}
+                                                                    <span class="inline-flex items-center gap-0.5 rounded-full bg-amber-50 border border-amber-200 px-1.5 py-0.5 text-[9px] font-bold text-amber-700">
+                                                                        <i class="fa-solid fa-star"></i>{{ app.tutor_avg_rating|floatformat:1 }} ({{ app.tutor_review_count|bengali_digits }})
+                                                                    </span>
+                                                                {% else %}
+                                                                    <span class="inline-flex items-center rounded-full bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold text-slate-600">{% trans "New tutor" %}</span>
                                                                 {% endif %}
                                                             </div>
                                                             <p class="text-[11px] text-slate-500 leading-none mt-0.5">{{ app.tutor.institution }}</p>
@@ -329,8 +346,12 @@
                                     {% endfor %}
                                 </div>
                             {% else %}
-                                <div class="text-center py-6 bg-white rounded-xl border border-dashed border-slate-200">
-                                    <p class="text-slate-500 text-xs">{% trans "এখনো কোনো টিউটর আবেদন করেননি।" %}</p>
+                                <div class="text-center py-6 px-4 bg-white rounded-xl border border-dashed border-slate-200">
+                                    <div class="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                                        <i class="fa-solid fa-user-clock text-sm"></i>
+                                    </div>
+                                    <p class="text-slate-700 text-xs font-bold">{% trans "এখনো কোনো টিউটর আবেদন করেননি।" %}</p>
+                                    <p class="text-slate-500 text-[11px] mt-1 max-w-xs mx-auto">{% trans "প্রোফাইলে শিক্ষাগত তথ্য ও বেতন স্পষ্ট থাকলে উপযুক্ত টিউটর দ্রুত আবেদন করেন। পোস্ট রিপোস্ট করলে বেশি টিউটর দেখতে পান।" %}</p>
                                 </div>
                             {% endif %}
                         </div>

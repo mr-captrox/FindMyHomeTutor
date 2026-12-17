@@ -1,0 +1,206 @@
+{% extends base_template %}
+{% load i18n l10n i18n_extras %}
+
+{% block title %}{% trans "Interview (Video Call) Lobby - FindMyHomeTutor" %}{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+        <a href="{% url 'structured_chat' application.id %}"
+           hx-get="{% url 'structured_chat' application.id %}"
+           hx-target="#dashboard-content"
+           hx-push-url="true"
+           class="flex items-center space-x-2 text-xs font-bold text-slate-600 hover:text-emerald-700 transition-colors cursor-pointer bg-white border border-slate-200 px-3.5 py-2 rounded-xl shadow-2xs">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>{% trans "Back to chat" %}</span>
+        </a>
+        <div hx-get="{% url 'application_status_panel' application.id %}?expected={{ application.status }}"
+             hx-trigger="every 4s"
+             hx-swap="innerHTML">
+            {% include "partials/application_status_pill.html" %}
+        </div>
+    </div>
+
+    {% if own_left and own_last_duration %}
+        <div class="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4" role="status">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
+                <i class="fa-solid fa-phone-slash"></i>
+            </div>
+            <div>
+                <p class="text-sm font-extrabold text-amber-900">
+                    {% trans "Call ended — duration" %} {{ own_last_duration|format_duration|bengali_digits }}
+                </p>
+                <p class="text-xs text-amber-800 mt-0.5">{% trans "You can rejoin when you are ready. The other participant will see you return in the room." %}</p>
+            </div>
+        </div>
+    {% endif %}
+
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <!-- Camera & mic check -->
+        <section class="lg:col-span-7 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
+            <div>
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-700">
+                    <i class="fa-solid fa-video"></i>{% trans "Interview (Video Call)" %}
+                </span>
+                <h2 class="mt-2 text-xl font-extrabold text-slate-900">{% trans "Pre-join check" %}</h2>
+                <p class="mt-1 text-xs text-slate-600">{% trans "Test your camera and microphone, then join when you are ready." %}</p>
+            </div>
+
+            <div class="relative flex min-h-[320px] items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-slate-900">
+                <video id="lobby-preview" autoplay muted playsinline class="hidden h-full min-h-[320px] w-full object-cover"></video>
+                <div id="lobby-preview-placeholder" class="flex flex-col items-center justify-center gap-3 p-6 text-center">
+                    <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 shadow-lg">
+                        <i class="fa-solid fa-video text-xl text-white"></i>
+                    </div>
+                    <p class="text-sm font-bold text-white">{% trans "Camera preview is off" %}</p>
+                    <p class="max-w-xs text-xs text-slate-300">{% trans "Click the button below to test your camera and microphone before joining." %}</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="btn-test-media"
+                        class="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-bold text-emerald-800 transition hover:bg-emerald-100">
+                    <i class="fa-solid fa-camera"></i>
+                    <span>{% trans "Test camera & mic" %}</span>
+                </button>
+                <button type="button" id="btn-stop-media"
+                        class="hidden min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-600 transition hover:bg-slate-50">
+                    <i class="fa-solid fa-video-slash"></i>
+                    <span>{% trans "Stop preview" %}</span>
+                </button>
+                <span id="media-check-status" class="text-[11px] font-semibold text-slate-500" role="status" aria-live="polite"
+                      data-checking="{% trans 'Checking camera and microphone…' %}"
+                      data-ready="{% trans 'Camera and mic look good ✓' %}"
+                      data-denied="{% trans 'Allow camera/mic permission or check your browser settings.' %}"
+                      data-unsupported="{% trans 'Camera preview is not supported in this browser.' %}"></span>
+            </div>
+
+            <ul class="grid grid-cols-1 gap-2 text-xs text-slate-600 sm:grid-cols-3">
+                <li class="flex items-center gap-2 rounded-xl border border-slate-100 bg-slate-50 p-2.5"><i class="fa-solid fa-wifi text-emerald-600"></i>{% trans "Use a stable internet connection" %}</li>
+                <li class="flex items-center gap-2 rounded-xl border border-slate-100 bg-slate-50 p-2.5"><i class="fa-solid fa-volume-high text-emerald-600"></i>{% trans "Find a quiet, well-lit place" %}</li>
+                <li class="flex items-center gap-2 rounded-xl border border-slate-100 bg-slate-50 p-2.5"><i class="fa-solid fa-shield-halved text-emerald-600"></i>{% trans "Never share passwords or OTPs" %}</li>
+            </ul>
+        </section>
+
+        <!-- Lobby status + join action -->
+        <aside class="lg:col-span-5 flex flex-col justify-between gap-5 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div class="space-y-4">
+                <div>
+                    <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-700">{% trans "Tuition details" %}</p>
+                    <h3 class="mt-1 text-lg font-extrabold text-slate-900">{{ job.subject }} • {{ job.student_class }}</h3>
+                    <p class="mt-1 text-xs text-slate-600">{{ job.days_per_week|bengali_digits }} {% trans "days/week" %} • {{ job.structured_location|default:job.location }}</p>
+                </div>
+
+                {% if role == 'GUARDIAN' %}
+                    <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2 text-xs">
+                        <p class="font-bold text-slate-900">{{ tutor.profile.user.username }}</p>
+                        <p class="text-slate-600">{{ tutor.institution }} • {{ tutor.expected_salary|floatformat:0|bengali_digits }}{% trans "/month" %}</p>
+                        <p class="text-slate-600">
+                            {% if tutor_in_room %}
+                                <span class="font-bold text-emerald-700"><i class="fa-solid fa-circle text-[7px] mr-1"></i>{% trans "Tutor is waiting in the video room" %}</span>
+                            {% elif tutor_left %}
+                                <span class="font-bold text-amber-700">{% trans "Tutor left the room" %}{% if tutor_last_duration %} • {% trans "last session" %} {{ tutor_last_duration|format_duration|bengali_digits }}{% endif %}</span>
+                            {% else %}
+                                <span class="text-slate-500">{% trans "Tutor has not joined yet. They will see Join Now after you enter." %}</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                {% else %}
+                    <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2 text-xs">
+                        <p class="font-bold text-slate-900">{{ job.guardian.user.username }}</p>
+                        <p class="text-slate-600">{{ job.subject }} • {{ job.student_class }} • {{ job.salary_offer|floatformat:0|bengali_digits }}{% trans "/month" %}</p>
+                        <p class="text-slate-600">
+                            {% if guardian_in_room %}
+                                <span class="font-bold text-emerald-700"><i class="fa-solid fa-circle text-[7px] mr-1"></i>{% trans "Guardian is waiting in the video room" %}</span>
+                            {% elif guardian_left %}
+                                <span class="font-bold text-amber-700">{% trans "Guardian left the room" %}{% if guardian_last_duration %} • {% trans "last session" %} {{ guardian_last_duration|format_duration|bengali_digits }}{% endif %}</span>
+                            {% else %}
+                                <span class="text-slate-500">{% trans "Waiting for the guardian to start the interview. The Join button unlocks once they join." %}</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                {% endif %}
+
+                <div class="space-y-1.5 text-xs text-slate-600">
+                    <p class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-600 mt-0.5"></i>{% trans "When you join, the other participant is notified in the room." %}</p>
+                    <p class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-600 mt-0.5"></i>{% trans "Leaving posts a timeline update with your last session duration." %}</p>
+                </div>
+            </div>
+
+            <div>
+                {% if can_join_video %}
+                    <form method="post" action="{% url 'join_video_room' application.id %}">
+                        {% csrf_token %}
+                        <button type="submit"
+                                class="flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-rose-600 px-5 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-rose-700">
+                            <i class="fa-solid fa-video"></i>
+                            <span>{% trans "Join Interview (Video Call)" %}</span>
+                        </button>
+                    </form>
+                {% else %}
+                    <div class="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-100 px-5 py-3 text-xs font-bold text-slate-500" role="status">
+                        <i class="fa-solid fa-hourglass-half"></i>
+                        <span>{% trans "Waiting for the other participant to join" %}</span>
+                    </div>
+                {% endif %}
+            </div>
+        </aside>
+    </div>
+</div>
+
+<script>
+(function () {
+    var testBtn = document.getElementById('btn-test-media');
+    var stopBtn = document.getElementById('btn-stop-media');
+    var preview = document.getElementById('lobby-preview');
+    var placeholder = document.getElementById('lobby-preview-placeholder');
+    var statusEl = document.getElementById('media-check-status');
+    var stream = null;
+
+    function setStatus(text) {
+        if (statusEl) statusEl.textContent = text || '';
+    }
+
+    function stopStream() {
+        if (stream) {
+            stream.getTracks().forEach(function (track) { track.stop(); });
+            stream = null;
+        }
+        if (preview) {
+            preview.srcObject = null;
+            preview.classList.add('hidden');
+        }
+        if (placeholder) placeholder.classList.remove('hidden');
+        if (testBtn) testBtn.classList.remove('hidden');
+        if (stopBtn) stopBtn.classList.add('hidden');
+        setStatus('');
+    }
+
+    if (testBtn && preview && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        testBtn.addEventListener('click', function () {
+            setStatus(statusEl.dataset.checking);
+            navigator.mediaDevices.getUserMedia({ video: true, audio: true })
+                .then(function (mediaStream) {
+                    stream = mediaStream;
+                    preview.srcObject = mediaStream;
+                    preview.classList.remove('hidden');
+                    if (placeholder) placeholder.classList.add('hidden');
+                    testBtn.classList.add('hidden');
+                    if (stopBtn) stopBtn.classList.remove('hidden');
+                    setStatus(statusEl.dataset.ready);
+                })
+                .catch(function () {
+                    setStatus(statusEl.dataset.denied);
+                });
+        });
+    } else if (testBtn) {
+        testBtn.addEventListener('click', function () {
+            setStatus(statusEl.dataset.unsupported);
+        });
+    }
+    if (stopBtn) stopBtn.addEventListener('click', stopStream);
+    window.addEventListener('pagehide', stopStream);
+    document.addEventListener('htmx:beforeSwap', stopStream);
+})();
+</script>
+{% endblock %}

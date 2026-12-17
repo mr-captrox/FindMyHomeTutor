@@ -420,6 +420,26 @@ class Notification(models.Model):
         return f"Notification({self.recipient.username}: {self.title})"
 
 
+class SavedSearch(models.Model):
+    """A job-board filter combination saved by a user for quick reuse + alerts."""
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='saved_searches')
+    name = models.CharField(max_length=120, blank=True, default='')
+    filters = models.JSONField(default=dict, blank=True)
+    notify = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    last_notified_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ['-created_at', '-id']
+        indexes = [
+            models.Index(fields=['user', '-created_at'], name='savedsearch_user_idx'),
+        ]
+
+    def __str__(self):
+        return f"SavedSearch({self.user.username}: {self.name or self.filters})"
+
+
 class Review(models.Model):
     """Post-hire rating and feedback submitted by a Guardian for a hired Tutor."""
 

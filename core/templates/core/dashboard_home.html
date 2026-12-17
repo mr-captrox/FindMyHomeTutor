@@ -29,6 +29,51 @@
     </div>
     {% endif %}
 
+    {% if profile.role == 'TUTOR' and profile_completeness %}
+    <!-- Profile Completeness Meter -->
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-2xs space-y-4 animate-fade-up">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+                <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-list-check text-emerald-600 text-sm"></i>
+                    <span>{% trans "Profile completeness" %}</span>
+                </h2>
+                <p class="text-xs text-slate-600 mt-1">
+                    <strong class="text-slate-900">{{ profile_completeness.completed|bengali_digits }} / {{ profile_completeness.total|bengali_digits }}</strong>
+                    {% trans "sections complete" %}{% if profile_completeness.next_missing %} — {% trans "add" %} <span class="font-bold text-amber-700">{{ profile_completeness.next_missing.label }}</span>{% endif %}
+                </p>
+            </div>
+            <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-extrabold {% if profile_completeness.complete %}bg-emerald-50 text-emerald-700 border border-emerald-200{% else %}bg-amber-50 text-amber-800 border border-amber-200{% endif %}">
+                <i class="fa-solid {% if profile_completeness.complete %}fa-circle-check{% else %}fa-triangle-exclamation{% endif %}"></i>
+                {% if profile_completeness.complete %}{% trans "Ready to apply" %}{% else %}{% trans "Action needed" %}{% endif %}
+            </span>
+        </div>
+        <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-valuemin="0" aria-valuemax="{{ profile_completeness.total }}" aria-valuenow="{{ profile_completeness.completed }}" aria-label="{% trans "Profile completeness" %}">
+            <div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all" style="width: {% widthratio profile_completeness.completed profile_completeness.total 100 %}%"></div>
+        </div>
+        <ul class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5">
+            {% for section in profile_completeness.sections %}
+                {% if section.complete %}
+                    <li class="flex items-center gap-2 rounded-xl border border-emerald-100 bg-emerald-50/60 px-3 py-2 text-[11px] font-bold text-emerald-800">
+                        <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                        <span>{{ section.label }}</span>
+                    </li>
+                {% else %}
+                    <li>
+                        <a href="{% url 'profile_edit' %}?tab={{ section.tab }}&focus={{ section.anchor }}"
+                           hx-get="{% url 'profile_edit' %}?tab={{ section.tab }}&focus={{ section.anchor }}"
+                           hx-target="#dashboard-content" hx-push-url="true"
+                           class="flex min-h-[40px] items-center gap-2 rounded-xl border border-amber-200 bg-amber-50/70 px-3 py-2 text-[11px] font-bold text-amber-800 transition hover:bg-amber-100">
+                            <i class="fa-solid fa-circle-plus text-amber-600"></i>
+                            <span>{% trans "Add" %}: {{ section.label }}</span>
+                        </a>
+                    </li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
     <!-- Welcome Hero Card -->
     <div class="relative bg-white border border-emerald-100 rounded-3xl p-8 lg:p-10 overflow-hidden shadow-sm">
         <div class="absolute -right-16 -top-16 w-64 h-64 bg-emerald-100/60 rounded-full blur-3xl pointer-events-none"></div>
@@ -186,6 +231,41 @@
         </div>
     </div>
 
+    {% if saved_searches %}
+    <!-- Saved Searches -->
+    <div class="bg-white border border-slate-200/80 rounded-2xl p-6 lg:p-8 shadow-2xs">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+            <h2 class="text-base font-extrabold text-slate-900 flex items-center space-x-2">
+                <i class="fa-solid fa-bookmark text-emerald-600 text-sm"></i>
+                <span>{% trans "Saved searches & alerts" %}</span>
+            </h2>
+            <a href="{% url 'job_board' %}"
+               hx-get="{% url 'job_board' %}" hx-target="#dashboard-content" hx-push-url="true"
+               class="inline-flex min-h-[44px] items-center text-xs font-bold text-emerald-700 hover:text-emerald-800">
+                {% trans "Browse tuitions &rarr;" %}
+            </a>
+        </div>
+        <div class="flex flex-wrap gap-2">
+            {% for saved in saved_searches %}
+                <span class="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 py-1 pl-3 pr-1 text-[11px] font-bold text-slate-700">
+                    <a href="{% url 'job_board' %}?{{ saved.run_querystring }}"
+                       hx-get="{% url 'job_board' %}?{{ saved.run_querystring }}" hx-target="#dashboard-content" hx-push-url="true"
+                       class="inline-flex min-h-[32px] items-center gap-1 hover:text-emerald-700">
+                        <i class="fa-solid fa-bookmark text-emerald-600 text-[10px]"></i>{{ saved.name|default:saved.run_querystring }}
+                    </a>
+                    <form method="post" action="{% url 'delete_saved_search' saved.id %}" class="inline">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{% url 'dashboard_dispatch' %}">
+                        <button type="submit" class="inline-flex h-7 w-7 items-center justify-center rounded-full text-slate-400 hover:bg-rose-50 hover:text-rose-600" aria-label="{% trans "Delete saved search" %}">
+                            <i class="fa-solid fa-xmark text-[10px]"></i>
+                        </button>
+                    </form>
+                </span>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
     <!-- Recent Activity -->
     <div class="bg-white border border-slate-200/80 rounded-2xl p-6 lg:p-8 shadow-2xs">
         <div class="flex items-center justify-between mb-5">
@@ -223,6 +303,17 @@
                 </div>
                 <p class="text-sm font-bold text-slate-700">{% trans "কোনো সাম্প্রতিক কার্যক্রম নেই" %}</p>
                 <p class="text-xs text-slate-500 mt-1 max-w-xs">{% trans "আপনার আবেদন, ভিডিও ইন্টারভিউ ও চ্যাট আপডেট এখানে দেখা যাবে।" %}</p>
+                {% if profile.role == 'GUARDIAN' %}
+                    <button hx-get="{% url 'create_job' %}" hx-target="#dashboard-content" hx-push-url="true"
+                            class="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-emerald-700 cursor-pointer">
+                        <i class="fa-solid fa-plus text-[10px]"></i><span>{% trans "Post a tuition" %}</span>
+                    </button>
+                {% else %}
+                    <button hx-get="{% url 'job_board' %}" hx-target="#dashboard-content" hx-push-url="true"
+                            class="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-emerald-700 cursor-pointer">
+                        <i class="fa-solid fa-magnifying-glass text-[10px]"></i><span>{% trans "Browse tuitions" %}</span>
+                    </button>
+                {% endif %}
             </div>
         {% endif %}
     </div>

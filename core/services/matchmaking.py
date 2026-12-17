@@ -13,6 +13,7 @@ from core.models import (
     Notification,
     Profile,
     Review,
+    SavedSearch,
     TuitionJobPost,
     TutorProfile,
 )
@@ -89,6 +90,151 @@ def is_tutor_profile_complete(tutor: TutorProfile) -> bool:
     if not _has_complete_university_record(tutor):
         return False
     return tutor.expected_salary > 0
+
+
+def _tutor_field_present(value) -> bool:
+    return bool(value is not None and str(value).strip() and str(value).strip() != 'Not specified yet')
+
+
+def tutor_profile_completeness(tutor: TutorProfile) -> dict:
+    """Per-section completeness for the dashboard meter.
+
+    Does not change the all-or-nothing ``is_tutor_profile_complete`` gate:
+    every section must be complete before applying is allowed, but this
+    helper tells the tutor exactly which section is still missing.
+    """
+    personal_complete = all(_tutor_field_present(v) for v in (tutor.phone_number, tutor.city, tutor.current_area))
+    academic_complete = all(_tutor_field_present(v) for v in (
+        tutor.institution, tutor.academic_year, tutor.medium, tutor.expertise, tutor.education_background,
+    ))
+    ssc_complete = _education_section_complete((
+        tutor.ssc_group, tutor.ssc_result, tutor.ssc_passing_year, tutor.ssc_school,
+    ))
+    hsc_complete = _education_section_complete((
+        tutor.hsc_group, tutor.hsc_result, tutor.hsc_passing_year, tutor.hsc_college,
+    ))
+    university_salary_complete = bool(_has_complete_university_record(tutor) and (tutor.expected_salary or 0) > 0)
+    sections = [
+        {
+            'key': 'personal',
+            'label': _("Contact & area"),
+            'complete': personal_complete,
+            'tab': 'personal',
+            'anchor': 'phone_number',
+        },
+        {
+            'key': 'academic',
+            'label': _("Current studies & subjects"),
+            'complete': academic_complete,
+            'tab': 'academic',
+            'anchor': 'institution',
+        },
+        {
+            'key': 'ssc',
+            'label': _("SSC result"),
+            'complete': ssc_complete,
+            'tab': 'academic',
+            'anchor': 'ssc_group',
+        },
+        {
+            'key': 'hsc',
+            'label': _("HSC result"),
+            'complete': hsc_complete,
+            'tab': 'academic',
+            'anchor': 'hsc_group',
+        },
+        {
+            'key': 'university',
+            'label': _("University record & expected salary"),
+            'complete': university_salary_complete,
+            'tab': 'academic',
+            'anchor': 'honours_dept',
+        },
+    ]
+    completed = sum(1 for section in sections if section['complete'])
+    next_missing = next((section for section in sections if not section['complete']), None)
+    return {
+        'complete': completed == len(sections),
+        'completed': completed,
+        'total': len(sections),
+        'sections': sections,
+        'next_missing': next_missing,
+    }
+
+
+def saved_search_matches_job(filters: dict, job: TuitionJobPost) -> bool:
+    """Return True when ``job`` matches a SavedSearch filter dictionary."""
+    filters = filters or {}
+    q = (filters.get('q') or '').strip()
+    if q:
+        haystacks = [
+            job.subject, job.student_class, job.medium, job.location, job.location_details,
+            job.institute, job.division, job.district, job.upazila, job.ward_union, job.area,
+        ]
+        if not any(q.lower() in (value or '').lower() for value in haystacks):
+            return False
+    student_class = (filters.get('student_class') or '').strip()
+    if student_class and (job.student_class or '').strip().lower() != student_class.lower():
+        return False
+    medium = (filters.get('medium') or '').strip()
+    if medium and medium.lower() not in (job.medium or '').lower():
+        return False
+    location = (filters.get('location') or '').strip()
+    if location:
+        loc_l = location.lower()
+        location_values = [
+            job.location, job.location_details, job.division, job.district,
+            job.upazila, job.ward_union, job.area,
+        ]
+        guardian_profile = getattr(job.guardian, 'guardian_profile', None)
+        if guardian_profile is not None:
+            location_values += [guardian_profile.area, guardian_profile.city]
+        if not any(loc_l in (value or '').lower() for value in location_values):
+            return False
+    gender = (filters.get('gender') or '').strip()
+    if gender in ('MALE', 'FEMALE', 'ANY') and job.wanted_teacher_gender != gender:
+        return False
+    for geo_field in ('division', 'district', 'upazila', 'ward_union', 'area'):
+        geo_value = (filters.get(geo_field) or '').strip()
+        if not geo_value:
+            continue
+        field_value = (getattr(job, geo_field, '') or '').strip()
+        if field_value.lower() != geo_value.lower() and geo_value.lower() not in (job.location or '').lower():
+            return False
+    return True
+
+
+def notify_saved_searches_for_job(job: TuitionJobPost) -> int:
+    """Notify tutors whose saved searches match a newly posted job."""
+    from urllib.parse import urlencode
+
+    if job.status != 'OPEN':
+        return 0
+    created_count = 0
+    searches = (
+        SavedSearch.objects.filter(notify=True, user__profile__role='TUTOR')
+        .exclude(user=job.guardian.user)
+        .select_related('user')
+    )
+    for search in searches:
+        if not saved_search_matches_job(search.filters, job):
+            continue
+        query = urlencode({'code': f'FMHT-{job.id:05d}'})
+        create_notification(
+            recipient=search.user,
+            kind='SAVED_SEARCH',
+            title=_("New tuition matches your saved search: %(subject)s") % {"subject": job.subject},
+            body=_("FMHT-%(id)05d · Class %(student_class)s · %(location)s") % {
+                "id": job.id,
+                "student_class": job.student_class,
+                "location": job.structured_location or job.location,
+            },
+            target_url=f"{reverse('job_board')}?{query}",
+        )
+        search.last_notified_at = timezone.now()
+        search.save(update_fields=['last_notified_at'])
+        created_count += 1
+    return created_count
 
 
 def create_notification(recipient, kind: str, title: str, body: str = '', target_url: str = '') -> Notification:

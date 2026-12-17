@@ -1,0 +1,71 @@
+/* Lightweight dark-mode theme (toggled via html.dark). */
+html.dark { color-scheme: dark; }
+html.dark body { background-color: #0b1220 !important; color: #e2e8f0 !important; }
+html.dark #dashboard-content { background: #0b1220 !important; }
+html.dark .bg-white { background-color: #111c2e !important; }
+html.dark [class*="bg-white/"] { background-color: rgba(17, 28, 46, 0.92) !important; }
+html.dark .bg-slate-50 { background-color: #0f172a !important; }
+html.dark [class*="bg-slate-50/"] { background-color: rgba(15, 23, 42, 0.8) !important; }
+html.dark .bg-slate-100 { background-color: #1e293b !important; }
+html.dark .bg-slate-200 { background-color: #263449 !important; }
+html.dark .bg-slate-900 { background-color: #020617 !important; }
+html.dark [class*="bg-emerald-50"] { background-color: rgba(6, 78, 59, 0.32) !important; }
+html.dark .bg-emerald-100 { background-color: rgba(6, 95, 70, 0.5) !important; }
+html.dark [class*="bg-amber-50"] { background-color: rgba(120, 53, 15, 0.35) !important; }
+html.dark [class*="bg-rose-50"] { background-color: rgba(136, 19, 55, 0.3) !important; }
+html.dark [class*="bg-teal-50"] { background-color: rgba(19, 78, 74, 0.35) !important; }
+html.dark .text-slate-900 { color: #f8fafc !important; }
+html.dark .text-slate-800 { color: #e2e8f0 !important; }
+html.dark .text-slate-700 { color: #cbd5e1 !important; }
+html.dark .text-slate-600 { color: #cbd5e1 !important; }
+html.dark .text-slate-500 { color: #94a3b8 !important; }
+html.dark .text-slate-400 { color: #94a3b8 !important; }
+html.dark .text-emerald-700 { color: #6ee7b7 !important; }
+html.dark .text-emerald-800 { color: #a7f3d0 !important; }
+html.dark .text-emerald-900 { color: #d1fae5 !important; }
+html.dark .text-amber-800, html.dark .text-amber-900 { color: #fde68a !important; }
+html.dark .text-rose-700 { color: #fda4af !important; }
+html.dark .border-slate-100,
+html.dark .border-slate-200,
+html.dark .border-slate-200\/80,
+html.dark .border-emerald-100,
+html.dark .border-emerald-200 { border-color: #253349 !important; }
+html.dark [class*="divide-slate-"] > :not([hidden]) ~ :not([hidden]) { border-color: #253349 !important; }
+html.dark input,
+html.dark select,
+html.dark textarea {
+    background-color: #0f172a !important;
+    color: #f1f5f9 !important;
+    border-color: #334155 !important;
+}
+html.dark input::placeholder, html.dark textarea::placeholder { color: #64748b !important; }
+html.dark .panel-form input, html.dark .panel-form select, html.dark .panel-form textarea,
+html.dark .report-form input, html.dark .report-form select, html.dark .report-form textarea {
+    background: #0f172a !important; color: #f1f5f9 !important; border-color: #334155 !important;
+}
+html.dark .empty-state, html.dark .skeleton-card, html.dark .skeleton-list-item, html.dark .skeleton-stat {
+    background: #111c2e !important; border-color: #253349 !important;
+}
+html.dark .empty-title { color: #f8fafc; }
+html.dark .empty-description { color: #94a3b8; }
+html.dark .toast-notification { background: #064e3b; }
+html.dark .shadow-xs, html.dark .shadow-sm, html.dark .shadow-2xs { box-shadow: none; }
+html.dark .bg-gradient-to-br.from-emerald-50 { background: linear-gradient(135deg, #0b1220, #0f172a) !important; }
+html.dark .bg-gradient-to-br.from-emerald-50.via-white { background: linear-gradient(135deg, #0b1220, #111c2e, #0b1220) !important; }
+html.dark .empty-illustration { background: rgba(6, 95, 70, 0.4); border-color: #065f46; }
+
+html.dark .text-emerald-600 { color: #34d399 !important; }
+html.dark .text-teal-700, html.dark .text-teal-800 { color: #5eead4 !important; }
+html.dark .bg-teal-100, html.dark .bg-amber-100, html.dark .bg-rose-100 { background-color: #1e293b !important; }
+html.dark .bg-emerald-50, html.dark .bg-amber-50, html.dark .bg-rose-50, html.dark .bg-teal-50 { background-color: #0f1c2e !important; }
+html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #253349 !important; }
+html.dark table thead { background-color: #0f172a !important; }
+html.dark .report-image-preview, html.dark img { color-scheme: dark; }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

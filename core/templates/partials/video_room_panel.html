@@ -23,6 +23,9 @@
                 <h4 class="text-sm font-extrabold text-slate-900">
                     {% if guardian_in_room %}{% trans "আপনি ভিডিও রুমে আছেন" %}{% elif guardian_left %}{% trans "আপনি ইন্টারভিউ ছেড়েছেন" %}{% else %}{% trans "Interview (Video Call) শুরু করুন" %}{% endif %}
                 </h4>
+                {% if guardian_left and guardian_duration %}
+                    <p class="text-[11px] font-bold text-amber-700">{% trans "Call ended — duration" %} {{ guardian_duration|format_duration|bengali_digits }}</p>
+                {% endif %}
                 <p class="text-xs text-slate-600 max-w-xs mx-auto">
                     {% if tutor_in_room %}
                         {% trans "টিউটর ভিডিও রুমে আছেন।" %}
@@ -43,14 +46,14 @@
                 </span>
             </div>
 
-            <form method="post" action="{% url 'join_video_room' application.id %}" hx-post="{% url 'join_video_room' application.id %}" class="w-full max-w-xs">
-                {% csrf_token %}
-                <button type="submit"
-                        class="w-full min-h-[44px] px-5 py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-xl transition-all flex items-center justify-center space-x-2 cursor-pointer shadow-sm">
+            <a href="{% url 'interview_room' application.id %}"
+                   hx-get="{% url 'interview_room' application.id %}"
+                   hx-target="#dashboard-content"
+                   hx-push-url="true"
+                   class="w-full min-h-[44px] px-5 py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-xl transition-all flex items-center justify-center space-x-2 cursor-pointer shadow-sm">
                     <i class="fa-solid fa-video text-[11px]"></i>
                     <span>{% trans "এখনই যোগ দিন" %}</span>
-                </button>
-            </form>
+                </a>
         </div>
 
     {% else %}
@@ -66,14 +69,14 @@
                         {% if guardian_in_room %}{% trans "অভিভাবকও রুমে আছেন।" %} • {{ guardian_duration|format_duration|bengali_digits }}{% elif guardian_left %}{% trans "অভিভাবক ইন্টারভিউ ছেড়ে গেছেন।" %} • {{ guardian_duration|format_duration|bengali_digits }}{% else %}{% trans "অভিভাবকের যোগ দেওয়ার অপেক্ষায় আছেন।" %}{% endif %}
                     </p>
                 </div>
-                <form method="post" action="{% url 'join_video_room' application.id %}" hx-post="{% url 'join_video_room' application.id %}" class="w-full max-w-xs">
-                    {% csrf_token %}
-                    <button type="submit"
-                            class="w-full min-h-[44px] px-5 py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-xl transition-all flex items-center justify-center space-x-2 cursor-pointer shadow-sm">
-                        <i class="fa-solid fa-video text-[11px]"></i>
-                        <span>{% trans "এখনই যোগ দিন" %}</span>
-                    </button>
-                </form>
+                <a href="{% url 'interview_room' application.id %}"
+                   hx-get="{% url 'interview_room' application.id %}"
+                   hx-target="#dashboard-content"
+                   hx-push-url="true"
+                   class="w-full min-h-[44px] px-5 py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-xl transition-all flex items-center justify-center space-x-2 cursor-pointer shadow-sm">
+                    <i class="fa-solid fa-video text-[11px]"></i>
+                    <span>{% trans "এখনই যোগ দিন" %}</span>
+                </a>
             </div>
         {% elif guardian_in_room %}
             <div class="flex flex-col items-center justify-center py-4 text-center space-y-4">
@@ -85,14 +88,14 @@
                     <h4 class="text-sm font-extrabold text-slate-900">{% trans "অভিভাবক ভিডিও রুমে আছেন!" %}</h4>
                     <p class="text-xs text-slate-600 max-w-xs mx-auto">{% trans "এখনই যোগ দিয়ে ভিডিও ইন্টারভিউ শুরু করুন।" %}</p>
                 </div>
-                <form method="post" action="{% url 'join_video_room' application.id %}" hx-post="{% url 'join_video_room' application.id %}" class="w-full max-w-xs">
-                    {% csrf_token %}
-                    <button type="submit"
-                            class="w-full min-h-[44px] px-5 py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-xl transition-all flex items-center justify-center space-x-2 cursor-pointer shadow-sm animate-pulse">
-                        <i class="fa-solid fa-video text-[11px]"></i>
-                        <span>{% trans "এখনই যোগ দিন" %}</span>
-                    </button>
-                </form>
+                <a href="{% url 'interview_room' application.id %}"
+                   hx-get="{% url 'interview_room' application.id %}"
+                   hx-target="#dashboard-content"
+                   hx-push-url="true"
+                   class="w-full min-h-[44px] px-5 py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-xl transition-all flex items-center justify-center space-x-2 cursor-pointer shadow-sm animate-pulse">
+                    <i class="fa-solid fa-video text-[11px]"></i>
+                    <span>{% trans "এখনই যোগ দিন" %}</span>
+                </a>
             </div>
         {% else %}
             <div class="flex flex-col items-center justify-center py-6 text-center space-y-3">

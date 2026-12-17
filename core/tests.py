@@ -3,8 +3,9 @@ from django.contrib.auth.models import User
 from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
-from core.models import Application, GuardianProfile, Message, Notification, Profile, Review, TuitionJobPost, TutorProfile
+from core.models import Application, GuardianProfile, Message, Notification, Profile, Review, SavedSearch, TuitionJobPost, TutorProfile
 from core.services.daily import create_or_get_daily_room, get_interview_embed_url
+from core.services.matchmaking import saved_search_matches_job, tutor_profile_completeness
 
 
 def complete_tutor_education(tutor):
@@ -875,7 +876,7 @@ class ExtendedSystemAndAuthTests(TestCase):
         self.client.login(username='guardian1', password='password123')
         resp = self.client.get(reverse('guardian_dashboard'))
         self.assertEqual(resp.status_code, 200)
-        self.assertContains(resp, 'Accept &amp; Chat')
+        self.assertContains(resp, 'Accept & Chat')
         self.assertNotContains(resp, 'Shortlist &amp; Chat')
         self.assertContains(resp, '3.80')
         self.assertContains(resp, 'BUET')
@@ -1147,3 +1148,392 @@ class LanguageSwitchTests(TestCase):
             self.assertEqual(bengali_digits(5000), 5000)
         finally:
             translation.deactivate_all()
+
+class UXImprovementTests(TestCase):
+    """Coverage for the UI/UX improvement pass (items 1-15)."""
+
+    def setUp(self):
+        self.client = Client()
+        self.client.cookies['django_language'] = 'en'
+        self.guardian_user = User.objects.create_user(
+            username='ux_guardian', password='password123', email='uxg@example.com')
+        self.guardian_profile = self.guardian_user.profile
+        self.guardian_profile.role = 'GUARDIAN'
+        self.guardian_profile.save()
+
+        self.tutor_user = User.objects.create_user(
+            username='ux_tutor', password='password123', email='uxt@example.com')
+        self.tutor_user.profile.role = 'TUTOR'
+        self.tutor_user.profile.save()
+        self.tutor = self.tutor_user.profile.tutor_profile
+        self.tutor.phone_number = '+8801700000001'
+        self.tutor.city = 'Dhaka'
+        self.tutor.current_area = 'Dhanmondi'
+        self.tutor.institution = 'BUET'
+        self.tutor.academic_year = '3rd Year'
+        self.tutor.medium = 'English Medium'
+        self.tutor.expertise = 'Math, Physics'
+        self.tutor.education_background = 'B.Sc. in CSE'
+        self.tutor.expected_salary = 6000
+        complete_tutor_education(self.tutor)
+        self.tutor.save()
+
+        self.job = TuitionJobPost.objects.create(
+            guardian=self.guardian_profile,
+            subject='Mathematics',
+            student_class='Class 10',
+            medium='English Medium',
+            wanted_teacher_gender='ANY',
+            salary_offer=5000,
+            days_per_week=3,
+            location='Dhanmondi, Dhaka',
+            status='OPEN',
+        )
+
+    # --- Saved searches + alerts ---
+
+    def test_saved_search_create_update_list_and_delete(self):
+        self.client.login(username='ux_tutor', password='password123')
+        resp = self.client.post(reverse('save_saved_search'), {
+            'q': 'Math', 'student_class': 'Class 10', 'name': 'Math Class 10',
+        })
+        self.assertRedirects(resp, reverse('job_board') + '?saved=1')
+        saved = SavedSearch.objects.get(user=self.tutor_user)
+        self.assertEqual(saved.name, 'Math Class 10')
+        self.assertEqual(saved.filters, {'q': 'Math', 'student_class': 'Class 10'})
+        self.assertTrue(saved.notify)
+
+        # Saving the same filters updates the name instead of duplicating.
+        self.client.post(reverse('save_saved_search'), {
+            'q': 'Math', 'student_class': 'Class 10', 'name': 'Renamed search',
+        })
+        self.assertEqual(SavedSearch.objects.filter(user=self.tutor_user).count(), 1)
+        saved.refresh_from_db()
+        self.assertEqual(saved.name, 'Renamed search')
+
+        board = self.client.get(reverse('job_board'), {'q': 'Math'})
+        self.assertContains(board, 'Saved searches & alerts')
+        self.assertContains(board, 'Save this search')
+        self.assertIn('saved_searches', board.context)
+        self.assertEqual(len(board.context['saved_searches']), 1)
+
+        # Dashboard lists the saved search.
+        dash = self.client.get(reverse('dashboard_dispatch'))
+        self.assertContains(dash, 'Renamed search')
+        self.assertContains(dash, reverse('delete_saved_search', args=[saved.id]))
+        self.assertContains(dash, reverse('job_board'))
+
+        # Other users cannot delete it.
+        self.client.login(username='ux_guardian', password='password123')
+        self.client.post(reverse('delete_saved_search', args=[saved.id]))
+        self.assertTrue(SavedSearch.objects.filter(id=saved.id).exists())
+
+        self.client.login(username='ux_tutor', password='password123')
+        delete_resp = self.client.post(
+            reverse('delete_saved_search', args=[saved.id]),
+            {'next': reverse('job_board')},
+        )
+        self.assertRedirects(delete_resp, reverse('job_board') + '?deleted=1')
+        self.assertFalse(SavedSearch.objects.filter(id=saved.id).exists())
+
+    def test_saved_search_ui_hidden_from_guests(self):
+        resp = self.client.get(reverse('job_board'))
+        self.assertEqual(resp.status_code, 200)
+        self.assertNotContains(resp, reverse('save_saved_search'))
+        self.assertFalse(resp.context['can_save_search'])
+        # Saving requires login/role.
+        post = self.client.post(reverse('save_saved_search'), {'q': 'Math'})
+        self.assertEqual(post.status_code, 302)
+        self.assertIn('/accounts/login/', post.url)
+
+    def test_saved_search_alert_notifies_matching_tutor_only(self):
+        SavedSearch.objects.create(
+            user=self.tutor_user, name='Math 10',
+            filters={'q': 'Math', 'student_class': 'Class 10', 'gender': 'ANY'}, notify=True,
+        )
+        other_tutor = User.objects.create_user(
+            username='ux_other', password='password123', email='uxo@example.com')
+        other_tutor.profile.role = 'TUTOR'
+        other_tutor.profile.save()
+        SavedSearch.objects.create(
+            user=other_tutor, name='Physics only', filters={'q': 'Physics'}, notify=True,
+        )
+        # Guardian-owned saved searches must never be alerted.
+        SavedSearch.objects.create(
+            user=self.guardian_user, name='Guardian filter', filters={'q': 'Math'}, notify=True,
+        )
+
+        self.client.login(username='ux_guardian', password='password123')
+        resp = self.client.post(reverse('create_job'), {
+            'subject': 'Mathematics',
+            'student_class': 'Class 10',
+            'medium': 'English Medium',
+            'wanted_teacher_gender': 'ANY',
+            'days_per_week': '3',
+            'salary_offer': '7000',
+            'location': 'Dhanmondi',
+        })
+        self.assertRedirects(resp, reverse('guardian_dashboard'))
+
+        notes = Notification.objects.filter(recipient=self.tutor_user, kind='SAVED_SEARCH')
+        self.assertEqual(notes.count(), 1)
+        self.assertIn('Mathematics', notes.first().title)
+        self.assertIn('FMHT-', notes.first().body)
+        self.assertIn('code=FMHT-', notes.first().target_url)
+        self.assertFalse(Notification.objects.filter(recipient=other_tutor).exists())
+        self.assertFalse(Notification.objects.filter(recipient=self.guardian_user).exists())
+        # Non-matching filters return False.
+        new_job = TuitionJobPost.objects.exclude(id=self.job.id).first()
+        self.assertFalse(saved_search_matches_job({'q': 'Physics'}, new_job))
+
+    # --- Job board filter wall, plural wording, empty state ---
+
+    def test_job_board_more_filters_chips_and_singular_plural_count(self):
+        self.client.login(username='ux_tutor', password='password123')
+        resp = self.client.get(reverse('job_board'), {'q': 'Mathematics', 'student_class': 'Class 10', 'gender': 'ANY'})
+        html = resp.content.decode()
+        self.assertIn('id="more-filters"', html)
+        self.assertIn('More filters', html)
+        self.assertIn('Active filters', html)
+        self.assertTrue(resp.context['has_advanced_filters'])
+        self.assertEqual(len(resp.context['active_filters']), 3)
+        chip_keys = [c['key'] for c in resp.context['active_filters']]
+        self.assertEqual(chip_keys, ['q', 'student_class', 'gender'])
+        self.assertIn('tuition found', html)
+        self.assertNotIn('1 tuitions found', html)
+        # Removing one chip keeps the other filters.
+        remove = resp.context['active_filters'][0]['remove_url']
+        self.assertIn('student_class=Class', remove)
+        self.assertNotIn('q=Mathematics', remove)
+
+        # Bangla plural/singular wording is valid.
+        self.client.cookies['django_language'] = 'bn'
+        resp_bn = self.client.get(reverse('job_board'), {'q': 'Mathematics'})
+        self.assertContains(resp_bn, '>১</span>')
+        self.assertContains(resp_bn, 'টি টিউশন পাওয়া গেছে')
+        self.client.cookies['django_language'] = 'en'
+        multi = self.client.get(reverse('job_board'))
+        self.assertEqual(multi.context['page_obj'].paginator.count, 1)
+
+        empty = self.client.get(reverse('job_board'), {'q': 'NoSuchSubjectXYZ'})
+        self.assertContains(empty, 'Reset filters')
+        self.assertContains(empty, 'empty-action')
+
+    # --- Profile completeness meter + deep link ---
+
+    def test_tutor_profile_completeness_meter_and_deep_link(self):
+        self.tutor.hsc_college = ''
+        self.tutor.save()
+        data = tutor_profile_completeness(self.tutor)
+        self.assertFalse(data['complete'])
+        self.assertEqual(data['total'], 5)
+        self.assertEqual(data['completed'], 4)
+        self.assertEqual(data['next_missing']['key'], 'hsc')
+        self.assertEqual(data['next_missing']['anchor'], 'hsc_group')
+
+        self.client.login(username='ux_tutor', password='password123')
+        dash = self.client.get(reverse('dashboard_dispatch'))
+        self.assertContains(dash, 'Profile completeness')
+        self.assertContains(dash, 'role="progressbar"')
+        self.assertContains(dash, 'Action needed')
+        self.assertContains(dash, 'focus=hsc_group')
+        self.assertContains(dash, 'tab=academic')
+
+        # Completed profile reports ready to apply.
+        complete_tutor_education(self.tutor)
+        self.tutor.expected_salary = 6000
+        self.tutor.save()
+        full = tutor_profile_completeness(self.tutor)
+        self.assertTrue(full['complete'])
+        self.assertEqual(full['completed'], 5)
+        self.assertIsNone(full['next_missing'])
+        dash2 = self.client.get(reverse('dashboard_dispatch'))
+        self.assertContains(dash2, 'Ready to apply')
+
+        # Profile edit honours deep-link params.
+        edit = self.client.get(reverse('profile_edit') + '?tab=academic&focus=honours_dept')
+        self.assertEqual(edit.context['open_tab'], 'academic')
+        self.assertEqual(edit.context['focus_field'], 'honours_dept')
+        self.assertContains(edit, 'honours_dept')
+
+    # --- Application timeline ---
+
+    def test_application_status_timeline_states(self):
+        self.client.login(username='ux_tutor', password='password123')
+        app = Application.objects.create(tutor=self.tutor, job_post=self.job, status='PENDING')
+        for status, next_step in [
+            ('PENDING', 'Next step: the guardian will review your application'),
+            ('SCHEDULING', 'Next step: chat with the guardian'),
+            ('INTERVIEWING', 'Next step: join the video interview'),
+            ('HIRED', 'You are hired!'),
+            ('REJECTED', 'This application was not selected.'),
+        ]:
+            Application.objects.filter(id=app.id).update(status=status)
+            resp = self.client.get(reverse('tutor_applications'))
+            self.assertContains(resp, 'Application progress')
+            self.assertContains(resp, 'Interview (Video Call)')
+            self.assertContains(resp, next_step)
+            if status in ('REJECTED',):
+                self.assertContains(resp, 'Not selected')
+
+    # --- Chat quick replies + system messages + trust snippet ---
+
+    def test_chat_quick_replies_system_messages_and_trust_snippet(self):
+        app = Application.objects.create(tutor=self.tutor, job_post=self.job, status='SCHEDULING')
+        Message.objects.create(
+            application=app, sender=self.guardian_user, is_system=True,
+            body='Tutor left the Interview (Video Call). Last session: 2 min.',
+        )
+        self.client.login(username='ux_tutor', password='password123')
+        chat = self.client.get(reverse('structured_chat', args=[app.id]))
+        self.assertContains(chat, 'id="chat-compose-form"')
+        self.assertContains(chat, 'data-quick-reply=')
+        self.assertContains(chat, 'Quick replies')
+        self.assertContains(chat, 'chat-system-message')
+        # Review stats / new tutor trust snippet context.
+        self.assertIn('tutor_review_count', chat.context)
+        self.assertContains(chat, 'New tutor')
+
+        # Empty chat shows onboarding state.
+        job2 = TuitionJobPost.objects.create(
+            guardian=self.guardian_profile, subject='Physics', student_class='Class 9',
+            salary_offer=3000, days_per_week=2, location='Mirpur', status='OPEN')
+        app2 = Application.objects.create(tutor=self.tutor, job_post=job2, status='PENDING')
+        # PENDING chat allows messages; ensure endpoint renders empty state without messages.
+        chat2 = self.client.get(reverse('structured_chat', args=[app2.id]))
+        self.assertContains(chat2, 'No messages yet')
+
+    # --- Interview lobby vs active room ---
+
+    def test_interview_lobby_before_join_and_room_after_join(self):
+        app = Application.objects.create(tutor=self.tutor, job_post=self.job, status='INTERVIEWING')
+        self.client.login(username='ux_guardian', password='password123')
+        lobby = self.client.get(reverse('interview_room', args=[app.id]))
+        self.assertEqual(lobby.status_code, 200)
+        self.assertTemplateUsed(lobby, 'core/interview_lobby.html')
+        self.assertContains(lobby, 'Pre-join check')
+        self.assertContains(lobby, 'Test camera & mic')
+        self.assertContains(lobby, 'Join Interview (Video Call)')
+        app.refresh_from_db()
+        self.assertIsNone(app.guardian_joined_at)
+        self.assertIsNone(app.guardian_session_started_at)
+
+        join = self.client.post(reverse('join_video_room', args=[app.id]))
+        self.assertRedirects(join, reverse('interview_room', args=[app.id]))
+        room = self.client.get(reverse('interview_room', args=[app.id]))
+        self.assertTemplateUsed(room, 'core/interview_room.html')
+        self.assertNotContains(room, 'Pre-join check')
+
+        # Leaving returns to lobby with a "Call ended" duration banner.
+        self.client.post(reverse('leave_video_room', args=[app.id]))
+        lobby_again = self.client.get(reverse('interview_room', args=[app.id]))
+        self.assertTemplateUsed(lobby_again, 'core/interview_lobby.html')
+        self.assertContains(lobby_again, 'Call ended — duration')
+
+    # --- Compare applicants ---
+
+    def test_guardian_compare_applicants_and_actions(self):
+        app1 = Application.objects.create(tutor=self.tutor, job_post=self.job, status='PENDING')
+        other_guardian = User.objects.create_user(
+            username='ux_other_g', password='password123', email='uxog@example.com')
+        other_guardian.profile.role = 'GUARDIAN'
+        other_guardian.profile.save()
+        other_job = TuitionJobPost.objects.create(
+            guardian=other_guardian.profile, subject='Physics', student_class='Class 9',
+            salary_offer=3000, days_per_week=2, location='Mirpur', status='OPEN')
+
+        self.client.login(username='ux_guardian', password='password123')
+        resp = self.client.get(reverse('guardian_compare', args=[self.job.id]))
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, 'Compare applicants side by side')
+        self.assertContains(resp, 'ux_tutor')
+        self.assertContains(resp, 'Expected salary')
+        self.assertContains(resp, 'Accept & Chat')
+        self.assertContains(resp, 'View full profile')
+        self.assertContains(resp, 'B.Sc. in CSE')
+
+        # Cross-guardian access denied (404 because scoped to guardian).
+        self.assertEqual(self.client.get(reverse('guardian_compare', args=[other_job.id])).status_code, 404)
+
+        # Passing from compare redirects back to compare.
+        pass_resp = self.client.post(
+            reverse('reject_tutor', args=[app1.id]), {'next': 'guardian_compare'})
+        self.assertRedirects(pass_resp, reverse('guardian_compare', args=[self.job.id]))
+        app1.refresh_from_db()
+        self.assertEqual(app1.status, 'REJECTED')
+
+        # Passing from compare leaves the card marked Rejected; a job with no
+        # applicants shows the empty state with a next-step CTA.
+        after_pass = self.client.get(reverse('guardian_compare', args=[self.job.id]))
+        self.assertContains(after_pass, 'Rejected')
+        blank_job = TuitionJobPost.objects.create(
+            guardian=self.guardian_profile, subject='Chemistry', student_class='Class 9',
+            salary_offer=3000, days_per_week=2, location='Mirpur', status='OPEN')
+        empty = self.client.get(reverse('guardian_compare', args=[blank_job.id]))
+        self.assertContains(empty, 'No applicants to compare yet')
+
+    # --- Trust signals on guardian dashboard ---
+
+    def test_guardian_dashboard_trust_signals_and_compare_link(self):
+        app = Application.objects.create(tutor=self.tutor, job_post=self.job, status='PENDING')
+        job2 = TuitionJobPost.objects.create(
+            guardian=self.guardian_profile, subject='Physics', student_class='Class 9',
+            salary_offer=3000, days_per_week=2, location='Mirpur', status='OPEN')
+        Review.objects.create(
+            application=Application.objects.create(tutor=self.tutor, job_post=job2, status='HIRED'),
+            reviewer=self.guardian_user, tutor=self.tutor, rating=5, comment='Great',
+        )
+        self.client.login(username='ux_guardian', password='password123')
+        resp = self.client.get(reverse('guardian_dashboard'))
+        self.assertContains(resp, reverse('guardian_compare', args=[self.job.id]))
+        self.assertContains(resp, 'Compare applicants')
+        self.assertContains(resp, '5.0')
+        self.assertContains(resp, 'ux_tutor')
+        self.assertTrue(any(app.tutor_review_count >= 1 for app in resp.context['jobs'][0].applications.all()))
+
+    # --- Landing page, dark mode, mobile nav, admin mobile tables ---
+
+    def test_landing_has_how_it_works_safety_faq_and_theme(self):
+        self.client.cookies['django_language'] = 'bn'
+        resp = self.client.get(reverse('home'))
+        html = resp.content.decode()
+        self.assertEqual(html.count('<html'), 1)
+        self.assertIn('id="how-it-works"', html)
+        self.assertIn('id="safety"', html)
+        self.assertIn('id="faq"', html)
+        self.assertIn('core/css/dark.css', html)
+        self.assertIn('core/js/theme.js', html)
+        self.assertIn('data-theme-toggle', html)
+        self.assertIn('href="#main"', html)
+        self.assertIn('মূল কন্টেন্টে যান', html)
+        self.assertEqual(html.count('<main'), 1)
+        self.assertNotIn('{%%', html)
+
+    def test_dark_mode_auth_pages_and_mobile_nav_assets(self):
+        for url in ('/', reverse('account_login'), reverse('account_signup'), reverse('admin_login')):
+            resp = self.client.get(url)
+            self.assertEqual(resp.status_code, 200, url)
+            self.assertContains(resp, 'core/css/dark.css')
+            self.assertContains(resp, 'core/js/theme.js')
+            self.assertContains(resp, 'data-theme-toggle')
+        self.client.login(username='ux_tutor', password='password123')
+        dash = self.client.get(reverse('dashboard_dispatch'))
+        self.assertContains(dash, 'core/js/ui.js')
+        self.assertContains(dash, 'core/js/toast.js')
+        self.assertContains(dash, 'Mobile bottom navigation')
+        self.assertContains(dash, 'id="toast-container"')
+        self.assertContains(dash, 'core/css/dark.css')
+        # Admin shell also gets UI assets + mobile table styling.
+        admin_user = User.objects.create_user(
+            username='ux_admin', password='password123', email='uxa@example.com')
+        admin_user.is_staff = True
+        admin_user.save()
+        from core.models import AdminProfile
+        AdminProfile.objects.create(user=admin_user, email='uxa@example.com', role='ADMIN', is_active=True)
+        self.client.force_login(admin_user)
+        panel_resp = self.client.get(reverse('admin_panel_users'))
+        self.assertEqual(panel_resp.status_code, 200)
+        self.assertContains(panel_resp, 'admin-table')
+        self.assertContains(panel_resp, 'data-label=')
+        self.assertContains(panel_resp, 'core/js/ui.js')
+        self.assertContains(panel_resp, 'core/css/dark.css')

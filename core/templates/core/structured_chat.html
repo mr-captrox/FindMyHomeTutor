@@ -100,6 +100,15 @@
                  hx-trigger="every 3s"
                  hx-swap="beforeend">
                 {% include "partials/chat_messages.html" with chat_messages=chat_messages current_user=request.user guardian_user_id=guardian_user_id %}
+                {% if not chat_messages %}
+                    <div id="chat-empty-state" class="flex flex-col items-center justify-center py-12 text-center">
+                        <div class="w-12 h-12 rounded-2xl bg-white border border-emerald-100 text-emerald-600 flex items-center justify-center mb-3">
+                            <i class="fa-regular fa-comments text-lg"></i>
+                        </div>
+                        <p class="text-sm font-bold text-slate-700">{% trans "No messages yet" %}</p>
+                        <p class="text-xs text-slate-500 mt-1 max-w-xs">{% trans "Say hello, share a convenient time, or use a quick reply below to start the conversation." %}</p>
+                    </div>
+                {% endif %}
             </div>
 
             <!-- Compose Bar -->
@@ -108,7 +117,18 @@
                     {% trans "অভিভাবক আবেদনটি শর্টলিস্ট/গ্রহণ করলে মেসেজ পাঠানো যাবে। (Messaging unlocks after the guardian accepts your request.)" %}
                 </div>
             {% elif not application.is_terminal or application.status == 'HIRED' %}
-                <form method="post"
+                {% trans "Assalamu Alaikum, when are you available for the interview?" as qr_1 %}
+                {% trans "I am available today after 5 PM." as qr_2 %}
+                {% trans "Could we adjust the class time?" as qr_3 %}
+                {% trans "Thank you!" as qr_4 %}
+                <div class="flex flex-wrap gap-2 px-4 pt-3 border-t border-slate-100 bg-white" aria-label="{% trans "Quick replies" %}">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center">{% trans "Quick replies" %}:</span>
+                    <button type="button" data-quick-reply="{{ qr_1 }}" class="inline-flex min-h-[36px] items-center rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-800 hover:bg-emerald-100 cursor-pointer">{{ qr_1 }}</button>
+                    <button type="button" data-quick-reply="{{ qr_2 }}" class="inline-flex min-h-[36px] items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] font-semibold text-slate-700 hover:bg-emerald-50 cursor-pointer">{{ qr_2 }}</button>
+                    <button type="button" data-quick-reply="{{ qr_3 }}" class="inline-flex min-h-[36px] items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] font-semibold text-slate-700 hover:bg-emerald-50 cursor-pointer">{{ qr_3 }}</button>
+                    <button type="button" data-quick-reply="{{ qr_4 }}" class="inline-flex min-h-[36px] items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] font-semibold text-slate-700 hover:bg-emerald-50 cursor-pointer">{{ qr_4 }}</button>
+                </div>
+                <form method="post" id="chat-compose-form"
                       action="{% url 'application_messages' application.id %}"
                       hx-post="{% url 'application_messages' application.id %}"
                       hx-target="#chat-messages-box"
@@ -225,6 +245,10 @@
                             </a>
                         </div>
                         <p class="text-xs text-emerald-700 font-semibold truncate">{{ tutor.institution }}</p>
+                        <p class="mt-1 flex flex-wrap items-center gap-1.5 text-[10px] font-bold text-slate-500">
+                            {% if tutor.is_verified %}<span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-emerald-700 border border-emerald-200"><i class="fa-solid fa-circle-check"></i>{% trans "Verified" %}</span>{% endif %}
+                            {% if tutor_review_count %}<span class="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-amber-700 border border-amber-200"><i class="fa-solid fa-star"></i>{{ tutor_avg_rating|floatformat:1 }} ({{ tutor_review_count|bengali_digits }})</span>{% else %}<span class="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-slate-600">{% trans "New tutor" %}</span>{% endif %}
+                        </p>
                     </div>
                 </div>
 
@@ -293,6 +317,8 @@
         document.body.addEventListener('htmx:afterSwap', function(evt) {
             if (evt.detail && evt.detail.target && evt.detail.target.id === 'chat-messages-box') {
                 box.scrollTop = box.scrollHeight;
+                var empty = document.getElementById('chat-empty-state');
+                if (empty && box.querySelector('[data-msg-id]')) empty.remove();
             }
         });
     })();

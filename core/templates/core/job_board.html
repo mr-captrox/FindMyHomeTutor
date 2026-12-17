@@ -17,7 +17,8 @@
             <div class="flex shrink-0 items-center space-x-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5">
                 <i class="fa-solid fa-circle-info text-emerald-600"></i>
                 <div class="text-xs text-emerald-800">
-                    <span class="font-extrabold">{{ total_jobs_count|bengali_digits }}</span> {% trans "টি টিউশন পাওয়া গেছে" %}
+                    <span class="font-extrabold">{{ total_jobs_count|bengali_digits }}</span>
+                    {% if total_jobs_count == 1 %}{% trans "tuition found" %}{% else %}{% trans "tuitions found" %}{% endif %}
                 </div>
             </div>
         </div>
@@ -70,101 +71,174 @@
     <form method="get"
           action="{% url 'job_board' %}"
           {% if viewer_profile and viewer_profile.role %}hx-get="{% url 'job_board' %}" hx-target="#dashboard-content" hx-push-url="true" hx-indicator="#job-board-skeleton"{% endif %}
-          class="grid grid-cols-1 gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
-        <div class="sm:col-span-2 lg:col-span-12">
-            {% trans "All Divisions" as ph_division %}{% trans "All Districts" as ph_district %}{% trans "All Thana/Upazila" as ph_upazila %}{% trans "All Ward/Union" as ph_ward %}{% trans "All Areas" as ph_area %}{% include "components/location_cascade.html" with id_prefix="filter-geo" geo_hx=viewer_profile.role columns="5" division_placeholder=ph_division district_placeholder=ph_district upazila_placeholder=ph_upazila ward_placeholder=ph_ward area_placeholder=ph_area %}
-        </div>
-        <div class="lg:col-span-3">
-            <label for="filter-location" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">{% trans "রোড / ল্যান্ডমার্ক (Road/Landmark)" %}</label>
-            <input id="filter-location" type="text" name="location" value="{{ location_filter }}" list="location-suggestions"
-                   placeholder="{% trans "Select or type area…" %}"
-                   {% if viewer_profile and viewer_profile.role %}hx-trigger="keyup changed delay:700ms, change"{% endif %}
-                   class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/15">
-            <datalist id="location-suggestions">
-                {% for suggestion in location_suggestions %}<option value="{{ suggestion }}"></option>{% endfor %}
-            </datalist>
-        </div>
-
-        <div class="lg:col-span-4">
-            <label for="filter-q" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">{% trans "সাধারণ খোঁজ (Subject / Class / Medium)" %}</label>
-            <input id="filter-q" type="text" name="q" value="{{ search_query }}"
-                   placeholder="{% trans "e.g. Math, Class 10, English Medium" %}"
-                   {% if viewer_profile and viewer_profile.role %}hx-trigger="keyup changed delay:700ms"{% endif %}
-                   class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/15">
-        </div>
-
-        <div class="lg:col-span-2">
-            <label for="filter-code" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">{% trans "টিউশন কোড (Code)" %}</label>
-            <input id="filter-code" type="text" name="code" value="{{ code_filter }}" inputmode="text"
-                   placeholder="{% trans "FMHT-00002" %}"
-                   {% if viewer_profile and viewer_profile.role %}hx-trigger="keyup changed delay:700ms, change"{% endif %}
-                   class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/15">
-        </div>
-
-        <div class="lg:col-span-3">
-            <label for="filter-class" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">{% trans "শ্রেণি (Class)" %}</label>
-            <select id="filter-class" name="student_class"
-                    {% if viewer_profile and viewer_profile.role %}hx-trigger="change"{% endif %}
-                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/15">
-                <option value="">{% trans "All Classes" %}</option>
-                {% for option in class_options %}
-                    <option value="{{ option }}" {% if class_filter == option %}selected{% endif %}>{{ option }}</option>
-                {% endfor %}
-                {% if class_filter and class_filter not in class_options %}
-                    <option value="{{ class_filter }}" selected>{{ class_filter }}</option>
-                {% endif %}
-            </select>
-        </div>
-
-        <div class="lg:col-span-3">
-            <label for="filter-medium" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">{% trans "মাধ্যম (Medium)" %}</label>
-            <select id="filter-medium" name="medium"
-                    {% if viewer_profile and viewer_profile.role %}hx-trigger="change"{% endif %}
-                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/15">
-                <option value="">{% trans "All Mediums" %}</option>
-                {% for option in medium_options %}
-                    <option value="{{ option }}" {% if medium_filter == option %}selected{% endif %}>{{ option }}</option>
-                {% endfor %}
-                {% if medium_filter and medium_filter not in medium_options %}
-                    <option value="{{ medium_filter }}" selected>{{ medium_filter }}</option>
-                {% endif %}
-            </select>
-        </div>
-
-        <div class="lg:col-span-2">
-            <label for="filter-gender" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">{% trans "টিউটর (Gender)" %}</label>
-            <select id="filter-gender" name="gender"
-                    {% if viewer_profile and viewer_profile.role %}hx-trigger="change"{% endif %}
-                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/15">
-                <option value="">{% trans "All" %}</option>
-                <option value="ANY" {% if gender_filter == 'ANY' %}selected{% endif %}>{% trans "Any" %}</option>
-                <option value="MALE" {% if gender_filter == 'MALE' %}selected{% endif %}>{% trans "Male" %}</option>
-                <option value="FEMALE" {% if gender_filter == 'FEMALE' %}selected{% endif %}>{% trans "Female" %}</option>
-            </select>
-        </div>
-
-        {% if tutor_area_terms %}
-            <div class="flex min-h-[44px] items-center lg:col-span-2">
-                <label class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-bold text-emerald-800">
-                    <input type="checkbox" name="near_me" value="1" {% if near_me_active %}checked{% endif %}
-                           {% if viewer_profile and viewer_profile.role %}hx-trigger="change"{% endif %}
-                           class="h-4 w-4 accent-emerald-600">
-                    <span><i class="fa-solid fa-location-crosshairs mr-1"></i>{% trans "Near me" %}</span>
-                </label>
+          class="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs space-y-4">
+        <!-- Primary visible filters: Search + Area + Class + Medium -->
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
+            <div class="lg:col-span-4">
+                <label for="filter-q" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">{% trans "সাধারণ খোঁজ (Subject / Class / Medium)" %}</label>
+                <input id="filter-q" type="text" name="q" value="{{ search_query }}"
+                       placeholder="{% trans "e.g. Math, Class 10, English Medium" %}"
+                       {% if viewer_profile and viewer_profile.role %}hx-trigger="keyup changed delay:700ms"{% endif %}
+                       class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/15">
             </div>
-        {% endif %}
 
-        <div class="flex gap-2 lg:col-span-3">
-            <button type="submit" class="inline-flex min-h-[44px] flex-1 cursor-pointer items-center justify-center rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-emerald-700">
-                <i class="fa-solid fa-magnifying-glass mr-2"></i>{% trans "খুঁজুন" %}
-            </button>
-            <a href="{% url 'job_board' %}"
-               {% if viewer_profile and viewer_profile.role %}hx-get="{% url 'job_board' %}" hx-target="#dashboard-content" hx-push-url="true"{% endif %}
-               class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-rose-200 bg-white px-4 py-2.5 text-xs font-bold text-rose-600 transition hover:bg-rose-50">
-                <i class="fa-solid fa-rotate-left mr-2"></i>{% trans "Reset" %}
-            </a>
+            <div class="lg:col-span-3">
+                <label for="filter-location" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">{% trans "রোড / ল্যান্ডমার্ক (Road/Landmark)" %}</label>
+                <input id="filter-location" type="text" name="location" value="{{ location_filter }}" list="location-suggestions"
+                       placeholder="{% trans "Select or type area…" %}"
+                       {% if viewer_profile and viewer_profile.role %}hx-trigger="keyup changed delay:700ms, change"{% endif %}
+                       class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/15">
+                <datalist id="location-suggestions">
+                    {% for suggestion in location_suggestions %}<option value="{{ suggestion }}"></option>{% endfor %}
+                </datalist>
+            </div>
+
+            <div class="lg:col-span-2">
+                <label for="filter-class" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">{% trans "শ্রেণি (Class)" %}</label>
+                <select id="filter-class" name="student_class"
+                        {% if viewer_profile and viewer_profile.role %}hx-trigger="change"{% endif %}
+                        class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/15">
+                    <option value="">{% trans "All Classes" %}</option>
+                    {% for option in class_options %}
+                        <option value="{{ option }}" {% if class_filter == option %}selected{% endif %}>{{ option }}</option>
+                    {% endfor %}
+                    {% if class_filter and class_filter not in class_options %}
+                        <option value="{{ class_filter }}" selected>{{ class_filter }}</option>
+                    {% endif %}
+                </select>
+            </div>
+
+            <div class="lg:col-span-3">
+                <label for="filter-medium" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">{% trans "মাধ্যম (Medium)" %}</label>
+                <select id="filter-medium" name="medium"
+                        {% if viewer_profile and viewer_profile.role %}hx-trigger="change"{% endif %}
+                        class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/15">
+                    <option value="">{% trans "All Mediums" %}</option>
+                    {% for option in medium_options %}
+                        <option value="{{ option }}" {% if medium_filter == option %}selected{% endif %}>{{ option }}</option>
+                    {% endfor %}
+                    {% if medium_filter and medium_filter not in medium_options %}
+                        <option value="{{ medium_filter }}" selected>{{ medium_filter }}</option>
+                    {% endif %}
+                </select>
+            </div>
+        </div>
+
+        <!-- More filters (collapsed by default) + actions -->
+        <div class="flex flex-col gap-3 border-t border-slate-100 pt-3 lg:flex-row lg:items-start lg:justify-between">
+            <details id="more-filters" class="w-full rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 py-2.5" {% if has_advanced_filters %}open{% endif %}>
+                <summary class="flex min-h-[40px] cursor-pointer list-none items-center justify-between gap-2 text-xs font-bold text-slate-700">
+                    <span class="inline-flex items-center gap-2"><i class="fa-solid fa-sliders text-emerald-600"></i>{% trans "More filters" %}</span>
+                    <span class="text-[10px] font-semibold text-slate-500">{% trans "Code, Division, Thana, Ward, Gender, Near me" %}</span>
+                </summary>
+                <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
+                    <div class="lg:col-span-3">
+                        <label for="filter-code" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">{% trans "টিউশন কোড (Code)" %}</label>
+                        <input id="filter-code" type="text" name="code" value="{{ code_filter }}" inputmode="text"
+                               placeholder="{% trans "FMHT-00002" %}"
+                               {% if viewer_profile and viewer_profile.role %}hx-trigger="keyup changed delay:700ms, change"{% endif %}
+                               class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/15">
+                    </div>
+                    <div class="lg:col-span-3">
+                        <label for="filter-gender" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">{% trans "টিউটর (Gender)" %}</label>
+                        <select id="filter-gender" name="gender"
+                                {% if viewer_profile and viewer_profile.role %}hx-trigger="change"{% endif %}
+                                class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs text-slate-900 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/15">
+                            <option value="">{% trans "All" %}</option>
+                            <option value="ANY" {% if gender_filter == 'ANY' %}selected{% endif %}>{% trans "Any" %}</option>
+                            <option value="MALE" {% if gender_filter == 'MALE' %}selected{% endif %}>{% trans "Male" %}</option>
+                            <option value="FEMALE" {% if gender_filter == 'FEMALE' %}selected{% endif %}>{% trans "Female" %}</option>
+                        </select>
+                    </div>
+                    {% if tutor_area_terms %}
+                        <div class="flex min-h-[44px] items-center lg:col-span-3">
+                            <label class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-bold text-emerald-800">
+                                <input type="checkbox" name="near_me" value="1" {% if near_me_active %}checked{% endif %}
+                                       {% if viewer_profile and viewer_profile.role %}hx-trigger="change"{% endif %}
+                                       class="h-4 w-4 accent-emerald-600">
+                                <span><i class="fa-solid fa-location-crosshairs mr-1"></i>{% trans "Near me" %}</span>
+                            </label>
+                        </div>
+                    {% endif %}
+                    <div class="sm:col-span-2 lg:col-span-12">
+                        {% trans "All Divisions" as ph_division %}{% trans "All Districts" as ph_district %}{% trans "All Thana/Upazila" as ph_upazila %}{% trans "All Ward/Union" as ph_ward %}{% trans "All Areas" as ph_area %}{% include "components/location_cascade.html" with id_prefix="filter-geo" geo_hx=viewer_profile.role columns="5" division_placeholder=ph_division district_placeholder=ph_district upazila_placeholder=ph_upazila ward_placeholder=ph_ward area_placeholder=ph_area %}
+                    </div>
+                </div>
+            </details>
+
+            <div class="flex shrink-0 gap-2">
+                <button type="submit" class="inline-flex min-h-[44px] flex-1 cursor-pointer items-center justify-center rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-emerald-700 lg:flex-none">
+                    <i class="fa-solid fa-magnifying-glass mr-2"></i>{% trans "খুঁজুন" %}
+                </button>
+                <a href="{% url 'job_board' %}"
+                   {% if viewer_profile and viewer_profile.role %}hx-get="{% url 'job_board' %}" hx-target="#dashboard-content" hx-push-url="true"{% endif %}
+                   class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-rose-200 bg-white px-4 py-2.5 text-xs font-bold text-rose-600 transition hover:bg-rose-50">
+                    <i class="fa-solid fa-rotate-left mr-2"></i>{% trans "Reset" %}
+                </a>
+            </div>
         </div>
     </form>
+
+    {% if active_filters %}
+        <div class="flex flex-wrap items-center gap-2" aria-label="{% trans "Active filters" %}">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">{% trans "Active filters:" %}</span>
+            {% for item in active_filters %}
+                <a href="{{ item.remove_url }}"
+                   {% if viewer_profile and viewer_profile.role %}hx-get="{{ item.remove_url }}" hx-target="#dashboard-content" hx-push-url="true"{% endif %}
+                   class="inline-flex min-h-[36px] items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-[11px] font-bold text-emerald-800 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700"
+                   aria-label="{% trans "Remove filter" %}: {{ item.label }} {{ item.value }}">
+                    <span>{{ item.label }}: {{ item.value }}</span>
+                    <i class="fa-solid fa-xmark text-[10px]" aria-hidden="true"></i>
+                </a>
+            {% endfor %}
+            <a href="{% url 'job_board' %}"
+               {% if viewer_profile and viewer_profile.role %}hx-get="{% url 'job_board' %}" hx-target="#dashboard-content" hx-push-url="true"{% endif %}
+               class="inline-flex min-h-[36px] items-center px-2 text-[11px] font-bold text-slate-500 underline hover:text-emerald-700">
+                {% trans "Clear all" %}
+            </a>
+        </div>
+    {% endif %}
+
+    {% if can_save_search %}
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs space-y-3">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                    <h3 class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5"><i class="fa-solid fa-bookmark text-emerald-600"></i>{% trans "Saved searches & alerts" %}</h3>
+                    <p class="text-[11px] text-slate-500 mt-0.5">{% trans "Save this filter combination and get notified when a matching tuition is posted." %}</p>
+                </div>
+                <form method="post" action="{% url 'save_saved_search' %}" class="flex flex-wrap items-center gap-2">
+                    {% csrf_token %}
+                    {% for key, value in request.GET.items %}{% if key != 'page' and key != 'saved' and key != 'deleted' %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endif %}{% endfor %}
+                    <input type="text" name="name" maxlength="120" placeholder="{% trans "Search name (optional)" %}"
+                           class="min-h-[40px] w-44 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 placeholder-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/15"
+                           aria-label="{% trans "Search name (optional)" %}">
+                    <button type="submit" class="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-800 transition hover:bg-emerald-100">
+                        <i class="fa-regular fa-bookmark text-[11px]"></i><span>{% trans "Save this search" %}</span>
+                    </button>
+                </form>
+            </div>
+            {% if saved_searches %}
+                <div class="flex flex-wrap gap-2 border-t border-slate-100 pt-3">
+                    {% for saved in saved_searches %}
+                        <span class="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 py-1 pl-3 pr-1 text-[11px] font-bold text-slate-700">
+                            <a href="{% url 'job_board' %}?{{ saved.run_querystring }}"
+                               {% if viewer_profile and viewer_profile.role %}hx-get="{% url 'job_board' %}?{{ saved.run_querystring }}" hx-target="#dashboard-content" hx-push-url="true"{% endif %}
+                               class="inline-flex min-h-[32px] items-center gap-1 hover:text-emerald-700">
+                                <i class="fa-solid fa-bookmark text-emerald-600 text-[10px]"></i>{{ saved.name|default:saved.run_querystring }}
+                            </a>
+                            <form method="post" action="{% url 'delete_saved_search' saved.id %}" class="inline">
+                                {% csrf_token %}
+                                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                <button type="submit" class="inline-flex h-7 w-7 items-center justify-center rounded-full text-slate-400 hover:bg-rose-50 hover:text-rose-600" aria-label="{% trans "Delete saved search" %}">
+                                    <i class="fa-solid fa-xmark text-[10px]"></i>
+                                </button>
+                            </form>
+                        </span>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+    {% endif %}
 
     <div id="job-board-skeleton" class="htmx-indicator hidden [&.htmx-request]:block">
         {% include "components/skeleton.html" with type="card" count=3 %}
@@ -311,7 +385,8 @@
             </div>
         {% endif %}
     {% else %}
-        {% trans "এই মুহূর্তে কোনো টিউশন পাওয়া যায়নি" as es_title %}{% trans "ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন অথবা কিছুক্ষণ পর দেখুন।" as es_description %}{% include "components/empty_state.html" with illustration="folder" title=es_title description=es_description %}
+        {% url 'job_board' as job_board_reset_url %}
+        {% trans "এই মুহূর্তে কোনো টিউশন পাওয়া যায়নি" as es_title %}{% trans "ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন, আপনার এলাকা বাড়ান অথবা নতুন পোস্ট আসার জন্য কিছুক্ষণ পর দেখুন।" as es_description %}{% trans "ফিল্টার রিসেট করুন" as es_action %}{% include "components/empty_state.html" with illustration="search" title=es_title description=es_description action_label=es_action action_url=job_board_reset_url action_icon="fa-solid fa-rotate-left" %}
     {% endif %}
 </div>
 {% endblock %}

@@ -9,6 +9,8 @@
 
     <!-- Tailwind CSS (compiled at build time; rebuild: npm run build:css) -->
     <link rel="stylesheet" href="{% static 'core/css/app.css' %}">
+    <link rel="stylesheet" href="{% static 'core/css/dark.css' %}">
+    <script src="{% static 'core/js/theme.js' %}"></script>
 
     <!-- Google Fonts (English + Bangla) -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -35,6 +37,8 @@
     <script src="{% static 'core/js/toast.js' %}" defer></script>
     <!-- Structured location cascade (Division -> Area) -->
     <script src="{% static 'core/js/location_cascade.js' %}" defer></script>
+    <!-- Shared UI enhancements (loading buttons, dark mode, quick replies) -->
+    <script src="{% static 'core/js/ui.js' %}" defer></script>
 
     <style>
         /* Custom Light Scrollbar */
@@ -251,7 +255,7 @@
 
             <!-- Central Main Content Area -->
             <main id="dashboard-content" role="main" aria-label="{% trans "Dashboard content" %}"
-                  class="flex-1 overflow-y-auto p-5 lg:p-8 bg-gradient-to-b from-emerald-50/40 via-slate-50 to-white">
+                  class="flex-1 overflow-y-auto p-5 pb-24 lg:p-8 bg-gradient-to-b from-emerald-50/40 via-slate-50 to-white">
                 {% block content %}
                 {% endblock %}
             </main>
@@ -259,8 +263,11 @@
 
     </div>
 
+    {% include "components/bottom_nav.html" %}
+
     <!-- Toast Notification Container -->
-    <div id="toast-container" aria-live="polite" aria-atomic="false"></div>
+    {% include "components/ui_i18n.html" %}
+<div id="toast-container" aria-live="polite" aria-atomic="false"></div>
 
 </body>
 </html>

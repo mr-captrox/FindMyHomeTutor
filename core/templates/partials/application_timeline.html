@@ -1,0 +1,40 @@
+{% load i18n i18n_extras %}
+<div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-2">
+    <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider" aria-label="{% trans "Application progress" %}">
+        <span class="inline-flex items-center gap-1 text-emerald-700">
+            <span class="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-600 text-white"><i class="fa-solid fa-check text-[8px]"></i></span>
+            <span>{% trans "Applied" %}</span>
+        </span>
+        <span class="h-px flex-1 {% if app.status == 'PENDING' %}bg-slate-200{% else %}bg-emerald-500{% endif %}"></span>
+        <span class="inline-flex items-center gap-1 {% if app.status == 'SCHEDULING' or app.status == 'INTERVIEWING' or app.status == 'WAITING_CONFIRMATION' or app.status == 'ACCEPTED' %}text-rose-700{% elif app.status == 'HIRED' or app.status == 'REJECTED' or app.status == 'WITHDRAWN' %}text-emerald-700{% else %}text-slate-400{% endif %}">
+            <span class="flex h-5 w-5 items-center justify-center rounded-full text-[9px] {% if app.status == 'PENDING' %}border border-slate-300 bg-white text-slate-400{% elif app.status == 'HIRED' or app.status == 'REJECTED' or app.status == 'WITHDRAWN' %}bg-emerald-600 text-white{% else %}bg-rose-500 text-white{% endif %}">
+                {% if app.status == 'HIRED' or app.status == 'REJECTED' or app.status == 'WITHDRAWN' %}<i class="fa-solid fa-check text-[8px]"></i>{% else %}2{% endif %}
+            </span>
+            <span>{% trans "Interview (Video Call)" %}</span>
+        </span>
+        <span class="h-px flex-1 {% if app.status == 'HIRED' %}bg-emerald-500{% else %}bg-slate-200{% endif %}"></span>
+        <span class="inline-flex items-center gap-1 {% if app.status == 'HIRED' %}text-emerald-700{% elif app.status == 'REJECTED' or app.status == 'WITHDRAWN' %}text-slate-500{% else %}text-slate-400{% endif %}">
+            <span class="flex h-5 w-5 items-center justify-center rounded-full text-[9px] {% if app.status == 'HIRED' %}bg-emerald-600 text-white{% elif app.status == 'REJECTED' or app.status == 'WITHDRAWN' %}bg-slate-400 text-white{% else %}border border-slate-300 bg-white{% endif %}">
+                {% if app.status == 'HIRED' %}<i class="fa-solid fa-check text-[8px]"></i>{% elif app.status == 'REJECTED' or app.status == 'WITHDRAWN' %}<i class="fa-solid fa-xmark text-[8px]"></i>{% else %}3{% endif %}
+            </span>
+            <span>{% if app.status == 'REJECTED' or app.status == 'WITHDRAWN' %}{% trans "Not selected" %}{% else %}{% trans "Hired" %}{% endif %}</span>
+        </span>
+    </div>
+    <p class="text-[11px] leading-relaxed text-slate-600">
+        {% if app.status == 'PENDING' %}
+            {% trans "Next step: the guardian will review your application. You can withdraw if you change your mind." %}
+        {% elif app.status == 'SCHEDULING' %}
+            {% trans "Next step: chat with the guardian to agree on a time, then join the interview when they start the video call." %}
+        {% elif app.status == 'INTERVIEWING' %}
+            {% trans "Next step: join the video interview when the guardian is in the room." %}
+        {% elif app.status == 'HIRED' %}
+            {% trans "You are hired! Coordinate the first class with the guardian in chat." %}
+        {% elif app.status == 'REJECTED' %}
+            {% trans "This application was not selected. Keep browsing other tuitions that match your subjects." %}
+        {% elif app.status == 'WITHDRAWN' %}
+            {% trans "You withdrew this application. You can apply to other open tuitions anytime." %}
+        {% else %}
+            {% trans "Next step: the guardian will update you here after the interview." %}
+        {% endif %}
+    </p>
+</div>

@@ -1,0 +1,129 @@
+{% extends base_template %}
+{% load i18n l10n i18n_extras %}
+
+{% block title %}{% trans "Compare Applicants - FindMyHomeTutor" %}{% endblock %}
+{% block page_title %}{% trans "Compare Applicants" %}{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto space-y-6 animate-fade-up">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+        <a href="{% url 'guardian_dashboard' %}"
+           hx-get="{% url 'guardian_dashboard' %}" hx-target="#dashboard-content" hx-push-url="true"
+           class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-600 shadow-2xs transition hover:text-emerald-700">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>{% trans "Back to my posts" %}</span>
+        </a>
+        <span class="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-800">
+            {{ job.subject }} • {{ job.student_class }} • FMHT-{{ job.id|stringformat:"05d" }}
+        </span>
+    </div>
+
+    <div class="rounded-2xl border border-emerald-100 bg-white p-6 shadow-xs">
+        <h2 class="text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-scale-balanced text-emerald-600"></i>
+            <span>{% trans "Compare applicants side by side" %}</span>
+        </h2>
+        <p class="text-sm text-slate-600 mt-1">{% trans "Compare education, expected salary, area, rating and status, then take the next action." %}</p>
+    </div>
+
+    {% if applications %}
+        <div class="overflow-x-auto pb-2">
+            <div class="flex min-w-max items-stretch gap-4">
+                {% for app in applications %}
+                    <article class="flex w-80 shrink-0 flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
+                        <div class="space-y-4">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-600 to-teal-600 text-xs font-bold text-white">
+                                        {{ app.tutor.profile.user.username|slice:":2"|upper }}
+                                    </div>
+                                    <div class="min-w-0">
+                                        <a href="{% url 'tutor_detail' app.tutor.id %}"
+                                           hx-get="{% url 'tutor_detail' app.tutor.id %}" hx-target="#dashboard-content" hx-push-url="true"
+                                           class="block truncate text-sm font-extrabold text-slate-900 hover:text-emerald-700">
+                                            {{ app.tutor.profile.user.username }}
+                                        </a>
+                                        <p class="truncate text-[11px] text-slate-500">{{ app.tutor.institution }}</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-bold">
+                                {% if app.tutor.is_verified %}
+                                    <span class="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-emerald-700"><i class="fa-solid fa-circle-check"></i>{% trans "Verified" %}</span>
+                                {% endif %}
+                                {% if app.tutor_review_count %}
+                                    <span class="inline-flex items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-amber-700"><i class="fa-solid fa-star"></i>{{ app.tutor_avg_rating|floatformat:1 }} ({{ app.tutor_review_count|bengali_digits }})</span>
+                                {% else %}
+                                    <span class="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-slate-600">{% trans "New tutor" %}</span>
+                                {% endif %}
+                                <span class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-slate-600">
+                                    {% if app.status == 'SCHEDULING' or app.status == 'INTERVIEWING' or app.status == 'WAITING_CONFIRMATION' or app.status == 'ACCEPTED' %}{% trans "Interview (Video Call)" %}{% else %}{{ app.get_status_display }}{% endif %}
+                                </span>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2 text-xs">
+                                <div class="rounded-xl border border-emerald-100 bg-emerald-50/50 p-2.5">
+                                    <p class="text-[9px] font-bold uppercase tracking-wider text-slate-500">{% trans "Expected salary" %}</p>
+                                    <p class="mt-0.5 text-sm font-extrabold text-emerald-700">৳{{ app.tutor.expected_salary|floatformat:0|bengali_digits }}{% trans "/month" %}</p>
+                                </div>
+                                <div class="rounded-xl border border-slate-200 bg-slate-50 p-2.5">
+                                    <p class="text-[9px] font-bold uppercase tracking-wider text-slate-500">{% trans "Area" %}</p>
+                                    <p class="mt-0.5 font-semibold text-slate-900 break-words">{{ app.tutor.current_area|default:"—" }}, {{ app.tutor.city|default:"" }}</p>
+                                </div>
+                            </div>
+
+                            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 text-xs space-y-1">
+                                <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">{% trans "Education" %}</p>
+                                <p class="text-slate-800 font-semibold">{{ app.tutor.education_background|default:"—" }}</p>
+                                {% include "partials/tutor_education_summary.html" with tutor=app.tutor variant="compact" %}
+                            </div>
+
+                            <div class="space-y-1 text-xs">
+                                <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">{% trans "Expertise" %}</p>
+                                <p class="text-slate-800 font-semibold">{{ app.tutor.expertise|default:"—" }}</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 flex flex-wrap gap-2 border-t border-slate-100 pt-4">
+                            {% if app.status == 'PENDING' %}
+                                <form method="post" action="{% url 'reject_tutor' app.id %}" hx-post="{% url 'reject_tutor' app.id %}" class="flex-1">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="next" value="guardian_compare">
+                                    <button type="submit" class="min-h-[44px] w-full rounded-xl border border-slate-200 bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-rose-50 hover:text-rose-700 cursor-pointer">{% trans "Pass" %}</button>
+                                </form>
+                                <form method="post" action="{% url 'shortlist_tutor' app.id %}" hx-post="{% url 'shortlist_tutor' app.id %}" class="flex-1">
+                                    {% csrf_token %}
+                                    <button type="submit" class="min-h-[44px] w-full rounded-xl bg-emerald-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-emerald-700 cursor-pointer">{% trans "Accept & Chat" %}</button>
+                                </form>
+                            {% elif app.status == 'SCHEDULING' or app.status == 'INTERVIEWING' or app.status == 'HIRED' %}
+                                <a href="{% url 'structured_chat' app.id %}"
+                                   hx-get="{% url 'structured_chat' app.id %}" hx-target="#dashboard-content" hx-push-url="true"
+                                   class="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-700 hover:bg-emerald-100">
+                                    <i class="fa-solid fa-comments text-[11px]"></i><span>{% trans "Chat" %}</span>
+                                </a>
+                                {% if app.status == 'INTERVIEWING' %}
+                                    <a href="{% url 'interview_room' app.id %}"
+                                       hx-get="{% url 'interview_room' app.id %}" hx-target="#dashboard-content" hx-push-url="true"
+                                       class="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-rose-600 px-3 py-2 text-xs font-bold text-white hover:bg-rose-700">
+                                        <i class="fa-solid fa-video text-[10px]"></i><span>{% trans "Interview" %}</span>
+                                    </a>
+                                {% endif %}
+                            {% else %}
+                                <span class="text-xs font-semibold text-slate-500">{{ app.get_status_display }}</span>
+                            {% endif %}
+                            <a href="{% url 'tutor_detail' app.tutor.id %}"
+                               hx-get="{% url 'tutor_detail' app.tutor.id %}" hx-target="#dashboard-content" hx-push-url="true"
+                               class="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600 hover:text-emerald-700">
+                                {% trans "View full profile" %}
+                            </a>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        </div>
+    {% else %}
+        {% trans "No applicants to compare yet" as es_title %}{% trans "When tutors apply to this tuition, you can compare them side by side here." as es_description %}{% trans "Back to my posts" as es_action %}{% url 'guardian_dashboard' as back_url %}{% include "components/empty_state.html" with illustration="users" title=es_title description=es_description action_label=es_action action_url=back_url %}
+    {% endif %}
+</div>
+{% endblock %}

@@ -75,7 +75,13 @@
             {% endfor %}
         </div>
     {% else %}
-        {% trans "এখনো কোনো কথোপকথন শুরু হয়নি" as es_title %}{% trans "শর্টলিস্ট করা প্রার্থীদের সাথে এখানে সরাসরি চ্যাট ও ভিডিও ইন্টারভিউ করতে পারবেন।" as es_description %}{% include "components/empty_state.html" with illustration="chat" title=es_title description=es_description %}
+        {% if role == 'GUARDIAN' %}
+            {% url 'guardian_dashboard' as conv_action_url %}
+            {% trans "এখনো কোনো কথোপকথন শুরু হয়নি" as es_title %}{% trans "আপনার পোস্টে আসা আবেদন Accept & Chat করলে এখানে সরাসরি চ্যাট ও ভিডিও ইন্টারভিউ শুরু হবে।" as es_description %}{% trans "আমার পোস্ট দেখুন" as es_action %}{% include "components/empty_state.html" with illustration="chat" title=es_title description=es_description action_label=es_action action_url=conv_action_url action_icon="fa-solid fa-list-check" %}
+        {% else %}
+            {% url 'job_board' as conv_action_url %}
+            {% trans "এখনো কোনো কথোপকথন শুরু হয়নি" as es_title %}{% trans "টিউশনে আবেদন করুন; অভিভাবক Accept & Chat করলে এখানে সরাসরি চ্যাট ও ভিডিও ইন্টারভিউ শুরু হবে।" as es_description %}{% trans "টিউশন বোর্ড দেখুন" as es_action %}{% include "components/empty_state.html" with illustration="chat" title=es_title description=es_description action_label=es_action action_url=conv_action_url action_icon="fa-solid fa-magnifying-glass" %}
+        {% endif %}
     {% endif %}
 </div>
 {% endblock %}

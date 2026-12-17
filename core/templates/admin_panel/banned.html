@@ -11,18 +11,18 @@
     <section class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-100"><h2 class="font-extrabold text-slate-900">{% trans "Banned Tutors" %}</h2></div>
         <div class="overflow-x-auto">
-            <table class="w-full text-sm">
+            <table class="admin-table w-full text-sm">
                 <thead><tr class="text-left text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-100">
                     <th class="px-5 py-3">{% trans "Tutor" %}</th><th class="px-5 py-3">{% trans "Reason" %}</th><th class="px-5 py-3">{% trans "Until" %}</th><th class="px-5 py-3">{% trans "Banned by" %}</th><th class="px-5 py-3 text-right">{% trans "Action" %}</th>
                 </tr></thead>
                 <tbody class="divide-y divide-slate-100">
                     {% for tutor in tutors %}
                         <tr>
-                            <td class="px-5 py-3 font-semibold text-slate-800">{{ tutor.profile.user.username }} <span class="text-slate-500 font-normal">· {{ tutor.institution }}</span></td>
-                            <td class="px-5 py-3 text-slate-600">{{ tutor.ban_reason }}</td>
-                            <td class="px-5 py-3 text-slate-500">{% if tutor.ban_until %}{{ tutor.ban_until|date:"d M Y" }}{% else %}{% trans "Permanent" %}{% endif %}</td>
-                            <td class="px-5 py-3 text-slate-500">{{ tutor.banned_by.email|default:"—" }}</td>
-                            <td class="px-5 py-3 text-right">
+                            <td data-label="{% trans "Tutor" %}" class="px-5 py-3 font-semibold text-slate-800">{{ tutor.profile.user.username }} <span class="text-slate-500 font-normal">· {{ tutor.institution }}</span></td>
+                            <td data-label="{% trans "Reason" %}" class="px-5 py-3 text-slate-600">{{ tutor.ban_reason }}</td>
+                            <td data-label="{% trans "Until" %}" class="px-5 py-3 text-slate-500">{% if tutor.ban_until %}{{ tutor.ban_until|date:"d M Y" }}{% else %}{% trans "Permanent" %}{% endif %}</td>
+                            <td data-label="{% trans "Banned by" %}" class="px-5 py-3 text-slate-500">{{ tutor.banned_by.email|default:"—" }}</td>
+                            <td data-label="{% trans "Action" %}" class="px-5 py-3 text-right">
                                 <form method="post">
                                     {% csrf_token %}
                                     <input type="hidden" name="action" value="unban_tutor">
@@ -42,18 +42,18 @@
     <section class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-100"><h2 class="font-extrabold text-slate-900">{% trans "Banned Guardians" %}</h2></div>
         <div class="overflow-x-auto">
-            <table class="w-full text-sm">
+            <table class="admin-table w-full text-sm">
                 <thead><tr class="text-left text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-100">
                     <th class="px-5 py-3">{% trans "Guardian" %}</th><th class="px-5 py-3">{% trans "Reason" %}</th><th class="px-5 py-3">{% trans "Until" %}</th><th class="px-5 py-3">{% trans "Banned by" %}</th><th class="px-5 py-3 text-right">{% trans "Action" %}</th>
                 </tr></thead>
                 <tbody class="divide-y divide-slate-100">
                     {% for guardian in guardians %}
                         <tr>
-                            <td class="px-5 py-3 font-semibold text-slate-800">{{ guardian.profile.user.username }} <span class="text-slate-500 font-normal">· {{ guardian.city }}</span></td>
-                            <td class="px-5 py-3 text-slate-600">{{ guardian.ban_reason }}</td>
-                            <td class="px-5 py-3 text-slate-500">{% if guardian.ban_until %}{{ guardian.ban_until|date:"d M Y" }}{% else %}{% trans "Permanent" %}{% endif %}</td>
-                            <td class="px-5 py-3 text-slate-500">{{ guardian.banned_by.email|default:"—" }}</td>
-                            <td class="px-5 py-3 text-right">
+                            <td data-label="{% trans "Guardian" %}" class="px-5 py-3 font-semibold text-slate-800">{{ guardian.profile.user.username }} <span class="text-slate-500 font-normal">· {{ guardian.city }}</span></td>
+                            <td data-label="{% trans "Reason" %}" class="px-5 py-3 text-slate-600">{{ guardian.ban_reason }}</td>
+                            <td data-label="{% trans "Until" %}" class="px-5 py-3 text-slate-500">{% if guardian.ban_until %}{{ guardian.ban_until|date:"d M Y" }}{% else %}{% trans "Permanent" %}{% endif %}</td>
+                            <td data-label="{% trans "Banned by" %}" class="px-5 py-3 text-slate-500">{{ guardian.banned_by.email|default:"—" }}</td>
+                            <td data-label="{% trans "Action" %}" class="px-5 py-3 text-right">
                                 <form method="post">
                                     {% csrf_token %}
                                     <input type="hidden" name="action" value="unban_guardian">

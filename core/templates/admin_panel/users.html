@@ -18,24 +18,24 @@
 
     <section class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
         <div class="overflow-x-auto">
-            <table class="w-full text-sm">
+            <table class="admin-table w-full text-sm">
                 <thead><tr class="text-left text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-100">
                     <th class="px-5 py-3">{% trans "Username" %}</th><th class="px-5 py-3">{% trans "Email" %}</th><th class="px-5 py-3">{% trans "Role" %}</th><th class="px-5 py-3">{% trans "Profile" %}</th><th class="px-5 py-3 text-right">{% trans "Action" %}</th>
                 </tr></thead>
                 <tbody class="divide-y divide-slate-100">
                     {% for profile in profiles %}
                         <tr>
-                            <td class="px-5 py-3 font-semibold text-slate-800">{{ profile.user.username }}</td>
-                            <td class="px-5 py-3 text-slate-500">{{ profile.user.email|default:"—" }}</td>
-                            <td class="px-5 py-3"><span class="rounded-full px-2.5 py-1 text-[10px] font-bold {% if profile.role == 'GUARDIAN' %}bg-amber-100 text-amber-800{% elif profile.role == 'TUTOR' %}bg-emerald-100 text-emerald-800{% else %}bg-slate-100 text-slate-500{% endif %}">{{ profile.get_role_display|default:"—" }}</span></td>
-                            <td class="px-5 py-3 text-slate-500">
+                            <td data-label="{% trans "Username" %}" class="px-5 py-3 font-semibold text-slate-800">{{ profile.user.username }}</td>
+                            <td data-label="{% trans "Email" %}" class="px-5 py-3 text-slate-500">{{ profile.user.email|default:"—" }}</td>
+                            <td data-label="{% trans "Role" %}" class="px-5 py-3"><span class="rounded-full px-2.5 py-1 text-[10px] font-bold {% if profile.role == 'GUARDIAN' %}bg-amber-100 text-amber-800{% elif profile.role == 'TUTOR' %}bg-emerald-100 text-emerald-800{% else %}bg-slate-100 text-slate-500{% endif %}">{{ profile.get_role_display|default:"—" }}</span></td>
+                            <td data-label="{% trans "Profile" %}" class="px-5 py-3 text-slate-500">
                                 {% if profile.role == 'TUTOR' and profile.tutor_profile %}
                                     {{ profile.tutor_profile.institution }}{% if profile.tutor_profile.is_currently_banned %} · <span class="text-rose-700 font-bold">{% trans "Banned" %}</span>{% endif %}
                                 {% elif profile.role == 'GUARDIAN' and profile.guardian_profile %}
                                     {{ profile.guardian_profile.city }}{% if profile.guardian_profile.is_currently_banned %} · <span class="text-rose-700 font-bold">{% trans "Banned" %}</span>{% endif %}
                                 {% else %}—{% endif %}
                             </td>
-                            <td class="px-5 py-3 text-right">
+                            <td data-label="{% trans "Action" %}" class="px-5 py-3 text-right">
                                 {% if profile.role == 'TUTOR' and profile.tutor_profile %}
                                     <a href="{% url 'admin_panel_edit_tutor' profile.tutor_profile.id %}" class="rounded-lg bg-slate-900 text-white px-3 py-1.5 text-xs font-bold hover:bg-slate-700">{% trans "Edit profile" %}</a>
                                 {% elif profile.role == 'GUARDIAN' and profile.guardian_profile %}

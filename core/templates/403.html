@@ -6,15 +6,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% trans "403 - Forbidden | FindMyHomeTutor" %}</title>
     <link rel="stylesheet" href="{% static 'core/css/app.css' %}">
+    <link rel="stylesheet" href="{% static 'core/css/dark.css' %}">
+    <script src="{% static 'core/js/theme.js' %}"></script>
+    <script src="{% static 'core/js/toast.js' %}" defer></script>
+    <script src="{% static 'core/js/ui.js' %}" defer></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body { font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', 'Inter', sans-serif; }
     </style>
 </head>
 <body class="h-full bg-slate-50 text-slate-900 flex flex-col items-center justify-center min-h-screen p-5">
-    {% include "components/language_toggle.html" with form_class="fixed top-4 right-4 z-50" %}
+    <div class="fixed top-4 right-4 z-50 flex items-center gap-2">{% include "components/theme_toggle.html" %}{% include "components/language_toggle.html" %}</div>
 
-    <div class="w-full max-w-2xl text-center space-y-8">
+    <main id="main" class="w-full max-w-2xl text-center space-y-8">
         <div class="w-64 h-64 rounded-full bg-amber-50 flex items-center justify-center border border-amber-100 text-amber-600 mx-auto">
             <i class="fa-solid fa-lock text-6xl"></i>
         </div>
@@ -28,6 +32,8 @@
                 {% trans "লগইন করুন" %}
             </a>
         </div>
-    </div>
+    </main>
+{% include "components/ui_i18n.html" %}
+<div id="toast-container" aria-live="polite" aria-atomic="false"></div>
 </body>
 </html>
