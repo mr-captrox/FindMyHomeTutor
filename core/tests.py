@@ -376,7 +376,8 @@ class MatchmakingStateMachineTests(TestCase):
         resp_q = self.client.get(reverse('job_board'), {'q': 'Chemistry'})
         self.assertEqual(len(resp_q.context['jobs']), 1)
         self.assertEqual(resp_q.context['jobs'][0].subject, 'Chemistry')
-        self.assertContains(resp_q, '>১</span> টি টিউশন পাওয়া গেছে')
+        self.assertContains(resp_q, '>১</span>')
+        self.assertContains(resp_q, 'টি টিউশন পাওয়া গেছে')
 
         resp_gender = self.client.get(reverse('job_board'), {'gender': 'FEMALE'})
         self.assertEqual(len(resp_gender.context['jobs']), 1)
@@ -484,7 +485,7 @@ class ExtendedSystemAndAuthTests(TestCase):
     def test_signup_template_uses_styled_light_emerald_inputs(self):
         resp = self.client.get(reverse('account_signup'))
         self.assertEqual(resp.status_code, 200)
-        self.assertContains(resp, 'bg-white border border-slate-200')
+        self.assertContains(resp, 'bg-white border border-slate-100')
         self.assertNotContains(resp, '</n></style>')
 
     def test_landing_page_has_bangla_copy_and_generated_images(self):

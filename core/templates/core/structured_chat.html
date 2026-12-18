@@ -4,7 +4,7 @@
 {% block title %}{% trans "Chat & Interview (Video Call) - FindMyHomeTutor" %}{% endblock %}
 
 {% block content %}
-<div class="max-w-6xl mx-auto space-y-6">
+<div class="max-w-5xl mx-auto space-y-4">
     <!-- Top Back + Status Bar -->
     <div class="flex flex-wrap items-center justify-between gap-4">
         {% if role == 'GUARDIAN' %}
@@ -12,7 +12,7 @@
                hx-get="{% url 'guardian_dashboard' %}"
                hx-target="#dashboard-content"
                hx-push-url="true"
-               class="flex items-center space-x-2 text-xs font-bold text-slate-600 hover:text-emerald-700 transition-colors cursor-pointer bg-white border border-slate-200 px-3.5 py-2 rounded-xl shadow-2xs">
+               class="min-h-[44px] flex items-center space-x-2 text-xs font-bold text-slate-600 hover:text-emerald-700 transition-colors cursor-pointer bg-white border border-slate-100 px-3 py-2 rounded-lg shadow-2xs">
                 <i class="fa-solid fa-arrow-left"></i>
                 <span>{% trans "ড্যাশবোর্ডে ফিরুন" %}</span>
             </a>
@@ -21,7 +21,7 @@
                hx-get="{% url 'tutor_applications' %}"
                hx-target="#dashboard-content"
                hx-push-url="true"
-               class="flex items-center space-x-2 text-xs font-bold text-slate-600 hover:text-emerald-700 transition-colors cursor-pointer bg-white border border-slate-200 px-3.5 py-2 rounded-xl shadow-2xs">
+               class="min-h-[44px] flex items-center space-x-2 text-xs font-bold text-slate-600 hover:text-emerald-700 transition-colors cursor-pointer bg-white border border-slate-100 px-3 py-2 rounded-lg shadow-2xs">
                 <i class="fa-solid fa-arrow-left"></i>
                 <span>{% trans "আবেদন তালিকায় ফিরুন" %}</span>
             </a>
@@ -35,31 +35,31 @@
     </div>
 
     <!-- Job Briefing Banner -->
-    <div class="bg-white border border-emerald-100 rounded-3xl p-5 shadow-xs flex flex-wrap items-center justify-between gap-4 animate-fade-up">
+    <div class="bg-white border border-emerald-100 rounded-xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3 animate-fade-up">
         <div class="min-w-0 flex-1 basis-64">
             <p class="text-[10px] text-emerald-700 uppercase font-bold tracking-widest">{% trans "টিউশন বিস্তারিত" %}</p>
-            <h2 class="text-lg font-extrabold text-slate-900 mt-0.5 break-words">{{ job.subject }} {% trans "&bull; Class" %} {{ job.student_class }}</h2>
+            <h2 class="text-base font-extrabold text-slate-900 mt-0.5 break-words">{{ job.subject }} {% trans "&bull; Class" %} {{ job.student_class }}</h2>
             <p class="text-xs text-slate-600 mt-0.5 break-words">
                 {{ job.days_per_week|bengali_digits }} {% trans "days/week &bull;" %} {{ job.location }} {% trans "&bull; অভিভাবক:" %} <span class="text-slate-900 font-bold">{{ job.guardian.user.username }}</span>
             </p>
         </div>
         <div class="text-right shrink-0">
             <p class="text-[10px] text-slate-500 uppercase font-bold tracking-widest">{% trans "মাসিক বেতন" %}</p>
-            <p class="text-xl font-extrabold text-emerald-700">৳{{ job.salary_offer|floatformat:0|bengali_digits }}{% trans "/মাস" %}</p>
+            <p class="text-lg font-extrabold text-emerald-700">৳{{ job.salary_offer|floatformat:0|bengali_digits }}{% trans "/মাস" %}</p>
         </div>
     </div>
 
     <!-- Main Grid -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
 
         <!-- LEFT COLUMN: STICKY MESSENGER -->
-        <div class="order-2 lg:order-none lg:col-span-7 lg:sticky lg:top-6 bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm flex flex-col animate-fade-up">
+        <div class="order-2 lg:order-none lg:col-span-7 lg:sticky lg:top-4 bg-white border border-slate-100 rounded-xl overflow-hidden shadow-sm flex flex-col animate-fade-up">
             <!-- Messenger Header -->
-            <div class="px-5 py-4 border-b border-slate-100 bg-emerald-50/40 flex items-center justify-between gap-3">
+            <div class="px-4 py-3 border-b border-slate-100 bg-emerald-50/40 flex items-center justify-between gap-3">
                 <div class="flex items-center space-x-3">
                     {% if role == 'GUARDIAN' %}
                         <div class="relative">
-                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-600 to-teal-600 flex items-center justify-center font-bold text-white text-xs">
+                            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-emerald-600 to-teal-600 flex items-center justify-center font-bold text-white text-xs">
                                 {{ tutor.profile.user.username|slice:":2"|upper }}
                             </div>
                             <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white"></span>
@@ -73,7 +73,7 @@
                         </div>
                     {% else %}
                         <div class="relative">
-                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center font-bold text-white text-xs">
+                            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center font-bold text-white text-xs">
                                 {{ job.guardian.user.username|slice:":2"|upper }}
                             </div>
                             <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white"></span>
@@ -95,14 +95,14 @@
 
             <!-- Messenger Thread -->
             <div id="chat-messages-box"
-                 class="p-5 space-y-4 h-[440px] overflow-y-auto bg-slate-50/70"
+                 class="p-4 space-y-3 h-[400px] overflow-y-auto bg-slate-50/70"
                  hx-get="{% url 'application_messages' application.id %}"
                  hx-trigger="every 3s"
                  hx-swap="beforeend">
                 {% include "partials/chat_messages.html" with chat_messages=chat_messages current_user=request.user guardian_user_id=guardian_user_id %}
                 {% if not chat_messages %}
-                    <div id="chat-empty-state" class="flex flex-col items-center justify-center py-12 text-center">
-                        <div class="w-12 h-12 rounded-2xl bg-white border border-emerald-100 text-emerald-600 flex items-center justify-center mb-3">
+                    <div id="chat-empty-state" class="flex flex-col items-center justify-center py-8 text-center">
+                        <div class="w-10 h-10 rounded-xl bg-white border border-emerald-100 text-emerald-600 flex items-center justify-center mb-3">
                             <i class="fa-regular fa-comments text-lg"></i>
                         </div>
                         <p class="text-sm font-bold text-slate-700">{% trans "No messages yet" %}</p>
@@ -113,7 +113,7 @@
 
             <!-- Compose Bar -->
             {% if application.status == 'PENDING' %}
-                <div class="p-3.5 border-t border-slate-100 text-center text-[11px] text-amber-700 bg-amber-50/70">
+                <div class="p-3 border-t border-slate-100 text-center text-[11px] text-amber-700 bg-amber-50/70">
                     {% trans "অভিভাবক আবেদনটি শর্টলিস্ট/গ্রহণ করলে মেসেজ পাঠানো যাবে। (Messaging unlocks after the guardian accepts your request.)" %}
                 </div>
             {% elif not application.is_terminal or application.status == 'HIRED' %}
@@ -121,12 +121,12 @@
                 {% trans "I am available today after 5 PM." as qr_2 %}
                 {% trans "Could we adjust the class time?" as qr_3 %}
                 {% trans "Thank you!" as qr_4 %}
-                <div class="flex flex-wrap gap-2 px-4 pt-3 border-t border-slate-100 bg-white" aria-label="{% trans "Quick replies" %}">
+                <div class="flex flex-wrap gap-2 px-3.5 pt-2.5 border-t border-slate-100 bg-white" aria-label="{% trans "Quick replies" %}">
                     <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center">{% trans "Quick replies" %}:</span>
-                    <button type="button" data-quick-reply="{{ qr_1 }}" class="inline-flex min-h-[36px] items-center rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-800 hover:bg-emerald-100 cursor-pointer">{{ qr_1 }}</button>
-                    <button type="button" data-quick-reply="{{ qr_2 }}" class="inline-flex min-h-[36px] items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] font-semibold text-slate-700 hover:bg-emerald-50 cursor-pointer">{{ qr_2 }}</button>
-                    <button type="button" data-quick-reply="{{ qr_3 }}" class="inline-flex min-h-[36px] items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] font-semibold text-slate-700 hover:bg-emerald-50 cursor-pointer">{{ qr_3 }}</button>
-                    <button type="button" data-quick-reply="{{ qr_4 }}" class="inline-flex min-h-[36px] items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] font-semibold text-slate-700 hover:bg-emerald-50 cursor-pointer">{{ qr_4 }}</button>
+                    <button type="button" data-quick-reply="{{ qr_1 }}" class="inline-flex min-h-[44px] items-center rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-800 hover:bg-emerald-100 cursor-pointer">{{ qr_1 }}</button>
+                    <button type="button" data-quick-reply="{{ qr_2 }}" class="inline-flex min-h-[44px] items-center rounded-full border border-slate-100 bg-slate-50 px-3 py-1 text-[11px] font-semibold text-slate-700 hover:bg-emerald-50 cursor-pointer">{{ qr_2 }}</button>
+                    <button type="button" data-quick-reply="{{ qr_3 }}" class="inline-flex min-h-[44px] items-center rounded-full border border-slate-100 bg-slate-50 px-3 py-1 text-[11px] font-semibold text-slate-700 hover:bg-emerald-50 cursor-pointer">{{ qr_3 }}</button>
+                    <button type="button" data-quick-reply="{{ qr_4 }}" class="inline-flex min-h-[44px] items-center rounded-full border border-slate-100 bg-slate-50 px-3 py-1 text-[11px] font-semibold text-slate-700 hover:bg-emerald-50 cursor-pointer">{{ qr_4 }}</button>
                 </div>
                 <form method="post" id="chat-compose-form"
                       action="{% url 'application_messages' application.id %}"
@@ -134,31 +134,31 @@
                       hx-target="#chat-messages-box"
                       hx-swap="beforeend"
                       hx-on:htmx:afterRequest="if(event.detail.successful){ this.reset(); var box=document.getElementById('chat-messages-box'); box.scrollTop=box.scrollHeight; }"
-                      class="p-4 border-t border-slate-100 flex items-center gap-3 bg-white">
+                      class="p-3 border-t border-slate-100 flex items-center gap-2 bg-white">
                     {% csrf_token %}
                     <input type="text" name="body" required maxlength="2000" autocomplete="off"
                            placeholder="{% trans "এখানে মেসেজ লিখুন..." %}"
-                           class="flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-base sm:text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-emerald-500 transition-colors">
+                           class="flex-1 min-w-0 bg-slate-50 border border-slate-100 rounded-xl px-3 py-2.5 text-base sm:text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-emerald-500 transition-colors">
                     <button type="submit"
-                            class="min-h-[48px] sm:min-h-[44px] px-5 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold rounded-2xl transition-all cursor-pointer flex items-center space-x-1.5 shadow-sm shrink-0"
+                            class="min-h-[44px] px-4 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center space-x-1.5 shadow-sm shrink-0"
                             aria-label="{% trans "Send message" %}">
                         <i class="fa-solid fa-paper-plane text-[11px]"></i>
                         <span>{% trans "পাঠান" %}</span>
                     </button>
                 </form>
             {% else %}
-                <div class="p-3.5 border-t border-slate-100 text-center text-[11px] text-slate-500 bg-slate-50">
+                <div class="p-3 border-t border-slate-100 text-center text-[11px] text-slate-500 bg-slate-50">
                     {% trans "This conversation is closed because the application is" %} {{ application.get_status_display|lower }}.
                 </div>
             {% endif %}
         </div>
 
         <!-- RIGHT COLUMN: SCHEDULE BOX + TUTOR PROFILE -->
-        <div class="contents lg:block lg:col-span-5 lg:space-y-6">
+        <div class="contents lg:block lg:col-span-5 lg:space-y-4">
 
             <!-- Scheduled Dates & Home Visit Box -->
-            <div class="order-3 lg:order-none bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-xs animate-fade-up">
-                <div class="p-5 border-b border-slate-100 bg-emerald-50/40 flex items-center justify-between">
+            <div class="order-3 lg:order-none bg-white border border-slate-100 rounded-xl overflow-hidden shadow-sm animate-fade-up">
+                <div class="p-4 border-b border-slate-100 bg-emerald-50/40 flex items-center justify-between">
                     <h3 class="text-sm font-extrabold text-slate-900 flex items-center space-x-2">
                         <i class="fa-solid fa-calendar-check text-emerald-600 text-sm"></i>
                         <span>{% trans "Interview (Video Call)" %}</span>
@@ -166,7 +166,7 @@
                     <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">{% trans "Step Flow" %}</span>
                 </div>
 
-                <div class="p-5 space-y-5">
+                <div class="p-4 space-y-4">
                     <!-- Progress Tracker -->
                     <div class="relative flex items-center justify-between max-w-sm mx-auto py-1">
                         <div class="absolute left-0 right-0 h-[2px] bg-slate-200 top-1/2 -translate-y-1/2 z-0"></div>
@@ -182,7 +182,7 @@
                             <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold border-2
                                 {% if application.status == 'SCHEDULING' or application.status == 'INTERVIEWING' or application.status == 'WAITING_CONFIRMATION' or application.status == 'ACCEPTED' %}bg-emerald-50 border-emerald-600 text-emerald-700 animate-pulse
                                 {% elif application.status == 'HIRED' or application.status == 'REJECTED' %}bg-emerald-600 border-emerald-200 text-white
-                                {% else %}bg-white border-slate-200 text-slate-400{% endif %}">
+                                {% else %}bg-white border-slate-100 text-slate-400{% endif %}">
                                 {% if application.status == 'HIRED' or application.status == 'REJECTED' %}
                                     <i class="fa-solid fa-check text-[10px]"></i>
                                 {% else %}
@@ -193,7 +193,7 @@
                         </div>
 
                         <div class="relative z-10 flex-col items-center hidden" aria-hidden="true">
-                            <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold border-2 bg-white border-slate-200 text-slate-400">
+                            <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold border-2 bg-white border-slate-100 text-slate-400">
                                 <span>3</span>
                             </div>
                             <span class="text-[9px] font-bold text-slate-500 mt-1 uppercase tracking-wider">{% trans "Interview" %}</span>
@@ -202,14 +202,14 @@
                         <div class="relative z-10 flex flex-col items-center">
                             <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold border-2
                                 {% if application.status == 'HIRED' %}bg-emerald-600 border-emerald-200 text-white
-                                {% else %}bg-white border-slate-200 text-slate-400{% endif %}">
+                                {% else %}bg-white border-slate-100 text-slate-400{% endif %}">
                                 <span>3</span>
                             </div>
                             <span class="text-[9px] font-bold text-slate-500 mt-1 uppercase tracking-wider">{% trans "Hired / Match" %}</span>
                         </div>
                     </div>
 
-                    <div class="border border-slate-200 bg-slate-50/70 rounded-2xl p-5 space-y-5">
+                    <div class="border border-slate-100 bg-slate-50/70 rounded-xl p-4 space-y-4">
                         <div id="video-room-panel"
                              hx-get="{% url 'video_room_panel' application.id %}"
                              hx-trigger="every 4s"
@@ -221,10 +221,10 @@
             </div>
 
             <!-- Tutor Detailed Profile Card -->
-            <div class="order-1 lg:order-none bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-xs animate-fade-up">
-                <div class="p-5 border-b border-slate-100 flex items-center space-x-3.5">
+            <div class="order-1 lg:order-none bg-white border border-slate-100 rounded-xl overflow-hidden shadow-sm animate-fade-up">
+                <div class="p-4 border-b border-slate-100 flex items-center space-x-3">
                     <div class="relative shrink-0">
-                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-600 flex items-center justify-center font-extrabold text-white text-sm">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-600 flex items-center justify-center font-extrabold text-white text-sm">
                             {{ tutor.profile.user.username|slice:":2"|upper }}
                         </div>
                         {% if tutor.is_verified %}
@@ -252,8 +252,8 @@
                     </div>
                 </div>
 
-                <div class="p-5 space-y-3 text-xs">
-                    <div class="bg-emerald-50/50 border border-emerald-100 rounded-xl p-3 flex items-center justify-between">
+                <div class="p-4 space-y-3 text-xs">
+                    <div class="bg-emerald-50/50 border border-emerald-100 rounded-lg p-3 flex items-center justify-between">
                         <div>
                             <p class="text-[10px] text-slate-500 uppercase font-bold">{% trans "Expected Salary" %}</p>
                             <p class="text-sm font-extrabold text-emerald-700">৳{{ tutor.expected_salary|floatformat:0|bengali_digits }}{% trans "/মাস" %}</p>

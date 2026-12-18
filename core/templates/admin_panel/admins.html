@@ -2,14 +2,14 @@
 {% load i18n %}
 {% block panel_title %}{% trans "Manage Admins - FindMyHomeTutor" %}{% endblock %}
 {% block panel_content %}
-<div class="space-y-6">
+<div class="space-y-4">
     <div>
-        <h1 class="text-2xl font-extrabold text-slate-900">{% trans "Admins" %}</h1>
+        <h1 class="text-xl font-extrabold text-slate-900">{% trans "Admins" %}</h1>
         <p class="text-sm text-slate-500 mt-1">{% trans "Only people listed here can sign in to the admin panel, and only with the password they set from their invite link." %}</p>
     </div>
 
     {% if invite_path %}
-        <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
+        <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
             <p class="text-sm font-bold text-emerald-800">
                 {% blocktrans with email=invite_email %}One-time invite link for {{ email }} (valid 7 days):{% endblocktrans %}
             </p>
@@ -21,9 +21,9 @@
         </div>
     {% endif %}
 
-    <section class="bg-white border border-slate-200 rounded-2xl p-5">
+    <section class="bg-white border border-slate-100 rounded-xl p-4">
         <h2 class="font-extrabold text-slate-900 mb-4">{% trans "Add a new Admin" %}</h2>
-        <form method="post" class="panel-form grid md:grid-cols-3 gap-4 items-end">
+        <form method="post" class="panel-form grid md:grid-cols-3 gap-3 items-end">
             {% csrf_token %}
             <input type="hidden" name="action" value="add">
             <div>
@@ -35,37 +35,37 @@
                 <label for="id_display_name">{% trans "Display name (optional)" %}</label>
                 <input type="text" name="display_name" id="id_display_name" value="{{ form.display_name.value|default:'' }}">
             </div>
-            <button type="submit" class="rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 text-sm font-bold transition-colors">
+            <button type="submit" class="min-h-[44px] inline-flex items-center rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 text-sm font-bold transition-colors">
                 <i class="fa-solid fa-user-plus mr-1"></i>{% trans "Add admin &amp; create invite" %}
             </button>
         </form>
     </section>
 
-    <section class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-        <div class="px-5 py-4 border-b border-slate-100">
+    <section class="bg-white border border-slate-100 rounded-xl overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-100">
             <h2 class="font-extrabold text-slate-900">{% trans "All admin accounts" %}</h2>
         </div>
         <div class="overflow-x-auto">
             <table class="admin-table w-full text-sm">
                 <thead>
                     <tr class="text-left text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-100">
-                        <th class="px-5 py-3">{% trans "Email" %}</th>
-                        <th class="px-5 py-3">{% trans "Role" %}</th>
-                        <th class="px-5 py-3">{% trans "Status" %}</th>
-                        <th class="px-5 py-3">{% trans "Invited by" %}</th>
-                        <th class="px-5 py-3">{% trans "Last login" %}</th>
-                        <th class="px-5 py-3 text-right">{% trans "Actions" %}</th>
+                        <th class="px-4 py-2.5">{% trans "Email" %}</th>
+                        <th class="px-4 py-2.5">{% trans "Role" %}</th>
+                        <th class="px-4 py-2.5">{% trans "Status" %}</th>
+                        <th class="px-4 py-2.5">{% trans "Invited by" %}</th>
+                        <th class="px-4 py-2.5">{% trans "Last login" %}</th>
+                        <th class="px-4 py-2.5 text-right">{% trans "Actions" %}</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                     {% for admin in admins %}
                         <tr>
-                            <td data-label="{% trans "Email" %}" class="px-5 py-3 font-semibold text-slate-800">{{ admin.email }}{% if admin.display_name %} <span class="text-slate-500 font-normal">({{ admin.display_name }})</span>{% endif %}</td>
-                            <td data-label="{% trans "Role" %}" class="px-5 py-3"><span class="rounded-full px-2.5 py-1 text-[10px] font-bold {% if admin.is_super_admin %}bg-slate-900 text-white{% else %}bg-emerald-100 text-emerald-800{% endif %}">{{ admin.get_role_display }}</span></td>
-                            <td data-label="{% trans "Status" %}" class="px-5 py-3">{% if admin.is_active %}<span class="text-emerald-700 font-bold text-xs">{% trans "Active" %}</span>{% else %}<span class="text-rose-700 font-bold text-xs">{% trans "Deactivated" %}</span>{% endif %}</td>
-                            <td data-label="{% trans "Invited by" %}" class="px-5 py-3 text-slate-500">{{ admin.invited_by.email|default:"—" }}</td>
-                            <td data-label="{% trans "Last login" %}" class="px-5 py-3 text-slate-500">{{ admin.last_login_at|date:"d M Y, h:i A"|default:"—" }}</td>
-                            <td data-label="{% trans "Actions" %}" class="px-5 py-3">
+                            <td data-label="{% trans "Email" %}" class="px-4 py-2.5 font-semibold text-slate-800">{{ admin.email }}{% if admin.display_name %} <span class="text-slate-500 font-normal">({{ admin.display_name }})</span>{% endif %}</td>
+                            <td data-label="{% trans "Role" %}" class="px-4 py-2.5"><span class="rounded-full px-2.5 py-1 text-[10px] font-bold {% if admin.is_super_admin %}bg-slate-900 text-white{% else %}bg-emerald-100 text-emerald-800{% endif %}">{{ admin.get_role_display }}</span></td>
+                            <td data-label="{% trans "Status" %}" class="px-4 py-2.5">{% if admin.is_active %}<span class="text-emerald-700 font-bold text-xs">{% trans "Active" %}</span>{% else %}<span class="text-rose-700 font-bold text-xs">{% trans "Deactivated" %}</span>{% endif %}</td>
+                            <td data-label="{% trans "Invited by" %}" class="px-4 py-2.5 text-slate-500">{{ admin.invited_by.email|default:"—" }}</td>
+                            <td data-label="{% trans "Last login" %}" class="px-4 py-2.5 text-slate-500">{{ admin.last_login_at|date:"d M Y, h:i A"|default:"—" }}</td>
+                            <td data-label="{% trans "Actions" %}" class="px-4 py-2.5">
                                 {% if admin.id != admin_profile.id %}
                                     <form method="post" class="flex justify-end gap-1.5">
                                         {% csrf_token %}

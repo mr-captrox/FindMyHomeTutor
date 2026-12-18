@@ -33,38 +33,38 @@
          panel_base). The tutor/guardian sidebar + topbar from base.html are
          intentionally NOT included here, so an account that is both a tutor
          and an admin never sees two nav lists on admin pages. -->
-    <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
-        <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2 sm:h-16 sm:flex-nowrap sm:px-5 sm:py-0">
-            <a href="{% url 'admin_panel_home' %}" class="flex items-center space-x-2.5">
-                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 shadow-md shadow-emerald-600/20">
-                    <i class="fa-solid fa-graduation-cap text-sm text-white"></i>
+    <header class="sticky top-0 z-40 border-b border-slate-100/80 bg-white/90 backdrop-blur-md">
+        <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-2 sm:h-14 sm:flex-nowrap sm:px-5 sm:py-0">
+            <a href="{% url 'admin_panel_home' %}" class="flex items-center space-x-2">
+                <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 shadow-md shadow-emerald-600/20">
+                    <i class="fa-solid fa-graduation-cap text-xs text-white"></i>
                 </span>
                 <span>
-                    <span class="block text-base font-extrabold leading-tight tracking-tight">FindMyHomeTutor</span>
+                    <span class="block text-[15px] font-extrabold leading-tight tracking-tight">FindMyHomeTutor</span>
                     <span class="block text-[10px] font-bold leading-none text-emerald-700">{% trans "বাংলাদেশ" %}</span>
                 </span>
             </a>
 
-            <div class="flex items-center space-x-2 sm:space-x-2.5 max-sm:basis-full max-sm:justify-end">
+            <div class="flex items-center space-x-1.5 sm:space-x-2 max-sm:basis-full max-sm:justify-end">
                 {% include "components/theme_toggle.html" %}
                 {% include "components/language_toggle.html" %}
                 <!-- Plain full-page link back to the public/tutor area for
                      dual-role accounts (tutor + admin). Deliberately not an
                      HTMX swap, so switching context never nests one shell
                      inside another. -->
-                <a href="{% url 'job_board' %}" class="inline-flex min-h-[40px] items-center whitespace-nowrap rounded-xl px-3 py-2 text-xs font-bold text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-700 sm:px-4">
+                <a href="{% url 'job_board' %}" class="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-xl px-3 py-2 text-xs font-bold text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-700 sm:px-4">
                     {% trans "Available Tuitions" %}
                 </a>
             </div>
         </div>
     </header>
 
-    <main id="panel-content" role="main" aria-label="{% trans "Admin Panel" %}" class="mx-auto w-full max-w-6xl px-4 sm:px-5 py-6 lg:py-8">
+    <main id="panel-content" role="main" aria-label="{% trans "Admin Panel" %}" class="mx-auto w-full max-w-5xl px-4 sm:px-5 py-5 lg:py-6">
         {% block content %}{% endblock %}
     </main>
 
-    <footer class="border-t border-slate-200 bg-white">
-        <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-6 text-xs text-slate-500 sm:flex-row">
+    <footer class="border-t border-slate-100 bg-white">
+        <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-slate-500 sm:flex-row sm:px-5">
             <p>{% trans "FindMyHomeTutor — বাংলাদেশের বিশ্বস্ত হোম টিউটর প্ল্যাটফর্ম" %}</p>
             <p>© {% now "Y" %} {% trans "FindMyHomeTutor. All rights reserved." %}</p>
         </div>

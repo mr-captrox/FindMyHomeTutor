@@ -2,11 +2,11 @@
 {% load i18n %}
 {% block panel_title %}{{ ticket.code }} · {% trans "Ticket - FindMyHomeTutor" %}{% endblock %}
 {% block panel_content %}
-<div class="space-y-6">
+<div class="space-y-4">
     <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
             <p class="text-xs font-bold text-emerald-700"><a class="inline-flex min-h-[44px] items-center" href="{% url 'admin_panel_tickets' %}">← {% trans "All tickets" %}</a></p>
-            <h1 class="text-2xl font-extrabold text-slate-900 mt-1">{{ ticket.code }} · {{ ticket.get_category_display }}</h1>
+            <h1 class="text-xl font-extrabold text-slate-900 mt-1">{{ ticket.code }} · {{ ticket.get_category_display }}</h1>
             <p class="text-sm text-slate-500 mt-1">
                 {% trans "Reporter" %}: <span class="font-semibold text-slate-700">{{ ticket.reporter.user.username }}</span> ({{ ticket.reporter.get_role_display }})
                 · {% trans "Opened" %} {{ ticket.created_at|date:"d M Y, h:i A" }}
@@ -16,18 +16,18 @@
         <span class="rounded-full px-3 py-1.5 text-xs font-bold {% if ticket.status == 'OPEN' %}bg-amber-100 text-amber-800{% elif ticket.status == 'IN_REVIEW' %}bg-sky-100 text-sky-800{% elif ticket.status == 'RESOLVED' %}bg-emerald-100 text-emerald-800{% else %}bg-slate-100 text-slate-500{% endif %}">{{ ticket.get_status_display }}</span>
     </div>
 
-    <div class="grid lg:grid-cols-3 gap-6 items-start">
-        <div class="lg:col-span-2 space-y-6">
-            <section class="bg-white border border-slate-200 rounded-2xl p-5">
+    <div class="grid lg:grid-cols-3 gap-4 items-start">
+        <div class="lg:col-span-2 space-y-4">
+            <section class="bg-white border border-slate-100 rounded-xl p-4">
                 <h2 class="font-extrabold text-slate-900 mb-2">{% trans "Report description" %}</h2>
                 <p class="text-sm text-slate-600 whitespace-pre-line">{{ ticket.description }}</p>
                 {% if ticket.target_type == 'POST' %}
-                    <div class="mt-4 rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm">
+                    <div class="mt-4 rounded-xl bg-slate-50 border border-slate-100 p-4 text-sm">
                         <p class="font-bold text-slate-800">{{ ticket.target_post.subject }} <span class="text-slate-500 font-semibold">· FMHT-{{ ticket.target_post.id|stringformat:"05d" }} · {{ ticket.target_post.status }}</span></p>
                         <p class="text-slate-500 mt-1">{{ ticket.target_post.student_class }} · {{ ticket.target_post.location }} · {{ ticket.target_post.salary_offer }}</p>
                     </div>
                 {% else %}
-                    <div class="mt-4 rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm">
+                    <div class="mt-4 rounded-xl bg-slate-50 border border-slate-100 p-4 text-sm">
                         <p class="font-bold text-slate-800">{{ ticket.target_profile.user.username }} <span class="text-slate-500 font-semibold">({{ ticket.target_profile.get_role_display }})</span></p>
                         {% if target_sub %}
                             <p class="text-slate-500 mt-1">
@@ -43,7 +43,7 @@
                         <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">{% trans "Evidence images" %}</p>
                         <div class="flex flex-wrap gap-3">
                             {% for image in images %}
-                                <a href="{% url 'ticket_image' ticket.id image.id %}" target="_blank" class="block rounded-xl overflow-hidden border border-slate-200 hover:border-emerald-400">
+                                <a href="{% url 'ticket_image' ticket.id image.id %}" target="_blank" class="block rounded-xl overflow-hidden border border-slate-100 hover:border-emerald-400">
                                     <img src="{% url 'ticket_image' ticket.id image.id %}" alt="{{ image.original_name }}" class="w-32 h-32 object-cover">
                                 </a>
                             {% endfor %}
@@ -52,7 +52,7 @@
                 {% endif %}
             </section>
 
-            <section class="bg-white border border-slate-200 rounded-2xl p-5">
+            <section class="bg-white border border-slate-100 rounded-xl p-4">
                 <h2 class="font-extrabold text-slate-900 mb-4">{% trans "Timeline" %}</h2>
                 <ul class="space-y-4">
                     {% for update in updates %}
@@ -75,7 +75,7 @@
                 </ul>
             </section>
 
-            <section class="bg-white border border-slate-200 rounded-2xl p-5 panel-form">
+            <section class="bg-white border border-slate-100 rounded-xl p-4 panel-form">
                 <h2 class="font-extrabold text-slate-900 mb-4">{% trans "Reply / add note" %}</h2>
                 <form method="post" class="space-y-3">
                     {% csrf_token %}
@@ -88,13 +88,13 @@
                         <input type="checkbox" name="is_internal" class="w-4 h-4 accent-emerald-600">
                         {% trans "Internal note (only admins can see this)" %}
                     </label>
-                    <button type="submit" class="rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 text-sm font-bold transition-colors">{% trans "Send reply" %}</button>
+                    <button type="submit" class="min-h-[44px] inline-flex items-center rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 text-sm font-bold transition-colors">{% trans "Send reply" %}</button>
                 </form>
             </section>
         </div>
 
-        <div class="space-y-6">
-            <section class="bg-white border border-slate-200 rounded-2xl p-5 panel-form space-y-4">
+        <div class="space-y-4">
+            <section class="bg-white border border-slate-100 rounded-xl p-4 panel-form space-y-4">
                 <h2 class="font-extrabold text-slate-900">{% trans "Ticket status" %}</h2>
                 <form method="post" class="flex gap-2">
                     {% csrf_token %}
@@ -104,17 +104,17 @@
                             <option value="{{ value }}" {% if ticket.status == value %}selected{% endif %}>{{ label }}</option>
                         {% endfor %}
                     </select>
-                    <button type="submit" class="rounded-xl bg-slate-900 text-white px-3 py-2 text-xs font-bold hover:bg-slate-700">{% trans "Update" %}</button>
+                    <button type="submit" class="min-h-[44px] inline-flex items-center rounded-lg bg-slate-900 text-white px-3 py-2 text-xs font-bold hover:bg-slate-700">{% trans "Update" %}</button>
                 </form>
                 <form method="post">
                     {% csrf_token %}
                     <input type="hidden" name="action" value="assign_self">
-                    <button type="submit" class="w-full rounded-xl bg-white border border-slate-300 text-slate-700 px-3 py-2 text-xs font-bold hover:bg-slate-50">{% trans "Assign to me" %}</button>
+                    <button type="submit" class="min-h-[44px] w-full rounded-lg bg-white border border-slate-300 text-slate-700 px-3 py-2 text-xs font-bold hover:bg-slate-50">{% trans "Assign to me" %}</button>
                 </form>
             </section>
 
             {% if ticket.target_type == 'USER' and target_sub %}
-                <section class="bg-white border border-slate-200 rounded-2xl p-5 panel-form space-y-4">
+                <section class="bg-white border border-slate-100 rounded-xl p-4 panel-form space-y-4">
                     <h2 class="font-extrabold text-slate-900">{% trans "Act on this user" %}</h2>
                     {% if target_is_banned %}
                         <div class="rounded-xl bg-rose-50 border border-rose-200 p-3 text-sm text-rose-700">
@@ -165,7 +165,7 @@
             {% endif %}
 
             {% if ticket.target_type == 'POST' %}
-                <section class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
+                <section class="bg-white border border-slate-100 rounded-xl p-4 space-y-3">
                     <h2 class="font-extrabold text-slate-900">{% trans "Act on this post" %}</h2>
                     {% if ticket.target_post.status != 'CLOSED' and ticket.target_post.status != 'FILLED' %}
                         <form method="post">

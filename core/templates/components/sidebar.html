@@ -1,31 +1,31 @@
 <!-- Sidebar Navigation -->
 {% load static i18n %}
-<aside class="w-64 bg-white border-r border-slate-200/80 flex flex-col h-full shrink-0 shadow-xs"
+<aside class="w-60 bg-white border-r border-slate-200/80 flex flex-col h-full shrink-0 shadow-xs"
        role="navigation"
        aria-label="{% trans "Main navigation" %}"
        id="sidebar">
 
     <!-- ─── Logo Header ─── -->
-    <div class="h-16 flex items-center px-5 border-b border-slate-100">
+    <div class="h-14 flex items-center px-4 border-b border-slate-100">
         <a href="{% url 'dashboard_dispatch' %}"
            hx-get="{% url 'dashboard_dispatch' %}"
            hx-target="#dashboard-content"
            hx-push-url="true"
            class="flex items-center space-x-2.5 group">
-            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center shadow-md shadow-emerald-600/20 group-hover:shadow-emerald-600/30 transition-shadow duration-300">
-                <i class="fa-solid fa-graduation-cap text-white text-sm"></i>
+            <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center shadow-md shadow-emerald-600/20 group-hover:shadow-emerald-600/30 transition-shadow duration-300">
+                <i class="fa-solid fa-graduation-cap text-white text-xs"></i>
             </div>
             <div>
-                <span class="text-base font-extrabold tracking-tight text-slate-900 block leading-tight">FindMyHomeTutor</span>
+                <span class="text-[15px] font-extrabold tracking-tight text-slate-900 block leading-tight">FindMyHomeTutor</span>
                 <span class="text-[10px] font-semibold text-emerald-700 block leading-none">{% trans "বাংলাদেশ" %}</span>
             </div>
         </a>
     </div>
 
     <!-- ─── User Profile Summary ─── -->
-    <div class="px-5 py-4 border-b border-slate-100 bg-emerald-50/35 flex items-center space-x-3">
+    <div class="px-4 py-3 border-b border-slate-100 bg-emerald-50/35 flex items-center space-x-3">
         <div class="relative">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-600 flex items-center justify-center font-bold text-white text-xs shadow-sm">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-600 flex items-center justify-center font-bold text-white text-xs shadow-sm">
                 {{ request.user.username|slice:":2"|upper }}
             </div>
             <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white"></span>
@@ -43,7 +43,7 @@
     </div>
 
     <!-- ─── Navigation Links ─── -->
-    <nav class="flex-1 px-3 py-5 space-y-1 overflow-y-auto"
+    <nav class="flex-1 px-2.5 py-3 space-y-1 overflow-y-auto"
          aria-label="{% trans "Dashboard navigation" %}">
 
         {# Staff-only: active admins never see tutor/guardian menus. #}
@@ -55,11 +55,11 @@
                hx-get="{% url 'dashboard_dispatch' %}"
                hx-target="#dashboard-content"
                hx-push-url="true"
-               class="flex items-center space-x-3 px-3 py-3 rounded-xl text-[13px] font-semibold
+               class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-[13px] font-semibold
                       text-slate-600 hover:text-emerald-700 hover:bg-emerald-50
                       focus:bg-emerald-50 focus:text-emerald-700 focus:outline-none
                       transition-all duration-200 cursor-pointer group min-h-[44px]">
-                <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
+                <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                     <i class="fa-solid fa-house text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                 </span>
                 <span>{% trans "ড্যাশবোর্ড (Dashboard)" %}</span>
@@ -69,27 +69,27 @@
                hx-get="{% url 'job_board' %}"
                hx-target="#dashboard-content"
                hx-push-url="true"
-               class="flex items-center space-x-3 px-3 py-3 rounded-xl text-[13px] font-semibold
+               class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-[13px] font-semibold
                       text-slate-600 hover:text-emerald-700 hover:bg-emerald-50
                       focus:bg-emerald-50 focus:text-emerald-700 focus:outline-none
                       transition-all duration-200 cursor-pointer group min-h-[44px]">
-                <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
+                <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                     <i class="fa-solid fa-magnifying-glass text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                 </span>
                 <span>{% trans "Available Tuitions" %}</span>
             </a>
 
-            <p class="px-3 pt-5 pb-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">{% trans "ম্যানেজমেন্ট" %}</p>
+            <p class="px-3 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400">{% trans "ম্যানেজমেন্ট" %}</p>
 
             <a href="{% url 'create_job' %}"
                hx-get="{% url 'create_job' %}"
                hx-target="#dashboard-content"
                hx-push-url="true"
-               class="flex items-center space-x-3 px-3 py-3 rounded-xl text-[13px] font-semibold
+               class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-[13px] font-semibold
                       text-slate-600 hover:text-emerald-700 hover:bg-emerald-50
                       focus:bg-emerald-50 focus:text-emerald-700 focus:outline-none
                       transition-all duration-200 cursor-pointer group min-h-[44px]">
-                <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
+                <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                     <i class="fa-solid fa-circle-plus text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                 </span>
                 <span>{% trans "টিউশন পোস্ট করুন" %}</span>
@@ -99,11 +99,11 @@
                hx-get="{% url 'guardian_dashboard' %}"
                hx-target="#dashboard-content"
                hx-push-url="true"
-               class="flex items-center space-x-3 px-3 py-3 rounded-xl text-[13px] font-semibold
+               class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-[13px] font-semibold
                       text-slate-600 hover:text-emerald-700 hover:bg-emerald-50
                       focus:bg-emerald-50 focus:text-emerald-700 focus:outline-none
                       transition-all duration-200 cursor-pointer group min-h-[44px]">
-                <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
+                <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                     <i class="fa-solid fa-list-check text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                 </span>
                 <span>{% trans "আমার পোস্টসমূহ" %}</span>
@@ -113,11 +113,11 @@
                hx-get="{% url 'conversations' %}"
                hx-target="#dashboard-content"
                hx-push-url="true"
-               class="flex items-center space-x-3 px-3 py-3 rounded-xl text-[13px] font-semibold
+               class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-[13px] font-semibold
                       text-slate-600 hover:text-emerald-700 hover:bg-emerald-50
                       focus:bg-emerald-50 focus:text-emerald-700 focus:outline-none
                       transition-all duration-200 cursor-pointer group min-h-[44px]">
-                <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
+                <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                     <i class="fa-solid fa-comments text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                 </span>
                 <span>{% trans "কথোপকথন (Messages)" %}</span>
@@ -127,11 +127,11 @@
                hx-get="{% url 'my_reports' %}"
                hx-target="#dashboard-content"
                hx-push-url="true"
-               class="flex items-center space-x-3 px-3 py-3 rounded-xl text-[13px] font-semibold
+               class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-[13px] font-semibold
                       text-slate-600 hover:text-emerald-700 hover:bg-emerald-50
                       focus:bg-emerald-50 focus:text-emerald-700 focus:outline-none
                       transition-all duration-200 cursor-pointer group min-h-[44px]">
-                <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
+                <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                     <i class="fa-solid fa-flag text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                 </span>
                 <span>{% trans "My Reports" %}</span>
@@ -141,11 +141,11 @@
                hx-get="{% url 'profile_edit' %}"
                hx-target="#dashboard-content"
                hx-push-url="true"
-               class="flex items-center space-x-3 px-3 py-3 rounded-xl text-[13px] font-semibold
+               class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-[13px] font-semibold
                       text-slate-600 hover:text-emerald-700 hover:bg-emerald-50
                       focus:bg-emerald-50 focus:text-emerald-700 focus:outline-none
                       transition-all duration-200 cursor-pointer group min-h-[44px]">
-                <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
+                <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                     <i class="fa-solid fa-user-gear text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                 </span>
                 <span>{% trans "অভিভাবক প্রোফাইল" %}</span>
@@ -158,11 +158,11 @@
                hx-get="{% url 'dashboard_dispatch' %}"
                hx-target="#dashboard-content"
                hx-push-url="true"
-               class="flex items-center space-x-3 px-3 py-3 rounded-xl text-[13px] font-semibold
+               class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-[13px] font-semibold
                       text-slate-600 hover:text-emerald-700 hover:bg-emerald-50
                       focus:bg-emerald-50 focus:text-emerald-700 focus:outline-none
                       transition-all duration-200 cursor-pointer group min-h-[44px]">
-                <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
+                <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                     <i class="fa-solid fa-house text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                 </span>
                 <span>{% trans "ড্যাশবোর্ড" %}</span>
@@ -172,27 +172,27 @@
                hx-get="{% url 'job_board' %}"
                hx-target="#dashboard-content"
                hx-push-url="true"
-               class="flex items-center space-x-3 px-3 py-3 rounded-xl text-[13px] font-semibold
+               class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-[13px] font-semibold
                       text-slate-600 hover:text-emerald-700 hover:bg-emerald-50
                       focus:bg-emerald-50 focus:text-emerald-700 focus:outline-none
                       transition-all duration-200 cursor-pointer group min-h-[44px]">
-                <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
+                <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                     <i class="fa-solid fa-briefcase text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                 </span>
                 <span>{% trans "টিউশন বোর্ড (Jobs)" %}</span>
             </a>
 
-            <p class="px-3 pt-5 pb-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">{% trans "আমার কার্যক্রম" %}</p>
+            <p class="px-3 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400">{% trans "আমার কার্যক্রম" %}</p>
 
             <a href="{% url 'tutor_applications' %}"
                hx-get="{% url 'tutor_applications' %}"
                hx-target="#dashboard-content"
                hx-push-url="true"
-               class="flex items-center space-x-3 px-3 py-3 rounded-xl text-[13px] font-semibold
+               class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-[13px] font-semibold
                       text-slate-600 hover:text-emerald-700 hover:bg-emerald-50
                       focus:bg-emerald-50 focus:text-emerald-700 focus:outline-none
                       transition-all duration-200 cursor-pointer group min-h-[44px]">
-                <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
+                <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                     <i class="fa-solid fa-paper-plane text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                 </span>
                 <span>{% trans "আমার আবেদনসমূহ" %}</span>
@@ -202,11 +202,11 @@
                hx-get="{% url 'my_reports' %}"
                hx-target="#dashboard-content"
                hx-push-url="true"
-               class="flex items-center space-x-3 px-3 py-3 rounded-xl text-[13px] font-semibold
+               class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-[13px] font-semibold
                       text-slate-600 hover:text-emerald-700 hover:bg-emerald-50
                       focus:bg-emerald-50 focus:text-emerald-700 focus:outline-none
                       transition-all duration-200 cursor-pointer group min-h-[44px]">
-                <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
+                <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                     <i class="fa-solid fa-flag text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                 </span>
                 <span>{% trans "My Reports" %}</span>
@@ -216,11 +216,11 @@
                hx-get="{% url 'profile_edit' %}"
                hx-target="#dashboard-content"
                hx-push-url="true"
-               class="flex items-center space-x-3 px-3 py-3 rounded-xl text-[13px] font-semibold
+               class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-[13px] font-semibold
                       text-slate-600 hover:text-emerald-700 hover:bg-emerald-50
                       focus:bg-emerald-50 focus:text-emerald-700 focus:outline-none
                       transition-all duration-200 cursor-pointer group min-h-[44px]">
-                <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
+                <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                     <i class="fa-solid fa-user-pen text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                 </span>
                 <span>{% trans "প্রোফাইল সম্পাদনা" %}</span>
@@ -230,11 +230,11 @@
                hx-get="{% url 'conversations' %}"
                hx-target="#dashboard-content"
                hx-push-url="true"
-               class="flex items-center space-x-3 px-3 py-3 rounded-xl text-[13px] font-semibold
+               class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-[13px] font-semibold
                       text-slate-600 hover:text-emerald-700 hover:bg-emerald-50
                       focus:bg-emerald-50 focus:text-emerald-700 focus:outline-none
                       transition-all duration-200 cursor-pointer group min-h-[44px]">
-                <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
+                <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                     <i class="fa-solid fa-comments text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                 </span>
                 <span>{% trans "কথোপকথন (Messages)" %}</span>
@@ -244,9 +244,9 @@
         {% if admin_panel_profile %}
             <div class="pt-4 mt-4 border-t border-slate-100">
                 <a href="{% url 'admin_panel_home' %}"
-                   class="flex items-center space-x-3 px-3 py-3 rounded-xl text-[13px] font-semibold
+                   class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-[13px] font-semibold
                           text-slate-600 hover:text-emerald-600 hover:bg-emerald-50 transition-all duration-200 group min-h-[44px]">
-                    <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
+                    <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors flex-shrink-0">
                         <i class="fa-solid fa-shield-halved text-sm text-slate-500 group-hover:text-emerald-600 transition-colors"></i>
                     </span>
                     <span>{% trans "Admin Panel" %}</span>
@@ -257,7 +257,7 @@
         {% if request.user.is_superuser %}
             <div class="pt-4 mt-4 border-t border-slate-100">
                 <a href="/admin/" target="_blank"
-                   class="flex items-center space-x-3 px-3 py-3 rounded-xl text-[13px] font-semibold
+                   class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-[13px] font-semibold
                          text-slate-600 hover:text-rose-600 hover:bg-rose-50 transition-all duration-200 group min-h-[44px]">
                     <span class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-rose-100 flex items-center justify-center transition-colors flex-shrink-0">
                         <i class="fa-solid fa-shield-halved text-sm text-slate-500 group-hover:text-rose-600 transition-colors"></i>
@@ -269,11 +269,11 @@
     </nav>
 
     <!-- ─── Logout ─── -->
-    <div class="p-4 border-t border-slate-100">
+    <div class="p-3 border-t border-slate-100">
         <form method="post" action="{% url 'account_logout' %}">
             {% csrf_token %}
             <button type="submit"
-                    class="w-full flex items-center justify-center space-x-2 px-4 py-3 rounded-xl
+                    class="w-full flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl
                            border border-slate-200 hover:border-rose-300 hover:bg-rose-50
                            text-slate-600 hover:text-rose-600
                            text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer min-h-[44px]">

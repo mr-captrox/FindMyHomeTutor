@@ -31,16 +31,16 @@
         }
         .skip-link:focus { top: 0.75rem; }
         .empty-state {
-            background: #ffffff; border: 1px solid #e2e8f0; border-radius: 1.25rem;
-            padding: 3rem 1.5rem; display: flex; flex-direction: column;
+            background: #ffffff; border: 1px solid #e2e8f0; border-radius: 1rem;
+            padding: 2rem 1.25rem; display: flex; flex-direction: column;
             align-items: center; justify-content: center; text-align: center;
-            gap: 0.75rem; max-width: 36rem; margin: 2rem auto; box-shadow: 0 1px 2px rgba(15,23,42,.04);
+            gap: 0.5rem; max-width: 30rem; margin: 1.25rem auto; box-shadow: 0 1px 2px rgba(15,23,42,.04);
         }
-        .empty-state-sm { padding: 1.75rem 1.25rem; }
+        .empty-state-sm { padding: 1.25rem 1rem; }
         .empty-illustration {
-            width: 3.75rem; height: 3.75rem; border-radius: 9999px; background: #ecfdf5;
+            width: 3rem; height: 3rem; border-radius: 9999px; background: #ecfdf5;
             border: 1px solid #d1fae5; color: #059669; display: flex; align-items: center;
-            justify-content: center; padding: 0.75rem;
+            justify-content: center; padding: 0.625rem;
         }
         .empty-illustration svg { width: 100%; height: 100%; }
         .empty-title { font-size: 1.0625rem; font-weight: 800; color: #0f172a; }
@@ -59,8 +59,8 @@
         .skeleton-text-short { height: .75rem; width: 60%; }
         .skeleton-button { height: 2.5rem; width: 40%; }
         .skeleton-button-sm { height: 2rem; width: 30%; }
-        .skeleton-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(250px,1fr)); gap: 1.5rem; }
-        .skeleton-card { background: white; padding: 1.5rem; border-radius: 1rem; border: 1px solid #e2e8f0; }
+        .skeleton-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap: 1rem; }
+        .skeleton-card { background: white; padding: 1.25rem; border-radius: .875rem; border: 1px solid #e2e8f0; }
         @keyframes skeleton-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
     @media (pointer: coarse), (max-width: 767px) { input, select, textarea { font-size: 16px !important; } } </style>
 </head>
@@ -68,50 +68,50 @@
     <a href="#public-content" class="skip-link">{% trans "Skip to main content" %}</a>
 
     <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
-        <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2 sm:h-16 sm:flex-nowrap sm:px-5 sm:py-0">
-            <a href="{% url 'home' %}" class="flex items-center space-x-2.5" aria-label="{% trans "FindMyHomeTutor home" %}">
-                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 shadow-md shadow-emerald-600/20">
-                    <i class="fa-solid fa-graduation-cap text-sm text-white"></i>
+        <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-2 sm:h-14 sm:flex-nowrap sm:px-5 sm:py-0">
+            <a href="{% url 'home' %}" class="flex items-center space-x-2" aria-label="{% trans "FindMyHomeTutor home" %}">
+                <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 shadow-md shadow-emerald-600/20">
+                    <i class="fa-solid fa-graduation-cap text-xs text-white"></i>
                 </span>
                 <span>
-                    <span class="block text-base font-extrabold leading-tight tracking-tight">FindMyHomeTutor</span>
+                    <span class="block text-[15px] font-extrabold leading-tight tracking-tight">FindMyHomeTutor</span>
                     <span class="block text-[10px] font-bold leading-none text-emerald-700">{% trans "বাংলাদেশ" %}</span>
                 </span>
             </a>
 
-            <nav class="hidden items-center space-x-7 text-xs font-semibold text-slate-600 md:flex" aria-label="{% trans "Public navigation" %}">
+            <nav class="hidden items-center gap-4 text-xs font-semibold text-slate-600 lg:flex" aria-label="{% trans "Public navigation" %}">
                 <a href="{% url 'home' %}" class="inline-flex min-h-10 items-center transition-colors hover:text-emerald-700">{% trans "Home" %}</a>
                 <a href="{% url 'job_board' %}" class="inline-flex min-h-10 items-center border-b-2 border-emerald-600 pb-1 text-emerald-700" aria-current="page">{% trans "Available Tuitions" %}</a>
                 <a href="{% url 'home' %}#how-it-works" class="inline-flex min-h-10 items-center transition-colors hover:text-emerald-700">{% trans "How it works" %}</a>
             </nav>
 
-            <div class="flex items-center space-x-2 sm:space-x-2.5 max-sm:basis-full max-sm:justify-end">
+            <div class="flex items-center space-x-1.5 sm:space-x-2 max-sm:basis-full max-sm:justify-end">
                 {% include "components/theme_toggle.html" %}
                 {% include "components/language_toggle.html" %}
                 {% if request.user.is_authenticated %}
-                    <a href="{% url 'dashboard_dispatch' %}" class="inline-flex min-h-[40px] items-center whitespace-nowrap rounded-xl bg-emerald-600 px-3 py-2 text-xs font-bold text-white shadow-sm shadow-emerald-600/20 transition hover:bg-emerald-700 sm:px-4">
+                    <a href="{% url 'dashboard_dispatch' %}" class="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-xl bg-emerald-600 px-3 py-2 text-xs font-bold text-white shadow-sm shadow-emerald-600/20 transition hover:bg-emerald-700 sm:px-4">
                         {% trans "Dashboard" %}
                     </a>
                     <form method="post" action="{% url 'account_logout' %}">
                         {% csrf_token %}
-                        <button type="submit" class="inline-flex min-h-[40px] items-center whitespace-nowrap rounded-xl px-3 py-2 text-xs font-bold text-rose-600 transition hover:bg-rose-50">
+                        <button type="submit" class="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-xl px-3 py-2 text-xs font-bold text-rose-600 transition hover:bg-rose-50">
                             {% trans "Sign Out" %}
                         </button>
                     </form>
                 {% else %}
-                    <a href="{% url 'account_login' %}" class="inline-flex min-h-[40px] items-center whitespace-nowrap px-2 py-2 text-xs font-bold text-slate-700 transition hover:text-emerald-700 sm:px-4">{% trans "লগইন (Sign In)" %}</a>
-                    <a href="{% url 'account_signup' %}" class="inline-flex min-h-[40px] items-center whitespace-nowrap rounded-xl bg-emerald-600 px-3 py-2 text-xs font-bold text-white shadow-sm shadow-emerald-600/20 transition hover:bg-emerald-700 sm:px-4">{% trans "শুরু করুন" %}</a>
+                    <a href="{% url 'account_login' %}" class="inline-flex min-h-[44px] items-center whitespace-nowrap px-2 py-2 text-xs font-bold text-slate-700 transition hover:text-emerald-700 sm:px-4">{% trans "লগইন (Sign In)" %}</a>
+                    <a href="{% url 'account_signup' %}" class="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-xl bg-emerald-600 px-3 py-2 text-xs font-bold text-white shadow-sm shadow-emerald-600/20 transition hover:bg-emerald-700 sm:px-4">{% trans "শুরু করুন" %}</a>
                 {% endif %}
             </div>
         </div>
     </header>
 
-    <main id="public-content" class="mx-auto w-full max-w-6xl px-5 py-8 lg:py-10">
+    <main id="public-content" class="mx-auto w-full max-w-5xl px-4 py-5 sm:px-5 lg:py-7">
         {% block content %}{% endblock %}
     </main>
 
     <footer class="border-t border-slate-200 bg-white">
-        <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-6 text-xs text-slate-500 sm:flex-row">
+        <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-slate-500 sm:flex-row sm:px-5">
             <p>{% trans "FindMyHomeTutor — বাংলাদেশের বিশ্বস্ত হোম টিউটর প্ল্যাটফর্ম" %}</p>
             <p>© {% now "Y" %} {% trans "FindMyHomeTutor. All rights reserved." %}</p>
         </div>

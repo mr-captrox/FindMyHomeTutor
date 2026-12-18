@@ -12,43 +12,43 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>body { font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', 'Inter', sans-serif; }@media (pointer: coarse), (max-width: 767px) { input, select, textarea { font-size: 16px !important; } } </style>
 </head>
-<body class="min-h-screen flex items-center justify-center p-6 bg-gradient-to-br from-emerald-50 via-white to-teal-50/70 text-slate-900">
+<body class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-emerald-50 via-white to-teal-50/70 text-slate-900">
     <div class="fixed top-4 right-4 z-50 flex items-center gap-2">{% include "components/theme_toggle.html" %}{% include "components/language_toggle.html" %}</div>
 
-    <div class="w-full max-w-md bg-white border border-emerald-100 rounded-3xl p-8 shadow-xl shadow-emerald-900/5">
-        <div class="space-y-6">
+    <div class="w-full max-w-sm bg-white border border-emerald-100 rounded-xl p-5 sm:p-4 shadow-xl shadow-emerald-900/5">
+        <div class="space-y-4">
             <div class="flex flex-col items-center text-center space-y-2">
-                <span class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center shadow-lg shadow-emerald-600/20">
+                <span class="w-12 h-12 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center shadow-lg shadow-emerald-600/20">
                     <i class="fa-solid fa-key text-white text-xl"></i>
                 </span>
-                <h2 class="text-2xl font-extrabold text-slate-900">{% trans "Set Your Admin Password" %}</h2>
+                <h2 class="text-xl font-extrabold text-slate-900">{% trans "Set Your Admin Password" %}</h2>
                 <p class="text-xs text-slate-500">{% trans "Choose a strong password only you know." %}</p>
             </div>
 
             {% if invalid %}
-                <div class="bg-rose-50 border border-rose-200 text-rose-700 text-sm px-4 py-3 rounded-xl">
+                <div class="bg-rose-50 border border-rose-200 text-rose-700 text-sm px-4 py-3 rounded-lg">
                     {% trans "This invite link is invalid or has expired. Ask the Super Admin for a new link." %}
                 </div>
             {% else %}
-                <form method="post" class="space-y-4 panel-form">
+                <form method="post" class="space-y-3 panel-form">
                     {% csrf_token %}
                     {% if form.errors %}
-                        <div class="bg-rose-50 border border-rose-200 text-rose-700 text-xs px-4 py-3 rounded-xl space-y-1">
+                        <div class="bg-rose-50 border border-rose-200 text-rose-700 text-xs px-4 py-3 rounded-lg space-y-1">
                             {% for error in form.errors.values %}<p>{{ error }}</p>{% endfor %}
                         </div>
                     {% endif %}
                     <div>
-                        <label for="id_new_password1" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "New password" %}</label>
+                        <label for="id_new_password1" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">{% trans "New password" %}</label>
                         <input type="password" name="new_password1" id="id_new_password1" required
-                               class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15">
+                               class="w-full bg-white border border-slate-100 rounded-lg py-2 px-3 text-sm text-slate-900 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15">
                     </div>
                     <div>
-                        <label for="id_new_password2" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Confirm new password" %}</label>
+                        <label for="id_new_password2" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">{% trans "Confirm new password" %}</label>
                         <input type="password" name="new_password2" id="id_new_password2" required
-                               class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15">
+                               class="w-full bg-white border border-slate-100 rounded-lg py-2 px-3 text-sm text-slate-900 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15">
                     </div>
                     <button type="submit"
-                            class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 px-4 py-3 text-sm font-bold text-white transition-colors">
+                            class="min-h-[44px] w-full inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 px-4 py-2.5 text-sm font-bold text-white transition-colors">
                         <i class="fa-solid fa-check"></i>
                         <span>{% trans "Set password and enter panel" %}</span>
                     </button>

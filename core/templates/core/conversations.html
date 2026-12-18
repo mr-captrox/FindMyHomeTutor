@@ -5,16 +5,16 @@
 {% block page_title %}{% trans "Conversations" %}{% endblock %}
 
 {% block content %}
-<div class="max-w-5xl mx-auto space-y-6 animate-fade-up">
-    <div class="relative bg-white border border-emerald-100 rounded-2xl p-6 overflow-hidden shadow-xs">
-        <h2 class="text-2xl font-extrabold text-slate-900">{% trans "সক্রিয় কথোপকথন (Active Conversations)" %}</h2>
+<div class="max-w-5xl mx-auto space-y-4 animate-fade-up">
+    <div class="relative bg-white border border-emerald-100 rounded-xl p-4 sm:p-5 overflow-hidden shadow-sm">
+        <h2 class="text-xl font-extrabold text-slate-900">{% trans "সক্রিয় কথোপকথন (Active Conversations)" %}</h2>
         <p class="text-slate-600 text-sm mt-1">{% trans "শর্টলিস্ট করা প্রার্থীদের সাথে মেসেজ করুন ও ভিডিও ইন্টারভিউতে যুক্ত হোন।" %}</p>
     </div>
 
     {% if threads %}
         <div class="space-y-3">
             {% for app in threads %}
-                <div class="bg-white border border-slate-200 hover:border-emerald-300 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all shadow-2xs">
+                <div class="bg-white border border-slate-100 hover:border-emerald-300 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all shadow-2xs">
                     <div class="space-y-1.5 min-w-0">
                         <div class="flex flex-wrap items-center gap-2">
                             <span class="text-base font-extrabold text-slate-900">{{ app.job_post.subject }}</span>
@@ -48,7 +48,7 @@
                            hx-get="{% url 'structured_chat' app.id %}"
                            hx-target="#dashboard-content"
                            hx-push-url="true"
-                           class="min-h-[44px] inline-flex items-center px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition-colors shadow-xs">
+                           class="min-h-[44px] inline-flex items-center px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg transition-colors shadow-sm">
                             {% trans "চ্যাট খুলুন (Open Chat)" %}
                         </a>
                         {% if app.status == 'INTERVIEWING' %}
@@ -57,7 +57,7 @@
                                    hx-get="{% url 'interview_room' app.id %}"
                                    hx-target="#dashboard-content"
                                    hx-push-url="true"
-                                   class="min-h-[44px] inline-flex items-center px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl transition-colors">
+                                   class="min-h-[44px] inline-flex items-center px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-lg transition-colors">
                                     {% trans "Interview Room" %}
                                 </a>
                             {% elif app.guardian_in_video_room or app.tutor_in_video_room %}
@@ -65,7 +65,7 @@
                                    hx-get="{% url 'interview_room' app.id %}"
                                    hx-target="#dashboard-content"
                                    hx-push-url="true"
-                                   class="min-h-[44px] inline-flex items-center px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl transition-colors animate-pulse">
+                                   class="min-h-[44px] inline-flex items-center px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-lg transition-colors animate-pulse">
                                     {% trans "এখনই যোগ দিন" %}
                                 </a>
                             {% endif %}

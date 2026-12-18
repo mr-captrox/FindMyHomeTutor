@@ -4,32 +4,32 @@
 {% block title %}{% trans "ভূমিকা নির্বাচন করুন - FindMyHomeTutor" %}{% endblock %}
 
 {% block content %}
-<div class="max-w-4xl mx-auto min-h-[75vh] flex flex-col justify-center items-center px-4">
+<div class="max-w-3xl mx-auto min-h-[70vh] flex flex-col justify-center items-center px-4">
 
-    <div class="text-center space-y-3 mb-10 max-w-xl animate-fade-up">
-        <div class="inline-flex w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 items-center justify-center shadow-lg shadow-emerald-600/20 mb-2">
-            <i class="fa-solid fa-graduation-cap text-white text-2xl"></i>
+    <div class="text-center space-y-2.5 mb-4 max-w-xl animate-fade-up">
+        <div class="inline-flex w-11 h-11 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 items-center justify-center shadow-lg shadow-emerald-600/20 mb-2">
+            <i class="fa-solid fa-graduation-cap text-white text-lg"></i>
         </div>
-        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
             {% trans "FindMyHomeTutor-এ স্বাগতম" %}
         </h1>
-        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+        <p class="text-slate-600 text-sm leading-relaxed">
             {% trans "আপনি কি টিউটর খুঁজছেন (অভিভাবক), নাকি টিউশন পড়াতে চান (টিউটর)? শুরু করতে নিচের একটি বেছে নিন।" %}
         </p>
     </div>
 
-    <form method="post" class="w-full grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl animate-fade-up" style="animation-delay: 120ms;">
+    <form method="post" class="w-full grid grid-cols-1 md:grid-cols-2 gap-3 max-w-2xl animate-fade-up" style="animation-delay: 120ms;">
         {% csrf_token %}
 
         <!-- Guardian Role Option -->
         <label class="relative group cursor-pointer">
             <input type="radio" name="role" value="GUARDIAN" required class="peer sr-only" {% if preferred_role == 'GUARDIAN' %}checked{% endif %}>
-            <div class="h-full bg-white border-2 border-slate-200 peer-checked:border-emerald-600 peer-checked:bg-emerald-50/50 rounded-3xl p-8 flex flex-col items-center text-center space-y-4 transition-all duration-300 hover:shadow-xl hover:shadow-emerald-900/5 hover:-translate-y-1">
-                <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+            <div class="h-full bg-white border-2 border-slate-100 peer-checked:border-emerald-600 peer-checked:bg-emerald-50/50 rounded-xl p-4 sm:p-5 flex flex-col items-center text-center space-y-3 transition-all duration-300 hover:shadow-xl hover:shadow-emerald-900/5 hover:-translate-y-1">
+                <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
                     <i class="fa-solid fa-user-shield"></i>
                 </div>
                 <div class="space-y-1.5">
-                    <h3 class="text-xl font-extrabold text-slate-900">{% trans "আমি একজন অভিভাবক (Guardian)" %}</h3>
+                    <h3 class="text-lg font-extrabold text-slate-900">{% trans "আমি একজন অভিভাবক (Guardian)" %}</h3>
                     <p class="text-xs text-slate-600 leading-relaxed">
                         {% trans "টিউশন পোস্ট করুন, যাচাইকৃত টিউটরদের প্রোফাইল দেখুন এবং ভিডিও ইন্টারভিউ নিন।" %}
                     </p>
@@ -44,12 +44,12 @@
         <!-- Tutor Role Option -->
         <label class="relative group cursor-pointer">
             <input type="radio" name="role" value="TUTOR" required class="peer sr-only" {% if preferred_role == 'TUTOR' %}checked{% endif %}>
-            <div class="h-full bg-white border-2 border-slate-200 peer-checked:border-emerald-600 peer-checked:bg-emerald-50/50 rounded-3xl p-8 flex flex-col items-center text-center space-y-4 transition-all duration-300 hover:shadow-xl hover:shadow-emerald-900/5 hover:-translate-y-1">
-                <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+            <div class="h-full bg-white border-2 border-slate-100 peer-checked:border-emerald-600 peer-checked:bg-emerald-50/50 rounded-xl p-4 sm:p-5 flex flex-col items-center text-center space-y-3 transition-all duration-300 hover:shadow-xl hover:shadow-emerald-900/5 hover:-translate-y-1">
+                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
                     <i class="fa-solid fa-chalkboard-user"></i>
                 </div>
                 <div class="space-y-1.5">
-                    <h3 class="text-xl font-extrabold text-slate-900">{% trans "আমি একজন টিউটর (Tutor)" %}</h3>
+                    <h3 class="text-lg font-extrabold text-slate-900">{% trans "আমি একজন টিউটর (Tutor)" %}</h3>
                     <p class="text-xs text-slate-600 leading-relaxed">
                         {% trans "আপনার একাডেমিক প্রোফাইল সাজান, এলাকার টিউশনগুলোতে আবেদন করুন এবং সরাসরি অভিভাবকদের সাথে যুক্ত হোন।" %}
                     </p>
@@ -61,9 +61,9 @@
             </div>
         </label>
 
-        <div class="md:col-span-2 flex justify-center pt-4">
+        <div class="md:col-span-2 flex justify-center pt-2">
             <button type="submit"
-                    class="w-full sm:w-72 py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-2xl font-bold text-sm transition-all shadow-lg shadow-emerald-600/20 flex items-center justify-center space-x-2 cursor-pointer">
+                    class="min-h-[44px] w-full sm:w-64 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-xl font-bold text-sm transition-all shadow-lg shadow-emerald-600/20 flex items-center justify-center space-x-2 cursor-pointer">
                 <span>{% trans "নিশ্চিত করুন (Confirm Selection)" %}</span>
                 <i class="fa-solid fa-arrow-right text-xs"></i>
             </button>

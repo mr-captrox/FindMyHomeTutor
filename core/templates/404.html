@@ -17,21 +17,21 @@
         .skip-link:focus { top: 0; }
     </style>
 </head>
-<body class="h-full bg-slate-50 text-slate-900 flex flex-col items-center justify-center min-h-screen p-5">
+<body class="h-full bg-slate-50 text-slate-900 flex flex-col items-center justify-center min-h-screen p-4">
     <div class="fixed top-4 right-4 z-50 flex items-center gap-2">{% include "components/theme_toggle.html" %}{% include "components/language_toggle.html" %}</div>
 
     <a href="#main" class="skip-link">{% trans "Skip to main content" %}</a>
-    <main id="main" class="w-full max-w-2xl text-center space-y-8">
-        <div class="w-64 h-64 rounded-full bg-emerald-50 flex items-center justify-center border border-emerald-100 text-emerald-600 mx-auto">
-            <i class="fa-solid fa-exclamation-triangle text-6xl"></i>
+    <main id="main" class="w-full max-w-2xl text-center space-y-4">
+        <div class="w-40 h-40 rounded-full bg-emerald-50 flex items-center justify-center border border-emerald-100 text-emerald-600 mx-auto">
+            <i class="fa-solid fa-exclamation-triangle text-4xl"></i>
         </div>
-        <h1 class="text-4xl font-extrabold text-slate-900">{% trans "পাতা খুঁজে পাওয়া যায় নি" %}</h1>
-        <p class="text-slate-600 text-lg">{% trans "দুঃখিত, আপনার অনুরোধ করা পাতাটি উপস্থিত নেই বা সরিয়ে ফেলা হয়েছে।" %}</p>
-        <div class="flex gap-4 justify-center">
-            <a href="/" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-bold transition-all shadow-md shadow-emerald-600/20">
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">{% trans "পাতা খুঁজে পাওয়া যায় নি" %}</h1>
+        <p class="text-slate-600 text-sm sm:text-base">{% trans "দুঃখিত, আপনার অনুরোধ করা পাতাটি উপস্থিত নেই বা সরিয়ে ফেলা হয়েছে।" %}</p>
+        <div class="flex flex-wrap gap-3 justify-center">
+            <a href="/" class="min-h-[44px] inline-flex items-center px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-sm font-bold transition-all shadow-md shadow-emerald-600/20">
                 {% trans "হোম পেজে ফিরুন" %}
             </a>
-            <a href="/login/" class="px-6 py-3 bg-white hover:bg-slate-50 text-emerald-700 rounded-xl text-sm font-bold transition-colors shadow-sm">
+            <a href="/login/" class="min-h-[44px] inline-flex items-center px-5 py-2.5 bg-white hover:bg-slate-50 text-emerald-700 rounded-lg text-sm font-bold transition-colors shadow-sm">
                 {% trans "লগইন করুন" %}
             </a>
         </div>

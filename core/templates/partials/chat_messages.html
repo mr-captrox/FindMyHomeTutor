@@ -1,6 +1,6 @@
 {% load i18n %}
 {% for msg in chat_messages %}{% if msg.is_system %}<div class="flex justify-center py-1" data-msg-id="{{ msg.id }}" role="status">
-    <span class="chat-system-message inline-flex max-w-[90%] items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-[10px] font-semibold text-slate-500 text-center shadow-2xs">
+    <span class="chat-system-message inline-flex max-w-[90%] items-center gap-1.5 rounded-full border border-slate-100 bg-white px-3 py-1 text-[10px] font-semibold text-slate-500 text-center shadow-2xs">
         <i class="fa-solid fa-circle-info text-slate-400 shrink-0" aria-hidden="true"></i>
         <span>{{ msg.body }}</span>
         <span class="text-slate-400 shrink-0">• {{ msg.created_at|time:"H:i" }}</span>
@@ -13,12 +13,12 @@
                 {% if msg.sender_id == guardian_user_id %}{% trans "Guardian" %}{% else %}{% trans "Tutor" %}{% endif %}
             </span>
         </div>
-        <div class="bg-gradient-to-br from-emerald-600 to-teal-600 text-white rounded-2xl rounded-br-sm px-4 py-2.5 text-[13px] shadow-sm">
+        <div class="bg-gradient-to-br from-emerald-600 to-teal-600 text-white rounded-xl rounded-br-sm px-4 py-2.5 text-[13px] shadow-sm">
             <p class="leading-relaxed whitespace-pre-wrap break-words">{{ msg.body }}</p>
         </div>
         <span class="text-[10px] text-slate-400 mt-1 px-1">{{ msg.created_at|time:"H:i" }}</span>
     </div>
-    <div class="w-7 h-7 rounded-full bg-gradient-to-br from-emerald-600 to-teal-600 flex items-center justify-center text-[10px] font-bold text-white shrink-0 mb-5 shadow-xs">
+    <div class="w-7 h-7 rounded-full bg-gradient-to-br from-emerald-600 to-teal-600 flex items-center justify-center text-[10px] font-bold text-white shrink-0 mb-5 shadow-sm">
         {{ current_user.username|slice:":2"|upper }}
     </div>
 </div>{% else %}<div class="flex items-end justify-start gap-2.5" data-msg-id="{{ msg.id }}">
@@ -32,7 +32,7 @@
                 {% if msg.sender_id == guardian_user_id %}{% trans "Guardian" %}{% else %}{% trans "Tutor" %}{% endif %}
             </span>
         </div>
-        <div class="bg-white border border-slate-200 text-slate-800 rounded-2xl rounded-bl-sm px-4 py-2.5 text-[13px] shadow-xs">
+        <div class="bg-white border border-slate-100 text-slate-800 rounded-xl rounded-bl-sm px-4 py-2.5 text-[13px] shadow-sm">
             <p class="leading-relaxed whitespace-pre-wrap break-words">{{ msg.body }}</p>
         </div>
         <span class="text-[10px] text-slate-400 mt-1 px-1">{{ msg.created_at|time:"H:i" }}</span>

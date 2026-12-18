@@ -14,22 +14,22 @@
         body { font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', 'Inter', sans-serif; }
     @media (pointer: coarse), (max-width: 767px) { input, select, textarea { font-size: 16px !important; } } </style>
 </head>
-<body class="min-h-screen flex items-center justify-center p-6 bg-gradient-to-br from-emerald-50 via-white to-teal-50/70 text-slate-900">
+<body class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-emerald-50 via-white to-teal-50/70 text-slate-900">
     <div class="fixed top-4 right-4 z-50 flex items-center gap-2">{% include "components/theme_toggle.html" %}{% include "components/language_toggle.html" %}</div>
 
-    <div class="w-full max-w-md bg-white border border-emerald-100 rounded-3xl p-8 shadow-xl shadow-emerald-900/5 relative overflow-hidden">
-        <div class="relative space-y-6">
+    <div class="w-full max-w-sm bg-white border border-emerald-100 rounded-xl p-4 sm:p-5 shadow-lg shadow-emerald-900/5 relative overflow-hidden">
+        <div class="relative space-y-4">
             <div class="flex flex-col items-center text-center space-y-2">
-                <a href="{% url 'home' %}" class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center shadow-lg shadow-emerald-600/20 mb-1">
+                <a href="{% url 'home' %}" class="w-12 h-12 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center shadow-lg shadow-emerald-600/20 mb-1">
                     <i class="fa-solid fa-graduation-cap text-white text-xl"></i>
                 </a>
-                <h2 class="text-2xl font-extrabold text-slate-900">{% trans "নতুন অ্যাকাউন্ট তৈরি করুন" %}</h2>
+                <h2 class="text-xl font-extrabold text-slate-900">{% trans "নতুন অ্যাকাউন্ট তৈরি করুন" %}</h2>
                 <p class="text-xs text-slate-500">{% trans "Google অথবা ইমেইল দিয়ে FindMyHomeTutor-এ যুক্ত হোন।" %}</p>
             </div>
 
             <div class="space-y-3">
                 <a href="{% provider_login_url 'google' process='login' %}"
-                   class="w-full inline-flex items-center justify-center gap-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50 hover:border-emerald-200 py-3 px-4 text-sm font-bold text-slate-800 transition duration-200">
+                   class="w-full inline-flex items-center justify-center gap-3 rounded-xl border border-slate-100 bg-slate-50 hover:bg-emerald-50 hover:border-emerald-200 py-3 px-4 text-sm font-bold text-slate-800 transition duration-200">
                     <i class="fa-brands fa-google text-emerald-600 text-lg"></i>
                     <span>{% trans "Continue with Google" %}</span>
                 </a>
@@ -41,7 +41,7 @@
                 <span class="h-px flex-1 bg-slate-200"></span>
             </div>
 
-            <form method="post" class="space-y-4">
+            <form method="post" class="space-y-3">
                 {% csrf_token %}
 
                 {% if form.non_field_errors %}
@@ -56,7 +56,7 @@
                     <label for="id_email" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Email" %}</label>
                     <input type="email" name="email" id="id_email" required value="{{ form.email.value|default:'' }}"
                            placeholder="{% trans "you@example.com" %}"
-                           class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-colors">
+                           class="w-full bg-white border border-slate-100 rounded-lg py-2 px-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-colors">
                     {% if form.email.errors %}
                         <p class="text-xs text-rose-600 mt-1">{{ form.email.errors.0 }}</p>
                     {% endif %}
@@ -66,7 +66,7 @@
                     <label for="id_username" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Username" %}</label>
                     <input type="text" name="username" id="id_username" required value="{{ form.username.value|default:'' }}"
                            placeholder="{% trans "Choose a username" %}"
-                           class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-colors">
+                           class="w-full bg-white border border-slate-100 rounded-lg py-2 px-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-colors">
                     {% if form.username.errors %}
                         <p class="text-xs text-rose-600 mt-1">{{ form.username.errors.0 }}</p>
                     {% endif %}
@@ -76,7 +76,7 @@
                     <label for="id_password1" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Password" %}</label>
                     <input type="password" name="password1" id="id_password1" required
                            placeholder="{% trans "At least 8 characters" %}"
-                           class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-colors">
+                           class="w-full bg-white border border-slate-100 rounded-lg py-2 px-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-colors">
                     <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">
                         {% trans "কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড ব্যবহার করুন।" %}
                     </p>
@@ -89,14 +89,14 @@
                     <label for="id_password2" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">{% trans "Confirm Password" %}</label>
                     <input type="password" name="password2" id="id_password2" required
                            placeholder="{% trans "Re-enter your password" %}"
-                           class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-colors">
+                           class="w-full bg-white border border-slate-100 rounded-lg py-2 px-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-colors">
                     {% if form.password2.errors %}
                         <p class="text-xs text-rose-600 mt-1">{{ form.password2.errors.0 }}</p>
                     {% endif %}
                 </div>
 
                 <button type="submit"
-                        class="w-full py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-xl font-bold text-sm transition-all shadow-md shadow-emerald-600/20 cursor-pointer">
+                        class="min-h-[44px] w-full py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-xl font-bold text-sm transition-all shadow-md shadow-emerald-600/20 cursor-pointer">
                     {% trans "অ্যাকাউন্ট খুলুন (Sign Up)" %}
                 </button>
 

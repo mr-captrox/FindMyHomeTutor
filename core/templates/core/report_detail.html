@@ -4,20 +4,20 @@
 {% block content %}
 <style>
     .report-form input[type="text"], .report-form select, .report-form textarea, .report-form input[type="file"] {
-        width: 100%; background: #fff; border: 1px solid #e2e8f0; border-radius: 0.75rem;
-        padding: 0.625rem 0.875rem; font-size: 0.875rem; color: #0f172a;
+        width: 100%; background: #fff; border: 1px solid #e2e8f0; border-radius: 0.5rem;
+        padding: 0.5rem 0.75rem; font-size: 0.875rem; color: #0f172a;
     }
     .report-form input:focus, .report-form select:focus, .report-form textarea:focus {
         outline: none; border-color: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,.15);
     }
-    .report-form label { display: block; font-size: 0.75rem; font-weight: 700; color: #475569; margin-bottom: 0.375rem; }
+    .report-form label { display: block; font-size: 0.75rem; font-weight: 700; color: #475569; margin-bottom: 0.25rem; }
 </style>
 
-<div class="max-w-3xl mx-auto space-y-6">
+<div class="max-w-3xl mx-auto space-y-4">
     <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
             <p class="text-xs font-bold text-emerald-600"><a class="inline-flex min-h-[44px] items-center" href="{% url 'my_reports' %}">← {% trans "My Reports" %}</a></p>
-            <h1 class="text-2xl font-extrabold text-slate-900 mt-1">{{ ticket.code }} · {{ ticket.get_category_display }}</h1>
+            <h1 class="text-xl font-extrabold text-slate-900 mt-1">{{ ticket.code }} · {{ ticket.get_category_display }}</h1>
             <p class="text-sm text-slate-500 mt-1">
                 {% trans "Against" %}:
                 <span class="font-semibold text-slate-700">{% if ticket.target_type == 'USER' %}{{ ticket.target_profile.user.username }}{% else %}{{ ticket.target_post.subject }}{% endif %}</span>
@@ -27,13 +27,13 @@
         <span class="rounded-full px-3 py-1.5 text-xs font-bold {% if ticket.status == 'OPEN' %}bg-amber-100 text-amber-800{% elif ticket.status == 'IN_REVIEW' %}bg-sky-100 text-sky-800{% elif ticket.status == 'RESOLVED' %}bg-emerald-100 text-emerald-800{% else %}bg-slate-100 text-slate-500{% endif %}">{{ ticket.get_status_display }}</span>
     </div>
 
-    <section class="bg-white border border-slate-200 rounded-2xl p-5">
+    <section class="bg-white border border-slate-100 rounded-xl p-4 sm:p-5">
         <h2 class="font-extrabold text-slate-900 mb-2">{% trans "Your report" %}</h2>
         <p class="text-sm text-slate-600 whitespace-pre-line">{{ ticket.description }}</p>
         {% if images %}
             <div class="mt-4 flex flex-wrap gap-3">
                 {% for image in images %}
-                    <a href="{% url 'ticket_image' ticket.id image.id %}" target="_blank" class="block rounded-xl overflow-hidden border border-slate-200 hover:border-emerald-400">
+                    <a href="{% url 'ticket_image' ticket.id image.id %}" target="_blank" class="block rounded-xl overflow-hidden border border-slate-100 hover:border-emerald-400">
                         <img src="{% url 'ticket_image' ticket.id image.id %}" alt="{{ image.original_name }}" class="w-32 h-32 object-cover">
                     </a>
                 {% endfor %}
@@ -41,9 +41,9 @@
         {% endif %}
     </section>
 
-    <section class="bg-white border border-slate-200 rounded-2xl p-5">
-        <h2 class="font-extrabold text-slate-900 mb-4">{% trans "Updates" %}</h2>
-        <ul class="space-y-4">
+    <section class="bg-white border border-slate-100 rounded-xl p-4 sm:p-5">
+        <h2 class="font-extrabold text-slate-900 mb-3">{% trans "Updates" %}</h2>
+        <ul class="space-y-3">
             {% for update in updates %}
                 <li class="flex gap-3">
                     <span class="mt-0.5 w-8 h-8 shrink-0 rounded-full flex items-center justify-center text-xs {% if update.author_kind == 'SYSTEM' %}bg-slate-100 text-slate-500{% elif update.author_kind == 'REPORTER' %}bg-sky-100 text-sky-700{% else %}bg-emerald-100 text-emerald-700{% endif %}">
@@ -61,8 +61,8 @@
     </section>
 
     {% if ticket.status == 'OPEN' or ticket.status == 'IN_REVIEW' %}
-    <section class="bg-white border border-slate-200 rounded-2xl p-5 report-form">
-        <h2 class="font-extrabold text-slate-900 mb-4">{% trans "Add information" %}</h2>
+    <section class="bg-white border border-slate-100 rounded-xl p-4 sm:p-5 report-form">
+        <h2 class="font-extrabold text-slate-900 mb-3">{% trans "Add information" %}</h2>
         <form method="post" enctype="multipart/form-data" class="space-y-3">
             {% csrf_token %}
             <div>
@@ -75,7 +75,7 @@
                 <input type="file" name="images" id="id_images" multiple accept="image/*">
                 {% if form.images.errors %}<p class="text-xs text-rose-600 mt-1">{{ form.images.errors|join:", " }}</p>{% endif %}
             </div>
-            <button type="submit" class="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 text-sm font-bold transition-colors">{% trans "Send reply" %}</button>
+            <button type="submit" class="min-h-[44px] inline-flex items-center rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-sm font-bold transition-colors">{% trans "Send reply" %}</button>
         </form>
     </section>
     {% endif %}

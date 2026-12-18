@@ -5,23 +5,23 @@
 {% block page_title %}{% trans "Tutor Profile" %}{% endblock %}
 
 {% block content %}
-<div class="max-w-4xl mx-auto space-y-6 animate-fade-up">
+<div class="max-w-3xl mx-auto space-y-4 animate-fade-up">
     <div class="flex items-center justify-between">
         <a href="{% if request.user.profile.role == 'GUARDIAN' %}{% url 'guardian_dashboard' %}{% else %}{% url 'dashboard_dispatch' %}{% endif %}"
-           onclick="if(window.history.length > 1){ history.back(); return false; }" class="inline-flex items-center space-x-2 text-xs font-bold text-slate-600 hover:text-emerald-700 bg-white border border-slate-200 px-3.5 py-2 rounded-xl shadow-2xs">
+           onclick="if(window.history.length > 1){ history.back(); return false; }" class="inline-flex items-center space-x-2 text-xs font-bold text-slate-600 hover:text-emerald-700 min-h-[44px] bg-white border border-slate-100 px-3 py-2 rounded-lg shadow-2xs">
             <i class="fa-solid fa-arrow-left"></i>
             <span>{% trans "ফিরে যান (Back)" %}</span>
         </a>
         <span class="inline-flex items-center gap-2">
         {% if tutor.is_verified %}
-            <span class="inline-flex items-center space-x-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
+            <span class="inline-flex items-center space-x-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg">
                 <i class="fa-solid fa-circle-check"></i>
                 <span>{% trans "যাচাইকৃত টিউটর (Verified)" %}</span>
             </span>
         {% endif %}
         {% if request.user.profile.role == 'GUARDIAN' %}
             <a href="{% url 'create_report' %}?target_type=USER&target_id={{ tutor.profile_id }}"
-               class="inline-flex items-center space-x-1.5 text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 px-3 py-1.5 rounded-xl hover:bg-rose-100 transition-colors">
+               class="inline-flex items-center space-x-1.5 text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 px-3 py-1.5 rounded-lg hover:bg-rose-100 transition-colors">
                 <i class="fa-solid fa-flag"></i>
                 <span>{% trans "Report this tutor" %}</span>
             </a>
@@ -29,26 +29,26 @@
         </span>
     </div>
 
-    <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xs">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-6">
-            <div class="flex items-center space-x-4">
-                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-600 flex items-center justify-center text-white text-xl font-extrabold shadow-sm">
+    <div class="bg-white border border-slate-100 rounded-xl p-4 sm:p-5 space-y-4 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-600 flex items-center justify-center text-white text-lg font-extrabold shadow-sm">
                     {{ tutor.profile.user.username|slice:":2"|upper }}
                 </div>
                 <div>
-                    <h2 class="text-2xl font-extrabold text-slate-900">{{ tutor.profile.user.username }}</h2>
+                    <h2 class="text-xl font-extrabold text-slate-900">{{ tutor.profile.user.username }}</h2>
                     <p class="text-xs text-emerald-700 font-bold">{{ tutor.institution }} {% trans "&bull;" %} {{ tutor.academic_year }}</p>
                     <p class="text-xs text-slate-500 mt-1">{{ tutor.current_area }}, {{ tutor.city }}</p>
                 </div>
             </div>
-            <div class="flex items-center gap-3">
-                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl px-4 py-3 text-center">
+            <div class="flex flex-wrap items-center gap-2.5">
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2.5 text-center">
                     <p class="text-[10px] text-emerald-700 uppercase font-bold">{% trans "প্রত্যাশিত বেতন" %}</p>
-                    <p class="text-lg font-extrabold text-emerald-700">৳{{ tutor.expected_salary|floatformat:0|bengali_digits }}{% trans "/মাস" %}</p>
+                    <p class="text-base font-extrabold text-emerald-700">৳{{ tutor.expected_salary|floatformat:0|bengali_digits }}{% trans "/মাস" %}</p>
                 </div>
-                <div class="bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3 text-center">
+                <div class="bg-amber-50 border border-amber-200 rounded-xl px-3 py-2.5 text-center">
                     <p class="text-[10px] text-amber-700 uppercase font-bold">{% trans "রেটিং" %}</p>
-                    <p class="text-lg font-extrabold text-amber-600">
+                    <p class="text-base font-extrabold text-amber-600">
                         {% if avg_rating %}{{ avg_rating|floatformat:1 }} ★{% else %}{% trans "New" %}{% endif %}
                     </p>
                     <p class="text-[10px] text-slate-500">{{ review_count }} {% trans "review" %}{{ review_count|pluralize }}</p>
@@ -56,8 +56,8 @@
             </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
-            <div class="space-y-3 bg-slate-50 border border-slate-200/70 rounded-2xl p-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="space-y-2.5 bg-slate-50 border border-slate-100/70 rounded-xl p-4">
                 <h3 class="text-xs font-extrabold text-emerald-700 uppercase tracking-wider">{% trans "একাডেমিক তথ্য" %}</h3>
                 <p class="text-slate-800 font-medium leading-relaxed">{{ tutor.education_background }}</p>
                 <p class="text-slate-600"><strong class="text-slate-800">{% trans "Expertise:" %}</strong> {{ tutor.expertise }}</p>
@@ -65,12 +65,12 @@
                 {% include "partials/tutor_education_summary.html" with tutor=tutor variant="full" %}
             </div>
 
-            <div class="space-y-3 bg-slate-50 border border-slate-200/70 rounded-2xl p-5">
+            <div class="space-y-2.5 bg-slate-50 border border-slate-100/70 rounded-xl p-4">
                 <h3 class="text-xs font-extrabold text-emerald-700 uppercase tracking-wider">{% trans "স্কুল ও কলেজ রেজাল্ট" %}</h3>
                 <p class="text-slate-600 break-words">{% trans "SSC ও HSC-এর গ্রুপ, GPA, পাসের বছর এবং স্কুল/কলেজের নাম বাম পাশের একাডেমিক কার্ডে দেখানো হয়েছে।" %}</p>
                 {% if tutor.cv_url %}
                     <a href="{{ tutor.cv_url }}" target="_blank" rel="noopener noreferrer"
-                       class="mt-3 inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 hover:bg-emerald-100 font-bold">
+                       class="mt-3 inline-flex items-center space-x-2 px-4 py-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 hover:bg-emerald-100 font-bold">
                         <i class="fa-solid fa-file-pdf"></i>
                         <span>{% trans "View CV / Resume" %}</span>
                     </a>
@@ -79,7 +79,7 @@
         </div>
 
         <!-- Reviews -->
-        <div class="space-y-4 pt-2">
+        <div class="space-y-3 pt-1">
             <h3 class="text-sm font-extrabold text-slate-900 flex items-center space-x-2">
                 <i class="fa-solid fa-star text-amber-500"></i>
                 <span>{% trans "অভিভাবকদের রিভিউ (" %}{{ review_count }})</span>
@@ -87,7 +87,7 @@
             {% if reviews %}
                 <div class="space-y-3">
                     {% for rev in reviews %}
-                        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 space-y-1.5">
+                        <div class="bg-slate-50 border border-slate-100/80 rounded-xl p-3.5 space-y-1.5">
                             <div class="flex items-center justify-between text-xs">
                                 <span class="font-bold text-slate-900">{{ rev.reviewer.username }}</span>
                                 <span class="text-amber-600 font-bold">{{ rev.rating }} / 5 ★</span>

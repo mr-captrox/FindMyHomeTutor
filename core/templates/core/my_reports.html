@@ -2,36 +2,36 @@
 {% load i18n i18n_extras %}
 {% block title %}{% trans "My Reports - FindMyHomeTutor" %}{% endblock %}
 {% block content %}
-<div class="space-y-6">
+<div class="space-y-4">
     <div>
-        <h1 class="text-2xl font-extrabold text-slate-900">{% trans "My Reports" %}</h1>
+        <h1 class="text-xl font-extrabold text-slate-900">{% trans "My Reports" %}</h1>
         <p class="text-sm text-slate-500 mt-1">{% trans "Track the status and admin updates for every report you filed." %}</p>
     </div>
 
     {% if tickets %}
-    <section class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+    <section class="bg-white border border-slate-100 rounded-xl overflow-hidden">
         <div class="overflow-x-auto">
             <table class="admin-table w-full text-sm">
                 <thead><tr class="text-left text-[11px] uppercase tracking-wider text-slate-400 border-b border-slate-100">
-                    <th class="px-5 py-3">{% trans "Ticket" %}</th><th class="px-5 py-3">{% trans "Against" %}</th><th class="px-5 py-3">{% trans "Category" %}</th><th class="px-5 py-3">{% trans "Status" %}</th><th class="px-5 py-3">{% trans "Updated" %}</th>
+                    <th class="px-4 py-2.5">{% trans "Ticket" %}</th><th class="px-4 py-2.5">{% trans "Against" %}</th><th class="px-4 py-2.5">{% trans "Category" %}</th><th class="px-4 py-2.5">{% trans "Status" %}</th><th class="px-4 py-2.5">{% trans "Updated" %}</th>
                 </tr></thead>
                 <tbody class="divide-y divide-slate-100">
                     {% for ticket in tickets %}
                         <tr class="hover:bg-emerald-50/40">
-                            <td data-label="{% trans "Ticket" %}" class="px-5 py-3"><a href="{% url 'report_detail' ticket.id %}" class="font-extrabold text-emerald-700 hover:text-emerald-800">{{ ticket.code }}</a></td>
-                            <td data-label="{% trans "Against" %}" class="px-5 py-3 text-slate-700">{% if ticket.target_type == 'USER' %}{{ ticket.target_profile.user.username }}{% else %}{{ ticket.target_post.subject }}{% endif %}</td>
-                            <td data-label="{% trans "Category" %}" class="px-5 py-3 text-slate-600">{{ ticket.get_category_display }}</td>
-                            <td data-label="{% trans "Status" %}" class="px-5 py-3"><span class="rounded-full px-2.5 py-1 text-[10px] font-bold {% if ticket.status == 'OPEN' %}bg-amber-100 text-amber-800{% elif ticket.status == 'IN_REVIEW' %}bg-sky-100 text-sky-800{% elif ticket.status == 'RESOLVED' %}bg-emerald-100 text-emerald-800{% else %}bg-slate-100 text-slate-500{% endif %}">{{ ticket.get_status_display }}</span></td>
-                            <td data-label="{% trans "Updated" %}" class="px-5 py-3 text-slate-500 whitespace-nowrap">{{ ticket.updated_at|date:"d M Y" }}</td>
+                            <td data-label="{% trans "Ticket" %}" class="px-4 py-2.5"><a href="{% url 'report_detail' ticket.id %}" class="font-extrabold text-emerald-700 hover:text-emerald-800">{{ ticket.code }}</a></td>
+                            <td data-label="{% trans "Against" %}" class="px-4 py-2.5 text-slate-700">{% if ticket.target_type == 'USER' %}{{ ticket.target_profile.user.username }}{% else %}{{ ticket.target_post.subject }}{% endif %}</td>
+                            <td data-label="{% trans "Category" %}" class="px-4 py-2.5 text-slate-600">{{ ticket.get_category_display }}</td>
+                            <td data-label="{% trans "Status" %}" class="px-4 py-2.5"><span class="rounded-full px-2.5 py-1 text-[10px] font-bold {% if ticket.status == 'OPEN' %}bg-amber-100 text-amber-800{% elif ticket.status == 'IN_REVIEW' %}bg-sky-100 text-sky-800{% elif ticket.status == 'RESOLVED' %}bg-emerald-100 text-emerald-800{% else %}bg-slate-100 text-slate-500{% endif %}">{{ ticket.get_status_display }}</span></td>
+                            <td data-label="{% trans "Updated" %}" class="px-4 py-2.5 text-slate-500 whitespace-nowrap">{{ ticket.updated_at|date:"d M Y" }}</td>
                         </tr>
                     {% empty %}
-                        <tr><td colspan="5" class="px-5 py-10 text-center text-slate-400">{% trans "You have not filed any reports yet." %}</td></tr>
+                        <tr><td colspan="5" class="px-4 py-8 text-center text-slate-400">{% trans "You have not filed any reports yet." %}</td></tr>
                     {% endfor %}
                 </tbody>
             </table>
         </div>
         {% if page_obj.has_other_pages %}
-            <div class="px-5 py-4 border-t border-slate-100 flex items-center justify-between text-sm">
+            <div class="px-4 py-3 border-t border-slate-100 flex items-center justify-between text-sm">
                 {% if page_obj.has_previous %}<a class="inline-flex min-h-[44px] items-center px-2 font-bold text-emerald-600" href="?page={{ page_obj.previous_page_number }}">← {% trans "Previous" %}</a>{% else %}<span></span>{% endif %}
                 <span class="text-slate-400">{% trans "Page" %} {{ page_obj.number|bengali_digits }} / {{ page_obj.paginator.num_pages|bengali_digits }}</span>
                 {% if page_obj.has_next %}<a class="inline-flex min-h-[44px] items-center px-2 font-bold text-emerald-600" href="?page={{ page_obj.next_page_number }}">{% trans "Next" %} →</a>{% endif %}

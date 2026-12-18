@@ -2,37 +2,37 @@
 {% load i18n i18n_extras %}
 {% block panel_title %}{% trans "Admin Dashboard - FindMyHomeTutor" %}{% endblock %}
 {% block panel_content %}
-<div class="space-y-6">
+<div class="space-y-4">
     <div>
-        <h1 class="text-2xl font-extrabold text-slate-900">{% trans "Admin Dashboard" %}</h1>
+        <h1 class="text-xl font-extrabold text-slate-900">{% trans "Admin Dashboard" %}</h1>
         <p class="text-sm text-slate-500 mt-1">{% trans "Report tickets, bans, users and posts at a glance." %}</p>
     </div>
 
     <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
-        <a href="{% url 'admin_panel_tickets' %}?status=OPEN" class="bg-white border border-slate-200 rounded-2xl p-4 hover:border-emerald-300 transition-colors">
+        <a href="{% url 'admin_panel_tickets' %}?status=OPEN" class="bg-white border border-slate-100 rounded-xl p-4 hover:border-emerald-300 transition-colors">
             <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">{% trans "Open tickets" %}</p>
-            <p class="text-3xl font-extrabold text-slate-900 mt-1">{{ open_tickets_count|bengali_digits }}</p>
+            <p class="text-2xl font-extrabold text-slate-900 mt-1">{{ open_tickets_count|bengali_digits }}</p>
         </a>
-        <a href="{% url 'admin_panel_tickets' %}?status=IN_REVIEW" class="bg-white border border-slate-200 rounded-2xl p-4 hover:border-emerald-300 transition-colors">
+        <a href="{% url 'admin_panel_tickets' %}?status=IN_REVIEW" class="bg-white border border-slate-100 rounded-xl p-4 hover:border-emerald-300 transition-colors">
             <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">{% trans "In review" %}</p>
-            <p class="text-3xl font-extrabold text-slate-900 mt-1">{{ in_review_count|bengali_digits }}</p>
+            <p class="text-2xl font-extrabold text-slate-900 mt-1">{{ in_review_count|bengali_digits }}</p>
         </a>
-        <div class="bg-white border border-slate-200 rounded-2xl p-4">
+        <div class="bg-white border border-slate-100 rounded-xl p-4">
             <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">{% trans "Resolved today" %}</p>
-            <p class="text-3xl font-extrabold text-slate-900 mt-1">{{ resolved_today_count|bengali_digits }}</p>
+            <p class="text-2xl font-extrabold text-slate-900 mt-1">{{ resolved_today_count|bengali_digits }}</p>
         </div>
-        <a href="{% url 'admin_panel_banned' %}" class="bg-white border border-slate-200 rounded-2xl p-4 hover:border-rose-300 transition-colors">
+        <a href="{% url 'admin_panel_banned' %}" class="bg-white border border-slate-100 rounded-xl p-4 hover:border-rose-300 transition-colors">
             <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">{% trans "Banned tutors" %}</p>
-            <p class="text-3xl font-extrabold text-rose-700 mt-1">{{ banned_tutors_count|bengali_digits }}</p>
+            <p class="text-2xl font-extrabold text-rose-700 mt-1">{{ banned_tutors_count|bengali_digits }}</p>
         </a>
-        <a href="{% url 'admin_panel_banned' %}" class="bg-white border border-slate-200 rounded-2xl p-4 hover:border-rose-300 transition-colors">
+        <a href="{% url 'admin_panel_banned' %}" class="bg-white border border-slate-100 rounded-xl p-4 hover:border-rose-300 transition-colors">
             <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">{% trans "Banned guardians" %}</p>
-            <p class="text-3xl font-extrabold text-rose-700 mt-1">{{ banned_guardians_count|bengali_digits }}</p>
+            <p class="text-2xl font-extrabold text-rose-700 mt-1">{{ banned_guardians_count|bengali_digits }}</p>
         </a>
     </div>
 
-    <div class="grid lg:grid-cols-2 gap-6">
-        <section class="bg-white border border-slate-200 rounded-2xl p-5">
+    <div class="grid lg:grid-cols-2 gap-4">
+        <section class="bg-white border border-slate-100 rounded-xl p-4">
             <div class="flex items-center justify-between mb-3">
                 <h2 class="font-extrabold text-slate-900">{% trans "Latest tickets" %}</h2>
                 <a class="inline-flex min-h-[44px] items-center text-xs font-bold text-emerald-700 hover:text-emerald-800" href="{% url 'admin_panel_tickets' %}">{% trans "View all" %}</a>
@@ -42,7 +42,7 @@
                     {% for ticket in recent_tickets %}
                         <li class="py-3 flex items-start justify-between gap-3">
                             <div class="min-w-0">
-                                <a href="{% url 'admin_panel_ticket_detail' ticket.id %}" class="inline-flex min-h-[36px] items-center text-sm font-bold text-slate-800 hover:text-emerald-700">{{ ticket.code }} · {{ ticket.get_category_display }}</a>
+                                <a href="{% url 'admin_panel_ticket_detail' ticket.id %}" class="inline-flex min-h-[44px] items-center text-sm font-bold text-slate-800 hover:text-emerald-700">{{ ticket.code }} · {{ ticket.get_category_display }}</a>
                                 <p class="text-xs text-slate-500 truncate mt-0.5">
                                     {% trans "Reporter" %}: {{ ticket.reporter.user.username }} ·
                                     {% if ticket.target_type == 'USER' %}{% trans "Against" %}: {{ ticket.target_profile.user.username }}{% else %}{{ ticket.target_post.subject }}{% endif %}
@@ -57,7 +57,7 @@
             {% endif %}
         </section>
 
-        <section class="bg-white border border-slate-200 rounded-2xl p-5">
+        <section class="bg-white border border-slate-100 rounded-xl p-4">
             <div class="flex items-center justify-between mb-3">
                 <h2 class="font-extrabold text-slate-900">{% trans "Recent admin activity" %}</h2>
                 <a class="inline-flex min-h-[44px] items-center text-xs font-bold text-emerald-700 hover:text-emerald-800" href="{% url 'admin_panel_activity' %}">{% trans "View all" %}</a>
