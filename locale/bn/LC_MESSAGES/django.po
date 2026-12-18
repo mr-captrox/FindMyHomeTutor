@@ -4987,3 +4987,129 @@ msgstr "ক্যামেরা/মাইক ব্যবহারের অন
 
 msgid "Camera preview is not supported in this browser."
 msgstr "এই ব্রাউজারে ক্যামেরা পরীক্ষা সমর্থিত নয়।"
+
+msgid "Hi,"
+msgstr "হ্যালো,"
+
+msgid "Posts"
+msgstr "পোস্ট"
+
+msgid "Applicants"
+msgstr "আবেদনকারী"
+
+msgid "Chats"
+msgstr "চ্যাট"
+
+msgid "Needs your attention"
+msgstr "আপনার মনোযোগ প্রয়োজন"
+
+msgid "pending"
+msgstr "অপেক্ষমাণ"
+
+msgid "New applicant — review profile"
+msgstr "নতুন আবেদনকারী — প্রোফাইল দেখুন"
+
+msgid "Tutor is in the interview room"
+msgstr "টিউটর ভিডিও ইন্টারভিউ রুমে আছেন"
+
+msgid "Join interview"
+msgstr "ইন্টারভিউতে যোগ দিন"
+
+msgid "Unread message"
+msgstr "অপঠিত বার্তা"
+
+msgid "Recent activity"
+msgstr "সাম্প্রতিক কার্যক্রম"
+
+msgid "All caught up"
+msgstr "সব আপডেট দেখা হয়েছে"
+
+msgid "No recent activity yet."
+msgstr "এখনো সাম্প্রতিক কার্যক্রম নেই।"
+
+msgid "Post tuition"
+msgstr "টিউশন পোস্ট করুন"
+
+msgid "Complete profile"
+msgstr "প্রোফাইল সম্পূর্ণ করুন"
+
+msgid "Interviews"
+msgstr "ইন্টারভিউ"
+
+msgid "Find tuitions"
+msgstr "টিউশন খুঁজুন"
+
+msgid "Recommended tuitions"
+msgstr "আপনার জন্য টিউশন"
+
+msgid "See all"
+msgstr "সব দেখুন"
+
+msgid "No recommended tuitions yet."
+msgstr "এখনো প্রস্তাবিত টিউশন নেই।"
+
+msgid "Apply"
+msgstr "আবেদন করুন"
+
+msgid "My applications"
+msgstr "আমার আবেদনসমূহ"
+
+msgid "applications"
+msgstr "আবেদন"
+
+msgid "Filter applications"
+msgstr "আবেদন ফিল্টার করুন"
+
+msgid "Monthly salary"
+msgstr "মাসিক সম্মানী"
+
+msgid "In video room"
+msgstr "ভিডিও রুমে"
+
+msgid "Open chat"
+msgstr "চ্যাট খুলুন"
+
+msgid "Join now"
+msgstr "এখনই যোগ দিন"
+
+msgid "More"
+msgstr "আরও"
+
+msgid "application actions"
+msgstr "আবেদন-সংক্রান্ত কাজ"
+
+msgid "Withdraw application"
+msgstr "আবেদন প্রত্যাহার করুন"
+
+msgid "No applications yet"
+msgstr "এখনো কোনো আবেদন নেই"
+
+msgid "Browse nearby tuition posts and apply when you find a good match."
+msgstr "কাছাকাছি টিউশন দেখুন এবং উপযুক্ত পোস্টে আবেদন করুন।"
+
+msgid "Unread"
+msgstr "অপঠিত"
+
+msgid "Guardian replied — open chat"
+msgstr "অভিভাবক উত্তর দিয়েছেন — চ্যাট খুলুন"
+
+msgid "Complete your profile to apply"
+msgstr "আবেদনের জন্য প্রোফাইল সম্পূর্ণ করুন"
+
+msgid "Your activity"
+msgstr "আপনার কার্যক্রম"
+
+msgid "My Posts"
+msgstr "আমার পোস্ট"
+
+msgid "now"
+msgstr "এখন"
+
+msgid "%(count)d min ago"
+msgstr "%(count)d মিনিট আগে"
+
+msgid "%(count)d h ago"
+msgstr "%(count)d ঘণ্টা আগে"
+
+msgid "%(count)d d ago"
+msgstr "%(count)d দিন আগে"

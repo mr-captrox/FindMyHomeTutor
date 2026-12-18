@@ -6,7 +6,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.cache import cache
 from django.core.paginator import Paginator
 from django.db import DatabaseError, connection
-from django.db.models import Avg, Case, Count, IntegerField, Prefetch, Q, Value, When
+from django.db.models import Avg, Case, Count, IntegerField, OuterRef, Prefetch, Q, Subquery, Value, When
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -303,37 +303,105 @@ def dashboard_home_view(request):
     for saved in saved_searches:
         saved.run_querystring = urlencode(saved.filters)
 
+    unread_message_notifications = Notification.objects.filter(
+        recipient=request.user, kind='MESSAGE', is_read=False
+    )
     context = {
         'profile': profile,
         'unread_notifications': Notification.objects.filter(recipient=request.user, is_read=False).count(),
-        'recent_notifications': Notification.objects.filter(recipient=request.user)[:6],
+        'unread_message_count': unread_message_notifications.count(),
+        'unread_message_notifications': unread_message_notifications[:3],
+        'recent_notifications': Notification.objects.filter(recipient=request.user)[:3],
         'saved_searches': saved_searches,
     }
 
     if profile.role == 'GUARDIAN':
         jobs = TuitionJobPost.objects.filter(guardian=profile)
+        applications = Application.objects.filter(job_post__guardian=profile)
         context['total_posts'] = jobs.count()
-        context['total_applications'] = Application.objects.filter(job_post__guardian=profile).count()
-        context['active_chats'] = Application.objects.filter(
-            job_post__guardian=profile,
-            status__in=('SCHEDULING', 'INTERVIEWING'),
+        context['total_applications'] = applications.count()
+        context['pending_applications_count'] = applications.filter(status='PENDING').count()
+        context['active_chats'] = applications.filter(
+            status__in=('SCHEDULING', 'INTERVIEWING', 'WAITING_CONFIRMATION', 'ACCEPTED'),
         ).count()
+        context['guardian_attention_applications'] = list(
+            applications.filter(status__in=('PENDING', 'INTERVIEWING'))
+            .select_related('tutor__profile__user', 'job_post')
+            .order_by('-updated_at')[:4]
+        )
     else:
         try:
             tutor_profile = profile.tutor_profile
-            context['total_applications'] = Application.objects.filter(tutor=tutor_profile).count()
+            tutor_applications = Application.objects.filter(tutor=tutor_profile)
+            interview_statuses = ('SCHEDULING', 'INTERVIEWING', 'WAITING_CONFIRMATION', 'ACCEPTED')
+            context['total_applications'] = tutor_applications.count()
+            context['interview_applications_count'] = tutor_applications.filter(status__in=interview_statuses).count()
+            context['hired_applications_count'] = tutor_applications.filter(status='HIRED').count()
             context['available_jobs'] = TuitionJobPost.objects.filter(status='OPEN').count()
-            context['active_chats'] = Application.objects.filter(
-                tutor=tutor_profile,
-                status__in=('SCHEDULING', 'INTERVIEWING'),
-            ).count()
+            context['active_chats'] = tutor_applications.filter(status__in=interview_statuses).count()
             context['tutor_profile'] = tutor_profile
             context['is_profile_incomplete'] = not is_tutor_profile_complete(tutor_profile)
             context['profile_completeness'] = tutor_profile_completeness(tutor_profile)
+
+            latest_sender = Message.objects.filter(
+                application_id=OuterRef('pk'), is_system=False
+            ).order_by('-id').values('sender_id')[:1]
+            attention_apps = list(
+                tutor_applications.filter(status__in=('SCHEDULING', 'INTERVIEWING'))
+                .select_related('job_post__guardian__user')
+                .annotate(latest_message_sender_id=Subquery(latest_sender))
+                .order_by('-updated_at')[:8]
+            )
+            for app in attention_apps:
+                app.guardian_waiting_for_tutor = bool(
+                    app.status == 'SCHEDULING'
+                    and app.latest_message_sender_id is not None
+                    and app.latest_message_sender_id != request.user.id
+                )
+            context['tutor_attention_applications'] = attention_apps
+            context['tutor_has_attention'] = bool(
+                context['is_profile_incomplete']
+                or context['unread_message_count']
+                or any(app.guardian_waiting_for_tutor or (app.status == 'INTERVIEWING' and app.guardian_in_video_room)
+                       for app in attention_apps)
+            )
+            context['recent_tutor_applications'] = list(
+                tutor_applications.select_related('job_post').order_by('-updated_at')[:5]
+            )
+
+            applied_job_ids = set(tutor_applications.values_list('job_post_id', flat=True))
+            context['applied_job_ids'] = applied_job_ids
+            open_jobs = TuitionJobPost.objects.filter(status='OPEN').exclude(id__in=applied_job_ids)
+            area_terms = []
+            for term in (tutor_profile.preferred_area, tutor_profile.current_area,
+                         tutor_profile.upazila, tutor_profile.district,
+                         tutor_profile.city, tutor_profile.division):
+                term = (term or '').strip()
+                if term and term not in area_terms:
+                    area_terms.append(term)
+            local_q = Q()
+            for term in area_terms:
+                local_q |= (
+                    Q(location__icontains=term)
+                    | Q(location_details__icontains=term)
+                    | Q(division__icontains=term)
+                    | Q(district__icontains=term)
+                    | Q(upazila__icontains=term)
+                    | Q(area__icontains=term)
+                )
+            nearby_jobs = open_jobs.filter(local_q).order_by('-created_at') if area_terms else open_jobs.none()
+            if not nearby_jobs.exists():
+                nearby_jobs = open_jobs.order_by('-created_at')
+            context['recommended_jobs'] = nearby_jobs.select_related('guardian__guardian_profile')[:3]
         except TutorProfile.DoesNotExist:
             context['total_applications'] = 0
+            context['interview_applications_count'] = 0
+            context['hired_applications_count'] = 0
             context['available_jobs'] = 0
             context['active_chats'] = 0
+            context['tutor_attention_applications'] = []
+            context['recommended_jobs'] = []
+            context['applied_job_ids'] = set()
 
     return render(request, 'core/dashboard_home.html', context)
 
@@ -1120,6 +1188,8 @@ def reject_tutor_view(request, app_id):
 
     if request.POST.get('next') == 'guardian_dashboard':
         return _redirect_response(request, reverse('guardian_dashboard'))
+    if request.POST.get('next') == 'dashboard_home':
+        return _redirect_response(request, reverse('dashboard_dispatch'))
     if request.POST.get('next') == 'guardian_compare':
         job_post_id = Application.objects.filter(id=app_id).values_list('job_post_id', flat=True).first()
         if job_post_id:

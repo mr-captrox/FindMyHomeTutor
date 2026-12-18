@@ -10,6 +10,25 @@ def _admin_panel_profile(request):
     return profile if profile.is_active else None
 
 
+def mobile_nav_context(request):
+    """Unread chat-notification count for the role-aware mobile navigation."""
+    user = getattr(request, 'user', None)
+    if (
+        user is None
+        or not getattr(user, 'is_authenticated', False)
+        or request.headers.get('HX-Request') == 'true'
+        or request.path.startswith('/admin-panel/')
+        or request.path == '/dashboard/'
+    ):
+        return {'unread_message_count': 0}
+    from .models import Notification
+    return {
+        'unread_message_count': Notification.objects.filter(
+            recipient=user, kind='MESSAGE', is_read=False
+        ).count(),
+    }
+
+
 def htmx_base_template(request):
     """
     Choose the layout shell for dashboard-style templates.

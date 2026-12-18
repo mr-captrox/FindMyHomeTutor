@@ -1,36 +1,44 @@
-{% load i18n %}
+{% load i18n i18n_extras %}
 {% if not admin_panel_profile and not request.user.is_superuser %}
-{% with url_name=request.resolver_match.url_name %}
-<nav class="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
-     aria-label="{% trans "Mobile bottom navigation" %}">
-    <div class="grid grid-cols-4">
-        <a href="{% url 'dashboard_dispatch' %}"
-           hx-get="{% url 'dashboard_dispatch' %}" hx-target="#dashboard-content" hx-push-url="true"
+{% with url_name=request.resolver_match.url_name role=request.user.profile.role %}
+<nav class="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden" aria-label="{% trans 'Mobile bottom navigation' %}">
+    <div class="grid grid-cols-5">
+        <a href="{% url 'dashboard_dispatch' %}" hx-get="{% url 'dashboard_dispatch' %}" hx-target="#dashboard-content" hx-push-url="true"
            class="flex min-h-[56px] flex-col items-center justify-center gap-0.5 px-1 text-[10px] font-bold {% if url_name == 'dashboard_dispatch' or url_name == 'dashboard_home' %}text-emerald-700{% else %}text-slate-500{% endif %}"
            {% if url_name == 'dashboard_dispatch' or url_name == 'dashboard_home' %}aria-current="page"{% endif %}>
-            <i class="fa-solid fa-house text-sm" aria-hidden="true"></i>
-            <span>{% trans "Dashboard" %}</span>
+            <i class="fa-solid fa-house text-sm" aria-hidden="true"></i><span>{% trans "Home" %}</span>
         </a>
-        <a href="{% url 'job_board' %}"
-           hx-get="{% url 'job_board' %}" hx-target="#dashboard-content" hx-push-url="true"
-           class="flex min-h-[56px] flex-col items-center justify-center gap-0.5 px-1 text-[10px] font-bold {% if url_name == 'job_board' %}text-emerald-700{% else %}text-slate-500{% endif %}"
-           {% if url_name == 'job_board' %}aria-current="page"{% endif %}>
-            <i class="fa-solid fa-briefcase text-sm" aria-hidden="true"></i>
-            <span>{% trans "Jobs" %}</span>
-        </a>
-        <a href="{% url 'conversations' %}"
-           hx-get="{% url 'conversations' %}" hx-target="#dashboard-content" hx-push-url="true"
-           class="flex min-h-[56px] flex-col items-center justify-center gap-0.5 px-1 text-[10px] font-bold {% if url_name == 'conversations' or url_name == 'structured_chat' %}text-emerald-700{% else %}text-slate-500{% endif %}"
+        {% if role == 'GUARDIAN' %}
+            <a href="{% url 'guardian_dashboard' %}" hx-get="{% url 'guardian_dashboard' %}" hx-target="#dashboard-content" hx-push-url="true"
+               class="flex min-h-[56px] flex-col items-center justify-center gap-0.5 px-1 text-[10px] font-bold {% if url_name == 'guardian_dashboard' %}text-emerald-700{% else %}text-slate-500{% endif %}"
+               {% if url_name == 'guardian_dashboard' %}aria-current="page"{% endif %}>
+                <i class="fa-solid fa-clipboard-list text-sm" aria-hidden="true"></i><span>{% trans "My Posts" %}</span>
+            </a>
+            <a href="{% url 'create_job' %}" hx-get="{% url 'create_job' %}" hx-target="#dashboard-content" hx-push-url="true"
+               class="flex min-h-[56px] flex-col items-center justify-center px-1 text-[10px] font-bold text-white" aria-label="{% trans 'Post tuition' %}">
+                <span class="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-600 shadow-sm"><i class="fa-solid fa-plus text-base" aria-hidden="true"></i></span>
+            </a>
+        {% else %}
+            <a href="{% url 'job_board' %}" hx-get="{% url 'job_board' %}" hx-target="#dashboard-content" hx-push-url="true"
+               class="flex min-h-[56px] flex-col items-center justify-center gap-0.5 px-1 text-[10px] font-bold {% if url_name == 'job_board' %}text-emerald-700{% else %}text-slate-500{% endif %}"
+               {% if url_name == 'job_board' %}aria-current="page"{% endif %}>
+                <i class="fa-solid fa-magnifying-glass text-sm" aria-hidden="true"></i><span>{% trans "Jobs" %}</span>
+            </a>
+            <a href="{% url 'tutor_applications' %}" hx-get="{% url 'tutor_applications' %}" hx-target="#dashboard-content" hx-push-url="true"
+               class="flex min-h-[56px] flex-col items-center justify-center gap-0.5 px-1 text-[10px] font-bold {% if url_name == 'tutor_applications' %}text-emerald-700{% else %}text-slate-500{% endif %}"
+               {% if url_name == 'tutor_applications' %}aria-current="page"{% endif %}>
+                <i class="fa-solid fa-paper-plane text-sm" aria-hidden="true"></i><span>{% trans "Applied" %}</span>
+            </a>
+        {% endif %}
+        <a href="{% url 'conversations' %}" hx-get="{% url 'conversations' %}" hx-target="#dashboard-content" hx-push-url="true"
+           class="relative flex min-h-[56px] flex-col items-center justify-center gap-0.5 px-1 text-[10px] font-bold {% if url_name == 'conversations' or url_name == 'structured_chat' %}text-emerald-700{% else %}text-slate-500{% endif %}"
            {% if url_name == 'conversations' or url_name == 'structured_chat' %}aria-current="page"{% endif %}>
-            <i class="fa-solid fa-comments text-sm" aria-hidden="true"></i>
-            <span>{% trans "Messages" %}</span>
+            <span class="relative"><i class="fa-solid fa-comments text-sm" aria-hidden="true"></i>{% if unread_message_count %}<span class="absolute -right-2 -top-2 min-w-4 rounded-full bg-rose-600 px-1 text-center text-[9px] leading-4 text-white" aria-label="{% trans 'Unread messages' %}">{{ unread_message_count|bengali_digits }}</span>{% endif %}</span><span>{% trans "Chats" %}</span>
         </a>
-        <a href="{% url 'profile_edit' %}"
-           hx-get="{% url 'profile_edit' %}" hx-target="#dashboard-content" hx-push-url="true"
+        <a href="{% url 'profile_edit' %}" hx-get="{% url 'profile_edit' %}" hx-target="#dashboard-content" hx-push-url="true"
            class="flex min-h-[56px] flex-col items-center justify-center gap-0.5 px-1 text-[10px] font-bold {% if url_name == 'profile_edit' %}text-emerald-700{% else %}text-slate-500{% endif %}"
            {% if url_name == 'profile_edit' %}aria-current="page"{% endif %}>
-            <i class="fa-solid fa-user-gear text-sm" aria-hidden="true"></i>
-            <span>{% trans "Profile" %}</span>
+            <i class="fa-solid fa-user-gear text-sm" aria-hidden="true"></i><span>{% trans "Profile" %}</span>
         </a>
     </div>
 </nav>

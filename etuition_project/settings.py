@@ -125,6 +125,7 @@ TEMPLATES = [
                 'django.contrib.messages.context_processors.messages',
                 'django.template.context_processors.i18n',
                 'core.context_processors.htmx_base_template',
+                'core.context_processors.mobile_nav_context',
             ],
         },
     },
